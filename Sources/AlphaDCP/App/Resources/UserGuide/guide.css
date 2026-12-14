@@ -1,0 +1,106 @@
+:root {
+    color-scheme: light dark;
+    --accent: #3b82f6;
+    --bg: #ffffff;
+    --fg: #1c1c1e;
+    --muted: #6b7280;
+    --card: #f5f5f7;
+    --border: #e2e2e7;
+}
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #1e1e1e;
+        --fg: #e6e6e6;
+        --muted: #9a9aa0;
+        --card: #2a2a2c;
+        --border: #3a3a3d;
+    }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    margin: 0;
+    font: 15px/1.65 -apple-system, "SF Pro Text", system-ui, sans-serif;
+    color: var(--fg);
+    background: var(--bg);
+    display: grid;
+    grid-template-columns: 230px 1fr;
+    min-height: 100vh;
+}
+nav {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    height: 100vh;
+    overflow-y: auto;
+    padding: 22px 16px;
+    background: var(--card);
+    border-right: 1px solid var(--border);
+    font-size: 13.5px;
+}
+nav h2 {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--muted);
+    margin: 18px 0 6px;
+}
+nav a { display: block; padding: 3px 0; color: var(--fg); text-decoration: none; }
+nav a:hover { color: var(--accent); }
+nav .title { font-weight: 700; font-size: 16px; margin-bottom: 4px; }
+main { padding: 36px 48px 80px; max-width: 820px; }
+h1 { font-size: 30px; margin: 0 0 4px; }
+h2 { font-size: 22px; margin: 40px 0 10px; padding-top: 8px; border-top: 1px solid var(--border); }
+h3 { font-size: 17px; margin: 24px 0 6px; }
+p, li { color: var(--fg); }
+.lead { font-size: 17px; color: var(--muted); margin-bottom: 8px; }
+code, kbd {
+    font: 12.5px/1.4 "SF Mono", ui-monospace, monospace;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1px 5px;
+}
+kbd { box-shadow: 0 1px 0 var(--border); }
+figure { margin: 16px 0 24px; }
+figure img {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    display: block;
+}
+figcaption { font-size: 13px; color: var(--muted); margin-top: 6px; }
+
+/* Placeholder shown for screenshots not yet captured. A small script in
+   index.html swaps any <figure img> that fails to load for this box, so the
+   guide looks intentional instead of showing broken-image icons — and real
+   PNGs slot in later with no HTML changes. */
+.screenshot-placeholder {
+    width: 100%;
+    min-height: 190px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    border: 2px dashed var(--border);
+    border-radius: 8px;
+    background: var(--card);
+    color: var(--muted);
+    padding: 30px 24px;
+    text-align: center;
+}
+.screenshot-placeholder .ph-glyph { opacity: .5; }
+.screenshot-placeholder .ph-label { max-width: 80%; font-size: 13.5px; line-height: 1.45; }
+table { border-collapse: collapse; width: 100%; margin: 14px 0; font-size: 14px; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--border); }
+th { color: var(--muted); font-weight: 600; }
+.note {
+    background: color-mix(in srgb, var(--accent) 10%, transparent);
+    border-left: 3px solid var(--accent);
+    padding: 10px 14px;
+    border-radius: 6px;
+    margin: 16px 0;
+    font-size: 14px;
+}
+footer { margin-top: 50px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); }

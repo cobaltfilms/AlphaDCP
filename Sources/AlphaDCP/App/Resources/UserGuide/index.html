@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AlphaDCP User Guide</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<nav>
+    <div class="title">AlphaDCP</div>
+    <div style="color:var(--muted);font-size:12px;margin-bottom:8px;">User Guide</div>
+    <h2>Getting started</h2>
+    <a href="#welcome">Welcome</a>
+    <a href="#layout">The main window</a>
+    <a href="#home">Home &amp; projects</a>
+    <a href="#open">Opening a DCP</a>
+    <h2>Working</h2>
+    <a href="#player">The player</a>
+    <a href="#timeline">The timeline</a>
+    <a href="#assets">Assets</a>
+    <a href="#reels">Reels</a>
+    <a href="#subtitles">Subtitles</a>
+    <a href="#markers">Markers</a>
+    <a href="#metadata">CPL metadata</a>
+    <h2>Delivery</h2>
+    <a href="#export">Export</a>
+    <a href="#kdm">Delivering keys</a>
+    <a href="#conformance">Conformance</a>
+    <h2>Help</h2>
+    <a href="#preferences">Preferences</a>
+    <a href="#limits">Limitations</a>
+    <a href="#troubleshooting">Troubleshooting</a>
+    <a href="#standards">Standards</a>
+    <a href="#shortcuts">Keyboard shortcuts</a>
+    <a href="#credits">Credits</a>
+</nav>
+<main>
+    <h1 id="welcome">AlphaDCP User Guide</h1>
+    <p class="lead">A macOS-native tool for mastering Digital Cinema Packages.</p>
+    <p>AlphaDCP opens, versions, quality-checks and plays Digital Cinema
+    Packages. It assembles the <em>package</em>: reels, compositions (CPLs),
+    essence references, markers, CPL metadata, naming, signing, encryption and
+    KDMs. The subtitle <em>asset</em> — spotting, editing, translation — is
+    <strong>AlphaSUB</strong>'s job; AlphaDCP takes the finished subtitles and
+    puts them in the package.</p>
+    <p>AlphaDCP also plays what it builds: a DCP decodes in real time, so you
+    can check a package you just exported, or one a client sent you, without
+    transcoding or proxies.</p>
+    <div class="note">If something looks wrong, choose
+    <strong>Help&nbsp;&rsaquo;&nbsp;Report a Bug…</strong> — the diagnostics
+    come along by themselves — or <strong>Help&nbsp;&rsaquo;&nbsp;Send
+    Feedback…</strong> for an idea. <strong>Help&nbsp;&rsaquo;&nbsp;Release
+    Notes…</strong> says what changed in each version.</div>
+
+    <h2 id="layout">The main window</h2>
+    <p>With a project loaded, the window is a three-pane split, with the
+    findings bar along the bottom:</p>
+    <figure>
+        <img src="img/01-main-window.webp" alt="AlphaDCP's main window">
+        <figcaption>The main window: the package outline on the left, player and timeline in the centre, the CPL metadata inspector on the right, and the findings bar along the bottom.</figcaption>
+    </figure>
+    <ul>
+        <li><strong>Left — the navigator.</strong> Two tabs:
+        <strong>Compositions</strong> shows the package outline (each CPL with
+        its reels, and each reel's picture, sound and subtitle slots);
+        <strong>Assets</strong> is the bin holding every piece of essence the
+        project knows about.</li>
+        <li><strong>Centre.</strong> The player sits on top, always visible.
+        Below it, two tabs: <strong>Timeline</strong> (the reel timeline) and
+        <strong>Composition</strong> (the reel editor).</li>
+        <li><strong>Right — the inspector.</strong> Five tabs:
+        <strong>Metadata</strong> (the CPL metadata editor),
+        <strong>Subtitles</strong> (the cue browser),
+        <strong>Reformat</strong> (imposes one format on all the cues of a
+        subtitle), <strong>Inspect</strong> (everything the project knows
+        about the row selected in the Assets bin; for an MXF, <strong>Read
+        Descriptor…</strong> shows its raw descriptor) and
+        <strong>Markers</strong> (the marker editor). The Reformat tab exists
+        while the project has a subtitle whose cues AlphaDCP could read; the
+        Markers tab exists only for SMPTE Bv2.1 projects.</li>
+    </ul>
+    <p>Tabs are switched with the chip row at the top of each pane. When a
+    pane is too narrow for all its chips, the row scrolls sideways and ends in
+    a double chevron, <strong>All Tabs</strong>, a menu of every tab. An
+    inspector tab can be torn off into its own window with the detach button;
+    the pane shows a placeholder with <strong>Bring It Back</strong> while the
+    tab is detached.</p>
+    <p>The <strong>findings bar</strong> runs along the bottom of the window and
+    is always visible. It shows the live conformance state of the project —
+    a green seal naming the profile when everything passes, or the error and
+    warning counts. Clicking it opens the findings drawer. See
+    <a href="#conformance">Conformance</a>.</p>
+    <p>The toolbar carries the profile badge (click to switch the project's
+    DCP profile), <strong>Composition</strong> (shows the reel editor in the
+    centre pane), <strong>Package Name</strong> (the naming helper), the
+    <strong>Subtitle Inspector</strong> toggle — pressed again, it opens the
+    inspector in its own window — and <strong>Export DCP</strong>.</p>
+
+    <h2 id="home">Home and projects</h2>
+    <p>AlphaDCP opens on <strong>Home</strong>: the ways in — New Project,
+    Open, Import DCP — and the projects you opened or saved most recently,
+    newest first, with <strong>Find</strong> to search them. A smaller line,
+    <strong>Import an AlphaSUB project…</strong>, brings an
+    <code>.alphasub</code> project's subtitles and DCP settings into a new
+    AlphaDCP project without touching the original. With <strong>Show Home
+    when AlphaDCP starts</strong> off (Preferences&nbsp;&rsaquo;&nbsp;General)
+    the app opens straight into an untitled project; Home stays in the
+    <strong>Window</strong> menu.</p>
+    <ul>
+        <li><strong>File&nbsp;&rsaquo;&nbsp;Open Recent</strong> lists the same
+        projects. A file that has moved or gone stays in the list, marked
+        <em>Missing</em>, rather than disappearing.</li>
+        <li><strong>Find Project…</strong> (<kbd>⌘⇧K</kbd>) is a
+        Spotlight-style bar: type part of a project's name or folder, arrow to
+        it, and <kbd>↵</kbd> opens it. Recent projects come first; below them,
+        every other <code>.alphadcp</code> Spotlight knows about on this
+        Mac.</li>
+        <li><strong>Reopen Last Project</strong> (<kbd>⌘⌥⇧K</kbd>) picks up
+        where you left off.</li>
+    </ul>
+    <p>New, Open, Import and Quit ask about unsaved changes —
+    <strong>Save</strong>, <strong>Don't Save</strong> or
+    <strong>Cancel</strong> — so an edited project is never replaced without a
+    word.</p>
+
+    <p>Both Home and the welcome page of an empty window take a drop from the Finder. An <code>.alphadcp</code> project opens. For a DCP folder you are asked what you mean: <strong>Open the DCP</strong> — it becomes the project — or <strong>New Project with Its Assets…</strong>, which starts a project of your own with the package's picture, sound and subtitle files waiting in the Assets. Loose media files start a new project with those files as its assets.</p>
+
+    <h3>Projects from earlier versions</h3>
+    <p>A project saved by an earlier AlphaDCP opens marked as edited and is
+    written in the current format when you save it. Before that, the original
+    is copied beside it as <code>Name (before AlphaDCP 1.3.0).alphadcp</code>
+    — the version doing the upgrade — and is never overwritten. What changed,
+    and anything you have to do about it, is listed under <strong>Migration
+    notes</strong> in the Metadata inspector. Older versions of AlphaDCP
+    refuse a newer project file instead of opening it and dropping what they
+    do not understand.</p>
+
+    <h2 id="open">Opening a DCP</h2>
+    <p>From the welcome screen, or the <strong>File</strong> menu:</p>
+    <ul>
+        <li><strong>New Project</strong> (<kbd>⌘N</kbd>) — asks for the DCP
+        profile, a title and the edit rate.</li>
+        <li><strong>Open…</strong> (<kbd>⌘O</kbd>) — opens a saved AlphaDCP
+        project (<code>.alphadcp</code>).</li>
+        <li><strong>Import DCP…</strong> (<kbd>⌘I</kbd>) — opens an existing
+        package. Pick the folder that contains <code>ASSETMAP</code>. Dropping
+        the folder on the Dock icon works the same way.</li>
+        <li><strong>Import AlphaSUB Project…</strong> — migrates a legacy
+        <code>.alphasub</code> project. The original file is never modified;
+        any migration warnings appear in the Metadata inspector.</li>
+    </ul>
+    <p>An imported package becomes a project: its compositions, reels and
+    assets arrive exactly as stored, and its assets land in the bin. The first
+    <strong>Save</strong> is a Save As, because an imported package has no
+    project file yet.</p>
+
+    <h3>OV and VF</h3>
+    <p>An <strong>Original Version (OV)</strong> is self-contained: all of its
+    essence is inside the package. A <strong>Version File (VF)</strong> carries
+    only what is new — typically subtitles — and references the picture and
+    sound of another package. When you import a VF, the referenced assets show
+    in the outline and bin but have no local file; AlphaDCP keeps the original
+    CPL data so the VF can be re-emitted faithfully. See
+    <a href="#export">Export</a> for writing either kind.</p>
+
+    <h3>Encrypted packages</h3>
+    <p>An encrypted DCP (SMPTE ST 429-6) needs its <strong>content keys</strong>
+    before anything can be read — importing, playing and audio extraction all
+    require them. AlphaDCP looks for keys automatically: the
+    <code>&lt;package&gt;.dcpdig</code> AlphaDCP writes at export (or the
+    <code>&lt;package&gt;.keys.json</code> of earlier versions) or an
+    easyDCP/Fraunhofer <code>.dcpdig</code> digest next to the package folder,
+    then the app keystore. If no key matches, the import stops and tells you so.</p>
+    <p>Keys are held for the session and in this Mac's key store, never in
+    the project file: an <code>.alphadcp</code> is something you hand to a
+    colleague, and an AES content key is the one thing that must not travel
+    with it. The lock badge in the Compositions navigator shows whether a
+    composition is clear, locked — and how many keys are missing — or
+    unlocked.</p>
+    <ul>
+        <li><strong>File&nbsp;&rsaquo;&nbsp;Import KDM…</strong> — point at a
+        KDM addressed to this installation's signer certificate. AlphaDCP
+        checks it is addressed to you and still inside its validity window
+        before unwrapping anything, so a KDM issued to another facility — or
+        one that has expired — says which, instead of failing to decrypt. The
+        recovered keys go into the key store, and the matching DCP opens
+        without prompting from then on.</li>
+        <li><strong>File&nbsp;&rsaquo;&nbsp;Import Content Keys…</strong> — the
+        mastering house's own copy: the <code>.dcpdig</code> written at export
+        (<code>.keys.json</code> from earlier versions), or an easyDCP
+        <code>.dcpdig</code> digest. Enabled only while something in the
+        project is locked. Dropping a key file on a composition in the
+        Compositions navigator applies it as well.</li>
+        <li><strong>File&nbsp;&rsaquo;&nbsp;Export Content Keys for
+        easyDCP…</strong> — writes the loaded keys in the Fraunhofer digest
+        namespace that easyDCP reads, for a colleague on that tool. AlphaDCP's
+        own digest beside the package is unchanged.</li>
+        <li><strong>File&nbsp;&rsaquo;&nbsp;Content Key Store…</strong> — what
+        this Mac holds, and why a package still opens. It describes the
+        machine, not the document, so it is available with no project
+        open.</li>
+    </ul>
+    <div class="note">What AlphaDCP does not do is verify a KDM's own signature
+    or its issuing chain — it trusts the file you point it at. That is the
+    right trade for a tool, not for a projector: the worst a forged KDM
+    achieves here is keys that do not fit, which import reports as a
+    mismatch.</div>
+
+    <h3>New project settings</h3>
+    <p>The New Project sheet asks for three things:</p>
+    <ul>
+        <li><strong>DCP profile</strong> — <strong>InterOp</strong> (the
+        pre-SMPTE schema; widest compatibility with older projectors),
+        <strong>SMPTE 429</strong> (SMPTE ST 429-2 without the Bv2.1
+        constraint set), or <strong>SMPTE Bv2.1</strong> (SMPTE plus
+        RDD 52:2020; the default). Marker tracks exist only with Bv2.1.</li>
+        <li><strong>Title</strong> — seeds the ISDCF naming.</li>
+        <li><strong>Edit rate</strong> — 24, 25 or 48 fps.</li>
+    </ul>
+    <p>The profile can be changed later from the toolbar badge. Switching away
+    from Bv2.1 discards any marker tracks, and the app warns you first.</p>
+
+    <h2 id="player">The player</h2>
+    <p>The player decodes the DCP picture in real time — JPEG 2000 via the Grok
+    decoder, with the X'Y'Z' cinema colour converted on the GPU. No transcode,
+    no proxy.</p>
+    <figure>
+        <img src="img/03-player.webp" alt="The DCP player">
+        <figcaption>A DCP decoding in real time. The transport shows the composition timecode, with the reel-local one beside it in the reel's own colour.</figcaption>
+    </figure>
+    <ul>
+        <li><strong>Transport</strong> — <kbd>Space</kbd> plays/pauses;
+        <kbd>K</kbd> pauses on the timeline and plays/pauses in a player
+        window; <kbd>←</kbd> / <kbd>→</kbd> step one frame; the on-screen
+        buttons do the same.</li>
+        <li><strong>JKL shuttle</strong> — <kbd>J</kbd> shuttles backward,
+        <kbd>L</kbd> forward; each repeated press adds one step of speed, up to
+        4×. A coloured pill in the transport bar shows the current speed and
+        direction.</li>
+        <li><strong>Seeking</strong> — click or drag the progress bar, or the
+        mini timeline in a player window.</li>
+    </ul>
+
+    <h3>Audio meters</h3>
+    <p><strong>View ▸ Show Audio Meters</strong> (<kbd>⌥⌘M</kbd>) adds a
+    per-channel level meter to the player for the sound being played, with a
+    peak hold and a clip indicator per channel — click the meters to clear the
+    indicators. The channels are the room's outputs after the
+    <a href="#preferences">channel mapping</a>, so what the meters show is what
+    leaves the Mac, not what the package says it carries. The meters can be
+    torn off into their own window.</p>
+
+    <h3>Video scopes</h3>
+    <p><strong>View ▸ Show Video Scopes</strong> (<kbd>⌥⌘V</kbd>) opens a
+    waveform, an RGB parade and a vectorscope of the frame on screen, updated
+    as the picture plays. <strong>Action Safe</strong> and <strong>Title
+    Safe</strong> in the same menu draw the guides over the picture. The
+    scopes can be torn off into their own window as well.</p>
+
+    <p>The sliders button at the end of the scope strip sets how they look and which are shown: <strong>Trace brightness</strong>, a separate <strong>Graticule</strong> brightness, the waveform as RGB parade, RGB overlay or luma, its scale in percent or 12-bit code values, the vectorscope in the picture's own colours and at ×2, and a histogram. The waveform reads out each channel's peak, in amber when it touches 100%; the vectorscope carries the 75% and 100% targets and the skin-tone line. The settings are kept between launches. The scopes measure the picture as it is displayed, not the package's X′Y′Z′ code values.</p>
+
+    <h3>Composition timecode vs reel timecode</h3>
+    <p>The main read-out is the <strong>composition timecode</strong>: the
+    position within the CPL, counted from its first frame. For a multi-reel
+    composition a second badge shows the <strong>reel-local timecode</strong> —
+    the reel number and the offset inside that reel, such as
+    <code>R2 00:00:00:14</code> — tinted with the reel's identity colour. Both
+    count at the composition's edit rate. Subtitle cues, markers and reel cuts
+    are all edited in reel-local terms and reported in both; see
+    <a href="#subtitles">Subtitles</a> and <a href="#markers">Markers</a>.</p>
+
+    <h3>Fullscreen, second display, floating window</h3>
+    <ul>
+        <li><strong>Fullscreen</strong> — <kbd>⌘F</kbd> (or the overlay button)
+        fills the current screen with the picture; <kbd>⌘F</kbd> or
+        <kbd>Esc</kbd> exits.</li>
+        <li><strong>Second display</strong> — the overlay button with the
+        two-screen icon sends a clean fullscreen picture to another display,
+        if one is connected.</li>
+        <li><strong>Floating window</strong> — the overlay button at the
+        top-left detaches the picture into a resizable, always-floating preview
+        window with its own transport and mini timeline. Closing it re-attaches
+        the picture to the main window. The <strong>MAIN</strong> toggle
+        chooses whether the main window keeps showing the picture while a
+        player window is open.</li>
+    </ul>
+    <p>The <strong>mini timeline</strong> at the bottom of fullscreen and
+    floating windows shows one segment per reel in its identity colour,
+    presence lines for picture and sound, and one small bar per subtitle cue.
+    Click or drag anywhere on it to seek.</p>
+    <p>The subtitle overlay renders the active cues with DCP positioning —
+    percentages measured against the CPL's MainPictureActiveArea, font size in
+    DCP points — so what you see approximates what the projector draws. It is
+    always on; there is nothing to enable.</p>
+
+    <h3>DeckLink output</h3>
+    <p>With Blackmagic Desktop Video installed and a DeckLink device
+    connected, the <strong>SDI Output</strong> button in the transport bar
+    starts and stops output, and turns green while it is live. It does
+    nothing else: every setting is in the <strong>Video Output</strong> menu,
+    where it can be changed while you watch the monitor.</p>
+    <ul>
+        <li><strong>Device</strong> and <strong>Output Mode</strong> — the mode
+        is pre-picked to match the composition's edit rate, and the menu warns
+        when the output rate and the picture rate differ.</li>
+        <li><strong>Pixel Format</strong>, <strong>Colour Space</strong>,
+        <strong>SDI Colour Space</strong> and <strong>SDI Connector</strong>
+        (single, dual or quad link, as far as the card has them).</li>
+        <li><strong>Clean Feed (no subtitles)</strong> — subtitles are burned
+        into the SDI picture unless this is on.</li>
+        <li><strong>Fill Frame (no black bars)</strong> — off by
+        default: the whole picture is shown, with black bars when its
+        shape differs from the output’s (a Flat on 1080p: 21 pixels
+        above and below). On, the picture covers the output and what
+        overhangs is cropped: a Flat on 1080p is shown at its own size,
+        without scaling, minus 39 pixels on each side. Subtitles follow
+        the picture.</li>
+        <li><strong>Embed Audio</strong> — on by default: the sound goes out in
+        the SDI stream and the Mac's own output is muted, so the soundtrack is
+        not heard twice. <strong>Audio Offset</strong> moves the card's sound
+        against its picture or, with Embed Audio off, delays the Mac's own
+        sound to meet the SDI picture. Its last entry,
+        <strong>Custom…</strong>, takes any value to the millisecond, up to one
+        second.</li>
+        <li><strong>Discrete Channel Output</strong> embeds the package's own
+        channels instead of a stereo fold. <strong>Package Channels</strong> and
+        <strong>Room Channels</strong> say what those channels are,
+        <strong>Swap Centre and LFE</strong> suits a chain that expects LFE in
+        slot 3, and <strong>Channel Mapping…</strong> patches each output by
+        hand.</li>
+    </ul>
+    <p><strong>Playback Statistics</strong>, in the same menu, shows the
+    picture rate, the speed and the dropped frames over the player — and,
+    while SDI output is live, the card's rate, its dropped frames and its
+    buffer. <strong>Picture Decoding</strong> sets how many frames are decoded
+    at once, <strong>Automatic</strong> or a fixed number; it applies to
+    playback from the next composition, and export always uses every
+    performance core.</p>
+
+    <p>A DeckLink output serves one application at a time. If DaVinci Resolve, Media Express or another program is holding it, AlphaDCP says so when you turn the output on: quit that program or release its video output, then turn the output on again.</p>
+
+    <h2 id="timeline">The timeline</h2>
+    <p>The Timeline tab shows the composition as stacked lanes: a timecode
+    ruler, REELS, PICTURE, SOUND, SUBTITLE and — for Bv2.1 projects — MARKERS.
+    The ruler counts composition time; each reel is drawn in its identity
+    colour.</p>
+    <figure>
+        <img src="img/04-timeline.webp" alt="The reel timeline">
+        <figcaption>The timeline: one lane per track kind, tinted by kind, with the reel lane above them.</figcaption>
+    </figure>
+    <ul>
+        <li><strong>Lane height</strong> — drag the separator below a lane in
+        the left header strip to resize it; double-click the separator to
+        reset. Heights persist between sessions.</li>
+        <li><strong>Zoom</strong> — the slider and +/− buttons above the
+        canvas, or <strong>Fit</strong> to frame the whole composition. The
+        scroll wheel zooms around the playhead, a trackpad pinch zooms, and a
+        horizontal scroll, <kbd>⌘</kbd>-scroll or a middle-mouse drag pans.</li>
+        <li><strong>Snapping</strong> — scrubbing and marker drags snap to reel
+        boundaries within one frame.</li>
+        <li><strong>Expand Sound Channels</strong> — <strong>View ▸ Expand
+        Sound Channels</strong> (<kbd>⌥⌘E</kbd>), or the disclosure in the
+        SOUND lane's header, unfolds the lane into one waveform per channel,
+        labelled by the package's layout. Two ways of writing the same
+        setting, so the menu and the header never disagree.</li>
+    </ul>
+
+    <h3>The razor tool and reel cuts</h3>
+    <p>Press <kbd>C</kbd> (or pick the razor in the control bar) to arm the
+    razor; holding <kbd>⌥</kbd> arms it temporarily without switching tools;
+    <kbd>V</kbd> or <kbd>Esc</kbd> returns to selection. A red dashed guide
+    follows the pointer, and a click cuts the reel under the pointer at that
+    exact frame — never at the playhead. <kbd>⌘B</kbd> cuts at the playhead,
+    and the REELS lane context menu offers <strong>Cut Here</strong>.</p>
+    <p>A cut splits every track of the reel at the same local offset, because
+    RDD 52 defines a reel as equal-duration windows over its assets. Both
+    halves keep referencing the same underlying files — nothing is copied.
+    Cutting exactly on an existing boundary is a no-op.</p>
+
+    <h3>Delete before or after the playhead</h3>
+    <p>On the timeline, <kbd>⌥[</kbd> deletes everything before the playhead —
+    a leader, say — and <kbd>⌥]</kbd> everything after it. The REELS lane
+    context menu offers the same as <strong>Delete Before Playhead</strong> and
+    <strong>Delete After Playhead</strong>. Reels wholly inside the deleted part
+    are removed, and the reel the playhead is in becomes a narrower window over
+    the same track files: nothing is copied or re-encoded.</p>
+    <p>Markers and subtitles move with the picture. Cues and markers inside the
+    deleted part are removed, and the message says how many. Subtitle MXFs that
+    came with an imported package cannot be re-timed and are left as they are.
+    The whole deletion is one undo step.</p>
+
+    <h3>Merge, move, duplicate, remove</h3>
+    <ul>
+        <li><strong>Merge</strong> — select two or more reels on the REELS lane
+        (<kbd>⌘</kbd>-click / <kbd>⇧</kbd>-click) and press <kbd>⌘⌫</kbd>, or
+        use the context menu. Merging requires consecutive reels that reference
+        the same asset with butt-joined windows and the same track layout;
+        when a merge is refused, the message says which condition failed.</li>
+        <li><strong>Move</strong> — drag a reel horizontally on the REELS lane,
+        or use the chevron buttons on its card in the
+        <a href="#reels">reel editor</a>. Markers and reel-local subtitle
+        bindings travel with the reel.</li>
+        <li><strong>Duplicate / Remove</strong> — from the context menu or the
+        reel card. A duplicate shares the original's asset references.
+        Removing a reel drops its markers and degrades its reel-local subtitle
+        bindings to composition time.</li>
+        <li><strong>Append</strong> — dropping an asset past the last reel adds
+        a new reel automatically.</li>
+    </ul>
+    <p>Every structural edit is undoable with <kbd>⌘Z</kbd> /
+    <kbd>⇧⌘Z</kbd>.</p>
+
+    <h2 id="assets">Assets</h2>
+    <p>The Assets tab is the bin: every piece of essence the project can place
+    on a reel, grouped into Picture, Sound and Subtitles, plus a separate
+    <strong>Subtitle Sources</strong> section for the editable subtitle tracks
+    (see <a href="#subtitles">Subtitles</a>). Each row shows the probed essence
+    label (such as “JPEG 2000 pictures” or “PCM audio”), duration and rate;
+    encrypted assets carry a lock and their key ID.</p>
+    <figure>
+        <img src="img/05-assets-bin.webp" alt="The Assets bin">
+        <figcaption>The bin holds every piece of essence the project knows about. The glyph's colour is its kind.</figcaption>
+    </figure>
+    <p>Import from the bin's <strong>+</strong> menu, the File menu, or by
+    dropping Finder files anywhere on the bin:</p>
+    <ul>
+        <li><strong>Import Video…</strong> / <strong>Import Subtitles…</strong>
+        — a <code>.mov</code>, <code>.mp4</code> or <code>.mkv</code> picked
+        here is linked into the project (see <em>Importing a video</em>,
+        below).</li>
+        <li><strong>Import Folder…</strong> — in the bin's <strong>+</strong>
+        menu only, not the File menu. A folder contributes its
+        <code>.mxf</code> and <code>.xml</code> files.</li>
+        <li><strong>Import Audio…</strong> — opens the audio routing sheet (see
+        below).</li>
+    </ul>
+    <p>The essence the bin takes as it is: <strong>JPEG 2000 picture
+    MXF</strong>, <strong>PCM sound MXF</strong>, and <strong>timed-text XML or
+    subtitle MXF</strong>. A loose image sequence is offered in the open panel
+    but is not wrapped yet — bring MXF essence, make a video of the sequence,
+    or let <a href="#open">Import DCP…</a> supply it from an existing
+    package.</p>
+    <p>A dropped file goes where its kind belongs: MXF, WAV and DCP subtitle XML into the bin, a video into <em>Importing a video</em>'s sheet, and a subtitle in a text format (SRT, WebVTT, STL…) into the subtitle sources. A sound made with Import Audio can be changed afterwards: right-click it and choose <strong>Edit Audio Routing…</strong> to move a channel, replace a file or change the layout. Every reel the sound is on keeps it.</p>
+
+    <h3>Importing a video</h3>
+    <p><strong>Import Video…</strong> — from the bin's <strong>+</strong> menu,
+    the File menu, a picture slot, or by dropping a <code>.mov</code>,
+    <code>.mp4</code> or <code>.mkv</code> on the bin — <em>links</em> the file
+    into the project. Nothing is encoded yet: the sheet records how the video
+    is to become picture, and each reel it is placed on gets its
+    JPEG&nbsp;2000 track file when the DCP is exported, in the export's own
+    job. Until then the choices cost nothing to change: <strong>Settings…</strong>
+    on the source's row in the bin reopens them.</p>
+    <p>The sheet makes four decisions visible rather than guessing them:</p>
+    <ul>
+        <li><strong>What picture</strong> — crop to a framing ratio when the
+        film sits between bars inside an HD master. The crop ratios are the
+        player's own framing guides, so the ratio checked in the viewer is the
+        ratio cut here.</li>
+        <li><strong>What shape</strong> — the DCI container (2K or 4K; Flat,
+        Scope or Full). The picture is letterboxed or pillarboxed, never
+        stretched, and the essence size it implies is shown, so you see
+        1998×1080 rather than trusting that “Flat” did the right thing.</li>
+        <li><strong>What rate</strong> — a 23.976 master is not a DCP.
+        <em>Conform</em> keeps every frame and plays 0.1&nbsp;% fast, which
+        means pulling the sound the same way; <em>Resample</em> holds the
+        running time by repeating or dropping frames.</li>
+        <li><strong>What colour</strong> — how the source's numbers are to be
+        read (Rec.&nbsp;709, sRGB, Display P3, DCI-P3…) and the white-point
+        adaptation. The picture is converted to ST&nbsp;428-1 X'Y'Z' at 12
+        bits, and getting the source wrong shifts every colour in the
+        package.</li>
+    </ul>
+    <p>Sound the file carries comes in with it, as a sound source beside the
+    picture, so the same file is never imported twice; it is written as a
+    sound track file for each reel it is on. The <strong>picture data
+    rate</strong> for linked videos — up to the 250&nbsp;Mb/s DCI allows — is
+    set in the export window and saved with the project.</p>
+    <p>A linked video plays in the composition before it is exported, through
+    the export's own conversion — same crop, same fit, same colour — so what
+    you check is what the package will carry, less the compression. A master
+    that is not mounted says it is offline, and where it is expected.</p>
+    <div class="note"><strong>Create Picture from Video…</strong> in the File
+    menu opens the same sheet with no file chosen yet. WAV files import into
+    the bin as sound sources and the routing is saved with the project; on
+    export the routed sources are written into the package as a PCM MXF, with
+    the CPL's <code>MainSoundConfiguration</code> to match. Sound reels can
+    also be built from PCM MXF assets directly.</div>
+    <p>Failures in a batch import are reported as warnings, never as a modal
+    that blocks the rest.</p>
+
+    <h2 id="reels">Reels</h2>
+    <p>The Composition tab edits one composition at a time as a column of
+    numbered reel cards. Each card has a picture, sound and subtitle slot, plus
+    buttons to move, duplicate and remove the reel; the header adds reels.
+    Cards are drop targets — drag an asset from the bin onto a slot, or use the
+    slot's menu. On a picture or sound slot, <strong>Assign…</strong> picks
+    from the project's linked videos, sound sources or assets, or brings in a
+    file with <strong>Import Video…</strong> (picture) or <strong>Import
+    MXF…</strong>. On a subtitle slot, <strong>Subtitle…</strong> offers
+    <strong>Import from Project</strong>, <strong>From Assets</strong>,
+    <strong>New Empty Subtitle</strong> and <strong>Reference MXF…</strong>.
+    Once a slot is filled its menu reads <strong>Swap…</strong>, and
+    <strong>✕</strong> empties it. The same placements work by dragging onto
+    the timeline's lanes, or from the bin's <strong>Place on Reel</strong>
+    context menu.</p>
+    <figure>
+        <img src="img/06-reel-editor.webp" alt="The reel and CPL editor">
+        <figcaption>One tab per CPL, then the reels below. Each reel carries its own colour, and each slot the colour of its kind.</figcaption>
+    </figure>
+    <p>A placed asset starts at its first frame and is windowed to the reel's
+    duration — placing an asset never makes the reel longer. Change the length
+    by <a href="#timeline">cutting or merging</a> instead.</p>
+
+    <h3>The subtitle slot's three states</h3>
+    <table>
+        <tr><th>State</th><th>Meaning</th></tr>
+        <tr><td><strong>Project track</strong></td><td>Bound to an editable
+        subtitle source; re-emitted at export.</td></tr>
+        <tr><td><strong>Imported MXF</strong></td><td>A subtitle asset that came
+        with an opened package, kept as-is.</td></tr>
+        <tr><td><strong>Empty</strong></td><td>No subtitle in the slot — the CPL
+        gets no MainSubtitle for that reel.</td></tr>
+    </table>
+    <p>An <em>empty slot</em> is not the same as an <em>empty subtitle</em>.
+    <strong>New Empty Subtitle</strong> creates a real, zero-cue subtitle
+    asset, because some servers reject a reel whose subtitle is simply absent.
+    RDD 52 §8.3.1 additionally asks that either every reel or no reel carries
+    subtitles — a mixed composition raises a
+    <a href="#conformance">finding</a>.</p>
+
+    <h2 id="subtitles">Subtitles</h2>
+    <p>The Subtitles inspector tab is a read-only cue browser. It follows the
+    playhead by default — the <strong>Tracks</strong> menu pins it to one
+    source instead — and offers search, a sortable table, and click-to-seek on
+    any row. Timecodes are shown at the composition's edit rate.</p>
+    <figure>
+        <img src="img/07-subtitle-inspector.webp" alt="The subtitle inspector">
+        <figcaption>The cue browser, listing the subtitles of the selected composition.</figcaption>
+    </figure>
+
+    <p>The tab exists only while a composition has subtitles: a project with none shows no Subtitles tab, and the toolbar button says why. Clicking a row moves the playhead to the first frame on which that subtitle is on screen.</p>
+
+    <h3>Importing subtitles</h3>
+    <p><strong>File&nbsp;&rsaquo;&nbsp;Import Subtitles…</strong>
+    (<kbd>⌘⇧I</kbd>) reads any format AlphaSUB's format registry knows — SRT,
+    WebVTT, TTML, EBU STL, DCP XML — chosen by extension and content, not by
+    extension alone. The file becomes an editable subtitle source named after
+    the file. Authoring the cues themselves (spotting, styling, translation) is
+    AlphaSUB's job, and AlphaSUB is where a cue is edited; this import is for
+    finished subtitle files. Imposing one format on a whole finished file is
+    done here, in the <strong>Reformat</strong> tab.</p>
+
+    <p>An SRT, a WebVTT or an STL says when and what, but not how the text looks — and a DCP subtitle has to state it. After such an import the <strong>Subtitle Formatting</strong> sheet opens: font, size, bold, colour, outline or shadow, line height and position. The subtitles are converted to DCP subtitle XML (ST 428-7 or CineCanvas) with these settings when the package is exported. Cancelling keeps the delivery defaults, and right-clicking the source in the Assets and choosing <strong>Subtitle Formatting…</strong> reopens the sheet at any time.</p>
+    <p>A subtitle file timed against 01:00:00:00 or 10:00:00:00 does not line up with a composition, which starts at 00:00:00:00. AlphaDCP warns at import when the subtitles sit an hour or more in and run past the end of the film, and offers <strong>Rebase to 00:00:00:00</strong>: the whole hours come off every subtitle, nothing else changes, and it can be undone. Until it is done the warning stays in the findings, and <strong>Rebase Timecode to 00:00:00:00</strong> stays in the source's menu in the Assets.</p>
+
+    <h3>Editing in AlphaSUB</h3>
+    <p>The findings bar can tell you that cue 19 is thirteen frames long; it
+    cannot fix it, because fixing it is a subtitle editor's job, and that is
+    the other application. So a subtitle source leads somewhere: right-click it
+    in the bin and choose <strong>Edit in AlphaSUB…</strong>. It opens in
+    AlphaSUB with the reference picture attached, and every <kbd>⌘S</kbd>
+    there lands back in this project while you work.
+    <strong>File&nbsp;&rsaquo;&nbsp;Edit All Subtitles in AlphaSUB…</strong>
+    does the same for the whole package in one AlphaSUB document, one track
+    per subtitle source.</p>
+    <p>A composition's context menu in the Compositions navigator offers the
+    same per CPL: <strong>Edit Subtitles in AlphaSUB…</strong> opens that
+    composition's subtitle sources, with the same round trip.
+    <strong>Send to AlphaSUB (Read only)…</strong> is different: it opens the
+    DCP folder in AlphaSUB as a new, untitled project, and nothing saved there
+    comes back.</p>
+    <p>The link lasts until the project is closed, and AlphaDCP says how many
+    tracks are still linked when you close it. Without AlphaSUB installed, the
+    menu offers to fetch it instead of failing.</p>
+
+    <h3>Reformat</h3>
+    <p>The <strong>Reformat</strong> inspector tab imposes one format on all
+    the cues of a subtitle that is already in the project — a finished file
+    whose sizes, colours or positions are not the ones the delivery asks for.
+    It acts on the subtitle selected in the Assets or in the outline, and
+    otherwise on the track the Subtitles tab is showing. When the CPL holds
+    other subtitle tracks in the same language — one per reel, in a multi-reel
+    package — <strong>Apply to</strong> chooses between <strong>This
+    track</strong> and all of them (<strong>All 6 tracks of this CPL</strong>,
+    for a film in six reels). A subtitle that another CPL carries as well —
+    after <strong>Duplicate CPL</strong>, for instance — is one subtitle, not
+    two: what is reformatted here applies there too, and the tab and the
+    confirmation name that CPL.</p>
+    <p>Nothing is ticked to begin with. Each setting has a tick box, each
+    category has one for all its settings, and only the ticked settings are
+    imposed: everything else stays exactly as it is, in every cue. An
+    unticked setting shows what the subtitle has now, and changing its value
+    ticks it.</p>
+    <ul>
+        <li><strong>Font</strong> — <strong>Font size</strong>,
+        <strong>Bold</strong> and, in a SMPTE project,
+        <strong>Aspect</strong>.</li>
+        <li><strong>Colour</strong> — the colour of the text. Words that have
+        a colour of their own keep it unless <strong>Also recolour words that
+        have their own colour</strong> is ticked.</li>
+        <li><strong>Outline or Shadow</strong> — <strong>Effect</strong>
+        (none, outline or shadow), <strong>Effect colour</strong> and
+        <strong>Thickness</strong>.</li>
+        <li><strong>Position</strong> — <strong>Vertical position</strong>, a
+        percentage up from the bottom for the lowest line of each cue (the
+        lines above keep the spacing the file gives them), and
+        <strong>Horizontal position</strong>: an alignment to the left, the
+        centre or the right, and an <strong>Offset</strong> from it.</li>
+    </ul>
+    <p>A position is imposed on the cues that sit where most cues sit. With
+    several tracks, that place is counted over all of them together, and a
+    reel whose cues are all somewhere else keeps them where they are. Cues
+    that were placed elsewhere — raised over on-screen text, set at the top of
+    the picture, or moved left or right towards a speaker — are left alone,
+    and the tab says how many there are. The box that gives their number,
+    <strong>Also move the 37 cues placed elsewhere</strong>, moves them with
+    the others. There is one such box under each of the two positions; the
+    vertical one also brings down the cues at the top or the centre of the
+    picture, and says how many. <strong>Use the Cue at the Playhead</strong>
+    copies the vertical and horizontal placement of the cue on screen into the
+    two position settings, without ticking them.</p>
+    <p>The foot of the tab says what will change before anything does, one
+    line per setting that changes — <em>Font size: 42 → 40</em>, <em>Vertical
+    position: 1,206 cues move to 8%</em> — or says that nothing is ticked yet,
+    or that these subtitles already have these settings. <strong>Reformat
+    Subtitles…</strong> then asks for confirmation, repeating those lines;
+    timing and text are never touched. One Undo (<kbd>⌘Z</kbd>) puts
+    everything back, in every track. Reformat changes the cues once, when you
+    confirm: the ticks are then cleared, nothing is stored in the project, and
+    nothing is applied at export.</p>
+    <p>A subtitle can still be carried as the file its cues were read from:
+    the subtitle of a single-reel package you opened, or a subtitle file
+    placed on a reel from the Assets. <strong>Update DCP</strong> does not
+    rewrite such a file, and a SMPTE subtitle MXF goes into a SMPTE export as
+    that file, for as long as nothing touches it. (An InterOp XML, or an
+    export to the other standard, is written again from its cues in any case.)
+    Reformatting such a subtitle changes that, and both the tab and the
+    confirmation say so: on confirmation, AlphaDCP writes the subtitle again
+    from its cues. Only what AlphaDCP reads is written back — text, timing,
+    position, italics, bold, underline and colours — not fades, 3D depth, ruby
+    or the file's own font. In a project made by opening a package, Update DCP
+    is then no longer offered, because a rewritten subtitle needs a full
+    export, and the package you opened is not changed. A subtitle the reformat
+    leaves as it is keeps its file. A file made of image subtitles, one that
+    feeds several reels, or one its reel plays only in part cannot be written
+    again this way: the tab says which, and leaves it alone.</p>
+    <p>A subtitle linked to AlphaSUB, or locked there, is left alone — a save
+    in AlphaSUB would replace the formatting, so finish there first. An
+    InterOp package carries no outline or shadow, and the category says so.
+    Reformat does not change the font family, and the player shows neither the
+    font family, nor the aspect, nor an effect set to None: check those in the
+    exported package.</p>
+
+    <h3>Composition time vs reel-local timing</h3>
+    <p>Every subtitle source has a timing binding:</p>
+    <ul>
+        <li><strong>Composition time</strong> — cue times count from the start
+        of the CPL. A file you import is assumed to be composition-time. At
+        export the cues are sliced per reel, and a cue that crosses a reel cut
+        is split, with a warning.</li>
+        <li><strong>Reel-local</strong> — cue times count from that reel's
+        frame zero, and export writes them unsliced. Assigning a source to a
+        reel's subtitle slot makes it reel-local. Sources that arrive with an
+        opened multi-reel DCP are already reel-local, because ST 428-7 reel
+        files start at zero.</li>
+    </ul>
+    <p>The slot detail in the reel editor shows which binding a source has.
+    Unassigning a source, or removing its reel, degrades it back to composition
+    time rather than silently retiming it.</p>
+
+    <h3>The overlay</h3>
+    <p>The player overlay draws the active cues with DCP semantics: per-line
+    positions where the file carries them, percentages measured against the
+    CPL's MainPictureActiveArea, and font size in DCP points against the
+    virtual screen height — so glyph size tracks the picture the way it will
+    on a projector. Lines without their own position fall back to the cue
+    position, then the track default.</p>
+    <p>Track styling — font, size, weight, colour, border or shadow, and the
+    default position — lives in <strong>DCP Subtitle Settings…</strong> in the
+    export window, the dialog for both the style saved with the tracks and the
+    layout of this export; see <a href="#export">Export</a>.</p>
+
+    <h2 id="markers">Markers</h2>
+    <p>Markers are composition notes with defined semantics — First Frame of
+    Composition, end credits, intermission — written into the CPL per ST 429-7.
+    The marker editor (the Markers inspector tab) adds a marker with a label, a
+    reel, an offset in frames and an optional annotation; both the reel-local
+    and the composition timecode are always shown together.
+    <strong>At Playhead</strong> seeds the reel and offset from the current
+    position, and pressing <kbd>M</kbd> on the timeline adds a marker at the
+    playhead.</p>
+    <figure>
+        <img src="img/08-markers.webp" alt="The marker editor">
+        <figcaption>Markers on a Bv2.1 project, with the RDD 52 §8.5 auto-placement above the list.</figcaption>
+    </figure>
+    <p>The label set is the ST 429-7 registry:</p>
+    <table>
+        <tr><th>Label</th><th>Meaning</th></tr>
+        <tr><td><strong>FFOC / LFOC</strong></td><td>First / Last Frame of Composition</td></tr>
+        <tr><td><strong>FFTC / LFTC</strong></td><td>First / Last Frame of Title Credits</td></tr>
+        <tr><td><strong>FFOI / LFOI</strong></td><td>First / Last Frame of Intermission</td></tr>
+        <tr><td><strong>FFEC / LFEC</strong></td><td>First / Last Frame of End Credits</td></tr>
+        <tr><td><strong>FFOB / LFOB</strong></td><td>First / Last Frame of Ratings Band</td></tr>
+        <tr><td><strong>FFMC / LFMC</strong></td><td>First / Last Frame of Moving Credits</td></tr>
+    </table>
+    <p><strong>Auto-Place FFOC &amp; LFOC</strong> sets FFOC to frame 1 of the first
+    reel and LFOC to the last frame of the last reel — the values RDD 52 §8.5
+    recommends. If markers already exist, you choose between replacing them
+    with the recommended values and adding only what is missing. With several
+    CPLs, <strong>Auto-Place on All CPLs</strong> does the same on every
+    composition, and <strong>Duplicate These Markers to All CPLs…</strong>
+    copies this CPL's markers to the others — replacing theirs, or adding only
+    the labels they lack.</p>
+    <p>RDD 52 §8.5 also makes FFEC and FFMC <em>required</em> on a feature:
+    a composition whose content kind is <code>feature</code> without them
+    raises an error in the <a href="#conformance">findings bar</a>, and FFOC /
+    LFOC raise warnings when missing or misplaced.</p>
+    <h3>Detect Credits</h3>
+    <p><strong>Detect Credits…</strong> in the Markers tab reads the picture —
+    and, where there is sound, listens for dialogue and music — to find the
+    end credits and, if you ask, the opening titles, and proposes the markers
+    for you to check before anything is placed. The sheet asks what to detect
+    and where to look, then closes; the run and its proposals live in the
+    Markers tab itself, because checking a proposal means going to its frame
+    and looking around it.</p>
+    <ul>
+        <li><strong>Start of the end credits — FFEC and FFMC</strong>, which
+        RDD 52 §8.5 requires on a feature. This is the one on by default.</li>
+        <li><strong>End of the end credits — LFEC and LFMC</strong>: LFEC is
+        the last frame of the credit cards, LFMC the last frame the roll
+        moves.</li>
+        <li><strong>Opening title credits — FFTC and LFTC</strong>. Text over
+        picture is easily a sign or a logo, so these are proposed unticked,
+        for you to check.</li>
+    </ul>
+    <p>Each proposal shows its frame, its confidence and how it was found — a
+    cut, a fade, the first frame of a roll. <strong>Go To</strong> seeks to it
+    and the stepper moves it by one frame. <strong>Ticking a proposal places
+    the marker</strong>; unticking removes it and restores whatever it
+    replaced. Confident proposals are ticked when the run ends, and a label
+    the film already carries waits for you. A reel that cannot be scanned —
+    no picture, a linked master that is offline, an encrypted reel whose key
+    is not loaded — is skipped, and the note says why.</p>
+    <div class="note">Check every proposal on its frame before delivering: a
+    fade caught one frame early is still a wrong marker.</div>
+    <div class="note">Markers are <strong>Bv2.1 only</strong>. The Markers tab,
+    the timeline lane and the <kbd>M</kbd> shortcut exist only for SMPTE Bv2.1
+    projects — not for SMPTE 429 and not for InterOp. Switching the profile
+    away from Bv2.1 discards the marker tracks, after a warning.</div>
+    <div class="note">Markers are written into the package as an
+    ST 429-7 <code>MainMarkers</code> asset on their reel, and read back when a
+    DCP carrying them is opened. The asset has no file, hash or key behind it,
+    so it adds nothing to the PKL or the ASSETMAP. An InterOp CPL cannot carry
+    markers at all: exporting a project that has them as InterOp warns rather
+    than dropping them quietly.</div>
+
+    <h2 id="metadata">CPL metadata</h2>
+    <p>The Metadata inspector tab edits what the CPL says about the
+    composition, per ST 429-7 and ST 429-16:</p>
+    <figure>
+        <img src="img/09-cpl-metadata.webp" alt="The CPL metadata inspector">
+        <figcaption>What the CPL says about the composition, per ST 429-7 and ST 429-16.</figcaption>
+    </figure>
+    <ul>
+        <li><strong>Identity</strong> — content title, annotation text (with a
+        coherence indicator against the title, per RDD 52 §8.1), content kind
+        from the ST 429-7 list (feature, trailer, teaser, short, advertisement
+        and the rest), and the content version label and number.</li>
+        <li><strong>Origin</strong> — chain, distributor, facility, release
+        territory, and the ratings list (agency/rating pairs).</li>
+        <li><strong>Technical</strong> — sound configuration and sample rate,
+        stored and active picture area, luminance, and the main and additional subtitle languages.
+        <strong>Channel assignment</strong> is what the sound track files
+        declare: under SMPTE 429, Wild Track Format by default, or Automatic
+        (the layout's own configuration); under Bv2.1 it is fixed at Wild
+        Track, as RDD 52 requires; under InterOp it is <strong>None
+        (InterOp)</strong> unless you choose Wild Track Format.</li>
+    </ul>
+    <p>An empty field means the element is <em>omitted</em> from the CPL, per
+    RDD 52 §8.6.1 — clearing a field never writes an empty string. Issuer and
+    Creator are not editable; the issuer is the exporter's.</p>
+    <p>Editing the metadata of a DCP you did not create is one of the things
+    AlphaDCP exists to do. Import the package, edit, and export an OV with
+    <strong>Copy MXF</strong>: the essence files are reused byte-identically
+    (hashes and all) and only the CPL, PKL and ASSETMAP are re-written — no
+    re-wrap, no generation loss, and it is nearly instant on the same volume.
+    Under SMPTE Bv2.1 Copy is not offered and the essence is rewrapped; to
+    change only the XML of a package in place, use
+    <strong>Update DCP…</strong> (see <a href="#export">Export</a>).</p>
+
+    <p>Each composition playlist carries its own metadata — ST 429-7 and ST 429-16 state it per CPL, not per package — so in a project with several CPLs the tab edits the one selected in the outline, and names it at the top. An imported package keeps what each of its CPLs declared.</p>
+    <p>The sound sample rate, the stored and active picture areas and the luminance are always written, so they are always ticked. The active area follows the aspect field of the CPL's name: <code>F-137</code> in a 1998×1080 raster is 1480×1080, and <code>S-239</code> is the whole 2048×858. Type your own numbers and they stay; <strong>Use the name's…</strong> hands the area back to the name.</p>
+    <p><strong>Fill Empty Fields from Defaults</strong> fills what is still empty with the values set in Preferences&nbsp;&rsaquo;&nbsp;Metadata, and never replaces a field that already says something.</p>
+    <p>The <strong>Issuer</strong> written in the CPL, the PKL and the ASSETMAP is the organisation of the signing certificate — the <strong>Organization</strong> set in <strong>Manage Signer…</strong>, or the one an imported chain carries. A composition imported from a package keeps the issuer it arrived with.</p>
+
+    <h2 id="export">Export</h2>
+    <p><strong>File&nbsp;&rsaquo;&nbsp;Export DCP…</strong> (<kbd>⌘E</kbd>)
+    opens the export window: the authoring panel on the left, the job queue on
+    the right.</p>
+    <figure>
+        <img src="img/10-export.webp" alt="Exporting a package">
+        <figcaption>The export sheet: package type, signing, encryption and the job queue.</figcaption>
+    </figure>
+    <figure>
+        <img src="img/11-dlp-export-layout.webp" alt="Subtitle settings">
+        <figcaption>Font, effect, position, alignment and direction — positions read the way a DLP XML reads them.</figcaption>
+    </figure>
+
+    <h3>Package type and standard</h3>
+    <ul>
+        <li><strong>Original Version (OV)</strong> — a self-contained package,
+        and the default. <strong>Media: Copy MXF</strong> reuses the source
+        essence byte-identically; <strong>Rewrap MXF</strong> writes fresh
+        containers and is required for encryption. Under SMPTE Bv2.1 the
+        choice is locked to Rewrap, because the sound has to be re-laid into
+        the 16-channel container RDD 52 §10.3.1 specifies. When every picture
+        and sound comes from a linked video or WAV there is no choice at all:
+        the essence is encoded into new track files at export, and rewrapped
+        only to encrypt it or to meet Bv2.1.</li>
+        <li><strong>Version File (VF)</strong> — carries only the new assets
+        and references the source package's picture and sound. It is offered
+        only when the project holds real track files — an imported DCP, or
+        MXFs placed on its reels; a project whose picture and sound all come
+        from linked videos and WAVs can only be an OV. With several subtitle
+        tracks, <strong>Separate Version File per subtitle track</strong> emits
+        one VF per language.</li>
+    </ul>
+    <p>The standard is the project's profile — InterOp, SMPTE 429 or
+    Bv2.1 — shown in the panel and changed from the toolbar badge, not here.
+    Choose InterOp when the receiving cinema asks for it: series-1 projectors
+    cannot render SMPTE subtitles.</p>
+    <p>An InterOp package is signed RSA-SHA1 (a SMPTE one RSA-SHA256), keeps
+    each subtitle XML and its font in a folder of their own, and writes the
+    CPL's <code>ScreenAspectRatio</code> as a decimal such as 2.39. Its sound
+    carries no channel assignment unless you choose Wild Track Format (see
+    <a href="#metadata">CPL metadata</a>). Encryption is offered only for the
+    SMPTE profiles.</p>
+
+    <h3>Signing and encryption</h3>
+    <p><strong>Sign CPL and PKL</strong> (on by default) signs the package with
+    an XML signature. A DCI-compliant self-signed chain is generated on first
+    use. It lasts at most ten years and never past 2037, and when its leaf
+    certificate has less than five years left it is reissued automatically
+    around the same keys, so KDMs and DKDMs already addressed to this
+    installation keep working. <strong>Manage Signer…</strong> imports a
+    registered facility certificate instead — an imported chain is never
+    reissued — and exports your leaf certificate so a partner can issue KDMs
+    to you.</p>
+    <div class="note"><strong>Regenerate Self-Signed Signer</strong>, in the
+    same sheet, is not a renewal: it deletes the signer and creates a new
+    chain with new keys. KDMs and DKDMs addressed to the old certificate stop
+    working here, and partners need the new certificate before they can issue
+    more. Packages already signed are unaffected.</div>
+    <p><strong>Encrypt (AES-128)</strong> writes an encrypted package
+    (SMPTE ST 429-6). In an OV all essence — picture, sound and subtitles — is
+    encrypted during the rewrap pass; a VF encrypts only the subtitle track
+    files it writes, because its picture and sound stay as they are in the
+    OV. The content keys are saved as a <code>&lt;package&gt;.dcpdig</code>
+    key file. Where it goes is chosen under the toggle and remembered for the
+    next export:</p>
+    <ul>
+        <li><strong>Key file beside the package</strong> — on by default; next
+        to the DCP folder, never inside it.</li>
+        <li><strong>Key file in a folder</strong> — a folder of your own, such
+        as a vault that does not travel with the delivery drive.</li>
+        <li><strong>Also write an easyDCP-compatible copy</strong> — a second
+        file, <code>&lt;package&gt;-easyDCP.dcpdig</code>, beside each copy
+        above.</li>
+    </ul>
+    <p>A copy always goes into this Mac's content-key store, whatever is
+    ticked. Keep the key file safe and out of the DCP: the keys cannot be
+    recovered from the package, and without the key file — or this Mac's key
+    store — no KDM can be issued for it.</p>
+    <p><strong>Issue KDM…</strong>, in the <strong>Key Delivery
+    (KDM)</strong> section, opens <strong>Key Management</strong>, where KDMs
+    and DKDMs are issued from any workstation. It is covered under
+    <a href="#kdm">Delivering keys</a>.</p>
+
+    <h3>Naming</h3>
+    <p>Each CPL gets a generated ISDCF content title, seeded from the imported
+    package when there is one. Edit the fields directly, or open the
+    <strong>Naming Helper…</strong> for the structured form — content type,
+    aspect ratio, resolution, languages, territory and rating, audio config,
+    facility, custom modifiers — with a live segmented preview.</p>
+
+    <h3>DCP Subtitle Settings</h3>
+    <p><strong>DCP Subtitle Settings…</strong> is one of three places that
+    decide how subtitles look, each with its own job. <strong>Subtitle
+    Formatting</strong> gives a look to a file that has none. The
+    <strong>Reformat</strong> tab changes the cues already in the project,
+    only for the settings you tick, and can be undone (see
+    <a href="#subtitles">Subtitles</a> for both). DCP Subtitle Settings sets
+    the layout of one export and the style saved with the tracks. It opens
+    seeded from the selected track's own settings — an imported package's
+    settings are never silently replaced. Confirming it saves the style onto
+    the subtitle tracks it applies to and sets the export layout;
+    <strong>Clear Export Layout</strong> then reverts the export to each
+    track's own settings.</p>
+    <p>The vertical position is a percentage measured <strong>up from the
+    bottom</strong>, matching the XML's <code>Vposition</code> with
+    <code>Valign="bottom"</code>: 8 means the text sits with its baseline area
+    8% above the bottom edge. The dialog also covers font family and size,
+    bold, colour, outline or shadow, line height, horizontal position,
+    horizontal and vertical alignment, text direction, and the frame rate the
+    timecodes are conformed to. For SMPTE exports it adds the effect
+    thickness, AspectAdjust and the ST 428-7 schema version
+    (2007, 2010 or 2014; 2014 recommended) — InterOp has no thickness
+    attribute, so the projector picks it.</p>
+
+    <h3>The job queue</h3>
+    <p>Exports run one job at a time, deliberately: writing two packages into
+    the same directory invites a half-written <code>ASSETMAP</code>. Each job
+    shows its phase and progress, can be cancelled (a running job stops at its
+    next progress point), and <strong>Clear</strong> removes finished jobs.
+    When a job succeeds, the package is revealed in the Finder, and QC —
+    ClairMeta and AlphaDCP's own checks — runs if you left it enabled (see
+    <a href="#conformance">Conformance</a>).</p>
+
+    <p>Only subtitles that are in a composition — placed on a reel, or part of the imported package — are offered for export; one that merely sits in the Assets is not, and the window says how many were left out. Cancelling a running job shows <strong>Cancelling…</strong> at once and stops the writer at the end of its current step. A package folder that this export created is removed; one that was already there is left alone.</p>
+
+    <h3>Update DCP</h3>
+    <p>Most corrections made after importing a package — a distributor, a
+    rating, a marker, the luminance the grade was made for — change nothing
+    but XML. A full export would copy the essence to change forty characters
+    and, because every export mints new asset IDs, hand back a
+    <em>different</em> package that has to be re-delivered rather than
+    corrected. <strong>File&nbsp;&rsaquo;&nbsp;Update DCP…</strong> writes this
+    project's metadata and markers back into the DCP it was opened from
+    instead: the essence is not touched, the PKL's hash for the CPL is
+    refreshed, and the package keeps its identity.</p>
+    <p>The item is enabled only while that description holds: the project was
+    opened from a DCP on disk, the folder is writable, no essence has changed
+    (an authored subtitle, a re-assigned asset or generated sound needs a full
+    export), the reel list and the CPL's name are as they were, and — if the
+    package is signed — a signing certificate is available so it does not come
+    back unsigned. When it is disabled, the tooltip names the reason.</p>
+
+    <p>An update writes each CPL's own metadata, its ratings, and the active picture area its name implies.</p>
+
+    <h3>Export Video</h3>
+    <p><strong>File&nbsp;&rsaquo;&nbsp;Export Video…</strong> (<kbd>⇧⌘E</kbd>)
+    renders a reference file from the composition — a ProRes master or an MP4
+    for someone who cannot run a DCP, with the subtitles burned in when the
+    preset asks for it. Pick a preset, queue the job and keep working; the
+    window and its queue are the ones AlphaSUB uses, less the vertical
+    presets. It is not a replacement for the package:
+    AlphaDCP still authors the DCP, this is the thing you send the
+    director.</p>
+
+    <h2 id="kdm">Delivering keys (KDM and DKDM)</h2>
+    <p class="lead">A KDM (Key Delivery Message) hands the content keys of an encrypted DCP to one specific server, for a bounded window of time. A DKDM is the same message addressed to a facility — a lab or distributor — that issues the cinema KDMs itself. AlphaDCP issues both from any workstation, keeps the cinemas' certificates between runs, and writes the covering email.</p>
+
+    <h3 id="kdm-window">Key Management</h3>
+    <p><strong>File&nbsp;&rsaquo;&nbsp;Key Management…</strong> (<kbd>⌥⌘K</kbd>), or <strong>Issue KDM…</strong> in the authoring panel's <strong>Key Delivery (KDM)</strong> section, opens a window with four tabs: <strong>Issue</strong>, <strong>Cinemas</strong>, <strong>Keys and DKDMs</strong> and <strong>History</strong>.</p>
+
+    <h3 id="kdm-sites">The cinema address book</h3>
+    <p>A cinema sends a CERTS folder: one directory per screen, each holding the server's certificate and the chain that signed it. In <strong>Cinemas</strong>, <strong>Import a CERTS Folder…</strong> in the <strong>+</strong> menu reads it and shows the sites it will create before anything is added (see <a href="#kdm-import">Importing CERTS folders</a>). Certificate authorities and duplicate files are dropped, a projector already in the book is never added twice, and every omission is listed with its reason. The certificates are copied in, so the book does not depend on the folder they arrived in.</p>
+    <p>Give each cinema the booth's email address and the projectionist's language; both follow its screens into every delivery. Each screen shows the server's name, its thumbprint and the date its certificate runs out — orange within 30 days, red once expired — so a lapsed certificate is a phone call made before the run, not a refused KDM on opening night. When a projector or media block is replaced, <strong>Replace Certificate…</strong> keeps the screen and takes the new certificate. Labs and distributors have a category of their own.</p>
+
+    <h3 id="kdm-folders">Categories and folders</h3>
+    <p>The sidebar always shows two categories, <strong>Cinemas</strong> and <strong>Labs and distributors</strong>, even while one is empty. Inside each, folders hold sites and further folders — by country, by circuit, by client, as deep as you need. Right-click a category for <strong>New Folder</strong>, or a folder for <strong>New Folder Inside</strong>, <strong>Rename…</strong> and <strong>Delete Folder…</strong>. A new cinema or lab is created in the folder that is selected. Each folder shows how many sites it holds, its subfolders included, and the sidebar remembers which folders were left open.</p>
+    <p>To file a site, drag it onto a folder or onto a category header. Folders move the same way, and several sites can be selected and moved together. Every drag also exists as a command: <strong>Move to</strong>, in the context menu, lists the whole folder tree. Moving a site or a folder into the other category changes its kind, and a folder takes everything inside it along. Changing <strong>Kind</strong> in a site's details does the same, and puts the site at the top of its new category.</p>
+    <p>Screens move as well. Select rows in a site's screen table and drag them onto another site in the sidebar, or use <strong>Move to Site</strong>; <strong>New Site from Selection…</strong> makes a new site of them in the same folder. A search lists the matching sites flat, each with the folder it is filed in.</p>
+    <div class="note">Deleting a folder never deletes a site: what the folder holds moves up to where it was.</div>
+
+    <h3 id="kdm-classify">Automatic classification</h3>
+    <p>A device certificate says what it belongs to. Its common name begins with the device's roles, then its make, model and serial — <code>SM PR.Barco-ICMP.0000000001</code> is the security manager and projector of a Barco ICMP. AlphaDCP reads that name, and the certificate's organization, to choose the category of each new site:</p>
+    <ul>
+        <li>the <code>CS</code> role, a content signer, is a system that issues KDMs: a lab or distributor;</li>
+        <li>so is a known mastering or KDM-issuing system, such as Clipster, easyDCP, DCP-o-matic, CineAsset, Qube Master or QubeWire;</li>
+        <li>playback roles (<code>SM</code>, <code>MD</code>, <code>PR</code>, <code>LE</code>, <code>FM</code>…) or known cinema equipment, such as Barco, Christie, Dolby, Doremi, GDC, IMS, NEC or Sony, mean a cinema;</li>
+        <li>a certificate authority is not a recipient and does not count. When nothing matches, the site stays where it was created.</li>
+    </ul>
+    <p>One lab certificate is enough to make a site a lab. Hover over a site in the sidebar to read why it was classified as it was.</p>
+    <p>Classification places new sites and nothing more: a site you filed by hand is never moved behind your back. When its certificates disagree with its category, its details show a discreet hint, such as “Looks like a lab: …”, with a button that moves it. To tidy a whole list, select sites or a folder and choose <strong>Classify Automatically</strong>: only the sites in the wrong category move, to the top of the other one, and AlphaDCP says how many did.</p>
+
+    <h3 id="kdm-import">Importing CERTS folders</h3>
+    <p><strong>Import a CERTS Folder…</strong> takes one folder or several. Before anything is written, a preview lists the sites it proposes, each with a checkbox, a name you can edit, its category and the number of certificates found; the icon beside each one says why its category was chosen.</p>
+    <p>A cinema's folder holds one subfolder per screen, but a distributor often sends one subfolder per cinema. The preview proposes one site per subfolder unless most subfolders are named like screens or equipment (Screen 1, Salle Bleue, Aud 3, Projector, Server, or a bare number), and whenever there are two subfolders or more, <strong>Read as</strong> switches between <strong>One site per subfolder</strong> and <strong>One site</strong>. A date at the start of a folder name, as in <code>20260429_Riverside</code>, is left out of the site's name and kept in its notes as “Certificates received 2026-04-29”.</p>
+    <p><strong>File in</strong> chooses the folder the new sites go into. By default each goes to the top of its own category, and a site of the other category always does. A site whose certificates are all in the book already is not created, and the report says so.</p>
+    <p>A site imported in one piece can still be divided later. When its screen names keep the subfolder they came from, as in <code>Riverside/Screen 1</code>, its details offer <strong>Split by Folder</strong>, which is also in the site's context menu: each subfolder becomes a site of its own, classified like a new import and filed in the same folder when its category agrees. A cinema whose certificate lay straight in its own folder, as single-screen cinemas send it, has a screen named after that folder, with no “/”; it becomes a site of its own too. The new sites keep the language, address and country set on the site they came from, and its notes when it is left empty. The history keeps the names under which keys were issued.</p>
+
+    <h3 id="kdm-sources">Where certificates come from</h3>
+    <p>A KDM is addressed to one certificate: the SMPTE certificate of the media block or server behind a screen. The cinema, or the integrator who installed its booth, is always the first place to ask — every server exports its own certificate, and a TMS exports those of every screen. Ask for the SMPTE (SHA-256) certificate of each screen, with the screen's name. The chain that signed it is welcome; the certificate alone is enough.</p>
+    <p><strong>Dolby, Doremi and NEC's IMS.</strong> Dolby publishes the certificates of its servers and media blocks by serial number, without an account: the CAT862 and CAT745 media blocks, the DSP100, the Doremi DCP2000 and ShowVault/IMB, the IMS1000, IMS2000 and IMS3000, and NEC's IMS, which is an IMS2000. In a site's details, <strong>Get from Dolby…</strong> takes the serial numbers, lists what Dolby's site holds for each before anything is added, and files the SMPTE certificate of each as a screen named after the unit — rename it to the screen it serves. A number that two products share (a CAT745 and a DSP100 can) is left for you to tick; a certificate Dolby has reissued is flagged; the MPEG Interop certificate some units carry is offered, not ticked. Only the serial numbers are sent, to dolbycustomer.com, when you press <strong>Look Up</strong>.</p>
+    <p>The other makers do not publish theirs. What is known to work:</p>
+    <ul>
+        <li><strong>Barco</strong> (Alchemy ICMP, ICMP-X): the QR code on the ICMP's faceplate leads to that unit's certificate on cert.barco.com, and the projector's Communicator and Web Commander export it. Barco's certificate server needs an account issued by Barco.</li>
+        <li><strong>Christie</strong> (IMB-S2, IMB-S3, CineLife+): on the unit. IMB-S2: Menu&nbsp;&rsaquo;&nbsp;Christie IMB-S2&nbsp;&rsaquo;&nbsp;System&nbsp;&rsaquo;&nbsp;General&nbsp;&rsaquo;&nbsp;Settings&nbsp;&rsaquo;&nbsp;Certificate&nbsp;&rsaquo;&nbsp;SM&nbsp;&rsaquo;&nbsp;Download, which saves <code>SM.pem</code> to a USB key. IMB-S3 and CineLife: About&nbsp;&rsaquo;&nbsp;SM Certificate&nbsp;&rsaquo;&nbsp;Download. Christie's certificate server needs an account from Christie support.</li>
+        <li><strong>GDC</strong> (SX and SR series): from GDC support, by server serial number; its certificate server needs a GDC account.</li>
+        <li><strong>Sony</strong> (XCT-S10, SRX-R320, SRX-R515): no public source. On the unit, logged in as show manager: Configuration&nbsp;&rsaquo;&nbsp;System&nbsp;&rsaquo;&nbsp;Certificate Info&nbsp;&rsaquo;&nbsp;Download, choosing KDM.</li>
+        <li><strong>Qube</strong> (XP-D, Xi): Qube's open certificate server was retired; access to its replacement is given by support@qubecinema.com.</li>
+    </ul>
+    <div class="note">Accounts, addresses and menus change: these were checked in November 2026. Whatever the source, AlphaDCP reads each certificate as it comes in — its make, its serial, its expiry, and whether it is a device at all — so the wrong file shows in the address book, not at the booth.</div>
+
+    <h3 id="kdm-issue">Issuing</h3>
+    <p>In <strong>Issue</strong>, choose <strong>KDM — for cinemas</strong> or <strong>DKDM — for labs and distributors</strong>. Pick the <strong>key source</strong>: a received DKDM, the keys on this Mac, or <strong>Choose…</strong> for the encrypted package folder (its digest is found beside it), a <code>.dcpdig</code> or <code>.keys.json</code> digest, or a DKDM file. Tick the screens to issue for; a cinema that is not in the book yet can still be added under <strong>Other certificates — files or folders</strong>, exactly as before.</p>
+    <p>With a long address book, narrow the list instead of scrolling it. The field above the list takes words in any order — a cinema or its town, the folder it is filed in, a screen, the make or serial on a certificate — and accents and capitals do not matter: <em>cinema a salle 3</em> lists the screens 3 of that circuit. The menu beside it keeps one folder of the <strong>Cinemas</strong> tab, and <strong>Ticked only</strong> shows what is already chosen, to read it over before issuing. <strong>Tick All Shown</strong> and <strong>Untick All Shown</strong> act on what the filter leaves. The filter only hides rows: a screen ticked earlier stays ticked and still receives its key, and the line under the list says how many ticked screens are out of sight.</p>
+    <p>Set the validity window, choose an output folder and generate. Each screen gets its own subfolder holding one KDM per composition, named after the film, the cinema, the screen and the certificate file the cinema sent — the layout a projectionist already files by.</p>
+    <p>Every recipient is checked against the window first. A certificate that has expired before the window opens, or a certificate authority, is refused and named in the log; one that expires during the window is issued with a warning, because the keys stop working on that date. When the keys come from a DKDM, the window must fit inside the DKDM's own: <strong>Fit to the DKDM</strong> pulls it in.</p>
+
+    <p><strong>Time zone</strong> sets the zone the two validity dates are typed in — normally the cinema's, so a booking that starts at midnight there is typed as midnight. The KDM itself always states the instants in UTC, and they are shown below the dates exactly as they will be written.</p>
+
+    <h3 id="kdm-dkdm">DKDMs</h3>
+    <p>To <strong>receive</strong> one, send the distributor this installation's certificate: <strong>Keys and DKDMs</strong> shows it, with its dnQualifier and thumbprint, and <strong>Export Certificate…</strong> writes the public certificate only — the private key never leaves this Mac. Import the DKDM they send with <strong>Import DKDM…</strong> (or <strong>File&nbsp;&rsaquo;&nbsp;Import KDM…</strong>): its keys open the package here, and <strong>Issue KDMs…</strong> issues the cinema KDMs from it, inside the window it allows.</p>
+    <p>To <strong>issue</strong> one, add the lab or distributor as a facility with its certificate, switch <strong>Issue</strong> to DKDM and tick it. A DKDM usually runs for months or years, and its files are named <code>DKDM_…</code>. <strong>Also issue one to this installation</strong> writes an archive copy sealed to AlphaDCP's own certificate: kept with the film, it opens again through Import KDM… long after the digest beside the package is gone.</p>
+
+    <h3 id="kdm-trust">What the booth checks</h3>
+    <p>A media block decrypts a KDM when it is addressed to its own certificate, when the window covers the screening, and when that certificate is itself still valid. AlphaDCP addresses each KDM to the server's certificate and writes the device list in the Modified Transitional 1 form that easyDCP and every current tool use, which works on Interop and SMPTE systems alike.</p>
+    <div class="note">The cinema installs nothing. A KDM carries the whole certificate chain of the facility that signed it, and SMPTE ST 430-1 designs it to be honoured without the recipient holding any root certificate; ISDCF Doc 5 marks the trusted-root rule as not applicable to the signing chain. A refused KDM is almost always addressed to the wrong certificate — a projector replaced since the cinema sent its CERTS — or outside its window.</div>
+
+    <h3 id="kdm-send">Sending it</h3>
+    <p>The <strong>Delivery</strong> section appears once the KDMs are written, with one row per cinema, its address and language filled in from the book. The language is the projectionist's, not the one AlphaDCP's own interface is set to. Press <strong>Compose Email…</strong>.</p>
+    <p>The message is written in that language and states the film, the compositions, the validity window with its UTC offset spelled out, and the screens it is for — all read from the run that just happened, never retyped. Attached are that cinema's KDMs, and no other cinema's. Nothing else is needed.</p>
+
+    <h3 id="kdm-history">History</h3>
+    <p>Every KDM and DKDM issued is listed in <strong>History</strong> with its film, recipient, window and whether its email went out. <strong>Issue Again…</strong> refills the Issue tab with the same key source and the same screens, for a window of the same length starting now — the answer to a run that is extended.</p>
+    <div class="note">Never send a <code>.key</code> file, the <code>.dcpdig</code> or <code>.keys.json</code> digest, or anything else from the signer folder. The content keys travel inside the KDM, wrapped for that one server; the digest is your only means of ever issuing another KDM for the package.</div>
+
+    <h3 id="kdm-shared">Sharing the library between stations</h3>
+    <p>The address book, the received DKDMs and the history live on this Mac until you share them. To give several stations the same library, click <strong>Library…</strong> under the sidebar and, in <strong>Shared library</strong>, <strong>Choose Folder…</strong>: a folder on a server share on your local network, such as a NAS over SMB, or a folder kept in step by a cloud client such as Nextcloud, Dropbox or Google Drive. Choose an empty folder to start the shared library, then the same folder on each other station to join it. What each station already holds is merged, never replaced.</p>
+    <p>Each station keeps a full copy of its own and works on it. AlphaDCP syncs a couple of seconds after each change, every fifteen seconds while the Key Management window is open, whenever the app is brought to the front, and on <strong>Sync Now</strong>. When two stations change the same site, the later change wins; changes to different sites never collide, and a deletion reaches the other stations instead of coming back. The duplicate copies a sync client leaves beside a file when it sees a conflict are settled the same way. If both changed it at the same moment, neither having seen the other's version, the later change still wins, but the site keeps the screens added on either side, and the other version is kept aside in a <code>Conflicts</code> folder; <strong>Library…</strong> says how many. A site deleted at one station while another was still changing it, before that change had reached it, comes back with the change rather than taking it along; a deletion made after seeing every change stands.</p>
+    <p>The line under the sidebar shows where things stand: kept on this station only, shared, synced and when, or “Shared folder unreachable — changes kept on this station” when the share is not mounted or the Mac is offline. Nothing is lost meanwhile; the next pass catches up. <strong>Stop Sharing</strong> leaves this station with its library and the shared folder with its copy for the others.</p>
+    <div class="note">The shared folder holds certificates, DKDMs and the history, never a private key. It is still the list of every screen you deliver to: give access to the people who issue keys and no one else.</div>
+
+    <h3 id="kdm-backup">Backups</h3>
+    <p>In the same sheet, <strong>Backups</strong> asks for a <strong>Backup folder</strong> — a cloud folder or a server share keeps the copies off this Mac — and how often to <strong>Back up</strong>: never, every day or every week. A backup that is due is made when AlphaDCP starts or the Key Management window opens; <strong>Back Up Now</strong> makes one at once. Each is a single zip named after the station and the time, such as <code>KeyManagement-Backup-Studio-2026-11-09-1430.zip</code>, holding the address book, the DKDMs and the history. It never holds a private key. The last 30 backups of each station are kept, a number you can change, and only this station's own older backups are removed.</p>
+    <p><strong>Restore from Backup…</strong> merges a backup into the library: what it holds comes back, a site deleted by mistake included, and nothing in the library is removed. On a shared library the restored records reach the other stations at the next sync. A record this station never had keeps the date it carries in the backup, so a newer version in the shared library, or a deletion made since, still wins: restoring last week’s backup on a replacement Mac does not undo a week of work at the other stations.</p>
+
+    <h3 id="kdm-signer">One signer on every station</h3>
+    <p>A DKDM is encrypted to one signer certificate, and only a station holding that signer's private key can open it. Each AlphaDCP installation creates a signer of its own, so on a shared library a DKDM received at one station is dimmed on the others in <strong>Keys and DKDMs</strong>, marked <strong>Addressed to another signer</strong>, and not offered as a key source. The <strong>Signer</strong> section of <strong>Library…</strong> names the signer this station uses, and warns when DKDMs in the library are addressed to another signer.</p>
+    <p>The answer is one signer, your facility's, on every station. On the station whose signer you keep — or after installing your facility's registered certificate there — choose <strong>Export Signer for Another Station…</strong>, in <strong>Library…</strong> or under <strong>Other stations</strong> in <strong>Manage Signer…</strong>, and type a passphrase of at least 12 characters twice. The result is one <code>.alphadcpsigner</code> file named after your organization, holding the certificate chain and the signing key, encrypted with that passphrase (AES-256-GCM, with a key derived by PBKDF2).</p>
+    <p>On each other station, choose <strong>Import Signer from Another Station…</strong>, pick the file and enter the passphrase. AlphaDCP names the signer it found and asks before replacing the one installed; a wrong passphrase changes nothing and is asked for again. From then on the station signs packages, KDMs and DKDMs as your facility, and opens the DKDMs addressed to it. The signer it replaces is not deleted: it stays on this Mac, and <strong>Restore a Replaced Signer</strong> puts it back.</p>
+    <div class="note">Whoever has the file and its passphrase can sign DCPs and open DKDMs as your facility. AlphaDCP will not write it into the key library, the shared folder or the backup folder, because those are copied to other computers. Carry it on a USB stick or in another private place, give the passphrase separately, and delete the file once every station has it. A station that imported a signer never renews it by itself: when the original station's certificate is renewed, export it again and import it on the others.</div>
+
+    <h2 id="conformance">Conformance</h2>
+    <p>The findings bar at the bottom of the window is the live conformance
+    state of the project, recomputed on every change. When everything passes,
+    it shows a green seal naming the profile checked; otherwise it shows the
+    error and warning counts and the first finding's clause. Clicking the bar
+    opens the drawer — findings grouped by composition, errors before
+    warnings — and clicking a finding navigates to the offending reel or
+    composition.</p>
+    <figure>
+        <img src="img/12-findings.webp" alt="The findings drawer">
+        <figcaption>Findings grouped by CPL. Each cites the clause it comes from, so it can be checked against the text.</figcaption>
+    </figure>
+    <p>What is checked:</p>
+    <ul>
+        <li><strong>RDD 52 marker rules</strong> (Bv2.1 projects) — §8.5:
+        a feature must carry FFEC and FFMC (error); FFOC should be frame 1 and
+        LFOC the last frame (warnings); a marker on a nonexistent reel or
+        outside its reel's range is an error.</li>
+        <li><strong>Structural rules</strong> — a composition with no reels;
+        diverging edit rates across compositions; reels with and without
+        subtitles mixed (RDD 52 §8.3.1); a subtitle source with no loaded
+        content; a reel-local binding naming the wrong reel; cues that cross a
+        reel cut and will be split.</li>
+        <li><strong>Subtitle content</strong> — checked on the cues of every
+        subtitle source as soon as they are in the project, counted at the
+        composition's edit rate: spots shorter than 15 frames and gaps of
+        fewer than 2 frames between cues, cues that touch included (RDD 52
+        §7.2.5); lines longer than 52 characters (RDD 52 §7.2.7, a
+        recommendation). These are warnings, and each names its cues; fixing
+        them is AlphaSUB's job.</li>
+        <li><strong>Timecode validation</strong> at export — a track whose
+        frame rate differs from the composition's edit rate is an error; cues
+        starting after the package ends (dropped) or running past it (clipped),
+        negative timecodes, and cues that look 1-hour-based while the package
+        is shorter are flagged with the suggested fix.</li>
+    </ul>
+
+    <h3>ClairMeta</h3>
+    <p>For deeper QC, AlphaDCP drives <strong>ClairMeta</strong>, the industry
+    validator, as a separate process. On Apple Silicon it ships inside the
+    app, with a Python of its own: there is nothing to install. On an Intel
+    Mac, <strong>File&nbsp;&rsaquo;&nbsp;Install ClairMeta…</strong> installs
+    it into a Python environment of AlphaDCP's own, under Application Support
+    — the system Python is left alone, and removing it from the same sheet
+    removes everything that was installed.
+    With <strong>Validate with ClairMeta
+    after export</strong> on (the default), every successful export is checked
+    automatically; <strong>Validate a DCP…</strong> in the export window checks
+    any package folder on demand, exported by AlphaDCP or not.</p>
+    <p>The <strong>deep subtitle-content inspection</strong> toggle puts the
+    bundled asdcplib tools on ClairMeta's path, enabling its full check suite
+    — including unwrapping and probing the subtitle MXFs — on unencrypted
+    packages. Without it, only the fast schema, signature and naming checks
+    run. The report gives one verdict, describes the package and each composition,
+    and lists the checks by category — package structure, packing list,
+    composition, naming, picture, sound, subtitles, signatures — each with its
+    result; whatever was found is quoted in full at the top. <strong>Export
+    Report…</strong> writes it as a self-contained HTML document, in English,
+    for the client or the lab.</p>
+
+    <h3>AlphaDCP's own checks</h3>
+    <p>Every QC run — after an export, or from <strong>Validate a
+    DCP…</strong> — also runs AlphaDCP's own checks and merges them into the
+    same report and verdict, even when ClairMeta itself could not run:</p>
+    <ul>
+        <li><strong>Subtitle fonts</strong> — every font a subtitle file
+        declares is in the package, and covers every character the subtitles
+        use.</li>
+        <li><strong>Picture</strong> — each picture track file's MXF header,
+        and its JPEG 2000 codestreams against the DCI cinema profiles and the
+        DCI bit-rate ceiling. Ten frames are sampled per track file; with
+        <strong>Deep subtitle-content inspection</strong> on, every frame is
+        read.</li>
+        <li><strong>Signatures</strong> — the XML signature of every CPL and
+        PKL is verified, and each signer certificate is checked against
+        SMPTE ST 430-2. A CPL that references encrypted essence must be signed.
+        A certificate valid past January 2038 is a warning: servers that keep
+        time in 32 bits can read it as already expired.</li>
+    </ul>
+    <p>Encrypted essence is read with the keys the project holds; without
+    them, the report says the asset was not checked — never that it passed.
+    After an export, the HTML report is saved beside the package as
+    <code>&lt;package&gt;_QC.html</code>, unless ClairMeta could not run.</p>
+
+    <h2 id="preferences">Preferences</h2>
+    <p>Preferences (<kbd>⌘,</kbd>) holds the interface language and the
+    monitoring setup. Nothing in this window changes what is written into a
+    package: monitoring is what you see and hear while checking, and package
+    settings belong to the project. Reopening last month's job cannot produce a
+    different DCP because a preference moved in between.</p>
+    <figure>
+        <img src="img/13-preferences.webp" alt="Preferences">
+        <figcaption>Preferences, organised in six tabs: General, Metadata, Language, Video, Audio and Updates. The interface language is shared with AlphaSUB.</figcaption>
+    </figure>
+    <figure>
+        <img src="img/13-preferences-03.webp" alt="Audio monitoring">
+        <figcaption>The Audio tab: which channel of the package is heard on which output, the monitor trim, and the output device.</figcaption>
+    </figure>
+
+    <h3>General</h3>
+    <p><strong>Show Home when AlphaDCP starts</strong> — see
+    <a href="#home">Home and projects</a>. The recent-projects list can be
+    cleared here; Find Project (<kbd>⌘⇧K</kbd>) and Reopen Last Project
+    (<kbd>⌘⌥⇧K</kbd>) read the same list.</p>
+
+    <h3>Metadata</h3>
+    <p>The values a new project's Metadata tab starts with: content kind, facility, distributor, chain, release territory and luminance. A field left empty here is left out of the CPL. An imported DCP keeps its own values, and a project that is already open takes these only through <strong>Fill Empty Fields from Defaults</strong> in its Metadata tab.</p>
+
+    <h3>Language</h3>
+    <p><strong>Interface language</strong> switches the whole interface,
+    including the menu bar. English, French, German, Dutch, Spanish, Portuguese
+    and Italian are available. macOS reads this at launch, so the change takes
+    effect after a relaunch — the button beside the picker does it for you.</p>
+    <p>AlphaSUB and AlphaDCP share this setting: it is the standard
+    <code>AppleLanguages</code> override, so setting French in one app sets it
+    in the other. The bundled User Guide follows the same choice and falls back
+    to English where a translation is not yet available.</p>
+
+    <h3>Video</h3>
+    <p><strong>Apple color management</strong> is on by default. Decoded X′Y′Z′
+    is converted through ColorSync for the display in front of you, which is
+    what makes the picture accurate on a calibrated monitor. Turn it off only
+    to see the unmanaged look — what a player that ignores display profiles
+    would show.</p>
+    <p>There is deliberately <strong>no HDR switch</strong>. DCP picture is
+    decoded X′Y′Z′ to Rec.709, which is SDR, and asking the display for
+    extended dynamic range on that path is what caused brightness pulsing on a
+    second screen. AlphaDCP never requests it.</p>
+    <p><strong>Full-screen display</strong> chooses which screen full-screen
+    playback goes to, or leaves it to be decided each time. Display identities
+    change when monitors are re-plugged, so a screen that is no longer attached
+    falls back to asking rather than sending picture nowhere.</p>
+    <p><strong>Keep the main window playing when the picture is detached</strong>
+    draws the picture in the main window and on the second display at once.
+    That is useful when spotting against a projector, and worth turning off on
+    a slower Mac — it is two decodes' worth of work.</p>
+
+    <p><strong>Monitoring color space</strong> is what the DCP's X′Y′Z′ is
+    decoded into, one of six: sRGB (web), Rec.709 / BT.1886 (broadcast, gamma
+    2.4) — the default —, Rec.709 gamma 2.2 (consumer monitor), DCI P3
+    (theatrical, gamma 2.6), P3-D65 (mastering, gamma 2.6) and Display P3
+    (P3-D65, sRGB curve). Rec.709 suits an ordinary monitor; DCI P3 is for a
+    calibrated projector or reference display, and is also the conversion that
+    alters the picture least, since it shares the DCP's white point.</p>
+    <p><strong>White point adaptation</strong> — None (direct matrix), the
+    default, Bradford or Von Kries — has to match how the package was made,
+    because a DCP does not record it. Bradford suits a package whose white is
+    DCI white: one made with Bradford, or graded on a cinema projector. None
+    suits a package made without adaptation, whose white is still D65; played
+    with Bradford it looks magenta-blue. With DCI P3 as the monitoring space
+    the choice changes nothing.</p>
+    <p><strong>Video range</strong> is the code-value window the picture is shown
+    in — full range for judging a package on a computer display; video (legal)
+    range, black at 16 and white at 235, when comparing against an SDI monitor
+    or a broadcast chain. All four apply to the picture on screen straight
+    away.</p>
+
+    <h3>Audio</h3>
+    <p>A DCP carries 5.1, 7.1 or 16-channel MCA sound. A Mac usually has two
+    speakers, so something has to decide what you hear. <strong>Listen to</strong>
+    makes that an explicit choice rather than a fixed downmix:</p>
+    <ul>
+        <li><strong>Stereo downmix</strong> — every channel folded to two. What
+        a cinema with no surrounds would hear. This is the default.</li>
+        <li><strong>L / R only (no fold-down)</strong> — channels 1 and 2 taken
+        discretely, without C, LFE or the surrounds folded in.</li>
+        <li><strong>Centre — dialogue</strong> — channel 3 on its own, sent to
+        both ears. This is the usual way to check a subtitle against the line
+        actually being spoken: a downmix buries dialogue under music and
+        effects, and the centre channel is where the dialogue lives.</li>
+        <li><strong>Single channel…</strong> — any one channel, by number.
+        Useful for confirming that a surround or an accessibility channel
+        carries what it should.</li>
+    </ul>
+    <p>Channels are numbered in D-Cinema order: 1&nbsp;L, 2&nbsp;R, 3&nbsp;C,
+    4&nbsp;LFE, 5&nbsp;Ls, 6&nbsp;Rs, then 7&nbsp;HI and 8&nbsp;VI-N. Beyond
+    that the layout depends on the soundfield group, so channels are listed by
+    number only.</p>
+    <p><strong>Monitor trim</strong> raises or lowers playback level. It affects
+    monitoring only and is never written into a package — a DCP is mastered
+    against a fixed reference level, and this exists to make a quiet passage
+    audible on laptop speakers, not to change a mix.</p>
+    <p><strong>Output device</strong> sends monitoring audio to a chosen
+    interface without changing the whole system's output, so DCP monitoring can
+    stay off the built-in speakers. Only devices that actually have output
+    channels are listed.</p>
+    <div class="note">Changing the monitor re-extracts the sound the next time
+    a composition is opened, because the decode is different. Each setting is
+    cached separately, so switching back is immediate.</div>
+
+    <h3>Updates</h3>
+    <p>The <strong>update channel</strong> — <em>Stable</em> for released
+    versions, <em>Beta</em> for the next line while it is being tested — and
+    <strong>Check for Updates…</strong>, which is also in the AlphaDCP menu.
+    <strong>Help&nbsp;&rsaquo;&nbsp;Release Notes…</strong> lists what changed
+    in each version. A beta can be left at any time.</p>
+
+    <h2 id="limits">What AlphaDCP cannot do yet</h2>
+    <p>Collected in one place so a reviewer can tell a gap from a bug. Each of
+    these is a deliberate boundary of the current build, not a defect to
+    report — except the one marked <em>known bug</em>, which is.</p>
+    <table>
+        <tr><th>Capability</th><th>State</th><th>Why, and what to do instead</th></tr>
+        <tr><td>Make picture from a video file or image sequence</td><td>Video: yes · Sequence: not yet</td>
+            <td><strong>File ▸ Create Picture from Video…</strong> encodes a
+            .mov/.mp4/.mkv to a JPEG&nbsp;2000 picture MXF (see
+            <a href="#assets">Assets</a>). A loose image sequence is not taken
+            yet — wrap it into an MXF, or make a video of it first.</td></tr>
+        <tr><td>Write multichannel sound from routed WAVs</td><td>Yes</td>
+            <td>The routing sheet's WAV sources are written into the package as
+            a PCM MXF, with the CPL's <code>MainSoundConfiguration</code> to
+            match.</td></tr>
+        <tr><td>Play backwards</td><td><strong>Known bug</strong></td>
+            <td>The decode window reaches further forward than back, so reverse
+            playback runs out of frames and shows nothing. Step backwards one
+            frame at a time instead.</td></tr>
+        <tr><td>Encrypt an InterOp package</td><td>Not offered</td>
+            <td><strong>Encrypt (AES-128)</strong> appears only for the SMPTE
+            profiles. Make an encrypted delivery as SMPTE 429 or Bv2.1.</td></tr>
+        <tr><td>Verify a KDM's signature or issuing chain</td><td>By design</td>
+            <td>AlphaDCP trusts the file you point it at. A forged KDM can only
+            deliver keys that do not fit, which import reports as a mismatch.</td></tr>
+        <tr><td>Markers outside Bv2.1</td><td>By design</td>
+            <td><code>MainMarkers</code> is SMPTE ST&nbsp;429-7. An InterOp CPL has no
+            marker track at all.</td></tr>
+    </table>
+
+    <h2 id="troubleshooting">When something goes wrong</h2>
+    <h3>The usual causes</h3>
+    <ul>
+        <li><strong>“No content keys were found” on import.</strong> The package
+        is encrypted. Load its KDM or key file — see
+        <a href="#open">Encrypted packages</a>. If the KDM is refused, the
+        message names the reason: wrong recipient, or outside its validity
+        window.</li>
+        <li><strong>The timecode moves but the picture is black.</strong> The
+        reel has no picture assigned, or its picture file is missing. The
+        outline shows an empty slot; the findings bar names the reel.</li>
+        <li><strong>Nothing appears when shuttling backwards.</strong> Expected
+        in this build — see <a href="#limits">What AlphaDCP cannot do yet</a>.</li>
+        <li><strong>The export warns that a sound source “will not be
+        written”.</strong> The audio routing puts it on a channel the project's
+        profile has no slot for: an InterOp or SMPTE 429 package lays its
+        channels out in order, so a channel the mix's soundfield group does not
+        use is not written. Check the routing against the mix.</li>
+        <li><strong>The guide is in English while the app is not.</strong> That
+        language's translation is missing and English is the fallback.</li>
+        <li><strong>A third-party package will not open.</strong> Point at the
+        folder containing <code>ASSETMAP</code>, not its parent and not a CPL
+        file. If it still refuses, the message says what could not be
+        parsed.</li>
+    </ul>
+    <h3>Reporting a problem</h3>
+    <p><strong>Help&nbsp;&rsaquo;&nbsp;Report a Bug…</strong> sends a report
+    with the app and system diagnostics attached, so there is nothing to
+    gather; <strong>Help&nbsp;&rsaquo;&nbsp;Send Feedback…</strong> is for
+    ideas. A report that lets someone reproduce the problem is worth more than
+    a description of it, so please include:</p>
+    <ul>
+        <li>the AlphaDCP version, from <strong>About AlphaDCP</strong>;</li>
+        <li>the project's <strong>DCP profile</strong> — InterOp, SMPTE 429 or
+        Bv2.1 — because most rules differ between them;</li>
+        <li>whatever the <strong>findings bar</strong> said at the time, in
+        full;</li>
+        <li>whether the package was made by AlphaDCP or came from elsewhere,
+        and from which tool if you know;</li>
+        <li>for a playback problem, whether the package is encrypted.</li>
+    </ul>
+    <div class="note">Do not send content keys, KDMs or an encrypted package's
+    essence with a report. Nothing in a bug report needs them, and a key that
+    has left your facility cannot be recalled.</div>
+
+    <h2 id="standards">Standards</h2>
+    <p>What AlphaDCP implements, and where each specification shows up in the
+    interface. Every one of these is published by SMPTE and freely readable at
+    <code>pub.smpte.org</code>.</p>
+    <table>
+        <tr><th>Specification</th><th>Governs</th><th>Where you meet it</th></tr>
+        <tr><td>ST 429-2</td><td>DCP operational constraints</td><td>Package structure and the profile badge</td></tr>
+        <tr><td>ST 429-7</td><td>Composition Playlist</td><td>Compositions, reels, markers</td></tr>
+        <tr><td>ST 429-8</td><td>Packing List</td><td>Written on export</td></tr>
+        <tr><td>ST 429-9</td><td>Asset Map</td><td>What <em>Import DCP…</em> reads first</td></tr>
+        <tr><td>ST 429-16</td><td>CPL metadata</td><td>The Metadata inspector</td></tr>
+        <tr><td>ST 429-3 / -4 / -5</td><td>Sound, picture and timed-text MXF</td><td>Reel essence</td></tr>
+        <tr><td>ST 429-6</td><td>Encrypted essence</td><td>Encrypted packages, content keys</td></tr>
+        <tr><td>ST 428-7</td><td>Subtitle XML</td><td>Subtitles and DCP Subtitle Settings</td></tr>
+        <tr><td>ST 430-1</td><td>Key Delivery Message</td><td>Loading and issuing KDMs</td></tr>
+        <tr><td>RDD 52:2020</td><td>The Bv2.1 constraint profile</td><td>Conformance findings; marker rules</td></tr>
+        <tr><td>ISDCF DCNC</td><td>Package naming</td><td>The naming sheet</td></tr>
+    </table>
+    <p>Conformance findings cite the clause they come from, so a warning can be
+    checked against the text rather than taken on trust.</p>
+
+    <h2 id="shortcuts">Keyboard shortcuts</h2>
+    <table>
+        <tr><th>Action</th><th>Shortcut</th></tr>
+        <tr><td>New Project / Open / Save / Save As</td><td><kbd>⌘N</kbd> · <kbd>⌘O</kbd> · <kbd>⌘S</kbd> · <kbd>⇧⌘S</kbd></td></tr>
+        <tr><td>Import DCP / Import Subtitles</td><td><kbd>⌘I</kbd> · <kbd>⌘⇧I</kbd></td></tr>
+        <tr><td>Export DCP</td><td><kbd>⌘E</kbd></td></tr>
+        <tr><td>Undo / Redo</td><td><kbd>⌘Z</kbd> · <kbd>⇧⌘Z</kbd></td></tr>
+        <tr><td>Play / Pause</td><td><kbd>Space</kbd> · <kbd>K</kbd> (on the timeline, <kbd>K</kbd> only pauses)</td></tr>
+        <tr><td>Shuttle reverse / forward (up to 4×)</td><td><kbd>J</kbd> · <kbd>L</kbd></td></tr>
+        <tr><td>Step one frame</td><td><kbd>←</kbd> · <kbd>→</kbd></td></tr>
+        <tr><td>Fullscreen</td><td><kbd>⌘F</kbd> (<kbd>Esc</kbd> exits)</td></tr>
+        <tr><td>Razor tool / back to selection</td><td><kbd>C</kbd> · <kbd>V</kbd> (<kbd>⌥</kbd> held = temporary razor)</td></tr>
+        <tr><td>Cut reel at playhead</td><td><kbd>⌘B</kbd></td></tr>
+        <tr><td>Merge selected reels</td><td><kbd>⌘⌫</kbd></td></tr>
+        <tr><td>Delete before / after the playhead</td><td><kbd>⌥[</kbd> · <kbd>⌥]</kbd></td></tr>
+        <tr><td>Add marker at playhead (Bv2.1)</td><td><kbd>M</kbd></td></tr>
+        <tr><td>Show Audio Meters / Expand Sound Channels</td><td><kbd>⌥⌘M</kbd> · <kbd>⌥⌘E</kbd></td></tr>
+        <tr><td>Show Video Scopes</td><td><kbd>⌥⌘V</kbd></td></tr>
+        <tr><td>Find Project / Reopen Last Project</td><td><kbd>⌘⇧K</kbd> · <kbd>⌘⌥⇧K</kbd></td></tr>
+        <tr><td>Package Name… / Duplicate CPL</td><td><kbd>⌘⇧N</kbd> · <kbd>⌘D</kbd></td></tr>
+        <tr><td>Export Video</td><td><kbd>⇧⌘E</kbd></td></tr>
+        <tr><td>Key Management</td><td><kbd>⌥⌘K</kbd></td></tr>
+    </table>
+
+    <h2 id="credits">Credits</h2>
+    <p>AlphaDCP is free software, distributed under the GNU General Public License, version&nbsp;3 only (GPL-3.0-only), with an additional permission for the Blackmagic DeckLink SDK. Its source code is at <a href="https://github.com/cobaltfilms/AlphaDCP">github.com/cobaltfilms/AlphaDCP</a>; the licence texts (<code>LICENSE</code>, <code>LICENSE-DeckLink-exception.md</code>, <code>THIRD-PARTY.md</code>) are in the application’s <code>Contents/Resources</code> folder.</p>
+    <p>AlphaDCP builds on these third-party components:</p>
+    <table>
+        <tr><th>Component</th><th>Used for</th><th>License</th></tr>
+        <tr><td><a href="https://github.com/cinecert/asdcplib">asdcplib</a>
+        (CineCert) — <code>asdcp-info</code>, <code>asdcp-unwrap</code></td>
+        <td>MXF probing and unwrapping; ClairMeta deep QC</td>
+        <td>BSD 3-Clause</td></tr>
+        <tr><td><a href="https://github.com/GrokImageCompression/grok">Grok</a>
+        (<code>grk_decompress</code>)</td>
+        <td>Real-time JPEG 2000 decode for DCP playback, as a separate
+        subprocess</td>
+        <td>AGPL-3.0</td></tr>
+        <tr><td><a href="https://www.openssl.org">OpenSSL</a>
+        (<code>libcrypto</code>)</td>
+        <td>Cryptography for signing, encryption and KDMs</td>
+        <td>Apache-2.0</td></tr>
+        <tr><td><a href="https://ffmpeg.org">ffmpeg / ffprobe</a></td>
+        <td>Audio extraction, as separate subprocesses</td>
+        <td>LGPL</td></tr>
+        <tr><td>Blackmagic Desktop Video SDK</td>
+        <td>DeckLink SDI/HDMI output</td>
+        <td>Blackmagic license</td></tr>
+        <tr><td><a href="https://github.com/Ymagis/ClairMeta">ClairMeta</a></td>
+        <td>Deep QC — bundled with its own Python on Apple Silicon, driven as a
+        subprocess</td>
+        <td>BSD-3-Clause</td></tr>
+        <tr><td>Python runtime for ClairMeta: <a href="https://www.python.org">CPython</a> 3.12, dicttoxml, pycountry, lxml, cryptography, cffi, pycparser, freetype-py, <a href="https://freetype.org">FreeType</a>, python-dateutil, tzdata, xmltodict</td>
+        <td>Runs ClairMeta, as a separate process. Every component and its licence is listed in <code>THIRD-PARTY.md</code>. Portions of this software are copyright © 2023 The FreeType Project (freetype.org). All rights reserved.</td>
+        <td>PSF-2.0; dicttoxml GPL-2.0; pycountry LGPL-2.1-only; FreeType FTL; the others BSD-3-Clause, Apache-2.0 or MIT</td></tr>
+    </table>
+    <p>Website: <a href="https://alpha-sub.com">alpha-sub.com</a>.</p>
+    <footer>AlphaDCP — macOS-native DCP mastering.</footer>
+</main>
+</body>
+</html>

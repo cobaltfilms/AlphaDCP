@@ -1,0 +1,74 @@
+# macOS
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+
+# Editors
+*~
+*.swp
+.vscode/
+.idea/
+
+# Temporary / lock files
+.~lock.*
+~$*
+
+# Build artifacts
+build/
+.build/
+.swiftpm/
+DerivedData/
+*.xcuserdata
+xcuserdata/
+__pycache__/
+
+# `swift package edit AlphaShared --path …` creates this symbolic link; it is
+# never committed.
+Packages/
+
+# Coverage / profiling
+*.profraw
+*.profdata
+
+# graphify knowledge-graph output
+graphify-out/
+
+# Packaged distributables
+dist/
+
+# Built by scripts/build-clairmeta-runtime.sh from two pins; never committed.
+vendor/clairmeta-runtime/
+
+# Real-world material is never committed: DCPs, MXFs, subtitles and media
+# belong to their rights holders. Tests read them from ALPHADCP_SAMPLES (and
+# the other variables listed in README.md) and skip without them. A local
+# samples/ folder stays ignored so nothing put there by habit can be added by
+# accident.
+samples/
+*.mxf
+*.dcpdig
+*.keys.json
+
+# Keys, certificates, signer exports and credentials. The tests generate the
+# certificates they need in temporary folders; nothing of the kind is tracked.
+*.key
+*.pem
+*.p8
+*.p12
+*.alphadcpsigner
+.env
+.env.*
+.secret*
+
+# Blackmagic DeckLink SDK headers are not distributed (README.md). Whoever
+# copies the SDK's Mac/include into this repository must not commit it.
+Vendor/DeckLinkSDK/
+DeckLinkSDK/
+
+# Claude Code: settings.json is the shared project config and may be tracked.
+# The local override carries per-machine permission grants and absolute
+# paths, and the lock file is runtime state — neither belongs in the repo.
+.claude/settings.local.json
+.claude/*.lock
+.claude/worktrees/

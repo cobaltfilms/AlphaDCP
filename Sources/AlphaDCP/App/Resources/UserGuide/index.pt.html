@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guia do utilizador do AlphaDCP</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<nav>
+    <div class="title">AlphaDCP</div>
+    <div style="color:var(--muted);font-size:12px;margin-bottom:8px;">Guia do utilizador</div>
+    <h2>Primeiros passos</h2>
+    <a href="#welcome">Boas-vindas</a>
+    <a href="#layout">A janela principal</a>
+    <a href="#home">Início e projetos</a>
+    <a href="#open">Abrir um DCP</a>
+    <h2>Utilização</h2>
+    <a href="#player">O player</a>
+    <a href="#timeline">A timeline</a>
+    <a href="#assets">Recursos</a>
+    <a href="#reels">Bobinas</a>
+    <a href="#subtitles">Legendas</a>
+    <a href="#markers">Marcadores</a>
+    <a href="#metadata">Metadados da CPL</a>
+    <h2>Entrega</h2>
+    <a href="#export">Exportação</a>
+    <a href="#kdm">Entrega de chaves</a>
+    <a href="#conformance">Conformidade</a>
+    <h2>Ajuda</h2>
+    <a href="#preferences">Preferências</a>
+    <a href="#limits">Limitações</a>
+    <a href="#troubleshooting">Resolução de problemas</a>
+    <a href="#standards">Normas</a>
+    <a href="#shortcuts">Atalhos de teclado</a>
+    <a href="#credits">Créditos</a>
+</nav>
+<main>
+    <h1 id="welcome">Guia do utilizador do AlphaDCP</h1>
+    <p class="lead">Uma ferramenta nativa do macOS para masterizar pacotes de cinema digital.</p>
+    <p>O AlphaDCP abre, cria versões, verifica a qualidade e reproduz Digital
+    Cinema Packages. Monta o <em>pacote</em>: bobinas, composições (CPLs),
+    referências de essência, marcadores, metadados da CPL, nomenclatura,
+    assinatura, criptografia e KDMs. O <em>recurso</em> de legendas —
+    spotting, edição, tradução — é trabalho do <strong>AlphaSUB</strong>;
+    o AlphaDCP recebe as legendas acabadas e coloca-as no pacote.</p>
+    <p>O AlphaDCP também reproduz o que constrói: um DCP é descodificado em
+    tempo real, para que possa verificar um pacote que acabou de exportar, ou
+    um que um cliente lhe enviou, sem transcodificação nem proxies.</p>
+    <div class="note">Se algo parecer errado, escolha
+    <strong>Ajuda&nbsp;&rsaquo;&nbsp;Relatar um erro…</strong> — os
+    diagnósticos seguem por si — ou <strong>Ajuda&nbsp;&rsaquo;&nbsp;Enviar
+    feedback…</strong> para uma ideia. <strong>Ajuda&nbsp;&rsaquo;&nbsp;Notas
+    de versão…</strong> diz o que mudou em cada versão.</div>
+
+    <h2 id="layout">A janela principal</h2>
+    <p>Com um projeto carregado, a janela divide-se em três painéis, com a
+    barra de ocorrências ao longo da base:</p>
+    <figure>
+        <img src="img/01-main-window.webp" alt="A janela principal do AlphaDCP">
+        <figcaption>A janela principal: a estrutura do pacote à esquerda, leitor e linha de tempo ao centro, o inspetor de metadados do CPL à direita e a barra de ocorrências em baixo.</figcaption>
+    </figure>
+    <ul>
+        <li><strong>Esquerda — o navegador.</strong> Dois separadores:
+        <strong>Composições</strong> mostra a estrutura do pacote (cada CPL
+        com as suas bobinas e, em cada bobina, os espaços de imagem, som e
+        legenda); <strong>Assets</strong> é o bin que guarda cada peça de
+        essência que o projeto conhece.</li>
+        <li><strong>Centro.</strong> O player fica em cima, sempre visível.
+        Por baixo, dois separadores: <strong>Timeline</strong> (a timeline de
+        bobinas) e <strong>Composition</strong> (o editor de bobinas).</li>
+        <li><strong>Direita — o inspetor.</strong> Cinco separadores:
+        <strong>Metadados</strong> (o editor de metadados da CPL),
+        <strong>Legendas</strong> (o navegador de legendas),
+        <strong>Reformatar</strong> (impõe uma mesma formatação a todas as
+        legendas de uma faixa), <strong>Inspecionar</strong> (tudo o que o
+        projeto sabe sobre a linha selecionada no bin Assets; para um MXF,
+        <strong>Ler descritor…</strong> mostra o seu descritor em bruto) e
+        <strong>Marcadores</strong> (o editor de marcadores). O separador
+        Reformatar existe enquanto o projeto tiver uma faixa cujas legendas o
+        AlphaDCP conseguiu ler; o separador Marcadores só existe em projetos
+        SMPTE Bv2.1.</li>
+    </ul>
+    <p>Os separadores comutam com a fila de chips no topo de cada painel.
+    Quando um painel é demasiado estreito para todos os seus chips, a fila
+    desliza para o lado e termina numa seta dupla, <strong>Todos os
+    separadores</strong>, um menu com todos os separadores. Um separador do
+    inspetor pode ser desanexado para a sua própria janela com o botão de
+    desanexar; o painel mostra um marcador de posição com <strong>Trazer de
+    volta</strong> enquanto o separador estiver desanexado.</p>
+    <p>A <strong>barra de ocorrências</strong> corre ao longo da base da janela
+    e está sempre visível. Mostra o estado de conformidade do projeto em tempo
+    real — um selo verde com o nome do perfil quando tudo passa, ou a contagem
+    de erros e avisos. Clicar nela abre a gaveta de ocorrências. Ver
+    <a href="#conformance">Conformidade</a>.</p>
+    <p>A barra de ferramentas tem o distintivo de perfil (clique para mudar o
+    perfil de DCP do projeto), <strong>Composição</strong> (mostra o editor
+    de bobinas no painel central), <strong>Nome do pacote</strong> (o
+    assistente de nomenclatura), o botão do <strong>Inspetor de
+    legendas</strong> — premido de novo, abre o inspetor na sua própria
+    janela — e <strong>Exportar DCP</strong>.</p>
+
+    <h2 id="home">Início e projetos</h2>
+    <p>O AlphaDCP abre no <strong>Início</strong>: as portas de entrada —
+    Novo projeto, Abrir, Importar DCP — e os projetos abertos ou guardados
+    mais recentemente, do mais recente para o mais antigo, com
+    <strong>Procurar</strong> para os filtrar. Uma linha mais discreta,
+    <strong>Importar um projeto AlphaSUB…</strong>, traz as legendas e as
+    definições DCP de um projeto <code>.alphasub</code> para um novo projeto
+    AlphaDCP sem tocar no original. Com <strong>Mostrar o Início ao abrir o
+    AlphaDCP</strong> desligado (Preferências&nbsp;&rsaquo;&nbsp;Geral), a app
+    abre diretamente num projeto sem título; o Início continua no menu
+    <strong>Janela</strong>.</p>
+    <ul>
+        <li><strong>Ficheiro&nbsp;&rsaquo;&nbsp;Abrir recente</strong> lista
+        os mesmos projetos. Um ficheiro que foi movido ou desapareceu fica na
+        lista, marcado <em>Em falta</em>, em vez de desaparecer.</li>
+        <li><strong>Procurar projeto…</strong> (<kbd>⌘⇧K</kbd>) é uma barra
+        ao estilo do Spotlight: escreva parte do nome de um projeto ou da sua
+        pasta, desça até ele com as setas e <kbd>↵</kbd> abre-o. Os projetos
+        recentes vêm primeiro; abaixo, qualquer outro <code>.alphadcp</code>
+        que o Spotlight conheça neste Mac.</li>
+        <li><strong>Reabrir o último projeto</strong> (<kbd>⌘⌥⇧K</kbd>)
+        retoma onde ficou.</li>
+    </ul>
+    <p>Novo, Abrir, Importar e Sair perguntam o que fazer às alterações por
+    guardar — <strong>Salvar</strong>, <strong>Não guardar</strong> ou
+    <strong>Cancelar</strong> — de modo que um projeto editado nunca é
+    substituído sem uma palavra.</p>
+
+    <p>Tanto o Início como a página de boas-vindas de uma janela vazia aceitam itens largados a partir do Finder. Um projeto <code>.alphadcp</code> abre. Para uma pasta DCP, o AlphaDCP pergunta o que pretende: <strong>Abrir o DCP</strong> — passa a ser o projeto — ou <strong>Novo projeto com os seus assets…</strong>, que inicia um projeto seu com os ficheiros de imagem, som e legendas do pacote prontos nos Assets. Ficheiros de média soltos iniciam um novo projeto com esses ficheiros como assets.</p>
+
+    <h3>Projetos de versões anteriores</h3>
+    <p>Um projeto guardado por um AlphaDCP anterior abre marcado como editado
+    e é escrito no formato atual quando o guarda. Antes disso, o original é
+    copiado ao lado, como <code>Nome (antes do AlphaDCP 1.3.0).alphadcp</code> — a
+    versão que faz a atualização — e nunca é substituído. O que mudou, e o
+    que tiver de fazer a esse respeito, fica listado em <strong>Notas de
+    migração</strong> no inspetor de metadados. As versões mais antigas do AlphaDCP
+    recusam um ficheiro de projeto mais recente em vez de o abrir e deitar
+    fora o que não compreendem.</p>
+
+    <h2 id="open">Abrir um DCP</h2>
+    <p>A partir do ecrã de boas-vindas, ou do menu <strong>Ficheiro</strong>:</p>
+    <ul>
+        <li><strong>Novo projeto</strong> (<kbd>⌘N</kbd>) — pede o perfil de
+        DCP, um título e a edit rate.</li>
+        <li><strong>Abrir…</strong> (<kbd>⌘O</kbd>) — abre um projeto AlphaDCP
+        guardado (<code>.alphadcp</code>).</li>
+        <li><strong>Importar DCP…</strong> (<kbd>⌘I</kbd>) — abre um pacote
+        existente. Escolha a pasta que contém o <code>ASSETMAP</code>. Largar
+        a pasta no ícone do Dock funciona da mesma forma.</li>
+        <li><strong>Importar projeto do AlphaSUB…</strong> — migra um projeto
+        <code>.alphasub</code> antigo. O ficheiro original nunca é modificado;
+        eventuais avisos de migração aparecem no inspetor Metadados.</li>
+    </ul>
+    <p>Um pacote importado torna-se um projeto: as suas composições, bobinas e
+    recursos chegam exatamente como estavam guardados, e os recursos vão parar
+    ao bin. O primeiro <strong>Salvar</strong> é um Salvar como, porque um
+    pacote importado ainda não tem ficheiro de projeto.</p>
+
+    <h3>OV e VF</h3>
+    <p>Uma <strong>Original Version (OV)</strong> é autossuficiente: toda a sua
+    essência está dentro do pacote. Um <strong>Version File (VF)</strong> traz
+    apenas o que é novo — normalmente legendas — e referencia a imagem e o som
+    de outro pacote. Quando importa um VF, os recursos referenciados aparecem
+    na estrutura e no bin, mas não têm ficheiro local; o AlphaDCP guarda os
+    dados originais da CPL para que o VF possa ser reemitido fielmente. Ver
+    <a href="#export">Exportação</a> para escrever qualquer um dos tipos.</p>
+
+    <h3>Pacotes criptografados</h3>
+    <p>Um DCP criptografado (SMPTE ST 429-6) precisa das suas
+    <strong>chaves de conteúdo</strong> antes de poder ser lido — importar,
+    reproduzir e extrair áudio exigem-nas todas. O AlphaDCP procura as chaves
+    automaticamente: o <code>&lt;pacote&gt;.dcpdig</code> que o AlphaDCP
+    escreve na exportação (ou o <code>&lt;pacote&gt;.keys.json</code> das
+    versões anteriores) ou um digest <code>.dcpdig</code> do
+    easyDCP/Fraunhofer junto à pasta do pacote, e depois o repositório de chaves da aplicação. Se nenhuma chave servir, a
+    importação pára e diz-lho.</p>
+    <p>As chaves ficam guardadas para a sessão e no repositório de chaves
+    deste Mac, nunca no ficheiro de projeto: um <code>.alphadcp</code> é algo
+    que se entrega a um colega, e uma chave de conteúdo AES é precisamente o
+    que não deve viajar com ele. O cadeado no navegador Composições mostra se
+    uma composição está em claro, bloqueada — e quantas chaves faltam — ou
+    desbloqueada.</p>
+    <ul>
+        <li><strong>Ficheiro&nbsp;&rsaquo;&nbsp;Importar KDM…</strong> —
+        aponte para uma KDM dirigida ao certificado de assinatura desta
+        instalação. O AlphaDCP verifica que lhe é dirigida e que ainda está
+        dentro da sua janela de validade antes de desembrulhar o que quer que
+        seja: uma KDM emitida para outra empresa — ou expirada — diz qual dos
+        dois, em vez de falhar na decifração. As chaves recuperadas vão para
+        o repositório, e o DCP correspondente passa a abrir sem perguntar.</li>
+        <li><strong>Ficheiro&nbsp;&rsaquo;&nbsp;Importar chaves de
+        conteúdo…</strong> — a cópia que o laboratório guardou: o
+        <code>.dcpdig</code> escrito na exportação (<code>.keys.json</code> das
+        versões anteriores), ou um digest easyDCP <code>.dcpdig</code>. Só está
+        ativo enquanto algo no projeto estiver bloqueado. Largar um ficheiro de
+        chaves sobre uma composição no navegador Composições também o
+        aplica.</li>
+        <li><strong>Ficheiro&nbsp;&rsaquo;&nbsp;Exportar chaves de conteúdo
+        para easyDCP…</strong> — escreve as chaves carregadas no espaço de
+        nomes de digest da Fraunhofer que o easyDCP lê, para um colega que
+        trabalha nessa ferramenta. O digest do próprio AlphaDCP ao lado do
+        pacote não muda.</li>
+        <li><strong>Ficheiro&nbsp;&rsaquo;&nbsp;Repositório de chaves de
+        conteúdo…</strong> — o que este Mac guarda, e porque é que um pacote
+        continua a abrir. Descreve a máquina, não o documento, por isso está
+        disponível sem nenhum projeto aberto.</li>
+    </ul>
+    <div class="note">O que o AlphaDCP não faz é verificar a assinatura de
+    uma KDM nem a sua cadeia de emissão — confia no ficheiro que lhe aponta.
+    É o compromisso certo para uma ferramenta, não para um projetor: o pior
+    que uma KDM falsificada consegue aqui são chaves que não encaixam, e a
+    importação reporta-o como uma discrepância.</div>
+
+    <h3>Definições de novo projeto</h3>
+    <p>A folha de Novo projeto pede três coisas:</p>
+    <ul>
+        <li><strong>Perfil de DCP</strong> — <strong>InterOp</strong> (o
+        esquema pré-SMPTE; a maior compatibilidade com projetores antigos),
+        <strong>SMPTE 429</strong> (SMPTE ST 429-2 sem o conjunto de
+        restrições Bv2.1) ou <strong>SMPTE Bv2.1</strong> (SMPTE mais
+        RDD 52:2020; a predefinição). As faixas de marcadores só existem com
+        Bv2.1.</li>
+        <li><strong>Título</strong> — alimenta a nomenclatura ISDCF.</li>
+        <li><strong>Edit rate</strong> — 24, 25 ou 48 fps.</li>
+    </ul>
+    <p>O perfil pode ser mudado mais tarde a partir do distintivo na barra de
+    ferramentas. Mudar de Bv2.1 para outro perfil descarta as faixas de
+    marcadores, e a aplicação avisa primeiro.</p>
+
+    <h2 id="player">O player</h2>
+    <p>O player descodifica a imagem do DCP em tempo real — JPEG 2000 através
+    do descodificador Grok, com a cor de cinema X'Y'Z' convertida no GPU. Sem
+    transcodificação, sem proxy.</p>
+    <figure>
+        <img src="img/03-player.webp" alt="O leitor de DCP">
+        <figcaption>Um DCP a ser descodificado em tempo real. A barra de transporte mostra o timecode da composição e, ao lado, o da bobina na cor dessa bobina.</figcaption>
+    </figure>
+    <ul>
+        <li><strong>Transporte</strong> — <kbd>Space</kbd> reproduz/pausa;
+        <kbd>K</kbd> pausa na timeline e reproduz/pausa numa janela de leitor;
+        <kbd>←</kbd> / <kbd>→</kbd> avançam um fotograma; os
+        botões no ecrã fazem o mesmo.</li>
+        <li><strong>Shuttle JKL</strong> — <kbd>J</kbd> anda para trás,
+        <kbd>L</kbd> para a frente; cada pressão repetida acrescenta um passo
+        de velocidade, até 4×. Um indicador colorido na barra de transporte
+        mostra a velocidade e a direção atuais.</li>
+        <li><strong>Navegação</strong> — clique ou arraste a barra de
+        progresso, ou a mini timeline numa janela de player.</li>
+    </ul>
+
+    <h3>Medidores de áudio</h3>
+    <p><strong>Visualização ▸ Mostrar os medidores de áudio</strong>
+    (<kbd>⌥⌘M</kbd>) acrescenta ao player um medidor de nível por canal para
+    o som em reprodução, com retenção de pico e um indicador de saturação por
+    canal — clique nos medidores para limpar os indicadores. Os canais são as
+    saídas da sala depois do <a href="#preferences">mapeamento de
+    canais</a>, pelo que o que os medidores mostram é o que sai do Mac, não o
+    que o pacote diz transportar. Os medidores podem ser destacados para a
+    sua própria janela.</p>
+
+    <h3>Scopes de vídeo</h3>
+    <p><strong>Visualização ▸ Mostrar os scopes de vídeo</strong>
+    (<kbd>⌥⌘V</kbd>) abre uma forma de onda, um desfile RGB e um vetorscópio
+    do fotograma no ecrã, atualizados enquanto a imagem reproduz.
+    <strong>Zona segura de ação</strong> e <strong>Zona segura de
+    título</strong>, no mesmo menu, desenham as guias sobre a imagem. Os
+    scopes também podem ser destacados para a sua própria janela.</p>
+
+    <p>O botão de cursores, no fim da faixa dos scopes, define o aspeto deles e quais são mostrados: <strong>Brilho do traço</strong>, um brilho separado para a <strong>Retícula</strong>, a forma de onda como parade RGB, RGB sobreposto ou luma, a escala em percentagem ou em valores de código de 12 bits, o vetorscópio com as cores da imagem e em ×2, e um histograma. A forma de onda mostra o pico de cada canal, em âmbar quando toca os 100%; o vetorscópio tem os alvos de 75% e 100% e a linha de tom de pele. As definições mantêm-se entre sessões. Os scopes medem a imagem tal como é apresentada, não os valores de código X′Y′Z′ do pacote.</p>
+
+    <h3>Timecode da composição vs. timecode da bobina</h3>
+    <p>A leitura principal é o <strong>timecode da composição</strong>: a
+    posição dentro da CPL, contada a partir do seu primeiro fotograma. Numa
+    composição com várias bobinas, um segundo distintivo mostra o
+    <strong>timecode local da bobina</strong> — o número da bobina e o
+    deslocamento dentro dela, como <code>R2 00:00:00:14</code> — tingido com a
+    cor de identidade da bobina. Ambos contam à edit rate da composição. As
+    legendas, os marcadores e os cortes de bobinas são todos editados em termos
+    locais à bobina e reportados nas duas formas; ver
+    <a href="#subtitles">Legendas</a> e <a href="#markers">Marcadores</a>.</p>
+
+    <h3>Ecrã inteiro, segundo ecrã, janela flutuante</h3>
+    <ul>
+        <li><strong>Ecrã inteiro</strong> — <kbd>⌘F</kbd> (ou o botão da
+        sobreposição) enche o ecrã atual com a imagem; <kbd>⌘F</kbd> ou
+        <kbd>Esc</kbd> sai.</li>
+        <li><strong>Segundo ecrã</strong> — o botão da sobreposição com o ícone
+        de dois ecrãs envia uma imagem limpa em ecrã inteiro para outro ecrã,
+        se houver um ligado.</li>
+        <li><strong>Janela flutuante</strong> — o botão da sobreposição no
+        canto superior esquerdo desanexa a imagem para uma janela de
+        pré-visualização redimensionável e sempre flutuante, com o seu próprio
+        transporte e mini timeline. Fechá-la volta a anexar a imagem à janela
+        principal. O botão <strong>MAIN</strong> escolhe se a janela principal
+        continua a mostrar a imagem enquanto uma janela de player está
+        aberta.</li>
+    </ul>
+    <p>A <strong>mini timeline</strong> na base das janelas de ecrã inteiro e
+    flutuante mostra um segmento por bobina na sua cor de identidade, linhas de
+    presença para imagem e som, e uma pequena barra por legenda. Clique ou
+    arraste em qualquer ponto dela para navegar.</p>
+    <p>A sobreposição de legendas desenha as legendas ativas com o
+    posicionamento DCP — percentagens medidas contra a MainPictureActiveArea
+    da CPL, tamanho de letra em pontos DCP — para que o que vê se aproxime do
+    que o projetor desenha. Está sempre ativa; não há nada para ligar.</p>
+
+    <h3>Saída DeckLink</h3>
+    <p>Com o Blackmagic Desktop Video instalado e um dispositivo DeckLink
+    ligado, o botão <strong>Saída SDI</strong> na barra de transporte inicia e
+    para a saída, e fica verde enquanto ela está ativa. Não faz mais nada:
+    todas as definições estão no menu <strong>Saída de vídeo</strong>, onde
+    podem ser alteradas enquanto olha para o monitor.</p>
+    <ul>
+        <li><strong>Dispositivo</strong> e <strong>Modo de saída</strong> — o
+        modo é pré-escolhido para corresponder à edit rate da composição, e o
+        menu avisa quando a cadência de saída e a da imagem diferem.</li>
+        <li><strong>Formato de pixel</strong>, <strong>Espaço de cor</strong>,
+        <strong>Espaço de cor SDI</strong> e <strong>Conector SDI</strong>
+        (single, dual ou quad link, conforme a placa os tenha).</li>
+        <li><strong>Sinal limpo (sem legendas)</strong> — as legendas são
+        gravadas na imagem SDI, a não ser que esta opção esteja ligada.</li>
+        <li><strong>Preencher o quadro (sem barras pretas)</strong> —
+        desativado por omissão: mostra-se a imagem inteira, com barras
+        pretas quando o seu formato difere do da saída (um Flat em
+        1080p: 21 pixels em cima e em baixo). Ativado, a imagem cobre
+        toda a saída e o que sobra é cortado: um Flat em 1080p aparece
+        no seu próprio tamanho, sem redimensionar, menos 39 pixels de
+        cada lado. As legendas acompanham a imagem.</li>
+        <li><strong>Incorporar o áudio</strong> — ligado por predefinição: o som
+        sai no fluxo SDI e a saída do próprio Mac fica silenciada, para que a
+        banda sonora não se ouça duas vezes. <strong>Desvio de áudio</strong>
+        desloca o som da placa em relação à sua imagem ou, com Incorporar o
+        áudio desligado, atrasa o som do próprio Mac para coincidir com a
+        imagem SDI. A última opção,
+        <strong>Personalizado…</strong>, aceita qualquer valor ao milissegundo,
+        até um segundo.</li>
+        <li><strong>Saída por canais discretos</strong> incorpora os canais do
+        próprio pacote em vez de uma mistura estéreo. <strong>Canais do
+        pacote</strong> e <strong>Canais da sala</strong> dizem o que são esses
+        canais, <strong>Trocar centro e LFE</strong> convém a uma cadeia que
+        espera o LFE no canal 3, e <strong>Atribuição de canais…</strong>
+        encaminha cada saída à mão.</li>
+    </ul>
+    <p><strong>Estatísticas de reprodução</strong>, no mesmo menu, mostra
+    sobre o leitor a cadência da imagem, a velocidade e os fotogramas
+    perdidos — e, enquanto a saída SDI está ativa, a cadência da placa, os
+    seus fotogramas perdidos e o seu buffer. <strong>Descodificação da
+    imagem</strong> define quantos fotogramas são descodificados de uma vez,
+    <strong>Automático</strong> ou um número fixo; aplica-se à reprodução a
+    partir da composição seguinte, e a exportação usa sempre todos os
+    núcleos de desempenho.</p>
+
+    <p>Uma saída DeckLink serve apenas uma aplicação de cada vez. Se o DaVinci Resolve, o Media Express ou outro programa a estiver a usar, o AlphaDCP avisa quando liga a saída: feche esse programa ou liberte a saída de vídeo e volte a ligá-la.</p>
+
+    <h2 id="timeline">A timeline</h2>
+    <p>O separador Timeline mostra a composição como pistas empilhadas: uma
+    régua de timecode, REELS, PICTURE, SOUND, SUBTITLE e — em projetos
+    Bv2.1 — MARKERS. A régua conta o tempo da composição; cada bobina é
+    desenhada na sua cor de identidade.</p>
+    <figure>
+        <img src="img/04-timeline.webp" alt="A linha de tempo das bobinas">
+        <figcaption>A linha de tempo: uma faixa por tipo de pista, colorida por tipo, com a faixa das bobinas por cima.</figcaption>
+    </figure>
+    <ul>
+        <li><strong>Altura das pistas</strong> — arraste o separador por baixo
+        de uma pista na faixa de cabeçalho à esquerda para a redimensionar;
+        duplo clique no separador repõe-na. As alturas persistem entre
+        sessões.</li>
+        <li><strong>Zoom</strong> — o cursor e os botões +/− por cima da tela,
+        ou <strong>Ajustar</strong> para enquadrar a composição inteira. A roda
+        de scroll faz zoom em torno do cursor de reprodução, um gesto de pinça
+        no trackpad faz zoom, e um scroll horizontal, <kbd>⌘</kbd>-scroll ou
+        arrastar com o botão do meio do rato fazem deslocamento lateral.</li>
+        <li><strong>Atração</strong> — o varrimento e os arrastos de marcadores
+        aderem aos limites das bobinas num raio de um fotograma.</li>
+    <li><strong>Expandir os canais de som</strong> —
+        <strong>Visualização ▸ Expandir os canais de som</strong>
+        (<kbd>⌥⌘E</kbd>), ou o triângulo no cabeçalho da pista SOUND, desdobra
+        a pista numa forma de onda por canal, etiquetada segundo a disposição
+        do pacote. Duas formas de escrever a mesma definição, para que o menu
+        e o cabeçalho nunca discordem.</li>
+    </ul>
+
+    <h3>A ferramenta navalha e os cortes de bobinas</h3>
+    <p>Prima <kbd>C</kbd> (ou escolha a navalha na barra de controlo) para a
+    armar; manter <kbd>⌥</kbd> arma-a temporariamente sem mudar de ferramenta;
+    <kbd>V</kbd> ou <kbd>Esc</kbd> volta à seleção. Uma guia vermelha
+    tracejada segue o ponteiro, e um clique corta a bobina sob o ponteiro nesse
+    fotograma exato — nunca no cursor de reprodução. <kbd>⌘B</kbd> corta no
+    cursor de reprodução, e o menu contextual da pista REELS oferece
+    <strong>Cortar aqui</strong>.</p>
+    <p>Um corte divide todas as faixas da bobina no mesmo deslocamento local,
+    porque a RDD 52 define uma bobina como janelas de igual duração sobre os
+    seus recursos. As duas metades continuam a referenciar os mesmos ficheiros
+    subjacentes — nada é copiado. Cortar exatamente sobre um limite existente
+    não faz nada.</p>
+
+    <h3>Apagar antes ou depois do cursor de reprodução</h3>
+    <p>Na timeline, <kbd>⌥[</kbd> apaga tudo o que está antes do cursor de
+    reprodução — um leader, por exemplo — e <kbd>⌥]</kbd> tudo o que está
+    depois. O menu contextual da pista REELS oferece o mesmo como
+    <strong>Delete Before Playhead</strong> e <strong>Delete After
+    Playhead</strong>. As bobinas inteiramente dentro da parte apagada são
+    removidas, e a bobina em que está o cursor de reprodução torna-se uma
+    janela mais estreita sobre os mesmos ficheiros de faixa: nada é copiado
+    nem recodificado.</p>
+    <p>Os marcadores e as legendas acompanham a imagem. As legendas e os
+    marcadores dentro da parte apagada são removidos, e a mensagem diz
+    quantos. Os MXF de legendas que vieram com um pacote importado não podem
+    ser retemporizados e ficam como estão. Toda a eliminação é um único passo
+    de anulação.</p>
+
+    <h3>Mesclar, mover, duplicar, remover</h3>
+    <ul>
+        <li><strong>Mesclar</strong> — selecione duas ou mais bobinas na pista
+        REELS (<kbd>⌘</kbd>-clique / <kbd>⇧</kbd>-clique) e prima
+        <kbd>⌘⌫</kbd>, ou use o menu contextual. Mesclar exige bobinas
+        consecutivas que referenciem o mesmo recurso com janelas contíguas e a
+        mesma disposição de faixas; quando a fusão é recusada, a mensagem diz
+        qual a condição que falhou.</li>
+        <li><strong>Mover</strong> — arraste uma bobina horizontalmente na
+        pista REELS, ou use os botões de chevron no seu cartão no
+        <a href="#reels">editor de bobinas</a>. Os marcadores e as associações
+        de legendas locais à bobina acompanham a bobina.</li>
+        <li><strong>Duplicar / Remover</strong> — a partir do menu contextual
+        ou do cartão da bobina. Um duplicado partilha as referências de
+        recursos do original. Remover uma bobina elimina os seus marcadores e
+        degrada as suas associações de legendas locais para tempo de
+        composição.</li>
+        <li><strong>Acrescentar</strong> — largar um recurso depois da última
+        bobina adiciona automaticamente uma nova bobina.</li>
+    </ul>
+    <p>Todas as edições estruturais podem ser desfeitas com <kbd>⌘Z</kbd> /
+    <kbd>⇧⌘Z</kbd>.</p>
+
+    <h2 id="assets">Recursos</h2>
+    <p>O separador Assets é o bin: cada peça de essência que o projeto pode
+    colocar numa bobina, agrupada em Imagem, Som e Legendas, mais uma secção
+    separada de <strong>Fontes de legendas</strong> para as faixas de legendas
+    editáveis (ver <a href="#subtitles">Legendas</a>). Cada linha mostra o
+    rótulo de essência detetado (como “JPEG 2000 pictures” ou “PCM audio”),
+    a duração e a taxa; os recursos criptografados trazem um cadeado e o seu
+    ID de chave.</p>
+    <figure>
+        <img src="img/05-assets-bin.webp" alt="O bin Assets">
+        <figcaption>O bin contém toda a essência que o projeto conhece. A cor do glifo indica o tipo.</figcaption>
+    </figure>
+    <p>Importe a partir do menu <strong>+</strong> do bin, do menu Ficheiro, ou
+    largando ficheiros do Finder em qualquer ponto do bin:</p>
+    <ul>
+        <li><strong>Importar vídeo…</strong> / <strong>Importar
+        legendas…</strong> — um <code>.mov</code>, <code>.mp4</code> ou
+        <code>.mkv</code> escolhido aqui é ligado ao projeto (ver <em>Importar
+        um vídeo</em>, abaixo).</li>
+        <li><strong>Importar pasta…</strong> — só no menu <strong>+</strong> do
+        bin, não no menu Ficheiro. Uma pasta contribui com os seus ficheiros
+        <code>.mxf</code> e <code>.xml</code>.</li>
+        <li><strong>Importar áudio…</strong> — abre a folha de encaminhamento
+        de áudio (ver abaixo).</li>
+    </ul>
+    <p>A essência que o bin aceita tal como está: <strong>MXF de imagem
+    JPEG 2000</strong>, <strong>MXF de som PCM</strong> e <strong>XML de
+    timed text ou MXF de legendas</strong>. Uma sequência de imagens solta é
+    proposta no painel de abertura mas ainda não é encapsulada — traga
+    essência MXF, faça um vídeo da sequência, ou deixe que <a href="#open">Importar
+    DCP…</a> a forneça a partir de um pacote existente.</p>
+    <p>Um ficheiro largado vai para onde o seu tipo pertence: MXF, WAV e XML de legendas DCP para o bin, um vídeo para a folha de importação de vídeo, e uma legenda em formato de texto (SRT, WebVTT, STL…) para as fontes de legendas. Um som criado com Importar áudio pode ser alterado depois: clique com o botão direito e escolha <strong>Editar o encaminhamento de áudio…</strong> para mover um canal, substituir um ficheiro ou alterar a disposição. Cada bobina com esse som mantém-no.</p>
+
+    <h3>Importar um vídeo</h3>
+    <p><strong>Importar vídeo…</strong> — a partir do menu <strong>+</strong>
+    do bin, do menu Ficheiro, de um espaço de imagem, ou largando um
+    <code>.mov</code>, <code>.mp4</code> ou <code>.mkv</code> sobre o bin —
+    <em>liga</em> o ficheiro ao projeto. Ainda nada é codificado: a folha
+    regista como o vídeo se há de tornar imagem, e cada bobina em que é
+    colocado recebe o seu ficheiro de faixa JPEG&nbsp;2000 quando o DCP é
+    exportado, na própria tarefa de exportação. Até lá, mudar de ideias não
+    custa nada: <strong>Definições…</strong> na linha da fonte no bin reabre
+    essas escolhas.</p>
+    <p>A folha torna visíveis quatro decisões em vez de as adivinhar:</p>
+    <ul>
+        <li><strong>Que imagem</strong> — recortar a uma proporção de
+        enquadramento quando o filme está entre barras dentro de um master
+        HD. As proporções de recorte são as guias de enquadramento do próprio
+        player, pelo que a proporção verificada no visualizador é a que é
+        cortada aqui.</li>
+        <li><strong>Que forma</strong> — o contentor DCI (2K ou 4K; Flat,
+        Scope ou Full). A imagem é ajustada em letterbox ou pillarbox, nunca
+        esticada, e o tamanho de essência daí resultante é mostrado, para ver
+        1998×1080 em vez de confiar que «Flat» fez a coisa certa.</li>
+        <li><strong>Que cadência</strong> — um master a 23,976 não é um DCP.
+        <em>Conformar</em> mantém todos os fotogramas e reproduz 0,1&nbsp;%
+        mais depressa, o que obriga a puxar o som da mesma forma;
+        <em>Reamostrar</em> mantém a duração repetindo ou descartando
+        fotogramas.</li>
+        <li><strong>Que cor</strong> — como ler os valores da fonte
+        (Rec.&nbsp;709, sRGB, Display P3, DCI-P3…) e a adaptação do ponto
+        branco. A imagem é convertida para X'Y'Z' ST&nbsp;428-1 a 12 bits, e
+        errar a fonte desloca todas as cores do pacote.</li>
+    </ul>
+    <p>O som que o ficheiro transporta entra com ele, como fonte de som ao lado
+    da imagem, de modo que o mesmo ficheiro nunca é importado duas vezes; é
+    escrito como ficheiro de faixa de som para cada bobina em que está. A
+    <strong>taxa de dados da imagem</strong> dos vídeos ligados — até aos
+    250&nbsp;Mb/s que o DCI permite — define-se na janela de exportação e é
+    guardada com o projeto.</p>
+    <p>Um vídeo ligado reproduz-se na composição antes de ser exportado,
+    através da própria conversão da exportação — mesmo recorte, mesmo ajuste,
+    mesma cor — de modo que o que verifica é o que o pacote vai transportar,
+    menos a compressão. Um master que não está montado diz que está offline,
+    e onde é esperado.</p>
+    <div class="note"><strong>Criar imagem a partir de vídeo…</strong> no
+    menu Ficheiro abre a mesma folha ainda sem ficheiro escolhido. Os
+    ficheiros WAV são importados para o bin como fontes de som e o
+    encaminhamento é guardado com o projeto; na exportação, as fontes
+    encaminhadas são escritas no pacote como MXF PCM, com a
+    <code>MainSoundConfiguration</code> da CPL a condizer. As bobinas de som
+    também podem ser construídas diretamente a partir de recursos MXF
+    PCM.</div>
+    <p>As falhas numa importação em lote são reportadas como avisos, nunca
+    como um diálogo modal que bloqueie o resto.</p>
+
+    <h2 id="reels">Bobinas</h2>
+    <p>O separador Composition edita uma composição de cada vez como uma
+    coluna de cartões de bobina numerados. Cada cartão tem um espaço de
+    imagem, som e legenda, mais botões para mover, duplicar e remover a
+    bobina; o cabeçalho adiciona bobinas. Os cartões são alvos de largada —
+    arraste um recurso do bin para um espaço, ou use o menu do espaço. Num
+    espaço de imagem ou de som, <strong>Atribuir…</strong> escolhe entre os
+    vídeos ligados, as fontes de som ou os recursos do projeto, ou traz um
+    ficheiro com <strong>Importar vídeo…</strong> (imagem) ou
+    <strong>Importar MXF…</strong>. Num espaço de legenda,
+    <strong>Legenda…</strong> oferece <strong>Importar do projeto</strong>,
+    <strong>De Assets</strong>, <strong>Nova legenda vazia</strong> e
+    <strong>Referenciar MXF…</strong>. Quando um espaço está preenchido, o seu
+    menu passa a ser <strong>Trocar…</strong>, e <strong>✕</strong>
+    esvazia-o. As mesmas colocações funcionam arrastando para as pistas da
+    timeline, ou a partir do menu contextual <strong>Colocar na
+    bobina</strong> do bin.</p>
+    <figure>
+        <img src="img/06-reel-editor.webp" alt="O editor de bobinas e CPL">
+        <figcaption>Um separador por CPL e, abaixo, as bobinas. Cada bobina tem a sua cor e cada espaço a do seu tipo.</figcaption>
+    </figure>
+    <p>Um recurso colocado começa no seu primeiro fotograma e recebe uma janela
+    com a duração da bobina — colocar um recurso nunca torna a bobina mais
+    longa. Mude antes o comprimento
+    <a href="#timeline">cortando ou mesclando</a>.</p>
+
+    <h3>Os três estados do espaço de legenda</h3>
+    <table>
+        <tr><th>Estado</th><th>Significado</th></tr>
+        <tr><td><strong>Faixa do projeto</strong></td><td>Associada a uma fonte
+        de legendas editável; reemitida na exportação.</td></tr>
+        <tr><td><strong>MXF importado</strong></td><td>Um recurso de legendas
+        que veio com um pacote aberto, mantido tal como está.</td></tr>
+        <tr><td><strong>Vazio</strong></td><td>Nenhuma legenda no espaço — a
+        CPL fica sem MainSubtitle para essa bobina.</td></tr>
+    </table>
+    <p>Um <em>espaço vazio</em> não é o mesmo que uma <em>legenda vazia</em>.
+    <strong>Nova legenda vazia</strong> cria um recurso de legendas real, sem
+    qualquer entrada, porque alguns servidores rejeitam uma bobina cuja legenda
+    esteja simplesmente ausente. A RDD 52 §8.3.1 pede ainda que todas as
+    bobinas ou nenhuma bobina levem legendas — uma composição mista levanta uma
+    <a href="#conformance">ocorrência</a>.</p>
+
+    <h2 id="subtitles">Legendas</h2>
+    <p>O separador Legendas do inspetor é um navegador de legendas só de
+    leitura. Por predefinição segue o cursor de reprodução — o menu
+    <strong>Faixas</strong> fixa-o antes numa fonte — e oferece pesquisa, uma
+    tabela ordenável e clique-para-navegar em qualquer linha. Os timecodes são
+    mostrados à edit rate da composição.</p>
+    <figure>
+        <img src="img/07-subtitle-inspector.webp" alt="O inspetor de legendas">
+        <figcaption>O navegador de legendas, com as da composição selecionada.</figcaption>
+    </figure>
+
+    <p>O separador só existe enquanto uma composição tiver legendas: um projeto sem nenhuma não mostra o separador Legendas, e o botão da barra de ferramentas diz porquê. Um clique numa linha leva o cursor de reprodução ao primeiro fotograma em que essa legenda está no ecrã.</p>
+
+    <h3>Importar legendas</h3>
+    <p><strong>Ficheiro&nbsp;&rsaquo;&nbsp;Importar legendas…</strong>
+    (<kbd>⌘⇧I</kbd>) lê qualquer formato que o registo de formatos do AlphaSUB
+    conheça — SRT, WebVTT, TTML, EBU STL, DCP XML — escolhido pela extensão e
+    pelo conteúdo, não só pela extensão. O ficheiro torna-se uma fonte de
+    legendas editável com o nome do ficheiro. Criar as legendas em si
+    (spotting, estilo, tradução) é trabalho do AlphaSUB, e é no AlphaSUB que
+    se edita uma legenda; esta importação é para ficheiros de legendas
+    acabados. Impor uma mesma formatação a um ficheiro acabado inteiro faz-se
+    aqui, no separador <strong>Reformatar</strong>.</p>
+
+    <p>Um SRT, um WebVTT ou um STL diz quando e o quê, mas não o aspeto do texto — e uma legenda DCP tem de o indicar. Depois de uma importação assim abre-se a folha <strong>Formatação de legendas</strong>: tipo de letra, tamanho, negrito, cor, contorno ou sombra, altura de linha e posição. As legendas são convertidas em XML de legendas DCP (ST 428-7 ou CineCanvas) com estas definições quando o pacote é exportado. Cancelar mantém as predefinições de entrega, e um clique com o botão direito na fonte nos Assets, seguido de <strong>Formatação de legendas…</strong>, reabre a folha a qualquer momento.</p>
+    <p>Um ficheiro de legendas sincronizado com 01:00:00:00 ou 10:00:00:00 não coincide com uma composição, que começa em 00:00:00:00. O AlphaDCP avisa na importação quando as legendas estão deslocadas uma hora ou mais e ultrapassam o fim do filme, e propõe <strong>Reajustar para 00:00:00:00</strong>: as horas inteiras são retiradas de cada legenda, nada mais muda, e pode ser anulado. Até lá, o aviso mantém-se nas constatações, e <strong>Reajustar o timecode para 00:00:00:00</strong> mantém-se no menu da fonte nos Assets.</p>
+
+    <h3>Editar no AlphaSUB</h3>
+    <p>A barra de ocorrências pode dizer-lhe que a legenda 19 dura treze
+    fotogramas; não a pode corrigir, porque corrigir é trabalho de um editor
+    de legendas, e essa é a outra aplicação. Por isso uma fonte de legendas
+    leva a algum lado: clique com o botão direito sobre ela no bin e escolha
+    <strong>Editar no AlphaSUB…</strong>. Abre no AlphaSUB com a imagem de
+    referência anexada, e cada <kbd>⌘S</kbd> aí regressa a este projeto
+    enquanto trabalha. <strong>Ficheiro&nbsp;&rsaquo;&nbsp;Editar todas as
+    legendas no AlphaSUB…</strong> faz o mesmo para o pacote inteiro num só
+    documento AlphaSUB, uma faixa por fonte de legendas.</p>
+    <p>O menu contextual de uma composição no navegador Composições oferece o
+    mesmo por CPL: <strong>Editar as legendas no AlphaSUB…</strong> abre as
+    fontes de legendas dessa composição, com o mesmo vaivém.
+    <strong>Enviar para o AlphaSUB (apenas leitura)…</strong> é diferente:
+    abre a pasta do DCP no AlphaSUB como um projeto novo, sem título, e nada
+    do que aí for guardado regressa.</p>
+    <p>A ligação dura até o projeto ser fechado, e o AlphaDCP diz quantas
+    faixas continuam ligadas quando o fecha. Sem o AlphaSUB instalado, o menu
+    propõe ir buscá-lo em vez de falhar.</p>
+
+    <h3>Reformatar</h3>
+    <p>O separador <strong>Reformatar</strong> do inspetor impõe uma mesma
+    formatação a todas as legendas de uma faixa que já está no projeto — um
+    ficheiro acabado cujos tamanhos, cores ou posições não são os que a
+    entrega pede. Atua sobre a fonte de legendas selecionada nos Assets ou na
+    estrutura do pacote e, se não houver nenhuma, sobre a faixa que o
+    separador Legendas está a mostrar. Quando a CPL tem outras faixas de
+    legendas na mesma língua — uma por bobina, num pacote de várias bobinas —
+    <strong>Aplicar a</strong> permite escolher entre <strong>Esta
+    faixa</strong> e todas elas (<strong>Todas as 6 faixas desta CPL</strong>,
+    num filme em seis bobinas). Uma faixa que outra CPL também transporta —
+    depois de <strong>Duplicar CPL</strong>, por exemplo — é uma só faixa: o
+    que for reformatado aqui aplica-se também aí, e tanto o separador como a
+    confirmação nomeiam essa CPL.</p>
+    <p>No início nada está assinalado. Cada definição tem a sua caixa, cada
+    categoria tem uma para todas as suas definições, e só as definições
+    assinaladas são impostas: tudo o resto fica exatamente como está, em cada
+    legenda. Uma definição não assinalada mostra o que a faixa tem agora, e
+    alterar o seu valor assinala-a.</p>
+    <ul>
+        <li><strong>Fonte</strong> — <strong>Tamanho da fonte</strong>,
+        <strong>Negrito</strong> e, num projeto SMPTE,
+        <strong>Aspeto</strong>.</li>
+        <li><strong>Cor</strong> — a cor do texto. As palavras que têm cor
+        própria mantêm-na, a não ser que <strong>Recolorir também as palavras
+        que têm cor própria</strong> esteja assinalado.</li>
+        <li><strong>Contorno ou sombra</strong> — <strong>Efeito</strong>
+        (nenhum, contorno ou sombra), <strong>Cor do efeito</strong> e
+        <strong>Espessura</strong>.</li>
+        <li><strong>Posição</strong> — <strong>Posição vertical</strong>, uma
+        percentagem medida a partir de baixo para a linha mais baixa de cada
+        legenda (as linhas de cima mantêm o espaçamento que o ficheiro lhes
+        dá), e a <strong>Posição horizontal</strong>: um alinhamento à
+        esquerda, ao centro ou à direita, e um <strong>Deslocamento</strong>
+        em relação a ele.</li>
+    </ul>
+    <p>Uma posição é imposta às legendas que estão onde está a maioria. Com
+    várias faixas, esse sítio conta-se sobre todas em conjunto, e uma bobina
+    cujas legendas estão todas noutro sítio mantém-nas onde estão. As que
+    foram colocadas noutro sítio — subidas acima de um texto no ecrã, postas
+    no topo da imagem, ou desviadas para a esquerda ou para a direita na
+    direção de quem fala — são deixadas como estão, e o separador diz quantas
+    são. A caixa que indica o seu número, <strong>Mover também as 37 legendas
+    colocadas noutro sítio</strong>, move-as com as outras. Há uma caixa assim
+    sob cada uma das duas posições; a da posição vertical também traz para
+    baixo as legendas colocadas no topo ou no centro da imagem, e diz quantas.
+    <strong>Usar a legenda no cursor de reprodução</strong> copia para as duas
+    definições de posição a colocação vertical e horizontal da legenda que
+    está no ecrã, sem as assinalar.</p>
+    <p>O rodapé do separador diz o que vai mudar antes de alguma coisa mudar,
+    uma linha por definição que muda — <em>Tamanho da fonte: 42 → 40</em>,
+    <em>Posição vertical: 1206 legendas passam para 8&nbsp;%</em> — ou diz que
+    ainda nada está assinalado, ou que estas legendas já têm estas definições.
+    <strong>Reformatar legendas…</strong> pede então confirmação, repetindo
+    essas linhas; os tempos e o texto nunca são tocados. Um único Desfazer
+    (<kbd>⌘Z</kbd>) repõe tudo, em cada faixa. Reformatar altera as legendas
+    uma vez, na confirmação: as caixas ficam então por assinalar, nada é
+    guardado no projeto e nada é aplicado na exportação.</p>
+    <p>Uma faixa de legendas pode ainda ser transportada como o ficheiro de
+    onde as suas legendas foram lidas: a de um pacote de uma só bobina que
+    abriu, ou um ficheiro de legendas colocado numa bobina a partir dos
+    Assets. <strong>Atualizar o DCP</strong> não reescreve um ficheiro assim,
+    e um MXF de legendas SMPTE entra numa exportação SMPTE como esse ficheiro,
+    enquanto nada lhe tocar. (Um XML InterOp, ou uma exportação para a outra
+    norma, é escrito de novo a partir das suas legendas em qualquer caso.)
+    Reformatar uma faixa assim muda isso, e tanto o separador como a
+    confirmação o dizem: na confirmação, o AlphaDCP volta a escrever a faixa a
+    partir das suas legendas. Só o que o AlphaDCP lê é escrito de volta —
+    texto, tempos, posição, itálico, negrito, sublinhado e cores — não os
+    fundidos, a profundidade 3D, o ruby nem a fonte própria do ficheiro. Num
+    projeto criado ao abrir um pacote, Atualizar o DCP deixa então de ser
+    proposto, porque uma faixa reescrita exige uma exportação completa, e o
+    pacote que abriu não é alterado. Uma faixa que a reformatação deixa como
+    está mantém o seu ficheiro. Um ficheiro feito de legendas em imagem, um
+    que alimenta várias bobinas, ou um que a sua bobina só reproduz em parte
+    não pode ser escrito de novo desta forma: o separador diz qual é o caso, e
+    deixa-o como está.</p>
+    <p>Uma faixa ligada ao AlphaSUB, ou bloqueada aí, é deixada como está —
+    guardar no AlphaSUB substituiria a formatação, por isso termine primeiro
+    aí. Um pacote InterOp não leva contorno nem sombra, e a categoria di-lo.
+    Reformatar não altera a família da fonte, e o player não mostra nem a
+    família da fonte, nem o aspeto, nem um efeito definido como Nenhum:
+    verifique-os no pacote exportado.</p>
+
+    <h3>Tempo de composição vs. timing local à bobina</h3>
+    <p>Cada fonte de legendas tem uma associação de timing:</p>
+    <ul>
+        <li><strong>Tempo de composição</strong> — os tempos das legendas
+        contam a partir do início da CPL. Um ficheiro importado assume-se como
+        tempo de composição. Na exportação as legendas são fatiadas por bobina,
+        e uma legenda que atravesse um corte de bobina é dividida, com um
+        aviso.</li>
+        <li><strong>Local à bobina</strong> — os tempos das legendas contam a
+        partir do fotograma zero dessa bobina, e a exportação escreve-as sem
+        fatiar. Atribuir uma fonte ao espaço de legenda de uma bobina torna-a
+        local à bobina. As fontes que chegam com um DCP de várias bobinas já
+        são locais à bobina, porque os ficheiros de bobina ST 428-7 começam em
+        zero.</li>
+    </ul>
+    <p>O detalhe do espaço no editor de bobinas mostra que associação cada
+    fonte tem. Desatribuir uma fonte, ou remover a sua bobina, degrada-a de
+    volta a tempo de composição em vez de a retemporizar em silêncio.</p>
+
+    <h3>A sobreposição</h3>
+    <p>A sobreposição do player desenha as legendas ativas com a semântica DCP:
+    posições por linha quando o ficheiro as traz, percentagens medidas contra a
+    MainPictureActiveArea da CPL e tamanho de letra em pontos DCP contra a
+    altura do ecrã virtual — para que o tamanho dos glifos acompanhe a imagem
+    como acontecerá num projetor. As linhas sem posição própria recaem na
+    posição da legenda, e depois na predefinição da faixa.</p>
+    <p>O estilo da faixa — tipo de letra, tamanho, peso, cor, contorno ou
+    sombra, e a posição predefinida — vive em <strong>Configurações de
+    legendas DCP…</strong> na janela de exportação, o diálogo tanto para o
+    estilo guardado com as faixas como para o layout desta exportação; ver
+    <a href="#export">Exportação</a>.</p>
+
+    <h2 id="markers">Marcadores</h2>
+    <p>Os marcadores são notas de composição com semântica definida — primeiro
+    fotograma da composição, créditos finais, intervalo — escritas na CPL
+    segundo a ST 429-7. O editor de marcadores (o separador Marcadores do
+    inspetor) adiciona um marcador com um rótulo, uma bobina, um deslocamento
+    em fotogramas e uma anotação opcional; o timecode local à bobina e o da
+    composição são sempre mostrados juntos. <strong>No cursor de
+    reprodução</strong> preenche a bobina e o deslocamento a partir da posição
+    atual, e premir <kbd>M</kbd> na timeline adiciona um marcador no cursor de
+    reprodução.</p>
+    <figure>
+        <img src="img/08-markers.webp" alt="O editor de marcadores">
+        <figcaption>Marcadores num projeto Bv2.1, com a colocação automática da RDD 52 §8.5 acima da lista.</figcaption>
+    </figure>
+    <p>O conjunto de rótulos é o registo da ST 429-7:</p>
+    <table>
+        <tr><th>Rótulo</th><th>Significado</th></tr>
+        <tr><td><strong>FFOC / LFOC</strong></td><td>Primeiro / último fotograma da composição</td></tr>
+        <tr><td><strong>FFTC / LFTC</strong></td><td>Primeiro / último fotograma do genérico de abertura</td></tr>
+        <tr><td><strong>FFOI / LFOI</strong></td><td>Primeiro / último fotograma do intervalo</td></tr>
+        <tr><td><strong>FFEC / LFEC</strong></td><td>Primeiro / último fotograma dos créditos finais</td></tr>
+        <tr><td><strong>FFOB / LFOB</strong></td><td>Primeiro / último fotograma da banda de classificação etária</td></tr>
+        <tr><td><strong>FFMC / LFMC</strong></td><td>Primeiro / último fotograma dos créditos rolantes</td></tr>
+    </table>
+    <p><strong>Posicionar FFOC e LFOC automaticamente</strong> define FFOC no
+    fotograma 1 da primeira bobina e LFOC no último fotograma da última
+    bobina — os valores que a RDD 52 §8.5 recomenda. Se já existirem
+    marcadores, escolhe entre os substituir pelos valores recomendados e
+    adicionar apenas o que faltar. Com várias CPL, <strong>Posicionar FFOC e
+    LFOC em todas as CPL</strong> faz o mesmo em todas as composições, e
+    <strong>Duplicar estes marcadores para todas as CPL…</strong> copia os
+    marcadores desta CPL para as outras — substituindo os delas, ou
+    acrescentando apenas os rótulos que lhes faltam.</p>
+    <p>A RDD 52 §8.5 também torna FFEC e FFMC <em>obrigatórios</em> numa
+    longa-metragem: uma composição cujo tipo de conteúdo é
+    <code>feature</code> sem eles levanta um erro na
+    <a href="#conformance">barra de ocorrências</a>, e FFOC / LFOC levantam
+    avisos quando ausentes ou mal posicionados.</p>
+    <h3>Detetar créditos</h3>
+    <p><strong>Detetar créditos…</strong>, no separador Marcadores, lê a
+    imagem — e, onde há som, escuta os diálogos e a música — para encontrar
+    os créditos finais e, se pedir, os créditos iniciais, e propõe os
+    marcadores para verificar antes de colocar o que quer que seja. A folha
+    pergunta o que detetar e onde procurar, e depois fecha-se; a análise e as
+    suas propostas vivem no próprio separador Marcadores, porque verificar
+    uma proposta é ir ao seu fotograma e olhar à volta.</p>
+    <ul>
+        <li><strong>Início dos créditos finais — FFEC e FFMC</strong>, que a
+        RDD 52 §8.5 exige numa longa-metragem. É a opção ligada por
+        omissão.</li>
+        <li><strong>Fim dos créditos finais — LFEC e LFMC</strong>: LFEC é o
+        último fotograma dos cartões, LFMC o último fotograma em que o rolo
+        se move.</li>
+        <li><strong>Créditos iniciais — FFTC e LFTC</strong>. Texto sobre a
+        imagem é facilmente uma tabuleta ou um logótipo, por isso são
+        propostos desmarcados, para verificar.</li>
+    </ul>
+    <p>Cada proposta mostra o seu fotograma, a sua confiança e como foi
+    encontrada — um corte, um fundido, o primeiro fotograma de um rolo.
+    <strong>Ir para este fotograma</strong> salta até lá e o seletor desloca-a
+    um fotograma. <strong>Marcar uma proposta coloca o marcador</strong>;
+    desmarcá-la remove-o e repõe o que ele substituía. As propostas seguras
+    ficam marcadas no fim da análise, e uma etiqueta que o filme já tem
+    espera por si. Uma bobina que não pode ser analisada — sem imagem, com um
+    master ligado offline, cifrada sem a chave carregada — é saltada, e a
+    nota diz porquê.</p>
+    <div class="note">Verifique cada proposta no seu fotograma antes de
+    entregar: um fundido apanhado um fotograma cedo demais
+    continua a ser um marcador errado.</div>
+    <div class="note">Os marcadores são <strong>apenas Bv2.1</strong>. O
+    separador Marcadores, a pista da timeline e o atalho <kbd>M</kbd> só
+    existem em projetos SMPTE Bv2.1 — não em SMPTE 429 nem em InterOp. Mudar o
+    perfil de Bv2.1 para outro descarta as faixas de marcadores, após um
+    aviso.</div>
+    <div class="note">Os marcadores são escritos no pacote como
+    um recurso <code>MainMarkers</code> da ST 429-7 na sua bobina, e lidos de
+    novo ao abrir um DCP que os contenha. O recurso não tem ficheiro, hash nem
+    chave por trás, pelo que não acrescenta nada ao PKL nem ao ASSETMAP. Um CPL
+    InterOp não pode transportar marcadores: exportar como InterOp um projeto
+    que os tenha avisa, em vez de os descartar em silêncio.</div>
+
+    <h2 id="metadata">Metadados da CPL</h2>
+    <p>O separador Metadados do inspetor edita o que a CPL diz sobre a
+    composição, segundo a ST 429-7 e a ST 429-16:</p>
+    <figure>
+        <img src="img/09-cpl-metadata.webp" alt="O inspetor de metadados do CPL">
+        <figcaption>O que o CPL diz sobre a composição, segundo a ST 429-7 e a ST 429-16.</figcaption>
+    </figure>
+    <ul>
+        <li><strong>Identidade</strong> — título do conteúdo, texto de
+        anotação (com um indicador de coerência contra o título, segundo a
+        RDD 52 §8.1), tipo de conteúdo da lista da ST 429-7 (feature, trailer,
+        teaser, short, advertisement e os restantes) e o rótulo e número da
+        versão do conteúdo.</li>
+        <li><strong>Origem</strong> — cadeia, distribuidor, instalação,
+        território de estreia e a lista de classificações (pares
+        agência/classificação).</li>
+        <li><strong>Técnico</strong> — configuração de som e taxa de
+        amostragem, área de imagem guardada e ativa, luminância e os idiomas de legendas
+        principal e adicionais. A <strong>Atribuição de canais</strong> é o que
+        os ficheiros de faixa de som declaram: em SMPTE 429, Wild Track Format
+        por predefinição, ou Automatic (a configuração própria da disposição);
+        em Bv2.1 está fixa em Wild Track, como a RDD 52 exige; em InterOp é
+        <strong>Nenhuma (InterOp)</strong>, a não ser que escolha Wild Track
+        Format.</li>
+    </ul>
+    <p>Um campo vazio significa que o elemento é <em>omitido</em> da CPL,
+    segundo a RDD 52 §8.6.1 — limpar um campo nunca escreve uma cadeia vazia.
+    Issuer e Creator não são editáveis; o issuer é o do exportador.</p>
+    <p>Editar os metadados de um DCP que não criou é uma das razões de existir
+    do AlphaDCP. Importe o pacote, edite e exporte uma OV com <strong>Copiar o
+    MXF</strong>: os ficheiros de essência são reutilizados byte a byte (hashes
+    incluídos) e só a CPL, a PKL e o ASSETMAP são reescritos — sem
+    reencapsulamento, sem perda de geração, e quase instantâneo no mesmo
+    volume. Em SMPTE Bv2.1 a cópia não é oferecida e a essência é
+    reencapsulada; para mudar apenas o XML de um pacote no próprio lugar, use
+    <strong>Atualizar o DCP…</strong> (ver <a href="#export">Exportação</a>).</p>
+
+    <p>Cada composition playlist tem os seus próprios metadados — a ST 429-7 e a ST 429-16 definem-nos por CPL, não por pacote —, pelo que num projeto com várias CPL o separador edita a que está selecionada na estrutura e indica-a no topo. Um pacote importado mantém o que cada uma das suas CPL declarava.</p>
+    <p>A frequência de amostragem do som, as áreas de imagem armazenada e ativa e a luminância são sempre escritas, pelo que estão sempre assinaladas. A área ativa segue o campo de formato do nome da CPL: <code>F-137</code> num raster de 1998×1080 dá 1480×1080, e <code>S-239</code> é o raster inteiro 2048×858. Se introduzir os seus próprios números, eles ficam; <strong>Usar o … do nome</strong> devolve a área ao nome.</p>
+    <p><strong>Preencher campos vazios com os valores predefinidos</strong> completa o que ainda está vazio com os valores definidos em Preferências&nbsp;&rsaquo;&nbsp;Metadados, e nunca substitui um campo que já tem conteúdo.</p>
+    <p>O <strong>Issuer</strong> escrito na CPL, na PKL e no ASSETMAP é a organização do certificado de assinatura — a <strong>Organização</strong> definida em <strong>Gerenciar o signatário…</strong>, ou a que uma cadeia importada traz. Uma composição importada de um pacote mantém o Issuer com que chegou.</p>
+
+    <h2 id="export">Exportação</h2>
+    <p><strong>Ficheiro&nbsp;&rsaquo;&nbsp;Exportar o DCP…</strong>
+    (<kbd>⌘E</kbd>) abre a janela de exportação: o painel de criação à
+    esquerda, a fila de tarefas à direita.</p>
+    <figure>
+        <img src="img/10-export.webp" alt="Exportar um pacote">
+        <figcaption>A folha de exportação: tipo de pacote, assinatura, encriptação e a fila de tarefas.</figcaption>
+    </figure>
+    <figure>
+        <img src="img/11-dlp-export-layout.webp" alt="Definições de legendas">
+        <figcaption>Tipo de letra, efeito, posição, alinhamento e direção — as posições leem-se como num XML DLP.</figcaption>
+    </figure>
+
+    <h3>Tipo de pacote e norma</h3>
+    <ul>
+        <li><strong>Original Version (OV)</strong> — um pacote autossuficiente,
+        e a predefinição. <strong>Mídia: Copiar o MXF</strong> reutiliza a
+        essência de origem byte a byte; <strong>Reencapsular o MXF</strong>
+        escreve contêineres novos e é obrigatório para criptografia. Em SMPTE
+        Bv2.1 a escolha fica bloqueada em Reencapsular, porque o som tem de ser
+        redisposto no contêiner de 16 canais que a RDD 52 §10.3.1 especifica.
+        Quando toda a imagem e todo o som vêm de um vídeo ou WAV ligado, não
+        há escolha nenhuma: a essência é codificada em novos ficheiros de faixa
+        na exportação, e só é reencapsulada para a criptografar ou para
+        cumprir a Bv2.1.</li>
+        <li><strong>Version File (VF)</strong> — traz apenas os novos recursos
+        e referencia a imagem e o som do pacote de origem. Só é oferecido
+        quando o projeto contém verdadeiros ficheiros de faixa — um DCP
+        importado, ou MXF colocados nas suas bobinas; um projeto cuja imagem e
+        cujo som vêm todos de vídeos e WAV ligados só pode ser uma OV. Com
+        várias faixas de legendas,
+        <strong>Um Version File separado por faixa de legendas</strong> emite
+        um VF por idioma.</li>
+    </ul>
+    <p>A norma é o perfil do projeto — InterOp, SMPTE 429 ou Bv2.1 — mostrado
+    no painel e mudado a partir do distintivo da barra de ferramentas, não
+    aqui. Escolha InterOp quando o cinema recetor o pedir: os projetores da
+    série 1 não conseguem renderizar legendas SMPTE.</p>
+    <p>Um pacote InterOp é assinado em RSA-SHA1 (um SMPTE em RSA-SHA256),
+    guarda cada XML de legendas e o seu tipo de letra numa pasta própria, e
+    escreve o <code>ScreenAspectRatio</code> da CPL como um decimal, por
+    exemplo 2.39. O seu som não leva atribuição de canais, a não ser que
+    escolha Wild Track Format (ver <a href="#metadata">Metadados da
+    CPL</a>). A criptografia só é oferecida para os perfis SMPTE.</p>
+
+    <h3>Assinatura e criptografia</h3>
+    <p><strong>Assinar a CPL e a PKL</strong> (ativo por predefinição) assina o
+    pacote com uma assinatura XML. Uma cadeia autoassinada conforme com a DCI é
+    gerada na primeira utilização. Dura no máximo dez anos e nunca para além
+    de 2037, e quando ao seu certificado folha restam menos de cinco anos é
+    reemitida automaticamente em torno das mesmas chaves, de modo que as KDM
+    e DKDM já dirigidas a esta instalação continuam a funcionar.
+    <strong>Gerenciar o signatário…</strong> importa antes um certificado de
+    instalação registado — uma cadeia importada nunca é reemitida — e
+    exporta o seu certificado folha para que um parceiro possa emitir KDMs
+    para si.</p>
+    <div class="note"><strong>Regenerar o signatário autoassinado</strong>, na
+    mesma folha, não é uma renovação: apaga o signatário e cria uma nova
+    cadeia com chaves novas. As KDM e DKDM dirigidas ao certificado antigo
+    deixam de funcionar aqui, e os parceiros precisam do novo certificado
+    antes de poderem emitir mais. Os pacotes já assinados não são
+    afetados.</div>
+    <p><strong>Criptografar (AES-128)</strong> escreve um pacote criptografado
+    (SMPTE ST 429-6). Numa OV toda a essência — imagem, som e legendas — é
+    criptografada durante a passagem de reencapsulamento; um VF criptografa
+    apenas os ficheiros de faixa de legendas que escreve, porque a sua imagem
+    e o seu som ficam tal como estão na OV. As chaves de conteúdo são
+    guardadas num ficheiro de chaves <code>&lt;pacote&gt;.dcpdig</code>. O
+    local é escolhido por baixo do interruptor e lembrado para a exportação
+    seguinte:</p>
+    <ul>
+        <li><strong>Ficheiro de chaves ao lado do pacote</strong> — ativo por
+        predefinição; junto à pasta do DCP, nunca dentro dela.</li>
+        <li><strong>Ficheiro de chaves numa pasta</strong> — uma pasta à sua
+        escolha, como um cofre que não viaja com o disco de entrega.</li>
+        <li><strong>Escrever também uma cópia compatível com easyDCP</strong> —
+        um segundo ficheiro, <code>&lt;pacote&gt;-easyDCP.dcpdig</code>, ao
+        lado de cada cópia acima.</li>
+    </ul>
+    <p>Vai sempre uma cópia para o arquivo de chaves de conteúdo deste Mac,
+    seja o que for que esteja assinalado. Guarde o ficheiro de chaves em
+    segurança e fora do DCP: as chaves não podem ser recuperadas a partir do
+    pacote, e sem o ficheiro de chaves — ou o arquivo de chaves deste Mac —
+    não se pode emitir nenhuma KDM para ele.</p>
+    <p><strong>Emitir KDM…</strong>, na secção <strong>Entrega de chaves
+    (KDM)</strong>, abre a <strong>Gestão de chaves</strong>, onde se emitem
+    KDM e DKDM a partir de qualquer estação de trabalho. É tratada em
+    <a href="#kdm">Entrega de chaves</a>.</p>
+
+    <h3>Nomenclatura</h3>
+    <p>Cada CPL recebe um título de conteúdo ISDCF gerado, pré-preenchido a
+    partir do pacote importado quando existe um. Edite os campos diretamente,
+    ou abra o <strong>Assistente de nomenclatura…</strong> para o formulário
+    estruturado — tipo de conteúdo, proporção de imagem, resolução, idiomas,
+    território e classificação, configuração de áudio, instalação, modificadores
+    personalizados — com uma pré-visualização segmentada em tempo real.</p>
+
+    <h3>Configurações de legendas DCP</h3>
+    <p><strong>Configurações de legendas DCP…</strong> é um dos três sítios
+    que decidem o aspeto das legendas, cada um com a sua função.
+    <strong>Formatação de legendas</strong> dá um aspeto a um ficheiro que não
+    o tem. O separador <strong>Reformatar</strong> altera as legendas que já
+    estão no projeto, só nas definições assinaladas, e pode ser desfeito (ver
+    <a href="#subtitles">Legendas</a> para ambos). Configurações de legendas
+    DCP define o layout de uma exportação e o estilo guardado com as faixas.
+    Abre pré-preenchido a partir das definições da própria faixa selecionada —
+    as definições de um pacote importado nunca são substituídas em silêncio.
+    Confirmá-lo guarda o estilo nas faixas de legendas a que se aplica e
+    define o layout de exportação; <strong>Limpar o layout de
+    exportação</strong> faz então a exportação voltar às definições próprias
+    de cada faixa.</p>
+    <p>A posição vertical é uma percentagem medida <strong>de baixo para
+    cima</strong>, correspondente ao <code>Vposition</code> do XML com
+    <code>Valign="bottom"</code>: 8 significa que o texto fica com a sua zona
+    de linha de base 8% acima da borda inferior. O diálogo cobre também
+    família e tamanho de letra, negrito, cor, contorno ou sombra, altura de
+    linha, posição horizontal, alinhamento horizontal e vertical, direção do
+    texto e a taxa de fotogramas a que os timecodes são adaptados. Nas
+    exportações SMPTE acrescenta a espessura do efeito, o AspectAdjust e a
+    versão do esquema ST 428-7 (2007, 2010 ou 2014;
+    2014 recomendada) — o InterOp não tem atributo de espessura, por isso o
+    projetor escolhe-o.</p>
+
+    <h3>A fila de tarefas</h3>
+    <p>As exportações correm uma tarefa de cada vez, deliberadamente: escrever
+    dois pacotes no mesmo diretório convida a um <code>ASSETMAP</code> escrito
+    a meio. Cada tarefa mostra a sua fase e progresso, pode ser cancelada (uma
+    tarefa em curso pára no seu próximo ponto de progresso) e
+    <strong>Limpar</strong> remove as tarefas concluídas. Quando uma tarefa tem
+    sucesso, o pacote é mostrado no Finder, e o QC — o ClairMeta e as
+    verificações próprias do AlphaDCP — corre se o tiver deixado ativo (ver
+    <a href="#conformance">Conformidade</a>).</p>
+
+    <p>Só são propostas para exportação as legendas que estão numa composição — colocadas numa bobina ou parte do pacote importado —; uma que esteja apenas nos Assets não é, e a janela indica quantas ficaram de fora. Cancelar uma tarefa em curso mostra de imediato <strong>A cancelar…</strong> e para a escrita no fim do passo atual. Uma pasta de pacote criada por esta exportação é removida; uma que já existia é deixada como estava.</p>
+
+    <h3>Atualizar o DCP</h3>
+    <p>A maioria das correções feitas depois de importar um pacote — um
+    distribuidor, uma classificação, um marcador, a luminância para a qual a
+    correção de cor foi feita — não muda mais do que XML. Uma exportação
+    completa copiaria a essência para mudar quarenta caracteres e, porque
+    cada exportação cunha novos identificadores de recursos, devolveria um
+    pacote <em>diferente</em>, a reentregar em vez de corrigir.
+    <strong>Ficheiro&nbsp;&rsaquo;&nbsp;Atualizar o DCP…</strong> escreve
+    antes os metadados e os marcadores deste projeto de volta no DCP de onde
+    foi aberto: a essência não é tocada, o hash da CPL na PKL é renovado, e o
+    pacote mantém a sua identidade.</p>
+    <p>O item só está ativo enquanto essa descrição se mantiver: o projeto foi
+    aberto a partir de um DCP em disco, a pasta permite escrita, nenhuma
+    essência mudou (uma legenda editada, um recurso reatribuído ou som gerado
+    exigem uma exportação completa), a lista de bobinas e o nome da CPL são
+    os de antes e — se o pacote estiver assinado — há um certificado de
+    assinatura disponível para que não volte sem assinatura. Quando está
+    desativado, a dica indica o motivo.</p>
+
+    <p>Uma atualização escreve os metadados próprios de cada CPL, as suas classificações e a área de imagem ativa que o seu nome implica.</p>
+
+    <h3>Exportar vídeo</h3>
+    <p><strong>Ficheiro&nbsp;&rsaquo;&nbsp;Exportar vídeo…</strong>
+    (<kbd>⇧⌘E</kbd>) renderiza um ficheiro de referência a partir da
+    composição — um master ProRes ou um MP4 para quem não consegue reproduzir
+    um DCP, com as legendas gravadas na imagem se a predefinição o pedir.
+    Escolha uma predefinição, ponha a tarefa na fila e continue a trabalhar;
+    a janela e a sua fila são as do AlphaSUB, menos as predefinições
+    verticais. Não substitui o pacote: o AlphaDCP
+    continua a criar o DCP; isto é o que se envia ao realizador.</p>
+
+    <h2 id="kdm">Entrega de chaves (KDM e DKDM)</h2>
+    <p class="lead">Uma KDM (Key Delivery Message) entrega as chaves de conteúdo de um DCP criptografado a um servidor concreto, durante uma janela de tempo delimitada. Uma DKDM é a mesma mensagem dirigida a uma instalação — um laboratório ou um distribuidor — que emite ela própria as KDM para os cinemas. O AlphaDCP emite ambas a partir de qualquer estação de trabalho, guarda os certificados dos cinemas de uma utilização para a outra e escreve o e-mail de acompanhamento.</p>
+
+    <h3 id="kdm-window">Gestão de chaves</h3>
+    <p><strong>Ficheiro&nbsp;&rsaquo;&nbsp;Gestão de chaves…</strong> (<kbd>⌥⌘K</kbd>), ou <strong>Emitir KDM…</strong> na secção <strong>Entrega de chaves (KDM)</strong> do painel de criação, abre uma janela com quatro separadores: <strong>Emitir</strong>, <strong>Cinemas</strong>, <strong>Chaves e DKDM</strong> e <strong>Histórico</strong>.</p>
+
+    <h3 id="kdm-sites">O livro de endereços dos cinemas</h3>
+    <p>Um cinema envia uma pasta CERTS: um diretório por sala, cada um com o certificado do servidor e a cadeia que o assinou. Em <strong>Cinemas</strong>, <strong>Importar uma pasta CERTS…</strong>, no menu <strong>+</strong>, lê-a e mostra os locais que vai criar antes de acrescentar o que quer que seja (ver <a href="#kdm-import">Importar pastas CERTS</a>). As autoridades de certificação e os ficheiros duplicados são descartados, um projetor que já esteja no livro nunca é acrescentado duas vezes, e cada omissão é listada com o respetivo motivo. Os certificados são copiados, pelo que o livro não depende da pasta em que chegaram.</p>
+    <p>Dê a cada cinema o endereço de e-mail da cabina e o idioma do projecionista; ambos acompanham as suas salas em cada envio. Cada sala mostra o nome do servidor, a sua impressão digital e a data em que o certificado expira — a laranja nos 30 dias anteriores, a vermelho depois de expirado — para que um certificado caducado seja um telefonema feito antes da exibição, e não uma KDM recusada na noite de estreia. Quando um projetor ou um media block é substituído, <strong>Substituir certificado…</strong> mantém a sala e adota o novo certificado. Os laboratórios e distribuidores têm uma categoria própria.</p>
+
+    <h3 id="kdm-folders">Categorias e pastas</h3>
+    <p>A barra lateral mostra sempre duas categorias, <strong>Cinemas</strong> e <strong>Laboratórios e distribuidores</strong>, mesmo quando uma está vazia. Dentro de cada uma, pastas arrumam locais e outras pastas — por país, por circuito, por cliente, com a profundidade que for precisa. Um clique direito numa categoria oferece <strong>Nova pasta</strong>, e numa pasta <strong>Nova pasta dentro</strong>, <strong>Renomear…</strong> e <strong>Eliminar pasta…</strong>. Um novo cinema ou laboratório é criado na pasta selecionada. Cada pasta indica quantos locais contém, subpastas incluídas, e a barra lateral lembra-se das pastas que ficaram abertas.</p>
+    <p>Para arquivar um local, arraste-o para uma pasta ou para o cabeçalho de uma categoria. As pastas movem-se da mesma maneira, e vários locais podem ser selecionados e movidos em conjunto. Cada arrastamento existe também como comando: <strong>Mover para</strong>, no menu de contexto, mostra toda a árvore de pastas. Mover um local ou uma pasta para a outra categoria muda o seu tipo, e uma pasta leva consigo tudo o que contém. Mudar o <strong>Tipo</strong> nos detalhes de um local faz o mesmo e coloca o local no nível superior da sua nova categoria.</p>
+    <p>As salas também se movem. Selecione linhas na tabela de salas de um local e arraste-as para outro local da barra lateral, ou use <strong>Mover para o local</strong>; <strong>Novo local a partir da seleção…</strong> faz delas um novo local na mesma pasta. Uma pesquisa mostra os locais encontrados numa lista simples, cada um com a pasta onde está.</p>
+    <div class="note">Eliminar uma pasta nunca elimina um local: o que ela contém sobe para onde a pasta estava.</div>
+
+    <h3 id="kdm-classify">Classificação automática</h3>
+    <p>Um certificado de equipamento diz a que pertence. O seu nome comum começa pelas funções do equipamento, seguidas da marca, do modelo e do número de série — <code>SM PR.Barco-ICMP.0000000001</code> é o security manager e o projetor de um Barco ICMP. O AlphaDCP lê esse nome, e a organização do certificado, para escolher a categoria de cada novo local:</p>
+    <ul>
+        <li>a função <code>CS</code>, um signatário de conteúdo, é um sistema que emite KDM: um laboratório ou distribuidor;</li>
+        <li>tal como um sistema conhecido de masterização ou de emissão de KDM, como Clipster, easyDCP, DCP-o-matic, CineAsset, Qube Master ou QubeWire;</li>
+        <li>as funções de reprodução (<code>SM</code>, <code>MD</code>, <code>PR</code>, <code>LE</code>, <code>FM</code>…) ou um equipamento de cinema conhecido, como Barco, Christie, Dolby, Doremi, GDC, IMS, NEC ou Sony, indicam um cinema;</li>
+        <li>uma autoridade de certificação não é um destinatário e não conta. Quando nada corresponde, o local fica onde foi criado.</li>
+    </ul>
+    <p>Basta um certificado de laboratório para que um local seja um laboratório. Passe o ponteiro sobre um local na barra lateral para ler porque foi classificado assim.</p>
+    <p>A classificação coloca os novos locais e nada mais: um local que arquivou à mão nunca é movido sem o seu conhecimento. Quando os seus certificados contradizem a sua categoria, os detalhes mostram uma indicação discreta, como «Parece um laboratório: …», com um botão que o move. Para arrumar uma lista inteira, selecione locais ou uma pasta e escolha <strong>Classificar automaticamente</strong>: só os locais na categoria errada são movidos, para o nível superior da outra, e o AlphaDCP diz quantos foram.</p>
+
+    <h3 id="kdm-import">Importar pastas CERTS</h3>
+    <p><strong>Importar uma pasta CERTS…</strong> aceita uma pasta ou várias. Antes de escrever o que quer que seja, uma pré-visualização lista os locais propostos, cada um com uma caixa de verificação, um nome editável, a sua categoria e o número de certificados encontrados; o ícone ao lado de cada um explica porque foi escolhida a sua categoria.</p>
+    <p>A pasta de um cinema tem uma subpasta por sala, mas um distribuidor envia muitas vezes uma subpasta por cinema. A pré-visualização propõe um local por subpasta, a menos que a maioria das subpastas tenha nomes de salas ou de equipamento (Screen 1, Salle Bleue, Aud 3, Projetor, Servidor ou um simples número), e sempre que há duas subpastas ou mais, <strong>Ler como</strong> alterna entre <strong>Um local por subpasta</strong> e <strong>Um só local</strong>. Uma data no início do nome de uma pasta, como em <code>20260429_Riverside</code>, sai do nome do local e fica nas suas notas como «Certificados recebidos em 2026-04-29».</p>
+    <p><strong>Arquivar em</strong> escolhe a pasta para onde vão os novos locais. Por omissão, cada um vai para o nível superior da sua própria categoria, e um local da outra categoria vai sempre. Um local cujos certificados já estão todos no livro não é criado, e o relatório indica-o.</p>
+    <p>Um local importado de uma só vez pode ainda ser dividido mais tarde. Quando os nomes das suas salas guardam a subpasta de onde vieram, como <code>Riverside/Screen 1</code>, os seus detalhes oferecem <strong>Separar por pasta</strong>, também presente no seu menu de contexto: cada subpasta torna-se um local próprio, classificado como uma nova importação e arquivado na mesma pasta quando a sua categoria coincide. Um cinema cujo certificado estava diretamente na sua própria pasta, como o enviam os cinemas de uma só sala, tem uma sala com o nome dessa pasta, sem «/»; também se torna um local próprio. Os novos locais mantêm o idioma, o endereço e o país do local de onde vieram, e as suas notas quando este fica vazio. O histórico guarda os nomes com que as chaves foram emitidas.</p>
+
+    <h3 id="kdm-sources">De onde vêm os certificados</h3>
+    <p>Uma KDM é endereçada a um único certificado: o certificado SMPTE do media block ou servidor de uma sala. O cinema, ou o integrador que instalou a cabine, é sempre o primeiro a quem perguntar — cada servidor exporta o seu próprio certificado, e um TMS exporta os de todas as salas. Peça o certificado SMPTE (SHA-256) de cada sala, com o nome da sala. A cadeia que o assinou é bem-vinda; o certificado sozinho basta.</p>
+    <p><strong>Dolby, Doremi e os IMS da NEC.</strong> A Dolby publica os certificados dos seus servidores e media blocks por número de série, sem conta: os media blocks CAT862 e CAT745, o DSP100, os Doremi DCP2000 e ShowVault/IMB, os IMS1000, IMS2000 e IMS3000, e o IMS da NEC, que é um IMS2000. Nos detalhes de um local, <strong>Obter da Dolby…</strong> recebe os números de série, lista o que o site da Dolby tem para cada um antes de acrescentar o que quer que seja, e arquiva o certificado SMPTE de cada um como uma sala com o nome do equipamento — mude-lhe o nome para o da sala que serve. Um número que dois produtos partilham (um CAT745 e um DSP100, por exemplo) fica para si assinalar; um certificado que a Dolby reemitiu é sinalizado; o certificado MPEG Interop que alguns equipamentos têm é proposto, mas não assinalado. Só os números de série são enviados, para dolbycustomer.com, quando clica em <strong>Procurar</strong>.</p>
+    <p>Os outros fabricantes não publicam os seus. O que se sabe que funciona:</p>
+    <ul>
+        <li><strong>Barco</strong> (Alchemy ICMP, ICMP-X): o código QR no painel frontal do ICMP leva ao certificado desse equipamento em cert.barco.com, e o Communicator e o Web Commander exportam-no a partir do projetor. O servidor de certificados da Barco exige uma conta emitida pela Barco.</li>
+        <li><strong>Christie</strong> (IMB-S2, IMB-S3, CineLife+): no equipamento. IMB-S2: Menu&nbsp;&rsaquo;&nbsp;Christie IMB-S2&nbsp;&rsaquo;&nbsp;System&nbsp;&rsaquo;&nbsp;General&nbsp;&rsaquo;&nbsp;Settings&nbsp;&rsaquo;&nbsp;Certificate&nbsp;&rsaquo;&nbsp;SM&nbsp;&rsaquo;&nbsp;Download, que guarda <code>SM.pem</code> numa pen USB. IMB-S3 e CineLife: About&nbsp;&rsaquo;&nbsp;SM Certificate&nbsp;&rsaquo;&nbsp;Download. O servidor de certificados da Christie exige uma conta do suporte da Christie.</li>
+        <li><strong>GDC</strong> (séries SX e SR): junto do suporte da GDC, por número de série do servidor; o seu servidor de certificados exige uma conta GDC.</li>
+        <li><strong>Sony</strong> (XCT-S10, SRX-R320, SRX-R515): nenhuma fonte pública. No equipamento, com sessão de «show manager»: Configuration&nbsp;&rsaquo;&nbsp;System&nbsp;&rsaquo;&nbsp;Certificate Info&nbsp;&rsaquo;&nbsp;Download, escolhendo KDM.</li>
+        <li><strong>Qube</strong> (XP-D, Xi): o servidor aberto de certificados da Qube foi desativado; o acesso ao seu substituto é dado por support@qubecinema.com.</li>
+    </ul>
+    <div class="note">As contas, os endereços e os menus mudam: estes foram verificados em novembro de 2026. Seja qual for a fonte, o AlphaDCP lê cada certificado à chegada — a marca, o número de série, a validade e se é de facto um equipamento — para que um ficheiro errado se veja no livro de endereços, e não na cabine.</div>
+
+    <h3 id="kdm-issue">Emissão</h3>
+    <p>Em <strong>Emitir</strong>, escolha <strong>KDM — para cinemas</strong> ou <strong>DKDM — para laboratórios e distribuidores</strong>. Escolha a <strong>origem das chaves</strong>: uma DKDM recebida, as chaves deste Mac, ou <strong>Escolher…</strong> para a pasta do pacote criptografado (o seu resumo é encontrado ao lado), um resumo <code>.dcpdig</code> ou <code>.keys.json</code>, ou um ficheiro DKDM. Assinale as salas para as quais emitir; um cinema que ainda não esteja no livro pode continuar a ser acrescentado em <strong>Outros certificados — ficheiros ou pastas</strong>, exatamente como antes.</p>
+    <p>Com um livro de endereços longo, restrinja a lista em vez de a percorrer. O campo por cima da lista aceita palavras por qualquer ordem — um cinema ou a sua cidade, a pasta onde está arquivado, uma sala, a marca ou o número de série de um certificado — e os acentos e as maiúsculas não contam: <em>cinema a salle 3</em> lista as salas 3 desse circuito. O menu ao lado mantém uma pasta do separador <strong>Cinemas</strong>, e <strong>Apenas os assinalados</strong> mostra o que já está escolhido, para o rever antes de emitir. <strong>Assinalar todos os mostrados</strong> e <strong>Desassinalar todos os mostrados</strong> atuam sobre o que o filtro deixa. O filtro apenas oculta linhas: uma sala assinalada antes continua assinalada e continua a receber a sua chave, e a linha por baixo da lista diz quantas salas assinaladas não estão à vista.</p>
+    <p>Defina o período de validade, escolha uma pasta de saída e gere. Cada sala recebe a sua própria subpasta com uma KDM por composição, com o nome do filme, do cinema, da sala e do ficheiro de certificado que o cinema enviou — o arranjo pelo qual um projecionista já arquiva.</p>
+    <p>Cada destinatário é primeiro verificado face ao período. Um certificado que tenha expirado antes de o período começar, ou uma autoridade de certificação, é recusado e indicado no registo; um que expire durante o período é emitido com um aviso, porque as chaves deixam de funcionar nessa data. Quando as chaves vêm de uma DKDM, o período tem de caber dentro do da própria DKDM: <strong>Ajustar à DKDM</strong> ajusta-o.</p>
+
+    <p><strong>Fuso horário</strong> define o fuso em que as duas datas de validade são introduzidas — normalmente o do cinema, pelo que uma marcação que lá começa à meia-noite se escreve como meia-noite. O KDM indica sempre os instantes em UTC, e estes aparecem por baixo das datas tal como serão escritos.</p>
+
+    <h3 id="kdm-dkdm">DKDM</h3>
+    <p>Para <strong>receber</strong> uma, envie ao distribuidor o certificado desta instalação: <strong>Chaves e DKDM</strong> mostra-o, com o seu dnQualifier e a sua impressão digital, e <strong>Exportar certificado…</strong> escreve apenas o certificado público — a chave privada nunca sai deste Mac. Importe a DKDM que lhe enviarem com <strong>Importar DKDM…</strong> (ou <strong>Ficheiro&nbsp;&rsaquo;&nbsp;Importar KDM…</strong>): as suas chaves abrem o pacote aqui, e <strong>Emitir KDM…</strong> emite a partir dela as KDM para os cinemas, dentro do período que permite.</p>
+    <p>Para <strong>emitir</strong> uma, acrescente o laboratório ou o distribuidor como instalação com o seu certificado, mude <strong>Emitir</strong> para DKDM e assinale-o. Uma DKDM vale normalmente meses ou anos, e os seus ficheiros chamam-se <code>DKDM_…</code>. <strong>Emitir também uma para esta instalação</strong> escreve uma cópia de arquivo selada para o certificado do próprio AlphaDCP: guardada com o filme, volta a abrir-se através de Importar KDM… muito depois de o resumo junto ao pacote ter desaparecido.</p>
+
+    <h3 id="kdm-trust">O que a cabina verifica</h3>
+    <p>Um media block decifra uma KDM quando ela é dirigida ao seu próprio certificado, quando o período cobre a sessão e quando esse certificado continua ele próprio válido. O AlphaDCP dirige cada KDM ao certificado do servidor e escreve a lista de dispositivos na forma Modified Transitional 1 que o easyDCP e todas as ferramentas atuais usam, o que funciona tanto em sistemas Interop como SMPTE.</p>
+    <div class="note">O cinema não instala nada. Uma KDM transporta toda a cadeia de certificados da instalação que a assinou, e a SMPTE ST 430-1 concebe-a para ser aceite sem que o destinatário detenha qualquer certificado raiz; o ISDCF Doc 5 considera a regra da raiz de confiança não aplicável à cadeia de assinatura. Uma KDM recusada está quase sempre dirigida ao certificado errado — um projetor substituído desde que o cinema enviou as suas CERTS — ou fora do seu período.</div>
+
+    <h3 id="kdm-send">O envio</h3>
+    <p>A secção <strong>Envio</strong> aparece assim que as KDM estiverem escritas, com uma linha por cinema e o respetivo endereço e idioma preenchidos a partir do livro. O idioma é o do projecionista, não aquele em que está definida a interface do AlphaDCP. Prima <strong>Escrever e-mail…</strong>.</p>
+    <p>A mensagem é escrita nesse idioma e indica o filme, as composições, o período de validade com o desvio UTC por extenso e as salas a que se destina — tudo lido da emissão que acabou de ocorrer, nunca redigitado. Em anexo seguem as KDM desse cinema, e de nenhum outro. Não é preciso mais nada.</p>
+
+    <h3 id="kdm-history">Histórico</h3>
+    <p>Cada KDM e DKDM emitida é listada em <strong>Histórico</strong> com o filme, o destinatário, o período e se o e-mail foi enviado. <strong>Emitir novamente…</strong> volta a preencher o separador Emitir com a mesma origem das chaves e as mesmas salas, para um período da mesma duração a começar agora — a resposta a uma exibição prolongada.</p>
+    <div class="note">Nunca envie um ficheiro <code>.key</code>, o resumo <code>.dcpdig</code> ou <code>.keys.json</code>, ou qualquer outra coisa da pasta do assinante. As chaves de conteúdo viajam dentro da KDM, cifradas para aquele único servidor; o resumo é o seu único meio de algum dia emitir outra KDM para o pacote.</div>
+
+    <h3 id="kdm-shared">Partilhar a biblioteca entre postos</h3>
+    <p>O livro de endereços, as DKDM recebidas e o histórico ficam neste Mac até os partilhar. Para dar a mesma biblioteca a vários postos, clique em <strong>Biblioteca…</strong> por baixo da barra lateral e, em <strong>Biblioteca partilhada</strong>, em <strong>Escolher pasta…</strong>: uma pasta numa partilha de servidor da sua rede local, como um NAS por SMB, ou uma pasta mantida em dia por um cliente de nuvem como Nextcloud, Dropbox ou Google Drive. Escolha uma pasta vazia para criar a biblioteca partilhada e, depois, a mesma pasta em cada um dos outros postos para se juntar a ela. O que cada posto já contém é fundido, nunca substituído.</p>
+    <p>Cada posto guarda a sua própria cópia completa e trabalha sobre ela. O AlphaDCP sincroniza uns segundos depois de cada alteração, a cada quinze segundos enquanto a janela Gestão de chaves está aberta, sempre que a app passa para primeiro plano, e com <strong>Sincronizar agora</strong>. Quando dois postos alteram o mesmo local, ganha a alteração mais recente; alterações em locais diferentes nunca colidem, e uma eliminação chega aos outros postos em vez de voltar. As cópias duplicadas que um cliente de sincronização deixa ao lado de um ficheiro quando deteta um conflito são resolvidas da mesma forma. Se ambos o alteraram no mesmo momento, sem terem visto a versão do outro, a alteração mais recente continua a prevalecer, mas o local mantém as salas acrescentadas de ambos os lados, e a outra versão é guardada à parte numa pasta <code>Conflicts</code>; <strong>Biblioteca…</strong> indica quantas. Um local eliminado num posto enquanto outro ainda o alterava, antes de essa alteração lhe ter chegado, volta com a alteração em vez de a levar consigo; uma eliminação feita depois de ver todas as alterações mantém-se.</p>
+    <p>A linha por baixo da barra lateral mostra o ponto da situação: guardado apenas neste posto, partilhado, sincronizado e quando, ou «Pasta partilhada inacessível — alterações guardadas neste posto» quando a partilha não está montada ou o Mac está sem ligação. Entretanto nada se perde: a passagem seguinte recupera o atraso. <strong>Deixar de partilhar</strong> deixa a este posto a sua biblioteca e à pasta partilhada a sua cópia para os outros.</p>
+    <div class="note">A pasta partilhada contém certificados, DKDM e o histórico, nunca uma chave privada. Mesmo assim, é a lista de cada sala a que faz entregas: dê acesso apenas às pessoas que emitem chaves.</div>
+
+    <h3 id="kdm-backup">Cópias de segurança</h3>
+    <p>Na mesma folha, <strong>Cópias de segurança</strong> pede uma <strong>Pasta de cópias</strong> — uma pasta na nuvem ou uma partilha de servidor mantém as cópias fora deste Mac — e com que frequência <strong>Fazer cópia</strong>: nunca, todos os dias ou todas as semanas. Uma cópia em atraso é feita quando o AlphaDCP arranca ou a janela Gestão de chaves é aberta; <strong>Fazer cópia agora</strong> faz uma de imediato. Cada uma é um único zip com o nome do posto e a hora, como <code>KeyManagement-Backup-Studio-2026-11-09-1430.zip</code>, com o livro de endereços, as DKDM e o histórico. Nunca contém uma chave privada. São mantidas as últimas 30 cópias de cada posto, um número que pode alterar, e só são removidas cópias antigas deste posto.</p>
+    <p><strong>Restaurar a partir de uma cópia…</strong> funde uma cópia na biblioteca: o que ela contém volta, incluindo um local eliminado por engano, e nada é retirado da biblioteca. Numa biblioteca partilhada, os registos restaurados chegam aos outros postos na sincronização seguinte. Um registo que este posto nunca teve mantém a data que traz na cópia: uma versão mais recente na biblioteca partilhada, ou uma eliminação feita depois, continua a prevalecer. Restaurar a cópia da semana passada num Mac de substituição não desfaz uma semana de trabalho nos outros postos.</p>
+
+    <h3 id="kdm-signer">Um só signatário em todos os postos</h3>
+    <p>Uma DKDM é cifrada para um único certificado de signatário, e só um posto que tenha a chave privada desse signatário a pode abrir. Cada instalação do AlphaDCP cria o seu próprio signatário, pelo que, numa biblioteca partilhada, uma DKDM recebida num posto aparece esbatida nos outros em <strong>Chaves e DKDM</strong>, marcada <strong>Endereçado a outro signatário</strong>, e não é oferecida como fonte de chaves. A secção <strong>Signatário</strong> de <strong>Biblioteca…</strong> indica o signatário deste posto e avisa quando há DKDM na biblioteca endereçadas a outro signatário.</p>
+    <p>A solução é um só signatário, o da sua empresa, em todos os postos. No posto cujo signatário mantém — ou depois de lá instalar o certificado registado da sua empresa —, escolha <strong>Exportar o signatário para outro posto…</strong>, em <strong>Biblioteca…</strong> ou em <strong>Outros postos</strong> dentro de <strong>Gerenciar o signatário…</strong>, e escreva duas vezes uma frase-passe com pelo menos 12 caracteres. O resultado é um ficheiro <code>.alphadcpsigner</code> com o nome da sua organização, que contém a cadeia de certificados e a chave de assinatura, cifrado com essa frase-passe (AES-256-GCM, com uma chave derivada por PBKDF2).</p>
+    <p>Em cada um dos outros postos, escolha <strong>Importar o signatário de outro posto…</strong>, selecione o ficheiro e introduza a frase-passe. O AlphaDCP indica o signatário encontrado e pergunta antes de substituir o instalado; uma frase-passe errada não altera nada e volta a ser pedida. A partir daí, o posto assina pacotes, KDM e DKDM em nome da sua empresa e abre as DKDM que lhe são endereçadas. O signatário substituído não é eliminado: fica neste Mac, e <strong>Restaurar um signatário substituído</strong> repõe-no.</p>
+    <div class="note">Quem tiver o ficheiro e a sua frase-passe pode assinar DCP e abrir DKDM em nome da sua empresa. O AlphaDCP recusa escrevê-lo na biblioteca de chaves, na pasta partilhada ou na pasta de cópias, porque são copiadas para outros computadores. Transporte-o numa pen USB ou noutro local privado, comunique a frase-passe à parte e apague o ficheiro quando todos os postos o tiverem. Um posto que importou um signatário nunca o renova por si: quando o certificado do posto original for renovado, exporte-o de novo e importe-o nos outros.</div>
+
+    <h2 id="conformance">Conformidade</h2>
+    <p>A barra de ocorrências na base da janela é o estado de conformidade do
+    projeto em tempo real, recalculado a cada alteração. Quando tudo passa,
+    mostra um selo verde com o nome do perfil verificado; caso contrário mostra
+    a contagem de erros e avisos e a cláusula da primeira ocorrência. Clicar na
+    barra abre a gaveta — ocorrências agrupadas por composição, erros antes de
+    avisos — e clicar numa ocorrência navega para a bobina ou composição em
+    causa.</p>
+    <figure>
+        <img src="img/12-findings.webp" alt="A gaveta de ocorrências">
+        <figcaption>Ocorrências agrupadas por CPL. Cada uma cita a cláusula de onde vem, pelo que pode ser verificada no texto.</figcaption>
+    </figure>
+    <p>O que é verificado:</p>
+    <ul>
+        <li><strong>Regras de marcadores da RDD 52</strong> (projetos
+        Bv2.1) — §8.5: uma longa-metragem tem de trazer FFEC e FFMC (erro);
+        FFOC deve ser o fotograma 1 e LFOC o último fotograma (avisos); um
+        marcador numa bobina inexistente ou fora do intervalo da sua bobina é
+        um erro.</li>
+        <li><strong>Regras estruturais</strong> — uma composição sem bobinas;
+        edit rates divergentes entre composições; bobinas com e sem legendas
+        misturadas (RDD 52 §8.3.1); uma fonte de legendas sem conteúdo
+        carregado; uma associação local à bobina a nomear a bobina errada;
+        legendas que atravessam um corte de bobina e serão divididas.</li>
+        <li><strong>Conteúdo das legendas</strong> — verificado nas legendas
+        de cada fonte de legendas assim que estão no projeto, contadas à edit
+        rate da composição: legendas com menos de 15 fotogramas e intervalos
+        de menos de 2 fotogramas entre legendas, incluindo legendas que se
+        tocam (RDD 52 §7.2.5); linhas com mais de 52 caracteres (RDD 52
+        §7.2.7, uma recomendação). São avisos, e cada um nomeia as suas
+        legendas; corrigi-las é trabalho do AlphaSUB.</li>
+        <li><strong>Validação de timecodes</strong> na exportação — uma faixa
+        cuja taxa de fotogramas difere da edit rate da composição é um erro;
+        legendas que começam depois do fim do pacote (eliminadas) ou que passam
+        além dele (cortadas), timecodes negativos e legendas que parecem
+        baseadas em 1 hora quando o pacote é mais curto são sinalizados com a
+        correção sugerida.</li>
+    </ul>
+
+    <h3>ClairMeta</h3>
+    <p>Para um controlo mais profundo, o AlphaDCP comanda o
+    <strong>ClairMeta</strong>, o validador de referência do setor, num
+    processo separado. Num Mac com Apple Silicon, vem dentro da aplicação, com
+    o seu próprio Python: não há nada a instalar. Num Mac Intel,
+    <strong>Ficheiro&nbsp;&rsaquo;&nbsp;Instalar o ClairMeta…</strong>
+    instala-o num ambiente Python próprio do AlphaDCP, em Application Support
+    — o Python do sistema fica intacto, e removê-lo a partir da mesma folha
+    remove tudo o que foi instalado.
+    Com <strong>Validar
+    com o ClairMeta após a exportação</strong> ligado (por omissão), cada
+    exportação bem-sucedida é verificada automaticamente; <strong>Validar um
+    DCP…</strong>, na janela de exportação, verifica a pedido qualquer pasta
+    de pacote, exportada pelo AlphaDCP ou não.</p>
+    <p>O interruptor de <strong>inspeção profunda do conteúdo das
+    legendas</strong> coloca as ferramentas asdcplib integradas no caminho do
+    ClairMeta, ativando o seu conjunto completo de verificações — incluindo
+    desencapsular e analisar os MXF de legendas — em pacotes não criptografados.
+    Sem ele, só correm as verificações rápidas de esquema, assinatura e
+    nomenclatura. O relatório dá um único veredito, descreve o pacote e cada composição, e
+    ordena as verificações por categoria — estrutura do pacote, PKL, composição,
+    nomenclatura, imagem, som, legendas, assinaturas —, cada uma com o seu
+    resultado; o que foi encontrado é citado por extenso no início.
+    <strong>Exportar o relatório…</strong> escreve-o como documento HTML
+    autossuficiente, em inglês, para o cliente ou o laboratório.</p>
+
+    <h3>As verificações próprias do AlphaDCP</h3>
+    <p>Cada execução de QC — depois de uma exportação, ou a partir de
+    <strong>Validar um DCP…</strong> — corre também as verificações próprias
+    do AlphaDCP e junta-as no mesmo relatório e no mesmo veredito, mesmo
+    quando o próprio ClairMeta não pôde correr:</p>
+    <ul>
+        <li><strong>Tipos de letra das legendas</strong> — cada tipo de letra
+        que um ficheiro de legendas declara está no pacote, e cobre todos os
+        caracteres que as legendas usam.</li>
+        <li><strong>Imagem</strong> — o cabeçalho MXF de cada ficheiro de faixa
+        de imagem, e os seus codestreams JPEG 2000 face aos perfis de cinema
+        DCI e ao teto de débito da DCI. São amostrados dez fotogramas por
+        ficheiro de faixa; com a <strong>Inspeção profunda do conteúdo das
+        legendas</strong> ligada, todos os fotogramas são lidos.</li>
+        <li><strong>Assinaturas</strong> — a assinatura XML de cada CPL e PKL
+        é verificada, e cada certificado de assinante é confrontado com a
+        SMPTE ST 430-2. Uma CPL que referencia essência criptografada tem de
+        estar assinada. Um certificado válido para além de janeiro de 2038 é
+        um aviso: os servidores que contam o tempo em 32 bits podem lê-lo como
+        já expirado.</li>
+    </ul>
+    <p>A essência criptografada é lida com as chaves que o projeto detém; sem
+    elas, o relatório diz que o recurso não foi verificado — nunca que
+    passou. Depois de uma exportação, o relatório HTML é guardado ao lado do
+    pacote como <code>&lt;pacote&gt;_QC.html</code>, a não ser que o
+    ClairMeta não tenha podido correr.</p>
+
+    <h2 id="preferences">Preferências</h2>
+    <p>As Preferências (<kbd>⌘,</kbd>) guardam o idioma da interface e a
+    configuração de monitorização. Nada nesta janela muda o que é escrito num
+    pacote: a monitorização é o que vê e ouve enquanto verifica, e as
+    definições de pacote pertencem ao projeto. Reabrir o trabalho do mês
+    passado não pode produzir um DCP diferente porque uma preferência mudou
+    entretanto.</p>
+    <figure>
+        <img src="img/13-preferences.webp" alt="Preferências">
+        <figcaption>As Preferências, em seis separadores: Geral, Metadados, Idioma, Vídeo, Áudio e Atualizações. O idioma da interface é partilhado com o AlphaSUB.</figcaption>
+    </figure>
+    <figure>
+        <img src="img/13-preferences-03.webp" alt="Monitorização de áudio">
+        <figcaption>O separador Áudio: que canal do pacote se ouve em que saída, o ganho de monitorização e o dispositivo de saída.</figcaption>
+    </figure>
+
+    <h3>Geral</h3>
+    <p><strong>Mostrar o Início ao abrir o AlphaDCP</strong> — ver
+    <a href="#home">Início e projetos</a>. A lista de projetos recentes pode
+    ser limpa aqui; Procurar projeto (<kbd>⌘⇧K</kbd>) e Reabrir o último
+    projeto (<kbd>⌘⌥⇧K</kbd>) leem a mesma lista.</p>
+
+    <h3>Metadados</h3>
+    <p>Os valores com que começa o separador Metadados de um novo projeto: tipo de conteúdo, facility, distribuidor, cadeia, território de lançamento e luminância. Um campo deixado vazio aqui é omitido da CPL. Um DCP importado mantém os seus próprios valores, e um projeto já aberto só os adota através de <strong>Preencher campos vazios com os valores predefinidos</strong>, no separador Metadados.</p>
+
+    <h3>Idioma</h3>
+    <p><strong>Idioma da interface</strong> muda toda a interface, incluindo a
+    barra de menus. Inglês, francês, alemão, neerlandês, espanhol, português e
+    italiano estão disponíveis. O macOS lê esta definição no arranque, por isso
+    a mudança tem efeito após relançar — o botão ao lado do seletor fá-lo por
+    si.</p>
+    <p>O AlphaSUB e o AlphaDCP partilham esta definição: é o override standard
+    <code>AppleLanguages</code>, por isso definir francês numa aplicação
+    define-o na outra. O Guia do utilizador integrado segue a mesma escolha e
+    recai em inglês onde uma tradução ainda não está disponível.</p>
+
+    <h3>Vídeo</h3>
+    <p><strong>Gerenciamento de cores da Apple</strong> está ativo por
+    predefinição. O X′Y′Z′ descodificado é convertido através do ColorSync para
+    o ecrã à sua frente, que é o que torna a imagem rigorosa num monitor
+    calibrado. Desligue-o apenas para ver o aspeto não gerido — o que um player
+    que ignora os perfis de ecrã mostraria.</p>
+    <p>Não existe deliberadamente <strong>nenhum interruptor de HDR</strong>. A
+    imagem DCP é descodificada de X′Y′Z′ para Rec.709, ou seja SDR, e pedir
+    extended dynamic range neste percurso foi o que provocou pulsações de
+    brilho num segundo ecrã. O AlphaDCP nunca o pede.</p>
+    <p><strong>Ecrã para ecrã inteiro</strong> escolhe para que ecrã vai a
+    reprodução em ecrã inteiro, ou deixa que seja decidido de cada vez. As
+    identidades dos ecrãs mudam quando os monitores são religados, por isso um
+    ecrã que já não está ligado recai em perguntar, em vez de enviar a imagem
+    para lado nenhum.</p>
+    <p><strong>Continuar a reproduzir na janela principal quando a imagem está
+    destacada</strong> desenha a imagem na janela principal e no segundo ecrã
+    ao mesmo tempo. É útil ao fazer spotting contra um projetor, e vale a pena
+    desligar num Mac mais lento — é trabalho de duas descodificações.</p>
+
+    <p>O <strong>espaço de cor de monitorização</strong> é aquele para o
+    qual o X′Y′Z′ do DCP é descodificado, um de seis: sRGB (web), Rec.709 /
+    BT.1886 (difusão, gama 2,4) — a predefinição —, Rec.709 gama 2,2
+    (monitor de consumo), DCI P3 (sala, gama 2,6), P3-D65 (masterização,
+    gama 2,6) e Display P3 (P3-D65, curva sRGB). Rec.709 serve para um
+    monitor comum; DCI P3 é para um projetor calibrado ou um ecrã de
+    referência, e é também a conversão que menos altera a imagem, já que
+    partilha o ponto branco do DCP.</p>
+    <p>A <strong>adaptação do ponto branco</strong> — Nenhuma (matriz
+    direta), a predefinição, Bradford ou Von Kries — tem de corresponder à
+    forma como o pacote foi feito, porque um DCP não a regista. Bradford
+    serve para um pacote cujo branco é o branco DCI: um feito com Bradford,
+    ou graduado num projetor de cinema. Nenhuma serve para um pacote feito
+    sem adaptação, cujo branco continua a ser D65; reproduzido com Bradford,
+    fica magenta-azulado. Com DCI P3 como espaço de monitorização, a escolha
+    não muda nada.</p>
+    <p>A <strong>gama de vídeo</strong> é a janela de valores em
+    que a imagem é mostrada — gama completa para avaliar um pacote num ecrã de
+    computador; gama de vídeo (legal), preto a 16 e branco a 235, para
+    comparar com um monitor SDI ou uma cadeia de broadcast. Os quatro
+    aplicam-se de imediato à imagem no ecrã.</p>
+
+    <h3>Áudio</h3>
+    <p>Um DCP traz som 5.1, 7.1 ou MCA de 16 canais. Um Mac tem normalmente
+    duas colunas, por isso algo tem de decidir o que ouve. <strong>Ouvir</strong>
+    torna isso uma escolha explícita em vez de uma mistura fixa:</p>
+    <ul>
+        <li><strong>Mistura estéreo</strong> — todos os canais fundidos em
+        dois. O que um cinema sem surrounds ouviria. É a predefinição.</li>
+        <li><strong>Apenas L / R (sem mistura)</strong> — os canais 1 e 2
+        tomados discretamente, sem C, LFE nem os surrounds misturados.</li>
+        <li><strong>Central — diálogos</strong> — o canal 3 sozinho, enviado
+        aos dois ouvidos. É a forma habitual de verificar uma legenda contra a
+        fala que está realmente a ser dita: uma mistura enterra os diálogos sob
+        a música e os efeitos, e o canal central é onde os diálogos
+        vivem.</li>
+        <li><strong>Um único canal…</strong> — qualquer canal, por número. Útil
+        para confirmar que um surround ou um canal de acessibilidade traz o que
+        deve.</li>
+    </ul>
+    <p>Os canais são numerados na ordem D-Cinema: 1&nbsp;L, 2&nbsp;R, 3&nbsp;C,
+    4&nbsp;LFE, 5&nbsp;Ls, 6&nbsp;Rs, depois 7&nbsp;HI e 8&nbsp;VI-N. Além
+    disso a disposição depende do grupo de campo sonoro, por isso os canais são
+    listados apenas por número.</p>
+    <p><strong>Ganho de monitorização</strong> sobe ou desce o nível de
+    reprodução. Afeta apenas a monitorização e nunca é escrito num pacote — um
+    DCP é masterizado contra um nível de referência fixo, e isto existe para
+    tornar audível uma passagem baixa nas colunas de um portátil, não para
+    mudar uma mistura.</p>
+    <p><strong>Dispositivo de saída</strong> envia o áudio de monitorização
+    para uma interface escolhida sem mudar a saída de todo o sistema, para que
+    a monitorização de DCP possa ficar fora das colunas integradas. Só são
+    listados dispositivos que têm realmente canais de saída.</p>
+    <div class="note">Mudar a monitorização reextrai o som da próxima vez que
+    uma composição é aberta, porque a descodificação é diferente. Cada
+    definição é posta em cache separadamente, por isso voltar atrás é
+    imediato.</div>
+
+    <h3>Atualizações</h3>
+    <p>O <strong>canal de atualização</strong> — <em>Estável</em> para as
+    versões publicadas, <em>Beta</em> para a linha seguinte enquanto está em
+    teste — e <strong>Verificar atualizações…</strong>, que também está no
+    menu AlphaDCP. <strong>Ajuda&nbsp;&rsaquo;&nbsp;Notas de versão…</strong>
+    lista o que mudou em cada versão. Uma beta pode ser abandonada a qualquer
+    momento.</p>
+
+    <h2 id="limits">O que o AlphaDCP ainda não faz</h2>
+    <p>Reunido num só sítio para que quem revê distinga uma lacuna de um erro.
+    Cada ponto é um limite deliberado desta versão e não um defeito a reportar —
+    exceto o marcado como <em>erro conhecido</em>.</p>
+    <table>
+        <tr><th>Funcionalidade</th><th>Estado</th><th>Porquê, e o que fazer em vez disso</th></tr>
+        <tr><td>Criar imagem a partir de um ficheiro de vídeo ou sequência</td><td>Vídeo: sim · Sequência: ainda não</td>
+            <td><strong>Ficheiro ▸ Criar imagem a partir de vídeo…</strong> codifica um .mov/.mp4/.mkv num MXF de imagem JPEG&nbsp;2000. Uma sequência de imagens soltas ainda não é aceite — encapsule-a num MXF, ou faça primeiro um vídeo com ela.</td></tr>
+        <tr><td>Escrever som multicanal a partir de WAV encaminhados</td><td>Sim</td>
+            <td>As fontes WAV do encaminhamento são escritas no pacote como MXF PCM, com o <code>MainSoundConfiguration</code> do CPL correspondente.</td></tr>
+        <tr><td>Reproduzir para trás</td><td><strong>Erro conhecido</strong></td>
+            <td>A janela de descodificação vai mais longe para a frente do que
+            para trás, por isso a reprodução inversa fica sem fotogramas e não
+            mostra nada. Recue fotograma a fotograma.</td></tr>
+        <tr><td>Criptografar um pacote InterOp</td><td>Não oferecido</td>
+            <td><strong>Criptografar (AES-128)</strong> só aparece para os
+            perfis SMPTE. Faça uma entrega criptografada como SMPTE 429 ou
+            Bv2.1.</td></tr>
+        <tr><td>Verificar a assinatura de um KDM ou a sua cadeia emissora</td><td>Por opção</td>
+            <td>O AlphaDCP confia no ficheiro que lhe indica. Um KDM forjado só
+            pode entregar chaves que não encaixam, e a importação reporta isso
+            como incompatibilidade.</td></tr>
+        <tr><td>Marcadores fora do Bv2.1</td><td>Por opção</td>
+            <td><code>MainMarkers</code> pertence à SMPTE ST&nbsp;429-7. Um CPL
+            InterOp não tem qualquer faixa de marcadores.</td></tr>
+    </table>
+
+    <h2 id="troubleshooting">Quando alguma coisa corre mal</h2>
+    <h3>As causas habituais</h3>
+    <ul>
+        <li><strong>«Não foram encontradas chaves de conteúdo» na
+        importação.</strong> O pacote está encriptado. Carregue o KDM ou o
+        ficheiro de chaves — ver <a href="#open">Pacotes encriptados</a>. Se o KDM
+        for recusado, a mensagem nomeia o motivo: destinatário errado, ou fora da
+        janela de validade.</li>
+        <li><strong>O timecode avança mas a imagem está preta.</strong> A bobina
+        não tem imagem atribuída, ou falta o ficheiro de imagem. A estrutura
+        mostra um espaço vazio; a barra de ocorrências nomeia a bobina.</li>
+        <li><strong>Nada aparece ao avançar para trás.</strong> É o esperado
+        nesta versão — ver <a href="#limits">O que o AlphaDCP ainda não
+        faz</a>.</li>
+        <li><strong>A exportação avisa que uma fonte de som «não será
+        escrita».</strong> O encaminhamento de áudio coloca-a num canal para o
+        qual o perfil do projeto não tem espaço: um pacote InterOp ou SMPTE 429
+        dispõe os seus canais por ordem, por isso um canal que o grupo de campo
+        sonoro da mistura não usa não é escrito. Verifique o encaminhamento
+        face à mistura.</li>
+        <li><strong>O guia está em inglês e a aplicação não.</strong> Falta a
+        tradução dessa língua e o inglês é o recurso alternativo.</li>
+        <li><strong>Um pacote de terceiros não abre.</strong> Aponte para a pasta
+        que contém o <code>ASSETMAP</code>, não para a pasta acima nem para um
+        ficheiro CPL. Se continuar a recusar, a mensagem diz o que não foi
+        possível analisar.</li>
+    </ul>
+    <h3>Reportar um problema</h3>
+    <p><strong>Ajuda&nbsp;&rsaquo;&nbsp;Relatar um erro…</strong> envia um
+    relatório com os diagnósticos da app e do sistema anexados, por isso não
+    há nada a reunir; <strong>Ajuda&nbsp;&rsaquo;&nbsp;Enviar feedback…</strong>
+    é para ideias. Um relatório que permita a alguém reproduzir o problema
+    vale mais do que uma descrição, por isso inclua, por favor:</p>
+    <ul>
+        <li>a versão do AlphaDCP, em <strong>Acerca do AlphaDCP</strong>;</li>
+        <li>o <strong>perfil DCP</strong> do projeto — InterOp, SMPTE 429 ou
+        Bv2.1 —, porque a maioria das regras difere entre eles;</li>
+        <li>o que a <strong>barra de ocorrências</strong> mostrava nessa altura,
+        na íntegra;</li>
+        <li>se o pacote foi feito pelo AlphaDCP ou veio de outro lado, e de que
+        ferramenta se souber;</li>
+        <li>para um problema de reprodução, se o pacote está encriptado.</li>
+    </ul>
+    <div class="note">Nunca envie chaves de conteúdo, KDM ou a essência de um
+    pacote encriptado juntamente com um relato. Nenhum relatório de erro precisa
+    deles, e uma chave que saiu da sua instalação não pode ser chamada de
+    volta.</div>
+
+    <h2 id="standards">Normas</h2>
+    <p>O que o AlphaDCP implementa e onde cada especificação aparece na
+    interface. Todas são publicadas pela SMPTE e podem ser lidas livremente em
+    <code>pub.smpte.org</code>.</p>
+    <table>
+        <tr><th>Especificação</th><th>Rege</th><th>Onde a encontra</th></tr>
+        <tr><td>ST 429-2</td><td>Restrições operacionais do DCP</td><td>Estrutura do pacote e distintivo de perfil</td></tr>
+        <tr><td>ST 429-7</td><td>Composition Playlist</td><td>Composições, bobinas, marcadores</td></tr>
+        <tr><td>ST 429-8</td><td>Packing List</td><td>Escrita na exportação</td></tr>
+        <tr><td>ST 429-9</td><td>Asset Map</td><td>O que o <em>Importar DCP…</em> lê primeiro</td></tr>
+        <tr><td>ST 429-16</td><td>Metadados do CPL</td><td>O inspetor de Metadados</td></tr>
+        <tr><td>ST 429-3 / -4 / -5</td><td>MXF de som, imagem e texto temporizado</td><td>Essência das bobinas</td></tr>
+        <tr><td>ST 429-6</td><td>Essência encriptada</td><td>Pacotes encriptados, chaves de conteúdo</td></tr>
+        <tr><td>ST 428-7</td><td>XML de legendas</td><td>Legendas e as Configurações de legendas DCP</td></tr>
+        <tr><td>ST 430-1</td><td>Key Delivery Message</td><td>Carregar e emitir KDM</td></tr>
+        <tr><td>RDD 52:2020</td><td>O perfil de restrições Bv2.1</td><td>Ocorrências de conformidade; regras de marcadores</td></tr>
+        <tr><td>ISDCF DCNC</td><td>Nomenclatura de pacotes</td><td>A folha de nomenclatura</td></tr>
+    </table>
+    <p>As ocorrências de conformidade citam a cláusula de onde vêm, pelo que um
+    aviso pode ser verificado no texto em vez de aceite à confiança.</p>
+
+    <h2 id="shortcuts">Atalhos de teclado</h2>
+    <table>
+        <tr><th>Ação</th><th>Atalho</th></tr>
+        <tr><td>Novo projeto / Abrir / Salvar / Salvar como</td><td><kbd>⌘N</kbd> · <kbd>⌘O</kbd> · <kbd>⌘S</kbd> · <kbd>⇧⌘S</kbd></td></tr>
+        <tr><td>Importar DCP / Importar legendas</td><td><kbd>⌘I</kbd> · <kbd>⌘⇧I</kbd></td></tr>
+        <tr><td>Exportar DCP</td><td><kbd>⌘E</kbd></td></tr>
+        <tr><td>Desfazer / Refazer</td><td><kbd>⌘Z</kbd> · <kbd>⇧⌘Z</kbd></td></tr>
+        <tr><td>Reproduzir / Pausar</td><td><kbd>Space</kbd> · <kbd>K</kbd> (na timeline, <kbd>K</kbd> só pausa)</td></tr>
+        <tr><td>Shuttle para trás / para a frente (até 4×)</td><td><kbd>J</kbd> · <kbd>L</kbd></td></tr>
+        <tr><td>Avançar um fotograma</td><td><kbd>←</kbd> · <kbd>→</kbd></td></tr>
+        <tr><td>Ecrã inteiro</td><td><kbd>⌘F</kbd> (<kbd>Esc</kbd> sai)</td></tr>
+        <tr><td>Ferramenta navalha / voltar à seleção</td><td><kbd>C</kbd> · <kbd>V</kbd> (<kbd>⌥</kbd> premida = navalha temporária)</td></tr>
+        <tr><td>Cortar a bobina no cursor de reprodução</td><td><kbd>⌘B</kbd></td></tr>
+        <tr><td>Mesclar as bobinas selecionadas</td><td><kbd>⌘⌫</kbd></td></tr>
+        <tr><td>Apagar antes / depois do cursor de reprodução</td><td><kbd>⌥[</kbd> · <kbd>⌥]</kbd></td></tr>
+        <tr><td>Adicionar marcador no cursor de reprodução (Bv2.1)</td><td><kbd>M</kbd></td></tr>
+        <tr><td>Procurar projeto / Reabrir o último projeto</td><td><kbd>⌘⇧K</kbd> · <kbd>⌘⌥⇧K</kbd></td></tr>
+        <tr><td>Nome do pacote… / Duplicar CPL</td><td><kbd>⌘⇧N</kbd> · <kbd>⌘D</kbd></td></tr>
+        <tr><td>Exportar vídeo</td><td><kbd>⇧⌘E</kbd></td></tr>
+        <tr><td>Gestão de chaves</td><td><kbd>⌥⌘K</kbd></td></tr>
+    </table>
+
+    <h2 id="credits">Créditos</h2>
+    <p>O AlphaDCP é software livre, distribuído sob a Licença Pública Geral GNU, apenas a versão&nbsp;3 (GPL-3.0-only), com uma permissão adicional para o SDK Blackmagic DeckLink. O código-fonte está em <a href="https://github.com/cobaltfilms/AlphaDCP">github.com/cobaltfilms/AlphaDCP</a>; os textos das licenças (<code>LICENSE</code>, <code>LICENSE-DeckLink-exception.md</code>, <code>THIRD-PARTY.md</code>) estão na pasta <code>Contents/Resources</code> da aplicação.</p>
+    <p>O AlphaDCP baseia-se nestes componentes de terceiros:</p>
+    <table>
+        <tr><th>Componente</th><th>Utilização</th><th>Licença</th></tr>
+        <tr><td><a href="https://github.com/cinecert/asdcplib">asdcplib</a>
+        (CineCert) — <code>asdcp-info</code>, <code>asdcp-unwrap</code></td>
+        <td>Análise e desencapsulamento de MXF; QC profundo com o ClairMeta</td>
+        <td>BSD 3-Clause</td></tr>
+        <tr><td><a href="https://github.com/GrokImageCompression/grok">Grok</a>
+        (<code>grk_decompress</code>)</td>
+        <td>Descodificação JPEG 2000 em tempo real para reprodução de DCP,
+        como subprocesso separado</td>
+        <td>AGPL-3.0</td></tr>
+        <tr><td><a href="https://www.openssl.org">OpenSSL</a>
+        (<code>libcrypto</code>)</td>
+        <td>Criptografia para assinatura, encriptação e KDMs</td>
+        <td>Apache-2.0</td></tr>
+        <tr><td><a href="https://ffmpeg.org">ffmpeg / ffprobe</a></td>
+        <td>Extração de áudio, como subprocessos separados</td>
+        <td>LGPL</td></tr>
+        <tr><td>Blackmagic Desktop Video SDK</td>
+        <td>Saída SDI/HDMI via DeckLink</td>
+        <td>Blackmagic license</td></tr>
+        <tr><td><a href="https://github.com/Ymagis/ClairMeta">ClairMeta</a></td>
+        <td>QC profundo — incluído com o seu próprio Python em Apple Silicon,
+        controlado como subprocesso</td>
+        <td>BSD-3-Clause</td></tr>
+        <tr><td>Ambiente Python do ClairMeta: <a href="https://www.python.org">CPython</a> 3.12, dicttoxml, pycountry, lxml, cryptography, cffi, pycparser, freetype-py, <a href="https://freetype.org">FreeType</a>, python-dateutil, tzdata, xmltodict</td>
+        <td>Executa o ClairMeta, num processo separado. Cada componente e a sua licença estão listados em <code>THIRD-PARTY.md</code>. Portions of this software are copyright © 2023 The FreeType Project (freetype.org). All rights reserved.</td>
+        <td>PSF-2.0; dicttoxml GPL-2.0; pycountry LGPL-2.1-only; FreeType FTL; os restantes BSD-3-Clause, Apache-2.0 ou MIT</td></tr>
+    </table>
+    <p>Website: <a href="https://alpha-sub.com">alpha-sub.com</a>.</p>
+    <footer>AlphaDCP — masterização DCP nativa para macOS.</footer>
+</main>
+</body>
+</html>

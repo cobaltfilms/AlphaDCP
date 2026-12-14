@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AlphaDCP-handleiding</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<nav>
+    <div class="title">AlphaDCP</div>
+    <div style="color:var(--muted);font-size:12px;margin-bottom:8px;">Handleiding</div>
+    <h2>Aan de slag</h2>
+    <a href="#welcome">Welkom</a>
+    <a href="#layout">Het hoofdvenster</a>
+    <a href="#home">Start en projecten</a>
+    <a href="#open">Een DCP openen</a>
+    <h2>Werken</h2>
+    <a href="#player">De speler</a>
+    <a href="#timeline">De tijdlijn</a>
+    <a href="#assets">Assets</a>
+    <a href="#reels">Akten</a>
+    <a href="#subtitles">Ondertitels</a>
+    <a href="#markers">Markeringen</a>
+    <a href="#metadata">CPL-metadata</a>
+    <h2>Levering</h2>
+    <a href="#export">Exporteren</a>
+    <a href="#kdm">Sleutels leveren</a>
+    <a href="#conformance">Conformiteit</a>
+    <h2>Help</h2>
+    <a href="#preferences">Voorkeuren</a>
+    <a href="#limits">Beperkingen</a>
+    <a href="#troubleshooting">Problemen oplossen</a>
+    <a href="#standards">Normen</a>
+    <a href="#shortcuts">Toetscombinaties</a>
+    <a href="#credits">Met dank aan</a>
+</nav>
+<main>
+    <h1 id="welcome">AlphaDCP-handleiding</h1>
+    <p class="lead">Een macOS-native tool voor het masteren van Digital Cinema Packages.</p>
+    <p>AlphaDCP opent, versioneert, controleert en speelt Digital Cinema
+    Packages af. Het stelt het <em>pakket</em> samen: akten, composities
+    (CPL's), essentieverwijzingen, markeringen, CPL-metadata, naamgeving,
+    ondertekening, versleuteling en KDM's. De ondertitel-<em>asset</em> zelf —
+    spotting, bewerking, vertaling — is de taak van <strong>AlphaSUB</strong>;
+    AlphaDCP neemt de afgewerkte ondertitels over en zet ze in het pakket.</p>
+    <p>AlphaDCP speelt ook af wat het bouwt: een DCP wordt realtime gedecodeerd,
+    dus je kunt een pakket dat je net hebt geëxporteerd — of een pakket dat een
+    klant je heeft gestuurd — controleren zonder transcodering of proxy's.</p>
+    <div class="note">Klopt er iets niet, kies dan
+    <strong>Help&nbsp;&rsaquo;&nbsp;Een bug melden…</strong> — de
+    diagnostische gegevens gaan vanzelf mee — of
+    <strong>Help&nbsp;&rsaquo;&nbsp;Feedback sturen…</strong> voor een idee.
+    <strong>Help&nbsp;&rsaquo;&nbsp;Release notes…</strong> zegt wat er in
+    elke versie is veranderd.</div>
+
+    <h2 id="layout">Het hoofdvenster</h2>
+    <p>Met een geladen project is het venster verdeeld in drie panelen, met de
+    bevindingenbalk langs de onderkant:</p>
+    <figure>
+        <img src="img/01-main-window.webp" alt="Het hoofdvenster van AlphaDCP">
+        <figcaption>Het hoofdvenster: de pakketstructuur links, speler en tijdlijn in het midden, de CPL-metadata-inspector rechts en onderaan de bevindingenbalk.</figcaption>
+    </figure>
+    <ul>
+        <li><strong>Links — de navigator.</strong> Twee tabbladen:
+        <strong>Composities</strong> toont de pakketstructuur (elke CPL met zijn
+        akten, en per akt de slots voor beeld, geluid en ondertitel);
+        <strong>Assets</strong> is de bin met alle essence die het project
+        kent.</li>
+        <li><strong>Midden.</strong> De speler staat bovenaan, altijd zichtbaar.
+        Daaronder twee tabbladen: <strong>Timeline</strong> (de akttijdlijn) en
+        <strong>Composition</strong> (de akt-editor).</li>
+        <li><strong>Rechts — de inspector.</strong> Vijf tabbladen:
+        <strong>Metadata</strong> (de editor voor CPL-metadata),
+        <strong>Ondertitels</strong> (de browser voor ondertitel-items),
+        <strong>Opnieuw opmaken</strong> (legt alle items van een ondertitel
+        één opmaak op), <strong>Inspecteren</strong> (alles wat het project
+        weet over de rij die in de Assets-bin is geselecteerd; voor een MXF
+        toont <strong>Descriptor lezen…</strong> zijn ruwe descriptor) en
+        <strong>Markers</strong> (de markeringeneditor). Het tabblad Opnieuw
+        opmaken bestaat zolang het project een ondertitel heeft waarvan
+        AlphaDCP de items kon lezen; het tabblad Markers bestaat alleen voor
+        SMPTE Bv2.1-projecten.</li>
+    </ul>
+    <p>Je wisselt van tabblad met de chiprij boven elk paneel. Is een paneel
+    te smal voor al zijn chips, dan schuift de rij zijwaarts en eindigt op een
+    dubbele pijl, <strong>Alle tabbladen</strong>, een menu met elk tabblad.
+    Een inspectortabblad kan met de loskoppelknop worden losgemaakt naar een
+    eigen venster; het paneel toont dan een plaatshouder met
+    <strong>Terughalen</strong> zolang het tabblad is losgekoppeld.</p>
+    <p>De <strong>bevindingenbalk</strong> loopt langs de onderkant van het
+    venster en is altijd zichtbaar. Hij toont de actuele conformiteitsstatus van
+    het project — een groen zegel met de naam van het profiel als alles slaagt,
+    of het aantal fouten en waarschuwingen. Een klik erop opent het
+    bevindingenpaneel. Zie <a href="#conformance">Conformiteit</a>.</p>
+    <p>De knoppenbalk bevat de profielbadge (klik om het DCP-profiel van het
+    project te wijzigen), <strong>Compositie</strong> (toont de akt-editor in
+    het middelste paneel), <strong>Pakketnaam</strong> (de naamgevingshulp), de
+    schakelaar <strong>Ondertitelinspector</strong> — nogmaals ingedrukt opent
+    hij de inspector in een eigen venster — en <strong>DCP exporteren</strong>.</p>
+
+    <h2 id="home">Start en projecten</h2>
+    <p>AlphaDCP opent op <strong>Start</strong>: de ingangen — Nieuw project,
+    Openen, DCP importeren — en de projecten die u het laatst opende of
+    bewaarde, nieuwste eerst, met <strong>Zoeken</strong> om ze te filteren.
+    Een kleinere regel, <strong>Een AlphaSUB-project importeren…</strong>,
+    brengt de ondertitels en DCP-instellingen van een
+    <code>.alphasub</code>-project over in een nieuw AlphaDCP-project zonder
+    het origineel aan te raken. Met <strong>Start tonen wanneer AlphaDCP
+    opent</strong> uit (Voorkeuren&nbsp;&rsaquo;&nbsp;Algemeen) opent de app
+    meteen een naamloos project; Start blijft in het menu
+    <strong>Venster</strong>.</p>
+    <ul>
+        <li><strong>Archief&nbsp;&rsaquo;&nbsp;Open recent</strong> toont
+        dezelfde projecten. Een bestand dat is verplaatst of verdwenen blijft
+        in de lijst staan, gemarkeerd als <em>Ontbreekt</em>, in plaats van
+        te verdwijnen.</li>
+        <li><strong>Project zoeken…</strong> (<kbd>⌘⇧K</kbd>) is een balk in
+        Spotlight-stijl: typ een deel van de naam of de map van een project,
+        ga er met de pijltjes heen en <kbd>↵</kbd> opent het. Recente
+        projecten komen eerst; daaronder elk ander <code>.alphadcp</code> dat
+        Spotlight op deze Mac kent.</li>
+        <li><strong>Laatste project heropenen</strong> (<kbd>⌘⌥⇧K</kbd>)
+        gaat verder waar u gebleven was.</li>
+    </ul>
+    <p>Nieuw, Openen, Importeren en Stoppen vragen wat er met niet-bewaarde
+    wijzigingen moet gebeuren — <strong>Bewaren</strong>, <strong>Niet
+    bewaren</strong> of <strong>Annuleren</strong> — zodat een bewerkt project
+    nooit zonder een woord wordt vervangen.</p>
+
+    <p>Zowel Home als de welkomstpagina van een leeg venster accepteren een sleepactie vanuit de Finder. Een <code>.alphadcp</code>-project wordt geopend. Bij een DCP-map vraagt AlphaDCP wat je bedoelt: <strong>De DCP openen</strong> — hij wordt het project — of <strong>Nieuw project met de assets ervan…</strong>, dat een eigen project start met de beeld-, geluids- en ondertitelbestanden van het pakket klaar in de Assets. Losse mediabestanden starten een nieuw project met die bestanden als assets.</p>
+
+    <h3>Projecten van eerdere versies</h3>
+    <p>Een project dat door een eerdere AlphaDCP is bewaard, opent als
+    bewerkt gemarkeerd en wordt in het huidige formaat geschreven wanneer u
+    het bewaart. Daarvóór wordt het origineel ernaast gekopieerd, als
+    <code>Naam (vóór AlphaDCP 1.3.0).alphadcp</code> — de versie die de upgrade doet
+    — en wordt nooit overschreven. Wat er veranderd is, en wat u eventueel
+    moet doen, staat onder <strong>Migratienotities</strong> in de
+    metadata-inspector. Oudere
+    versies van AlphaDCP weigeren een nieuwer projectbestand in plaats van het
+    te openen en te laten vallen wat ze niet begrijpen.</p>
+
+    <h2 id="open">Een DCP openen</h2>
+    <p>Vanuit het welkomstscherm of het menu <strong>Archief</strong>:</p>
+    <ul>
+        <li><strong>Nieuw project</strong> (<kbd>⌘N</kbd>) — vraagt om het
+        DCP-profiel, een titel en de edit rate.</li>
+        <li><strong>Openen…</strong> (<kbd>⌘O</kbd>) — opent een bewaard
+        AlphaDCP-project (<code>.alphadcp</code>).</li>
+        <li><strong>DCP importeren…</strong> (<kbd>⌘I</kbd>) — opent een
+        bestaand pakket. Kies de map met daarin <code>ASSETMAP</code>. De map op
+        het Dock-symbool slepen werkt hetzelfde.</li>
+        <li><strong>AlphaSUB-project importeren…</strong> — migreert een oud
+        <code>.alphasub</code>-project. Het originele bestand wordt nooit
+        gewijzigd; eventuele migratiewaarschuwingen verschijnen in de
+        Metadata-inspector.</li>
+    </ul>
+    <p>Een geïmporteerd pakket wordt een project: de composities, akten en
+    assets komen exact over zoals ze zijn opgeslagen, en de assets belanden in
+    de bin. De eerste <strong>Bewaren</strong> is een Bewaar als, omdat een
+    geïmporteerd pakket nog geen projectbestand heeft.</p>
+
+    <h3>OV en VF</h3>
+    <p>Een <strong>Original Version (OV)</strong> is op zichzelf staand: alle
+    essence zit in het pakket. Een <strong>Version File (VF)</strong> bevat
+    alleen wat nieuw is — meestal ondertitels — en verwijst naar het beeld en
+    geluid van een ander pakket. Bij het importeren van een VF verschijnen de
+    gerefereerde assets wel in de structuur en de bin, maar zonder lokaal
+    bestand; AlphaDCP bewaart de originele CPL-gegevens zodat de VF getrouw
+    opnieuw kan worden uitgeschreven. Zie <a href="#export">Exporteren</a> voor
+    het wegschrijven van beide soorten.</p>
+
+    <h3>Versleutelde pakketten</h3>
+    <p>Een versleutelde DCP (SMPTE ST 429-6) heeft zijn
+    <strong>contentsleutels</strong> nodig voordat er iets kan worden gelezen —
+    importeren, afspelen en audio-extractie vereisen ze allemaal. AlphaDCP zoekt
+    automatisch naar sleutels: eerst de <code>&lt;package&gt;.dcpdig</code>
+    die AlphaDCP bij het exporteren schrijft (of de
+    <code>&lt;package&gt;.keys.json</code> van eerdere versies) of een
+    easyDCP/Fraunhofer-<code>.dcpdig</code>-digest naast de pakketmap, daarna de sleutelopslag van de app. Past geen enkele sleutel, dan stopt de
+    import en meldt dat.</p>
+    <p>Sleutels worden bewaard voor de sessie en in de sleutelopslag van deze
+    Mac, nooit in het projectbestand: een <code>.alphadcp</code> geeft u aan
+    een collega, en een AES-contentsleutel is precies wat niet mee mag
+    reizen. Het slotje in de navigator Composities toont of een compositie
+    onversleuteld, vergrendeld — en hoeveel sleutels er ontbreken — of
+    ontgrendeld is.</p>
+    <ul>
+        <li><strong>Archief&nbsp;&rsaquo;&nbsp;KDM importeren…</strong> — wijs
+        een KDM aan die gericht is aan het ondertekeningscertificaat van deze
+        installatie. AlphaDCP controleert dat hij aan u is gericht en nog
+        binnen zijn geldigheidsvenster valt voordat er iets wordt uitgepakt:
+        een KDM die voor een ander bedrijf is uitgegeven — of verlopen is —
+        zegt welk van beide, in plaats van te falen bij het ontsleutelen. De
+        teruggewonnen sleutels gaan naar de opslag, en het bijbehorende DCP
+        opent voortaan zonder te vragen.</li>
+        <li><strong>Archief&nbsp;&rsaquo;&nbsp;Contentsleutels
+        importeren…</strong> — de eigen kopie van het masteringbedrijf: de
+        <code>.dcpdig</code> die bij het exporteren is geschreven
+        (<code>.keys.json</code> bij eerdere versies), of een easyDCP-digest
+        <code>.dcpdig</code>. Alleen actief zolang er iets in het project
+        vergrendeld is. Een sleutelbestand op een compositie in de navigator
+        Composities neerzetten past het ook toe.</li>
+        <li><strong>Archief&nbsp;&rsaquo;&nbsp;Contentsleutels exporteren voor
+        easyDCP…</strong> — schrijft de geladen sleutels in de
+        Fraunhofer-digestnaamruimte die easyDCP leest, voor een collega die met
+        dat programma werkt. AlphaDCP's eigen digest naast het pakket blijft
+        ongewijzigd.</li>
+        <li><strong>Archief&nbsp;&rsaquo;&nbsp;Contentsleutelopslag…</strong>
+        — wat deze Mac bewaart, en waarom een pakket nog opent. Het beschrijft
+        de machine, niet het document, en is dus ook zonder open project
+        beschikbaar.</li>
+    </ul>
+    <div class="note">Wat AlphaDCP niet doet, is de handtekening van een KDM
+    of zijn uitgifteketen verifiëren — het vertrouwt het bestand dat u
+    aanwijst. Dat is de juiste afweging voor een gereedschap, niet voor een
+    projector: het ergste wat een vervalste KDM hier bereikt, zijn sleutels
+    die niet passen, en dat meldt de import als een mismatch.</div>
+
+    <h3>Instellingen voor een nieuw project</h3>
+    <p>Het venster Nieuw project vraagt om drie dingen:</p>
+    <ul>
+        <li><strong>DCP-profiel</strong> — <strong>InterOp</strong> (het
+        pre-SMPTE-schema; de breedste compatibiliteit met oudere projectoren),
+        <strong>SMPTE 429</strong> (SMPTE ST 429-2 zonder de
+        Bv2.1-beperkingenset), of <strong>SMPTE Bv2.1</strong> (SMPTE plus
+        RDD 52:2020; de standaard). Markeertracks bestaan alleen bij
+        Bv2.1.</li>
+        <li><strong>Titel</strong> — vormt de basis van de
+        ISDCF-naamgeving.</li>
+        <li><strong>Edit rate</strong> — 24, 25 of 48 fps.</li>
+    </ul>
+    <p>Het profiel kan later worden gewijzigd via de badge in de knoppenbalk.
+    Bij het overschakelen van Bv2.1 naar een ander profiel worden eventuele
+    markeertracks verwijderd; de app waarschuwt je eerst.</p>
+
+    <h2 id="player">De speler</h2>
+    <p>De speler decodeert het DCP-beeld realtime — JPEG 2000 via de
+    Grok-decoder, met de X'Y'Z'-cinemakleur op de GPU omgezet. Geen
+    transcodering, geen proxy.</p>
+    <figure>
+        <img src="img/03-player.webp" alt="De DCP-speler">
+        <figcaption>Een DCP die in real time wordt gedecodeerd. De transportbalk toont de compositietimecode, met daarnaast die van de akt in de eigen kleur van die akt.</figcaption>
+    </figure>
+    <ul>
+        <li><strong>Transport</strong> — <kbd>Space</kbd> speelt af/pauzeert;
+        <kbd>K</kbd> pauzeert op de tijdlijn en speelt af/pauzeert in een
+        afspeelvenster; <kbd>←</kbd> / <kbd>→</kbd> stappen één frame; de
+        knoppen op het scherm doen hetzelfde.</li>
+        <li><strong>JKL-shuttle</strong> — <kbd>J</kbd> shuttlet achteruit,
+        <kbd>L</kbd> vooruit; elke extra druk voegt een snelheidsstap toe, tot
+        4×. Een gekleurde badge in de transportbalk toont de huidige snelheid en
+        richting.</li>
+        <li><strong>Zoeken</strong> — klik of sleep op de voortgangsbalk, of op
+        de minitijdlijn in een afspeelvenster.</li>
+    </ul>
+
+    <h3>Audiometers</h3>
+    <p><strong>Weergave ▸ Audiometers tonen</strong> (<kbd>⌥⌘M</kbd>) voegt
+    aan de speler een niveaumeter per kanaal toe voor het geluid dat wordt
+    afgespeeld, met piekgeheugen en een clipindicator per kanaal — klik op de
+    meters om de indicatoren te wissen. De kanalen zijn de uitgangen van de
+    ruimte na de <a href="#preferences">kanaaltoewijzing</a>, dus wat de
+    meters tonen is wat de Mac verlaat, niet wat het pakket zegt te
+    bevatten. De meters kunnen in een eigen venster worden losgemaakt.</p>
+
+    <h3>Videoscopen</h3>
+    <p><strong>Weergave ▸ Videoscopen tonen</strong> (<kbd>⌥⌘V</kbd>) opent
+    een waveform, een RGB-parade en een vectorscoop van het beeld op het
+    scherm, bijgewerkt terwijl het beeld speelt. <strong>Action safe</strong>
+    en <strong>Title safe</strong> in hetzelfde menu tekenen de hulplijnen
+    over het beeld. Ook de scopen kunnen in een eigen venster worden
+    losgemaakt.</p>
+
+    <p>De knop met schuifregelaars aan het einde van de scopestrook bepaalt hoe ze eruitzien en welke worden getoond: <strong>Helderheid van het spoor</strong>, een aparte helderheid voor het <strong>Raster</strong>, de golfvorm als RGB-parade, RGB-overlay of luma, de schaal in procent of 12-bits codewaarden, de vectorscoop in de kleuren van het beeld en op ×2, en een histogram. De golfvorm toont de piek van elk kanaal, in amber wanneer die 100% raakt; de vectorscoop heeft de 75%- en 100%-doelen en de huidtintlijn. De instellingen blijven bewaard tussen sessies. De scopes meten het beeld zoals het wordt weergegeven, niet de X′Y′Z′-codewaarden van het pakket.</p>
+
+    <h3>Compositietimecode versus aktlokale timecode</h3>
+    <p>De hoofduitlezing is de <strong>compositietimecode</strong>: de positie
+    binnen de CPL, geteld vanaf het eerste frame. Bij een compositie met
+    meerdere akten toont een tweede badge de <strong>aktlokale timecode</strong>
+    — het aktnummer en de offset binnen die akt, bijvoorbeeld
+    <code>R2 00:00:00:14</code> — getint in de identiteitskleur van de akt.
+    Beide tellen op de edit rate van de compositie. Ondertitel-items,
+    markeringen en aktsneden worden allemaal aktlokaal bewerkt en in beide
+    vormen weergegeven; zie <a href="#subtitles">Ondertitels</a> en
+    <a href="#markers">Markeringen</a>.</p>
+
+    <h3>Schermvullend, tweede scherm, zwevend venster</h3>
+    <ul>
+        <li><strong>Schermvullend</strong> — <kbd>⌘F</kbd> (of de overlayknop)
+        vult het huidige scherm met het beeld; <kbd>⌘F</kbd> of
+        <kbd>Esc</kbd> sluit af.</li>
+        <li><strong>Tweede scherm</strong> — de overlayknop met het symbool van
+        twee schermen stuurt een schoon schermvullend beeld naar een ander
+        scherm, als er een is aangesloten.</li>
+        <li><strong>Zwevend venster</strong> — de overlayknop linksboven koppelt
+        het beeld los naar een schaalbaar, altijd zwevend voorbeeldvenster met
+        eigen transport en minitijdlijn. Sluiten ervan zet het beeld weer vast
+        in het hoofdvenster. De <strong>MAIN</strong>-schakelaar bepaalt of het
+        hoofdvenster het beeld blijft tonen terwijl een afspeelvenster open
+        is.</li>
+    </ul>
+    <p>De <strong>minitijdlijn</strong> onderaan schermvullende en zwevende
+    vensters toont per akt een segment in de identiteitskleur,
+    aanwezigheidslijnen voor beeld en geluid, en een klein balkje per
+    ondertitel-item. Klik of sleep er ergens op om te zoeken.</p>
+    <p>De ondertiteloverlay rendert de actieve ondertitel-items met
+    DCP-positionering — percentages gemeten ten opzichte van de
+    MainPictureActiveArea van de CPL, lettergrootte in DCP-punten — zodat wat je
+    ziet benadert wat de projector tekent. De overlay staat altijd aan; er valt
+    niets in te schakelen.</p>
+
+    <h3>DeckLink-uitvoer</h3>
+    <p>Met Blackmagic Desktop Video geïnstalleerd en een DeckLink-apparaat
+    aangesloten start en stopt de knop <strong>SDI-uitvoer</strong> in de
+    transportbalk de uitvoer, en hij wordt groen zolang die actief is. Meer
+    doet hij niet: elke instelling staat in het menu
+    <strong>Video-uitvoer</strong>, waar ze kan worden gewijzigd terwijl u
+    naar de monitor kijkt.</p>
+    <ul>
+        <li><strong>Apparaat</strong> en <strong>Uitvoermodus</strong> — de
+        modus is voorgekozen passend bij de edit rate van de compositie, en het
+        menu waarschuwt wanneer de uitvoersnelheid en de beeldsnelheid
+        verschillen.</li>
+        <li><strong>Pixelformaat</strong>, <strong>Kleurruimte</strong>,
+        <strong>SDI-kleurruimte</strong> en <strong>SDI-connector</strong>
+        (single, dual of quad link, voor zover de kaart die heeft).</li>
+        <li><strong>Clean feed (zonder ondertitels)</strong> — de ondertitels
+        worden in het SDI-beeld ingebrand, tenzij dit aan staat.</li>
+        <li><strong>Beeld vullen (zonder zwarte balken)</strong> —
+        standaard uit: het hele beeld wordt getoond, met zwarte balken
+        als zijn verhouding afwijkt van die van de uitgang (een Flat op
+        1080p: 21 pixels boven en onder). Aan vult het beeld de hele
+        uitgang en wordt wat uitsteekt bijgesneden: een Flat op 1080p
+        verschijnt op zijn eigen grootte, zonder schalen, min 39 pixels
+        aan elke kant. De ondertitels volgen het beeld.</li>
+        <li><strong>Audio insluiten</strong> — standaard aan: het geluid gaat
+        mee in de SDI-stroom en de eigen uitvoer van de Mac wordt gedempt,
+        zodat de soundtrack niet twee keer te horen is.
+        <strong>Audio-offset</strong> verschuift het geluid van de kaart ten
+        opzichte van haar beeld of, met Audio insluiten uit, vertraagt het
+        eigen geluid van de Mac zodat het het SDI-beeld haalt. De laatste optie,
+        <strong>Aangepast…</strong>, neemt elke waarde tot op de milliseconde,
+        tot één seconde.</li>
+        <li><strong>Discrete kanaaluitvoer</strong> sluit de eigen kanalen van
+        het pakket in plaats van een stereovouwing in.
+        <strong>Pakketkanalen</strong> en <strong>Zaalkanalen</strong> zeggen
+        wat die kanalen zijn, <strong>Center en LFE wisselen</strong> past bij
+        een keten die LFE in slot 3 verwacht, en
+        <strong>Kanaaltoewijzing…</strong> patcht elke uitgang met de
+        hand.</li>
+    </ul>
+    <p><strong>Afspeelstatistieken</strong>, in hetzelfde menu, toont de
+    beeldsnelheid, de snelheid en de weggevallen frames over de speler — en,
+    zolang de SDI-uitvoer actief is, de snelheid van de kaart, haar
+    weggevallen frames en haar buffer. <strong>Beelddecodering</strong> bepaalt
+    hoeveel frames tegelijk worden gedecodeerd, <strong>Automatisch</strong>
+    of een vast aantal; het geldt voor het afspelen vanaf de volgende
+    compositie, en de export gebruikt altijd alle performancekernen.</p>
+
+    <p>Een DeckLink-uitgang bedient één toepassing tegelijk. Als DaVinci Resolve, Media Express of een ander programma hem bezet houdt, meldt AlphaDCP dat wanneer je de uitgang aanzet: sluit dat programma of geef de video-uitgang vrij, en zet de uitgang daarna opnieuw aan.</p>
+
+    <h2 id="timeline">De tijdlijn</h2>
+    <p>Het tabblad Tijdlijn toont de compositie als gestapelde banen: een
+    timecode-liniaal, AKTEN, BEELD, GELUID, ONDERTITEL en — voor
+    Bv2.1-projecten — MARKERS. De liniaal telt compositietijd; elke akt wordt in
+    zijn identiteitskleur getekend.</p>
+    <figure>
+        <img src="img/04-timeline.webp" alt="De akt-tijdlijn">
+        <figcaption>De tijdlijn: één baan per tracksoort, gekleurd per soort, met daarboven de aktbaan.</figcaption>
+    </figure>
+    <ul>
+        <li><strong>Baanhoogte</strong> — sleep het scheidingslijntje onder een
+        baan in de linkerkopstrook om de hoogte te wijzigen; dubbelklik op het
+        scheidingslijntje om te herstellen. De hoogtes blijven tussen sessies
+        bewaard.</li>
+        <li><strong>Zoom</strong> — de schuif en de +/−-knoppen boven het
+        canvas, of <strong>Passend maken</strong> om de hele compositie in beeld
+        te brengen. Het scrollwiel zoomt rond de afspeelkop, een knijpgebaar op
+        het trackpad zoomt, en horizontaal scrollen, <kbd>⌘</kbd>-scrollen of
+        slepen met de middelste muisknop pant.</li>
+        <li><strong>Snappen</strong> — scrubben en het slepen van markeringen
+        snapt naar aktgrenzen binnen één frame.</li>
+    <li><strong>Geluidskanalen uitklappen</strong> —
+        <strong>Weergave ▸ Geluidskanalen uitklappen</strong>
+        (<kbd>⌥⌘E</kbd>), of het driehoekje in de kop van de SOUND-baan,
+        vouwt de baan uit tot één waveform per kanaal, gelabeld volgens de
+        indeling van het pakket. Twee manieren om dezelfde instelling te
+        schrijven, zodat het menu en de kop het nooit oneens zijn.</li>
+    </ul>
+
+    <h3>Het snijmes en het knippen van akten</h3>
+    <p>Druk op <kbd>C</kbd> (of kies het snijmes in de gereedschapsbalk) om het
+    snijmes te activeren; <kbd>⌥</kbd> ingedrukt houden activeert het tijdelijk
+    zonder van gereedschap te wisselen; <kbd>V</kbd> of <kbd>Esc</kbd> keert
+    terug naar selectie. Een rode gestippelde hulplijn volgt de aanwijzer, en
+    een klik knipt de akt onder de aanwijzer op precies dat frame — nooit op de
+    afspeelkop. <kbd>⌘B</kbd> knipt op de afspeelkop, en het contextuele menu
+    van de baan AKTEN biedt <strong>Hier knippen</strong>.</p>
+    <p>Een knip splitst elke track van de akt op dezelfde lokale offset, omdat
+    RDD 52 een akt definieert als vensters van gelijke duur over zijn assets.
+    Beide helften blijven naar dezelfde onderliggende bestanden verwijzen — er
+    wordt niets gekopieerd. Knippen precies op een bestaande grens doet
+    niets.</p>
+
+    <h3>Verwijderen vóór of na de afspeelkop</h3>
+    <p>Op de tijdlijn verwijdert <kbd>⌥[</kbd> alles vóór de afspeelkop —
+    een leader, bijvoorbeeld — en <kbd>⌥]</kbd> alles erna. Het contextuele
+    menu van de baan AKTEN biedt hetzelfde als <strong>Delete Before
+    Playhead</strong> en <strong>Delete After Playhead</strong>. Akten die
+    volledig in het verwijderde deel liggen, verdwijnen, en de akt waarin de
+    afspeelkop staat wordt een smaller venster over dezelfde trackbestanden:
+    er wordt niets gekopieerd of opnieuw gecodeerd.</p>
+    <p>Markeringen en ondertitels schuiven mee met het beeld. Ondertitel-items
+    en markeringen in het verwijderde deel worden verwijderd, en de melding
+    zegt hoeveel. Ondertitel-MXF's die met een geïmporteerd pakket zijn
+    meegekomen, kunnen niet opnieuw worden getimed en blijven zoals ze zijn.
+    De hele verwijdering is één stap ongedaan maken.</p>
+
+    <h3>Samenvoegen, verplaatsen, dupliceren, verwijderen</h3>
+    <ul>
+        <li><strong>Samenvoegen</strong> — selecteer twee of meer akten op de
+        baan AKTEN (<kbd>⌘</kbd>-klik / <kbd>⇧</kbd>-klik) en druk op
+        <kbd>⌘⌫</kbd>, of gebruik het contextuele menu. Samenvoegen vereist
+        opeenvolgende akten die naar dezelfde asset verwijzen met direct
+        aansluitende vensters en dezelfde trackindeling; wordt een samenvoeging
+        geweigerd, dan zegt de melding aan welke voorwaarde niet is
+        voldaan.</li>
+        <li><strong>Verplaatsen</strong> — sleep een akt horizontaal op de baan
+        AKTEN, of gebruik de chevronknoppen op zijn kaart in de
+        <a href="#reels">akt-editor</a>. Markeringen en aktlokale
+        ondertitelkoppelingen verhuizen mee met de akt.</li>
+        <li><strong>Dupliceren / Verwijderen</strong> — via het contextuele menu
+        of de aktkaart. Een duplicaat deelt de assetverwijzingen van het
+        origineel. Een akt verwijderen laat zijn markeringen vervallen en
+        degradeert zijn aktlokale ondertitelkoppelingen naar
+        compositietijd.</li>
+        <li><strong>Achteraan toevoegen</strong> — een asset voorbij de laatste
+        akt neerzetten voegt automatisch een nieuwe akt toe.</li>
+    </ul>
+    <p>Elke structurele bewerking is ongedaan te maken met <kbd>⌘Z</kbd> /
+    <kbd>⇧⌘Z</kbd>.</p>
+
+    <h2 id="assets">Assets</h2>
+    <p>Het tabblad Assets is de bin: alle essence die het project op een akt kan
+    plaatsen, gegroepeerd in Beeld, Geluid en Ondertitels, plus een aparte
+    sectie <strong>Ondertitelbronnen</strong> voor de bewerkbare ondertiteltracks
+    (zie <a href="#subtitles">Ondertitels</a>). Elke rij toont het geanalyseerde
+    essencelabel (zoals “JPEG 2000 pictures” of “PCM audio”), de duur en de
+    snelheid; versleutelde assets dragen een slotje en hun sleutel-ID.</p>
+    <figure>
+        <img src="img/05-assets-bin.webp" alt="De Assets-bin">
+        <figcaption>De bin bevat alle essence die het project kent. De kleur van het pictogram geeft de soort aan.</figcaption>
+    </figure>
+    <p>Importeren kan via het <strong>+</strong>-menu van de bin, het menu
+    Archief, of door Finder-bestanden ergens op de bin neer te zetten:</p>
+    <ul>
+        <li><strong>Video importeren…</strong> / <strong>Ondertitels
+        importeren…</strong> — een hier gekozen <code>.mov</code>,
+        <code>.mp4</code> of <code>.mkv</code> wordt aan het project gekoppeld
+        (zie <em>Een video importeren</em>, hieronder).</li>
+        <li><strong>Map importeren…</strong> — alleen in het
+        <strong>+</strong>-menu van de bin, niet in het menu Archief. Een map
+        draagt haar <code>.mxf</code>- en <code>.xml</code>-bestanden bij.</li>
+        <li><strong>Audio importeren…</strong> — opent het audioroutingvenster
+        (zie hieronder).</li>
+    </ul>
+    <p>De essence die de bin neemt zoals ze is: <strong>JPEG
+    2000-beeld-MXF</strong>, <strong>PCM-geluids-MXF</strong> en
+    <strong>timed-text-XML of ondertitel-MXF</strong>. Een losse
+    beeldsequentie wordt in het openvenster aangeboden maar nog niet
+    ingepakt — breng MXF-essence mee, maak een video van de sequentie, of laat
+    <a href="#open">DCP importeren…</a> ze uit een bestaand pakket
+    leveren.</p>
+    <p>Een neergezet bestand komt terecht waar zijn soort thuishoort: MXF, WAV en DCP-ondertitel-XML in de bin, een video in het venster voor video-import, en een ondertitel in een tekstformaat (SRT, WebVTT, STL…) bij de ondertitelbronnen. Een geluid dat met Audio importeren is gemaakt, kun je achteraf wijzigen: klik met rechts en kies <strong>Audiorouting bewerken…</strong> om een kanaal te verplaatsen, een bestand te vervangen of de indeling te wijzigen. Elke reel waarop het geluid staat, behoudt het.</p>
+
+    <h3>Een video importeren</h3>
+    <p><strong>Video importeren…</strong> — vanuit het <strong>+</strong>-menu
+    van de bin, het menu Archief, een beeldslot, of door een
+    <code>.mov</code>, <code>.mp4</code> of <code>.mkv</code> op de bin te
+    slepen — <em>koppelt</em> het bestand aan het project. Er wordt nog niets
+    gecodeerd: het venster legt vast hoe de video beeld moet worden, en elke
+    akt waarop hij wordt geplaatst krijgt zijn JPEG&nbsp;2000-trackbestand
+    wanneer het DCP wordt geëxporteerd, in de exporttaak zelf. Tot dan kost
+    van gedachten veranderen niets: <strong>Instellingen…</strong> op de rij
+    van de bron in de bin opent de keuzes opnieuw.</p>
+    <p>Het venster maakt vier beslissingen zichtbaar in plaats van ze te
+    raden:</p>
+    <ul>
+        <li><strong>Welk beeld</strong> — bijsnijden tot een kaderverhouding
+        wanneer de film tussen balken in een HD-master zit. De
+        bijsnijverhoudingen zijn de kaderlijnen van de speler zelf, zodat de
+        verhouding die u in de viewer controleert, de verhouding is die hier
+        wordt gesneden.</li>
+        <li><strong>Welke vorm</strong> — de DCI-container (2K of 4K; Flat,
+        Scope of Full). Het beeld wordt in letterbox of pillarbox gepast,
+        nooit uitgerekt, en de essence-grootte die daaruit volgt wordt
+        getoond, zodat u 1998×1080 ziet in plaats van erop te vertrouwen dat
+        “Flat” het juiste deed.</li>
+        <li><strong>Welke snelheid</strong> — een 23,976-master is geen DCP.
+        <em>Conformeren</em> houdt elk beeld en speelt 0,1&nbsp;% te snel,
+        wat betekent dat het geluid op dezelfde manier moet worden
+        meegetrokken; <em>Resamplen</em> houdt de speelduur door beelden te
+        herhalen of weg te laten.</li>
+        <li><strong>Welke kleur</strong> — hoe de getallen van de bron gelezen
+        moeten worden (Rec.&nbsp;709, sRGB, Display P3, DCI-P3…) en de
+        witpuntadaptatie. Het beeld wordt omgezet naar ST&nbsp;428-1 X'Y'Z' op
+        12 bits, en een verkeerd gelezen bron verschuift elke kleur in het
+        pakket.</li>
+    </ul>
+    <p>Geluid dat het bestand draagt, komt ermee mee als geluidsbron naast het
+    beeld, zodat hetzelfde bestand nooit twee keer wordt geïmporteerd; het
+    wordt als geluidstrackbestand geschreven voor elke akt waarop het staat.
+    De <strong>datasnelheid van het beeld</strong> voor gekoppelde video's —
+    tot de 250&nbsp;Mb/s die DCI toestaat — wordt in het exportvenster
+    ingesteld en met het project bewaard.</p>
+    <p>Een gekoppelde video speelt in de compositie voordat hij is
+    geëxporteerd, via de omzetting van de export zelf — dezelfde bijsnijding,
+    dezelfde passing, dezelfde kleur — zodat wat u controleert is wat het
+    pakket zal dragen, min de compressie. Een master die niet is aangekoppeld
+    meldt dat hij offline is, en waar hij wordt verwacht.</p>
+    <div class="note"><strong>Beeld maken van video…</strong> in het menu
+    Archief opent hetzelfde venster, nog zonder gekozen bestand. WAV-bestanden
+    worden als geluidsbronnen in de bin geïmporteerd en de routering wordt met
+    het project bewaard; bij het exporteren worden de gerouteerde bronnen als
+    PCM-MXF in het pakket geschreven, met de bijpassende
+    <code>MainSoundConfiguration</code> van de CPL. Geluidsakten kunnen ook
+    rechtstreeks uit PCM-MXF-assets worden opgebouwd.</div>
+    <p>Mislukkingen in een batchimport worden als waarschuwingen gemeld, nooit
+    als een modaal venster dat de rest blokkeert.</p>
+
+    <h2 id="reels">Akten</h2>
+    <p>Het tabblad Composition bewerkt één compositie tegelijk als een kolom
+    genummerde aktkaarten. Elke kaart heeft een slot voor beeld, geluid en
+    ondertitel, plus knoppen om de akt te verplaatsen, dupliceren en
+    verwijderen; de kop voegt akten toe. Kaarten zijn neerzetdoelen — sleep een
+    asset vanuit de bin op een slot, of gebruik het menu van het slot. Op een
+    beeld- of geluidsslot kiest <strong>Toewijzen…</strong> uit de gekoppelde
+    video's, geluidsbronnen of assets van het project, of haalt een bestand
+    binnen met <strong>Video importeren…</strong> (beeld) of <strong>MXF
+    importeren…</strong>. Op een ondertitelslot biedt
+    <strong>Ondertitel…</strong> <strong>Uit het project importeren</strong>,
+    <strong>Uit Assets</strong>, <strong>Nieuwe lege ondertitel</strong> en
+    <strong>MXF refereren…</strong>. Zodra een slot gevuld is, heet zijn menu
+    <strong>Verwisselen…</strong>, en <strong>✕</strong> maakt het leeg. Dezelfde plaatsingen werken ook door op de banen
+    van de tijdlijn te slepen, of via het contextuele menu <strong>Op akt
+    plaatsen</strong> van de bin.</p>
+    <figure>
+        <img src="img/06-reel-editor.webp" alt="De akt- en CPL-editor">
+        <figcaption>Eén tabblad per CPL, daaronder de akten. Elke akt heeft een eigen kleur, elke plek die van zijn soort.</figcaption>
+    </figure>
+    <p>Een geplaatste asset begint op zijn eerste frame en wordt afgegrensd tot
+    de duur van de akt — een asset plaatsen maakt de akt nooit langer. Wijzig de
+    lengte in plaats daarvan door te <a href="#timeline">knippen of samen te
+    voegen</a>.</p>
+
+    <h3>De drie toestanden van het ondertitelslot</h3>
+    <table>
+        <tr><th>Toestand</th><th>Betekenis</th></tr>
+        <tr><td><strong>Projecttrack</strong></td><td>Gekoppeld aan een
+        bewerkbare ondertitelbron; wordt bij de export opnieuw
+        uitgeschreven.</td></tr>
+        <tr><td><strong>Geïmporteerde MXF</strong></td><td>Een ondertitelasset
+        die met een geopend pakket is meegekomen en ongewijzigd wordt
+        behouden.</td></tr>
+        <tr><td><strong>Leeg</strong></td><td>Geen ondertitel in het slot — de
+        CPL krijgt voor die akt geen MainSubtitle.</td></tr>
+    </table>
+    <p>Een <em>leeg slot</em> is niet hetzelfde als een <em>lege
+    ondertitel</em>. <strong>Nieuwe lege ondertitel</strong> maakt een echte
+    ondertitelasset aan met nul items, omdat sommige servers een akt afkeuren
+    waarvan de ondertitel simpelweg ontbreekt. RDD 52 §8.3.1 vraagt bovendien
+    dat óf elke akt óf geen enkele akt ondertitels draagt — een gemengde
+    compositie levert een <a href="#conformance">bevinding</a> op.</p>
+
+    <h2 id="subtitles">Ondertitels</h2>
+    <p>Het inspectortabblad Ondertitels is een alleen-lezen browser voor
+    ondertitel-items. Standaard volgt hij de afspeelkop — het menu
+    <strong>Tracks</strong> pint hem in plaats daarvan aan één bron — en biedt
+    zoeken, een sorteerbare tabel en klik-om-te-zoeken op elke rij. Timecodes
+    worden getoond op de edit rate van de compositie.</p>
+    <figure>
+        <img src="img/07-subtitle-inspector.webp" alt="De ondertitelinspector">
+        <figcaption>De ondertitelbrowser met de ondertitels van de geselecteerde compositie.</figcaption>
+    </figure>
+
+    <p>Het tabblad bestaat alleen zolang een compositie ondertitels heeft: een project zonder ondertitels toont geen tabblad Ondertitels, en de knop in de werkbalk zegt waarom. Een klik op een rij zet de afspeelkop op het eerste frame waarop die ondertitel in beeld is.</p>
+
+    <h3>Ondertitels importeren</h3>
+    <p><strong>Archief&nbsp;&rsaquo;&nbsp;Ondertitels importeren…</strong>
+    (<kbd>⌘⇧I</kbd>) leest elk formaat uit het formaatregister van AlphaSUB —
+    SRT, WebVTT, TTML, EBU STL, DCP XML — gekozen op extensie én inhoud, niet op
+    extensie alleen. Het bestand wordt een bewerkbare ondertitelbron, genoemd
+    naar het bestand. Het maken van de items zelf (spotting, styling, vertaling)
+    is de taak van AlphaSUB, en een item bewerk je in AlphaSUB; deze import is
+    bedoeld voor afgewerkte ondertitelbestanden. Een heel afgewerkt bestand
+    één opmaak opleggen gebeurt hier, in het tabblad <strong>Opnieuw
+    opmaken</strong>.</p>
+
+    <p>Een SRT, een WebVTT of een STL zegt wanneer en wat, maar niet hoe de tekst eruitziet — en een DCP-ondertitel moet dat vermelden. Na zo'n import opent het venster <strong>Ondertitelopmaak</strong>: lettertype, grootte, vet, kleur, contour of schaduw, regelhoogte en positie. Bij het exporteren van het pakket worden de ondertitels met deze instellingen omgezet naar DCP-ondertitel-XML (ST 428-7 of CineCanvas). Annuleren behoudt de standaardwaarden voor levering, en met een rechtsklik op de bron in de Assets en <strong>Ondertitelopmaak…</strong> open je het venster op elk moment opnieuw.</p>
+    <p>Een ondertitelbestand dat getimed is op 01:00:00:00 of 10:00:00:00 sluit niet aan op een compositie, die op 00:00:00:00 begint. AlphaDCP waarschuwt bij het importeren wanneer de ondertitels een uur of meer verschoven staan en voorbij het einde van de film lopen, en biedt <strong>Terugzetten naar 00:00:00:00</strong> aan: de hele uren gaan van elke ondertitel af, verder verandert er niets, en het kan ongedaan worden gemaakt. Tot dat gebeurd is blijft de waarschuwing in de bevindingen staan, en blijft <strong>Tijdcode terugzetten naar 00:00:00:00</strong> in het menu van de bron in de Assets.</p>
+
+    <h3>Bewerken in AlphaSUB</h3>
+    <p>De bevindingenbalk kan u vertellen dat ondertitel 19 dertien beelden
+    duurt; oplossen kan ze het niet, want dat is het werk van een
+    ondertiteleditor, en dat is de andere toepassing. Een ondertitelbron
+    leidt dus ergens heen: klik er met de rechtermuisknop op in de bin en kies
+    <strong>Bewerken in AlphaSUB…</strong>. Ze opent in AlphaSUB met het
+    referentiebeeld erbij, en elke <kbd>⌘S</kbd> daar komt tijdens het werk
+    terug in dit project. <strong>Archief&nbsp;&rsaquo;&nbsp;Alle ondertitels
+    bewerken in AlphaSUB…</strong> doet hetzelfde voor het hele pakket in één
+    AlphaSUB-document, één track per ondertitelbron.</p>
+    <p>Het contextuele menu van een compositie in de navigator Composities
+    biedt hetzelfde per CPL: <strong>Ondertitels bewerken in AlphaSUB…</strong>
+    opent de ondertitelbronnen van die compositie, met dezelfde heen-en-terugweg.
+    <strong>Naar AlphaSUB sturen (alleen-lezen)…</strong> is anders: het opent
+    de DCP-map in AlphaSUB als een nieuw, naamloos project, en niets wat daar
+    wordt bewaard, komt terug.</p>
+    <p>De koppeling blijft tot het project wordt gesloten, en AlphaDCP zegt
+    bij het sluiten hoeveel tracks nog gekoppeld zijn. Zonder geïnstalleerde
+    AlphaSUB biedt het menu aan om het op te halen in plaats van te falen.</p>
+
+    <h3>Opnieuw opmaken</h3>
+    <p>Het inspectortabblad <strong>Opnieuw opmaken</strong> legt alle items
+    van een ondertitel die al in het project staat één opmaak op — een
+    afgewerkt bestand waarvan de groottes, kleuren of posities niet zijn wat
+    de levering vraagt. Het werkt op de ondertitel die in de Assets of in de
+    pakketstructuur is geselecteerd, en anders op de track die het tabblad
+    Ondertitels toont. Als de CPL nog andere ondertiteltracks in dezelfde taal
+    bevat — één per akt, in een pakket met meerdere akten — kies je met
+    <strong>Toepassen op</strong> tussen <strong>Deze track</strong> en
+    allemaal (<strong>Alle 6 tracks van deze CPL</strong>, bij een film in zes
+    akten). Een ondertitel die ook door een andere CPL wordt meegevoerd — na
+    <strong>CPL dupliceren</strong>, bijvoorbeeld — is één en dezelfde
+    ondertitel: wat hier opnieuw wordt opgemaakt, geldt ook daar, en zowel het
+    tabblad als de bevestiging noemen die CPL.</p>
+    <p>In het begin is er niets aangevinkt. Elke instelling heeft een vakje,
+    elke categorie heeft er één voor al haar instellingen, en alleen de
+    aangevinkte instellingen worden opgelegd: al het andere blijft precies
+    zoals het is, in elk item. Een niet-aangevinkte instelling toont wat de
+    ondertitel nu heeft, en wie de waarde wijzigt, vinkt haar daarmee
+    aan.</p>
+    <ul>
+        <li><strong>Lettertype</strong> — <strong>Tekengrootte</strong>,
+        <strong>Vet</strong> en, in een SMPTE-project,
+        <strong>Aspect</strong>.</li>
+        <li><strong>Kleur</strong> — de kleur van de tekst. Woorden met een
+        eigen kleur behouden die, tenzij <strong>Ook woorden met een eigen
+        kleur herkleuren</strong> is aangevinkt.</li>
+        <li><strong>Omlijning of schaduw</strong> — <strong>Effect</strong>
+        (geen, omlijning of schaduw), <strong>Effectkleur</strong> en
+        <strong>Dikte</strong>.</li>
+        <li><strong>Positie</strong> — <strong>Verticale positie</strong>, een
+        percentage vanaf de onderrand voor de onderste regel van elk item (de
+        regels erboven behouden de afstand die het bestand ze geeft), en de
+        <strong>Horizontale positie</strong>: een uitlijning links,
+        gecentreerd of rechts, en een <strong>Verschuiving</strong> ten
+        opzichte daarvan.</li>
+    </ul>
+    <p>Een positie wordt opgelegd aan de items die staan waar de meeste staan.
+    Bij meerdere tracks wordt die plek over alle tracks samen geteld, en een
+    akt waarvan alle items ergens anders staan, houdt ze waar ze zijn. Items
+    die ergens anders zijn geplaatst — omhooggezet boven tekst in beeld,
+    bovenaan in het beeld gezet, of naar links of rechts geschoven naar een
+    spreker — blijven ongemoeid, en het tabblad zegt hoeveel het er zijn. Het
+    vakje dat hun aantal noemt, <strong>Ook de 37 elders geplaatste
+    ondertitels verplaatsen</strong>, verplaatst ze mee met de andere. Zo'n
+    vakje staat onder elk van de twee posities; dat van de verticale positie
+    haalt ook de items bovenaan of in het midden van het beeld naar beneden,
+    en zegt hoeveel. <strong>De ondertitel bij de afspeelkop
+    gebruiken</strong> neemt de verticale en horizontale plaatsing van het
+    item dat in beeld is over in de twee positie-instellingen, zonder ze aan
+    te vinken.</p>
+    <p>De voet van het tabblad zegt wat er gaat veranderen voordat er iets
+    verandert, één regel per instelling die verandert — <em>Tekengrootte: 42 →
+    40</em>, <em>Verticale positie: 1.206 ondertitels gaan naar 8%</em> — of
+    zegt dat er nog niets is aangevinkt, of dat deze ondertitels deze
+    instellingen al hebben. <strong>Ondertitels opnieuw opmaken…</strong>
+    vraagt daarna om bevestiging en herhaalt die regels; timing en tekst
+    worden nooit aangeraakt. Eén keer Ongedaan maken (<kbd>⌘Z</kbd>) zet alles
+    terug, in elke track. Opnieuw opmaken wijzigt de items één keer, bij het
+    bevestigen: de vakjes zijn daarna weer leeg, er wordt niets in het project
+    bewaard, en bij het exporteren wordt er niets toegepast.</p>
+    <p>Een ondertitel kan nog worden meegevoerd als het bestand waaruit zijn
+    items zijn gelezen: de ondertitel van een geopend pakket met één akt, of
+    een ondertitelbestand dat vanuit de Assets op een akt is geplaatst.
+    <strong>DCP bijwerken</strong> herschrijft zo'n bestand niet, en een
+    SMPTE-ondertitel-MXF gaat als dat bestand een SMPTE-export in, zolang
+    niets het aanraakt. (Een InterOp-XML, of een export naar de andere
+    standaard, wordt hoe dan ook opnieuw geschreven vanuit de items.) Zo'n
+    ondertitel opnieuw opmaken verandert dat, en zowel het tabblad als de
+    bevestiging zeggen het: bij het bevestigen schrijft AlphaDCP de ondertitel
+    opnieuw vanuit zijn items. Alleen wat AlphaDCP leest wordt teruggeschreven
+    — tekst, timing, positie, cursief, vet, onderstreping en kleuren — niet de
+    fades, 3D-diepte, ruby of het eigen lettertype van het bestand. In een
+    project dat is gemaakt door een pakket te openen, wordt DCP bijwerken dan
+    niet meer aangeboden, omdat een herschreven ondertitel een volledige
+    export vraagt, en het pakket dat je hebt geopend wordt niet gewijzigd. Een
+    ondertitel die het opnieuw opmaken laat zoals hij is, houdt zijn bestand.
+    Een bestand dat uit beeldondertitels bestaat, een bestand dat meerdere
+    akten voedt, of een bestand dat zijn akt maar gedeeltelijk afspeelt, kan
+    zo niet opnieuw worden geschreven: het tabblad zegt welk geval het is en
+    laat het ongemoeid.</p>
+    <p>Een ondertitel die aan AlphaSUB is gekoppeld, of daar is vergrendeld,
+    blijft ongemoeid — bewaren in AlphaSUB zou de opmaak vervangen, dus rond
+    het eerst daar af. Een InterOp-pakket draagt geen omlijning of schaduw
+    mee, en de categorie zegt dat. Opnieuw opmaken verandert de
+    lettertypefamilie niet, en de speler toont noch de lettertypefamilie, noch
+    het aspect, noch een effect dat op Geen staat: controleer die in het
+    geëxporteerde pakket.</p>
+
+    <h3>Compositietijd versus aktlokale timing</h3>
+    <p>Elke ondertitelbron heeft een timingkoppeling:</p>
+    <ul>
+        <li><strong>Compositietijd</strong> — de tijden van de items tellen
+        vanaf het begin van de CPL. Van een geïmporteerd bestand wordt
+        aangenomen dat het compositietijd gebruikt. Bij de export worden de
+        items per akt verdeeld, en een item dat een aktsnede kruist wordt
+        gesplitst, met een waarschuwing.</li>
+        <li><strong>Aktlokaal</strong> — de tijden van de items tellen vanaf
+        frame nul van die akt, en de export schrijft ze onverdeeld weg. Een bron
+        toewijzen aan het ondertitelslot van een akt maakt die aktlokaal.
+        Bronnen die met een geopende DCP met meerdere akten meekomen, zijn al
+        aktlokaal, omdat ST 428-7-aktbestanden bij nul beginnen.</li>
+    </ul>
+    <p>Het slotdetail in de akt-editor toont welke koppeling een bron heeft. Een
+    bron loskoppelen — of zijn akt verwijderen — degradeert hem terug naar
+    compositietijd in plaats van hem stil opnieuw te timen.</p>
+
+    <h3>De overlay</h3>
+    <p>De overlay van de speler tekent de actieve ondertitel-items met
+    DCP-semantiek: posities per regel waar het bestand die meedraagt,
+    percentages gemeten ten opzichte van de MainPictureActiveArea van de CPL, en
+    lettergrootte in DCP-punten tegenover de virtuele schermhoogte — zodat de
+    glyphengrootte het beeld volgt zoals dat op een projector zal gebeuren.
+    Regels zonder eigen positie vallen terug op de positie van het item en
+    daarna op de standaard van de track.</p>
+    <p>De styling van de track — lettertype, grootte, gewicht, kleur, rand of
+    schaduw, en de standaardpositie — staat in
+    <strong>DCP-ondertitelinstellingen…</strong> in het exportvenster, de
+    dialoog voor zowel de stijl die met de tracks wordt bewaard als de lay-out
+    van deze export; zie <a href="#export">Exporteren</a>.</p>
+
+    <h2 id="markers">Markeringen</h2>
+    <p>Markeringen zijn aantekeningen op de compositie met gedefinieerde
+    semantiek — First Frame of Composition, aftiteling, pauze — die per
+    ST 429-7 in de CPL worden geschreven. De markeringeneditor (het
+    inspectortabblad Markers) voegt een markering toe met een label, een akt,
+    een offset in frames en een optionele annotatie; de aktlokale én de
+    compositietimecode worden altijd samen getoond. <strong>Bij de
+    afspeelkop</strong> vult akt en offset vooruit vanuit de huidige positie, en
+    met <kbd>M</kbd> op de tijdlijn voeg je een markering op de afspeelkop
+    toe.</p>
+    <figure>
+        <img src="img/08-markers.webp" alt="De markeringseditor">
+        <figcaption>Markeringen in een Bv2.1-project, met de automatische plaatsing volgens RDD 52 §8.5 boven de lijst.</figcaption>
+    </figure>
+    <p>De labelset is het register van ST 429-7:</p>
+    <table>
+        <tr><th>Label</th><th>Betekenis</th></tr>
+        <tr><td><strong>FFOC / LFOC</strong></td><td>Eerste / laatste frame van de compositie</td></tr>
+        <tr><td><strong>FFTC / LFTC</strong></td><td>Eerste / laatste frame van de begintitels</td></tr>
+        <tr><td><strong>FFOI / LFOI</strong></td><td>Eerste / laatste frame van de pauze</td></tr>
+        <tr><td><strong>FFEC / LFEC</strong></td><td>Eerste / laatste frame van de aftiteling</td></tr>
+        <tr><td><strong>FFOB / LFOB</strong></td><td>Eerste / laatste frame van de kijkwijzerband</td></tr>
+        <tr><td><strong>FFMC / LFMC</strong></td><td>Eerste / laatste frame van de lopende aftiteling</td></tr>
+    </table>
+    <p><strong>FFOC en LFOC automatisch plaatsen</strong> zet FFOC op frame 1 van
+    de eerste akt en LFOC op het laatste frame van de laatste akt — de waarden
+    die RDD 52 §8.5 aanbeveelt. Bestaan er al markeringen, dan kies je tussen ze
+    vervangen door de aanbevolen waarden of alleen aanvullen wat ontbreekt. Met
+    meerdere CPL's doet <strong>FFOC en LFOC op alle CPL's plaatsen</strong>
+    hetzelfde op elke compositie, en kopieert <strong>Deze markeringen naar
+    alle CPL's dupliceren…</strong> de markeringen van deze CPL naar de
+    andere — die van hen vervangend, of alleen de labels toevoegend die ze
+    missen.</p>
+    <p>RDD 52 §8.5 maakt FFEC en FFMC bovendien <em>verplicht</em> bij een
+    speelfilm: een compositie met inhoudstype <code>feature</code> zonder die
+    markeringen geeft een fout in de
+    <a href="#conformance">bevindingenbalk</a>, en ontbrekende of verkeerd
+    geplaatste FFOC / LFOC geven waarschuwingen.</p>
+    <h3>Credits detecteren</h3>
+    <p><strong>Credits detecteren…</strong> in het tabblad Markeringen leest
+    het beeld — en luistert, waar geluid is, naar dialoog en muziek — om de
+    aftiteling en, als u dat vraagt, de begintitels te vinden, en stelt de
+    markeringen voor zodat u ze kunt controleren voordat er iets wordt
+    geplaatst. Het venster vraagt wat er gedetecteerd moet worden en waar te
+    zoeken, en sluit dan; de run en zijn voorstellen leven in het tabblad
+    Markeringen zelf, want een voorstel controleren betekent naar zijn beeld
+    gaan en eromheen kijken.</p>
+    <ul>
+        <li><strong>Begin van de aftiteling — FFEC en FFMC</strong>, die RDD 52
+        §8.5 vereist bij een speelfilm. Dit is de optie die standaard aan
+        staat.</li>
+        <li><strong>Einde van de aftiteling — LFEC en LFMC</strong>: LFEC is
+        het laatste beeld van de kaarten, LFMC het laatste beeld waarin de
+        roltitel beweegt.</li>
+        <li><strong>Begintitels — FFTC en LFTC</strong>. Tekst over beeld is al
+        gauw een bord of een logo, dus deze worden niet-aangevinkt
+        voorgesteld, ter controle.</li>
+    </ul>
+    <p>Elk voorstel toont zijn beeld, zijn betrouwbaarheid en hoe het is
+    gevonden — een cut, een fade, het eerste beeld van een roltitel.
+    <strong>Naar dit beeld gaan</strong> springt ernaartoe en de stepper
+    verschuift het met één beeld. <strong>Een voorstel aanvinken plaatst de
+    markering</strong>; uitvinken verwijdert haar en herstelt wat ze
+    verving. Betrouwbare voorstellen zijn aangevinkt wanneer de run klaar is,
+    en een label dat de film al draagt, wacht op u. Een akt die niet kan
+    worden gescand — geen beeld, een gekoppelde master die offline is, een
+    versleutelde akt waarvan de sleutel niet is geladen — wordt overgeslagen,
+    en de notitie zegt waarom.</p>
+    <div class="note">Controleer elk voorstel op zijn beeld voordat u levert:
+    een fade die één beeld te vroeg is gevangen, is nog altijd een verkeerde
+    markering.</div>
+    <div class="note">Markeringen zijn <strong>alleen voor Bv2.1</strong>. Het
+    tabblad Markers, de tijdlijnbaan en de sneltoets <kbd>M</kbd> bestaan alleen
+    voor SMPTE Bv2.1-projecten — niet voor SMPTE 429 en niet voor InterOp.
+    Overschakelen van Bv2.1 naar een ander profiel verwijdert de markeertracks,
+    na een waarschuwing.</div>
+    <div class="note">Markeringen worden als ST 429-7-asset
+    <code>MainMarkers</code> op hun akt in het pakket geschreven en weer
+    ingelezen wanneer een DCP met markeringen wordt geopend. Het asset heeft
+    geen bestand, hash of sleutel en voegt dus niets toe aan de PKL of de
+    ASSETMAP. Een InterOp-CPL kan helemaal geen markeringen dragen: een project
+    met markeringen als InterOp exporteren geeft een waarschuwing in plaats van
+    stil verlies.</div>
+
+    <h2 id="metadata">CPL-metadata</h2>
+    <p>Het inspectortabblad Metadata bewerkt wat de CPL over de compositie zegt,
+    volgens ST 429-7 en ST 429-16:</p>
+    <figure>
+        <img src="img/09-cpl-metadata.webp" alt="De CPL-metadata-inspector">
+        <figcaption>Wat de CPL over de compositie zegt, volgens ST 429-7 en ST 429-16.</figcaption>
+    </figure>
+    <ul>
+        <li><strong>Identiteit</strong> — contenttitel, annotatietekst (met een
+        coherentie-indicator ten opzichte van de titel, volgens RDD 52 §8.1),
+        inhoudstype uit de lijst van ST 429-7 (feature, trailer, teaser, short,
+        advertisement en de rest), en het label en nummer van de
+        contentversie.</li>
+        <li><strong>Herkomst</strong> — keten, distributeur, faciliteit,
+        releasegebied en de kijkwijzerlijst (paren van instantie en
+        keuring).</li>
+        <li><strong>Technisch</strong> — geluidsconfiguratie en
+        samplefrequentie, opgeslagen en actief beeldgebied, luminantie, en de hoofd- en aanvullende
+        ondertiteltalen. <strong>Kanaaltoewijzing</strong> is wat de
+        geluidstrackbestanden declareren: onder SMPTE 429 standaard Wild Track
+        Format, of Automatic (de eigen configuratie van de indeling); onder
+        Bv2.1 vast op Wild Track, zoals RDD 52 vereist; onder InterOp
+        <strong>Geen (InterOp)</strong>, tenzij u Wild Track Format kiest.</li>
+    </ul>
+    <p>Een leeg veld betekent dat het element uit de CPL wordt
+    <em>weggelaten</em>, volgens RDD 52 §8.6.1 — een veld wissen schrijft nooit
+    een lege string. Issuer en Creator zijn niet bewerkbaar; de issuer is die
+    van de exporteur.</p>
+    <p>De metadata bewerken van een DCP die je niet zelf hebt gemaakt, is
+    precies waar AlphaDCP voor bestaat. Importeer het pakket, bewerk het en
+    exporteer een OV met <strong>MXF kopiëren</strong>: de essencebestanden
+    worden byte-identiek hergebruikt (inclusief hashes) en alleen de CPL, PKL en
+    ASSETMAP worden herschreven — geen rewrap, geen generatieverlies, en op
+    dezelfde schijf is het vrijwel direct klaar. Onder SMPTE Bv2.1 wordt
+    Kopiëren niet aangeboden en wordt de essence opnieuw gewrapt; om alleen de
+    XML van een pakket ter plaatse te wijzigen, gebruikt u
+    <strong>DCP bijwerken…</strong> (zie <a href="#export">Exporteren</a>).</p>
+
+    <p>Elke composition playlist heeft zijn eigen metadata — ST 429-7 en ST 429-16 leggen ze per CPL vast, niet per pakket. In een project met meerdere CPL's bewerkt het tabblad daarom de CPL die in het overzicht is geselecteerd, en noemt die bovenaan. Een geïmporteerd pakket behoudt wat elk van zijn CPL's aangaf.</p>
+    <p>De samplefrequentie van het geluid, het opgeslagen en het actieve beeldgebied en de luminantie worden altijd geschreven en zijn dus altijd aangevinkt. Het actieve gebied volgt het aspectveld in de naam van de CPL: <code>F-137</code> in een raster van 1998×1080 is 1480×1080, en <code>S-239</code> is het hele raster 2048×858. Eigen getallen blijven staan; <strong>… uit de naam gebruiken</strong> geeft het gebied terug aan de naam.</p>
+    <p><strong>Lege velden vullen met standaardwaarden</strong> vult wat nog leeg is met de waarden uit Voorkeuren&nbsp;&rsaquo;&nbsp;Metadata, en vervangt nooit een veld dat al iets bevat.</p>
+    <p>De <strong>Issuer</strong> die in de CPL, de PKL en de ASSETMAP wordt geschreven, is de organisatie van het ondertekeningscertificaat — de <strong>Organisatie</strong> die in <strong>Ondertekenaar beheren…</strong> is ingesteld, of die van een geïmporteerde keten. Een compositie die uit een pakket is geïmporteerd, behoudt de Issuer waarmee ze binnenkwam.</p>
+
+    <h2 id="export">Exporteren</h2>
+    <p><strong>Archief&nbsp;&rsaquo;&nbsp;DCP exporteren…</strong> (<kbd>⌘E</kbd>)
+    opent het exportvenster: links het authoringpaneel, rechts de
+    takenwachtrij.</p>
+    <figure>
+        <img src="img/10-export.webp" alt="Een pakket exporteren">
+        <figcaption>Het exportvenster: pakkettype, ondertekening, versleuteling en de taakwachtrij.</figcaption>
+    </figure>
+    <figure>
+        <img src="img/11-dlp-export-layout.webp" alt="Ondertitelinstellingen">
+        <figcaption>Lettertype, effect, positie, uitlijning en tekstrichting — posities lees je zoals in een DLP-XML.</figcaption>
+    </figure>
+
+    <h3>Pakkettype en standaard</h3>
+    <ul>
+        <li><strong>Original Version (OV)</strong> — een op zichzelf staand
+        pakket, en de standaard. <strong>Media: MXF kopiëren</strong>
+        hergebruikt de bronessence byte-identiek; <strong>MXF opnieuw
+        wrappen</strong> schrijft nieuwe containers en is vereist voor
+        versleuteling. Onder SMPTE Bv2.1 ligt de keuze vast op opnieuw wrappen,
+        omdat het geluid opnieuw in de 16-kanaalscontainer moet worden gelegd
+        die RDD 52 §10.3.1 voorschrijft. Komen alle beeld en geluid uit een
+        gekoppelde video of WAV, dan is er helemaal geen keuze: de essence wordt
+        bij het exporteren in nieuwe trackbestanden gecodeerd, en alleen opnieuw
+        gewrapt om ze te versleutelen of aan Bv2.1 te voldoen.</li>
+        <li><strong>Version File (VF)</strong> — bevat alleen de nieuwe assets
+        en verwijst naar het beeld en geluid van het bronpakket. Het wordt
+        alleen aangeboden wanneer het project echte trackbestanden bevat — een
+        geïmporteerde DCP, of MXF's op zijn akten; een project waarvan beeld en
+        geluid volledig uit gekoppelde video's en WAV's komen, kan alleen een OV
+        zijn. Bij meerdere ondertiteltracks
+        schrijft <strong>Apart Version File per ondertiteltrack</strong> één VF
+        per taal uit.</li>
+    </ul>
+    <p>De standaard is het profiel van het project — InterOp, SMPTE 429 of
+    Bv2.1 — zichtbaar in het paneel en te wijzigen via de badge in de
+    knoppenbalk, niet hier. Kies InterOp als de ontvangende bioscoop daarom
+    vraagt: series-1-projectoren kunnen geen SMPTE-ondertitels weergeven.</p>
+    <p>Een InterOp-pakket wordt ondertekend met RSA-SHA1 (een SMPTE-pakket met
+    RSA-SHA256), bewaart elke ondertitel-XML en zijn lettertype in een eigen
+    map, en schrijft de <code>ScreenAspectRatio</code> van de CPL als een
+    decimaal getal zoals 2.39. Zijn geluid draagt geen kanaaltoewijzing,
+    tenzij u Wild Track Format kiest (zie
+    <a href="#metadata">CPL-metadata</a>). Versleuteling wordt alleen voor de
+    SMPTE-profielen aangeboden.</p>
+
+    <h3>Ondertekening en versleuteling</h3>
+    <p><strong>CPL en PKL ondertekenen</strong> (standaard aan) ondertekent het
+    pakket met een XML-handtekening. Bij het eerste gebruik wordt een
+    DCI-conforme zelfondertekende keten gegenereerd. Die is hooguit tien jaar
+    geldig en nooit voorbij 2037, en wanneer zijn leafcertificaat nog minder
+    dan vijf jaar geldig is, wordt het automatisch opnieuw uitgegeven rond
+    dezelfde sleutels, zodat KDM's en DKDM's die al aan deze installatie zijn
+    gericht blijven werken. <strong>Ondertekenaar beheren…</strong> importeert
+    in plaats daarvan een geregistreerd faciliteitscertificaat — een
+    geïmporteerde keten wordt nooit opnieuw uitgegeven — en exporteert je
+    leafcertificaat zodat een partner KDM's aan jou kan uitgeven.</p>
+    <div class="note"><strong>Zelfondertekende ondertekenaar opnieuw
+    genereren</strong>, in hetzelfde venster, is geen vernieuwing: het
+    verwijdert de ondertekenaar en maakt een nieuwe keten met nieuwe sleutels.
+    KDM's en DKDM's die aan het oude certificaat zijn gericht, werken hier niet
+    meer, en partners hebben het nieuwe certificaat nodig voordat ze er meer
+    kunnen uitgeven. Al ondertekende pakketten blijven ongemoeid.</div>
+    <p><strong>Versleutelen (AES-128)</strong> schrijft een versleuteld pakket
+    (SMPTE ST 429-6). In een OV wordt alle essence — beeld, geluid en
+    ondertitels — tijdens de rewrap-stap versleuteld; een VF versleutelt alleen
+    de ondertiteltrackbestanden die hij schrijft, omdat zijn beeld en geluid
+    blijven zoals ze in de OV zijn. De contentsleutels worden opgeslagen als
+    een sleutelbestand <code>&lt;package&gt;.dcpdig</code>. Waar dat komt,
+    kiest u onder de schakelaar, en het wordt onthouden voor de volgende
+    export:</p>
+    <ul>
+        <li><strong>Sleutelbestand naast het pakket</strong> — standaard aan;
+        naast de DCP-map, nooit erin.</li>
+        <li><strong>Sleutelbestand in een map</strong> — een map naar keuze,
+        zoals een kluis die niet met de leveringsschijf meereist.</li>
+        <li><strong>Ook een easyDCP-compatibele kopie schrijven</strong> — een
+        tweede bestand, <code>&lt;package&gt;-easyDCP.dcpdig</code>, naast elke
+        kopie hierboven.</li>
+    </ul>
+    <p>Er gaat altijd een kopie naar de contentsleutelopslag van deze Mac,
+    wat er ook is aangevinkt. Bewaar het sleutelbestand veilig en buiten de
+    DCP: de sleutels zijn niet uit het pakket te herstellen, en zonder het
+    sleutelbestand — of de sleutelopslag van deze Mac — kan er geen KDM voor
+    worden uitgegeven.</p>
+    <p><strong>KDM uitgeven…</strong>, in het onderdeel <strong>Sleutellevering
+    (KDM)</strong>, opent <strong>Sleutelbeheer</strong>, waar KDM's en DKDM's
+    vanaf elke werkplek worden uitgegeven. Dat komt aan bod onder
+    <a href="#kdm">Sleutels leveren</a>.</p>
+
+    <h3>Naamgeving</h3>
+    <p>Elke CPL krijgt een gegenereerde ISDCF-contenttitel, vooringevuld vanuit
+    het geïmporteerde pakket als dat er is. Bewerk de velden rechtstreeks, of
+    open de <strong>Naamgevingshulp…</strong> voor het gestructureerde formulier
+    — contenttype, beeldverhouding, resolutie, talen, territorium en kijkwijzer,
+    audioconfiguratie, faciliteit, aangepaste modifiers — met een live
+    gesegmenteerd voorbeeld.</p>
+
+    <h3>DCP-ondertitelinstellingen</h3>
+    <p><strong>DCP-ondertitelinstellingen…</strong> is een van de drie plekken
+    die bepalen hoe ondertitels eruitzien, elk met een eigen taak.
+    <strong>Ondertitelopmaak</strong> geeft een uiterlijk aan een bestand dat
+    er geen heeft. Het tabblad <strong>Opnieuw opmaken</strong> wijzigt de
+    items die al in het project staan, alleen voor de aangevinkte
+    instellingen, en kan ongedaan worden gemaakt (zie
+    <a href="#subtitles">Ondertitels</a> voor beide).
+    DCP-ondertitelinstellingen bepaalt de lay-out van één export en de stijl
+    die met de tracks wordt bewaard. De dialoog opent vooringevuld vanuit de
+    eigen instellingen van de geselecteerde track — de instellingen van een
+    geïmporteerd pakket worden nooit stilletjes vervangen. Bevestigen bewaart
+    de stijl op de ondertiteltracks waarop hij van toepassing is en stelt de
+    exportlay-out in; <strong>Exportlay-out wissen</strong> zet de export
+    daarna terug op de eigen instellingen van elke track.</p>
+    <p>De verticale positie is een percentage <strong>vanaf de onderrand
+    omhoog</strong> gemeten, overeenkomend met <code>Vposition</code> in de XML
+    met <code>Valign="bottom"</code>: 8 betekent dat de tekst met zijn
+    basislijngebied 8% boven de onderrand staat. De dialoog dekt verder
+    lettertypefamilie en -grootte, vet, kleur, omlijning of schaduw,
+    regelhoogte, horizontale positie, horizontale en verticale uitlijning,
+    tekstrichting, en de beeldsnelheid waarop de timecodes worden
+    geconformeerd. Bij SMPTE-exports komen daar de effectdikte, AspectAdjust
+    en de ST 428-7-schemaversie bij (2007, 2010 of 2014; 2014
+    aanbevolen) — InterOp kent geen dikte-attribuut, dus daar kiest de
+    projector die.</p>
+
+    <h3>De takenwachtrij</h3>
+    <p>Exports draaien bewust één taak tegelijk: twee pakketten tegelijk in
+    dezelfde map schrijven vráágt om een half geschreven
+    <code>ASSETMAP</code>. Elke taak toont zijn fase en voortgang, kan worden
+    geannuleerd (een lopende taak stopt bij het volgende voortgangspunt), en
+    <strong>Wissen</strong> verwijdert afgeronde taken. Als een taak slaagt,
+    wordt het pakket in de Finder getoond en draait de QC — ClairMeta en de
+    eigen controles van AlphaDCP — als je die aan hebt laten staan (zie
+    <a href="#conformance">Conformiteit</a>).</p>
+
+    <p>Alleen ondertitels die in een compositie zitten — op een reel geplaatst, of onderdeel van het geïmporteerde pakket — worden voor export aangeboden; een ondertitel die alleen in de Assets staat niet, en het venster zegt hoeveel er zijn weggelaten. Een lopende taak annuleren toont meteen <strong>Annuleren…</strong> en stopt het schrijven aan het einde van de huidige stap. Een pakketmap die deze export heeft aangemaakt, wordt verwijderd; een map die er al was, blijft ongemoeid.</p>
+
+    <h3>DCP bijwerken</h3>
+    <p>De meeste correcties na het importeren van een pakket — een
+    distributeur, een classificatie, een markering, de luminantie waarvoor de
+    grading is gemaakt — veranderen niets anders dan XML. Een volledige export
+    zou de essence kopiëren om veertig tekens te wijzigen en, omdat elke
+    export nieuwe asset-ID's aanmaakt, een <em>ander</em> pakket teruggeven
+    dat opnieuw geleverd moet worden in plaats van gecorrigeerd.
+    <strong>Archief&nbsp;&rsaquo;&nbsp;DCP bijwerken…</strong> schrijft in
+    plaats daarvan de metadata en markeringen van dit project terug in het DCP
+    waaruit het is geopend: de essence blijft onaangeroerd, de hash van de CPL
+    in de PKL wordt ververst, en het pakket behoudt zijn identiteit.</p>
+    <p>Het item is alleen actief zolang die beschrijving klopt: het project is
+    geopend vanuit een DCP op schijf, de map is beschrijfbaar, er is geen
+    essence veranderd (een bewerkte ondertitel, een opnieuw toegewezen asset
+    of gegenereerd geluid vragen een volledige export), de aktenlijst en de
+    naam van de CPL zijn zoals ze waren, en — als het pakket ondertekend is —
+    er is een ondertekeningscertificaat beschikbaar zodat het niet
+    onondertekend terugkomt. Is het uitgeschakeld, dan noemt de tooltip de
+    reden.</p>
+
+    <p>Een bijwerking schrijft de eigen metadata van elke CPL, haar kijkwijzers en het actieve beeldgebied dat haar naam impliceert.</p>
+
+    <h3>Video exporteren</h3>
+    <p><strong>Archief&nbsp;&rsaquo;&nbsp;Video exporteren…</strong>
+    (<kbd>⇧⌘E</kbd>) rendert een referentiebestand uit de compositie — een
+    ProRes-master of een MP4 voor iemand die geen DCP kan afspelen, met de
+    ondertitels ingebrand als de voorinstelling daarom vraagt. Kies een
+    voorinstelling, zet de taak in de wachtrij en werk verder; het venster en
+    zijn wachtrij zijn die van AlphaSUB, min de verticale voorinstellingen.
+    Het vervangt het pakket niet: AlphaDCP maakt
+    nog steeds het DCP, dit is wat u naar de regisseur stuurt.</p>
+
+    <h2 id="kdm">Sleutels leveren (KDM en DKDM)</h2>
+    <p class="lead">Een KDM (Key Delivery Message) geeft de contentsleutels van een versleutelde DCP aan één bepaalde server, voor een begrensd tijdvenster. Een DKDM is hetzelfde bericht, gericht aan een bedrijf — een lab of distributeur — dat zelf de KDM's voor de bioscopen uitgeeft. AlphaDCP geeft beide uit vanaf elke werkplek, bewaart de certificaten van de bioscopen van run tot run, en schrijft de begeleidende e-mail erbij.</p>
+
+    <h3 id="kdm-window">Sleutelbeheer</h3>
+    <p><strong>Archief&nbsp;&rsaquo;&nbsp;Sleutelbeheer…</strong> (<kbd>⌥⌘K</kbd>), of <strong>KDM uitgeven…</strong> in het onderdeel <strong>Sleutellevering (KDM)</strong> van het authoringpaneel, opent een venster met vier tabbladen: <strong>Uitgeven</strong>, <strong>Bioscopen</strong>, <strong>Sleutels en DKDM's</strong> en <strong>Geschiedenis</strong>.</p>
+
+    <h3 id="kdm-sites">Het adresboek van bioscopen</h3>
+    <p>Een bioscoop stuurt een CERTS-map: één map per zaal, elk met het certificaat van de server en de keten die het ondertekende. In <strong>Bioscopen</strong> leest <strong>CERTS-map importeren…</strong> in het menu <strong>+</strong> die map in en toont de locaties die eruit ontstaan, voordat er iets wordt toegevoegd (zie <a href="#kdm-import">CERTS-mappen importeren</a>). Certificeringsinstanties en dubbele bestanden vallen af, een projector die al in het adresboek staat wordt nooit twee keer toegevoegd, en elke weglating wordt met reden vermeld. De certificaten worden gekopieerd, zodat het adresboek niet afhangt van de map waarin ze binnenkwamen.</p>
+    <p>Geef elke bioscoop het e-mailadres van de cabine en de taal van de operateur; beide volgen de zalen in elke levering. Elke zaal toont de naam van de server, de vingerafdruk en de datum waarop het certificaat verloopt — oranje binnen 30 dagen, rood zodra het verlopen is — zodat een vervallen certificaat een telefoontje vóór de run wordt, en geen geweigerde KDM op de premièreavond. Wordt een projector of mediablok vervangen, dan behoudt <strong>Certificaat vervangen…</strong> de zaal en neemt het nieuwe certificaat over. Labs en distributeurs hebben een eigen categorie.</p>
+
+    <h3 id="kdm-folders">Categorieën en mappen</h3>
+    <p>De zijbalk toont altijd twee categorieën, <strong>Bioscopen</strong> en <strong>Labs en distributeurs</strong>, ook als er een leeg is. In elke categorie ordenen mappen de locaties en andere mappen — per land, per keten, per klant, zo diep als nodig. Klik met de rechtermuisknop op een categorie voor <strong>Nieuwe map</strong>, of op een map voor <strong>Nieuwe map hierin</strong>, <strong>Hernoemen…</strong> en <strong>Map verwijderen…</strong>. Een nieuwe bioscoop of een nieuw lab komt in de map die geselecteerd is. Elke map toont hoeveel locaties ze bevat, submappen inbegrepen, en de zijbalk onthoudt welke mappen open stonden.</p>
+    <p>Om een locatie op te bergen, sleept u ze naar een map of naar de kop van een categorie. Mappen verplaatst u op dezelfde manier, en meerdere locaties kunnen samen worden geselecteerd en verplaatst. Elke sleepactie bestaat ook als opdracht: <strong>Verplaatsen naar</strong> in het contextmenu toont de hele mappenstructuur. Wie een locatie of map naar de andere categorie verplaatst, verandert haar soort, en een map neemt alles mee wat erin zit. De <strong>Soort</strong> wijzigen in de details van een locatie doet hetzelfde en zet de locatie op het hoogste niveau van haar nieuwe categorie.</p>
+    <p>Ook zalen kunnen worden verplaatst. Selecteer rijen in de zalentabel van een locatie en sleep ze naar een andere locatie in de zijbalk, of gebruik <strong>Verplaatsen naar locatie</strong>; <strong>Nieuwe locatie uit selectie…</strong> maakt er een nieuwe locatie van in dezelfde map. Een zoekopdracht toont de gevonden locaties als platte lijst, elk met de map waarin ze staat.</p>
+    <div class="note">Een map verwijderen verwijdert nooit een locatie: wat de map bevat, schuift op naar waar de map stond.</div>
+
+    <h3 id="kdm-classify">Automatisch indelen</h3>
+    <p>Een apparaatcertificaat zegt waar het bij hoort. De common name begint met de rollen van het apparaat, gevolgd door merk, model en serienummer — <code>SM PR.Barco-ICMP.0000000001</code> is de security manager en projector van een Barco ICMP. AlphaDCP leest die naam, en de organisatie van het certificaat, om de categorie van elke nieuwe locatie te kiezen:</p>
+    <ul>
+        <li>de rol <code>CS</code>, een content signer, is een systeem dat KDM's uitgeeft: een lab of distributeur;</li>
+        <li>net als een bekend mastering- of KDM-systeem, zoals Clipster, easyDCP, DCP-o-matic, CineAsset, Qube Master of QubeWire;</li>
+        <li>afspeelrollen (<code>SM</code>, <code>MD</code>, <code>PR</code>, <code>LE</code>, <code>FM</code>…) of bekende bioscoopapparatuur, zoals Barco, Christie, Dolby, Doremi, GDC, IMS, NEC of Sony, wijzen op een bioscoop;</li>
+        <li>een certificeringsinstantie is geen ontvanger en telt niet mee. Past er niets, dan blijft de locatie waar ze is aangemaakt.</li>
+    </ul>
+    <p>Eén labcertificaat volstaat om van een locatie een lab te maken. Houd de aanwijzer boven een locatie in de zijbalk om te lezen waarom ze zo is ingedeeld.</p>
+    <p>Het indelen plaatst nieuwe locaties en meer niet: een locatie die u met de hand hebt opgeborgen, wordt nooit buiten u om verplaatst. Spreken haar certificaten haar categorie tegen, dan tonen haar details een bescheiden hint, zoals “Lijkt op een lab: …”, met een knop die haar verplaatst. Om een hele lijst op te ruimen, selecteert u locaties of een map en kiest u <strong>Automatisch indelen</strong>: alleen de locaties in de verkeerde categorie worden verplaatst, naar het hoogste niveau van de andere, en AlphaDCP meldt hoeveel het er waren.</p>
+
+    <h3 id="kdm-import">CERTS-mappen importeren</h3>
+    <p><strong>CERTS-map importeren…</strong> neemt één map of meerdere. Voordat er iets wordt geschreven, toont een voorbeeld de voorgestelde locaties, elk met een vinkje, een naam die u kunt wijzigen, de categorie en het aantal gevonden certificaten; het pictogram ernaast legt uit waarom die categorie is gekozen.</p>
+    <p>De map van een bioscoop bevat één submap per zaal, maar een distributeur stuurt vaak één submap per bioscoop. De voorvertoning stelt één locatie per submap voor, tenzij de meeste submappen naar zalen of apparatuur heten (Screen 1, Salle Bleue, Aud 3, Projector, Server of een kaal nummer), en zodra er twee submappen of meer zijn, schakelt <strong>Lezen als</strong> tussen <strong>Eén locatie per submap</strong> en <strong>Eén locatie</strong>. Een datum aan het begin van een mapnaam, zoals in <code>20260429_Riverside</code>, verdwijnt uit de naam van de locatie en blijft in de notities staan als “Certificaten ontvangen op 2026-04-29”.</p>
+    <p><strong>Opbergen in</strong> kiest de map waarin de nieuwe locaties komen. Standaard komt elke locatie op het hoogste niveau van haar eigen categorie, en een locatie van de andere categorie altijd. Een locatie waarvan alle certificaten al in het adresboek staan, wordt niet aangemaakt, en het verslag vermeldt dat.</p>
+    <p>Een locatie die in één stuk is geïmporteerd, kan later nog worden gesplitst. Behouden de namen van haar zalen de submap waaruit ze kwamen, zoals <code>Riverside/Screen 1</code>, dan bieden haar details <strong>Splitsen per map</strong> aan, ook te vinden in haar contextmenu: elke submap wordt een eigen locatie, ingedeeld als een nieuwe import en opgeborgen in dezelfde map als de categorie overeenkomt. Een bioscoop waarvan het certificaat rechtstreeks in de eigen map stond, zoals bioscopen met één zaal het sturen, heeft een zaal die naar die map heet, zonder ‘/’; ook die wordt een eigen locatie. De nieuwe locaties behouden de taal, het adres en het land van de locatie waaruit ze kwamen, en haar notities wanneer die leeg achterblijft. De geschiedenis bewaart de namen waaronder sleutels zijn uitgegeven.</p>
+
+    <h3 id="kdm-sources">Waar certificaten vandaan komen</h3>
+    <p>Een KDM wordt aan één certificaat geadresseerd: het SMPTE-certificaat van de media block of server van een zaal. De bioscoop, of de integrator die de cabine heeft ingericht, is altijd de eerste aan wie je het vraagt — elke server exporteert zijn eigen certificaat, en een TMS exporteert die van alle zalen. Vraag om het SMPTE-certificaat (SHA-256) van elke zaal, met de naam van de zaal. De keten die het ondertekende is welkom; het certificaat alleen volstaat.</p>
+    <p><strong>Dolby, Doremi en de IMS van NEC.</strong> Dolby publiceert de certificaten van zijn servers en media blocks op serienummer, zonder account: de media blocks CAT862 en CAT745, de DSP100, de Doremi DCP2000 en ShowVault/IMB, de IMS1000, IMS2000 en IMS3000, en de IMS van NEC, die een IMS2000 is. In de details van een locatie neemt <strong>Ophalen bij Dolby…</strong> de serienummers aan, toont wat de site van Dolby voor elk nummer heeft voordat er iets wordt toegevoegd, en bergt het SMPTE-certificaat van elk op als een zaal met de naam van het apparaat — hernoem die naar de zaal die het bedient. Een nummer dat twee producten delen (een CAT745 en een DSP100 bijvoorbeeld) laat het aan jou om aan te vinken; een certificaat dat Dolby opnieuw heeft uitgegeven wordt gemarkeerd; het MPEG Interop-certificaat dat sommige apparaten dragen wordt aangeboden, maar niet aangevinkt. Alleen de serienummers worden verstuurd, naar dolbycustomer.com, wanneer je op <strong>Opzoeken</strong> klikt.</p>
+    <p>De andere fabrikanten publiceren die van hen niet. Wat voor zover bekend werkt:</p>
+    <ul>
+        <li><strong>Barco</strong> (Alchemy ICMP, ICMP-X): de QR-code op het frontpaneel van de ICMP leidt naar het certificaat van dat apparaat op cert.barco.com, en Communicator en Web Commander exporteren het vanaf de projector. De certificaatserver van Barco vereist een account dat Barco verstrekt.</li>
+        <li><strong>Christie</strong> (IMB-S2, IMB-S3, CineLife+): op het apparaat. IMB-S2: Menu&nbsp;&rsaquo;&nbsp;Christie IMB-S2&nbsp;&rsaquo;&nbsp;System&nbsp;&rsaquo;&nbsp;General&nbsp;&rsaquo;&nbsp;Settings&nbsp;&rsaquo;&nbsp;Certificate&nbsp;&rsaquo;&nbsp;SM&nbsp;&rsaquo;&nbsp;Download, wat <code>SM.pem</code> op een USB-stick opslaat. IMB-S3 en CineLife: About&nbsp;&rsaquo;&nbsp;SM Certificate&nbsp;&rsaquo;&nbsp;Download. De certificaatserver van Christie vereist een account van Christie-support.</li>
+        <li><strong>GDC</strong> (SX- en SR-serie): via GDC-support, op serienummer van de server; de certificaatserver vereist een GDC-account.</li>
+        <li><strong>Sony</strong> (XCT-S10, SRX-R320, SRX-R515): geen openbare bron. Op het apparaat, aangemeld als „show manager”: Configuration&nbsp;&rsaquo;&nbsp;System&nbsp;&rsaquo;&nbsp;Certificate Info&nbsp;&rsaquo;&nbsp;Download, met de keuze KDM.</li>
+        <li><strong>Qube</strong> (XP-D, Xi): de open certificaatserver van Qube is buiten gebruik gesteld; toegang tot de opvolger geeft support@qubecinema.com.</li>
+    </ul>
+    <div class="note">Accounts, adressen en menu’s veranderen: deze zijn in november 2026 gecontroleerd. Wat de bron ook is, AlphaDCP leest elk certificaat bij binnenkomst — merk, serienummer, vervaldatum en of het wel een apparaat is — zodat een verkeerd bestand in het adresboek opvalt, en niet in de cabine.</div>
+
+    <h3 id="kdm-issue">Uitgeven</h3>
+    <p>Kies in <strong>Uitgeven</strong> voor <strong>KDM — voor bioscopen</strong> of <strong>DKDM — voor labs en distributeurs</strong>. Kies de <strong>sleutelbron</strong>: een ontvangen DKDM, de sleutels op deze Mac, of <strong>Kiezen…</strong> voor de map van het versleutelde pakket (de digest ernaast wordt gevonden), een <code>.dcpdig</code>- of <code>.keys.json</code>-digest, of een DKDM-bestand. Vink de zalen aan waarvoor u uitgeeft; een bioscoop die nog niet in het adresboek staat kunt u nog steeds toevoegen onder <strong>Andere certificaten — bestanden of mappen</strong>, precies zoals voorheen.</p>
+    <p>Met een lang adresboek verfijn je de lijst in plaats van erdoor te bladeren. Het veld boven de lijst neemt woorden in willekeurige volgorde — een bioscoop of de plaats ervan, de map waarin die is opgeborgen, een zaal, het merk of serienummer op een certificaat — en accenten en hoofdletters doen er niet toe: <em>cinema a salle 3</em> toont de zalen 3 van die keten. Het menu ernaast houdt één map van het tabblad <strong>Bioscopen</strong> over, en <strong>Alleen aangevinkte</strong> toont wat al gekozen is, om het na te lezen vóór het uitgeven. <strong>Alle getoonde aanvinken</strong> en <strong>Alle getoonde uitvinken</strong> werken op wat het filter overlaat. Het filter verbergt alleen rijen: een eerder aangevinkte zaal blijft aangevinkt en krijgt nog steeds zijn sleutel, en de regel onder de lijst zegt hoeveel aangevinkte zalen niet worden getoond.</p>
+    <p>Stel het geldigheidsvenster in, kies een uitvoermap en genereer. Elke zaal krijgt een eigen submap met één KDM per compositie, genoemd naar de film, de bioscoop, de zaal en het certificaatbestand dat de bioscoop stuurde — de ordening die een operateur al hanteert.</p>
+    <p>Elke ontvanger wordt eerst aan het venster getoetst. Een certificaat dat al verlopen is voordat het venster opent, of een certificeringsinstantie, wordt geweigerd en in het logboek vermeld; een certificaat dat tijdens het venster verloopt wordt uitgegeven met een waarschuwing, want de sleutels werken vanaf die datum niet meer. Komen de sleutels uit een DKDM, dan moet het venster binnen dat van de DKDM zelf vallen: <strong>Aanpassen aan de DKDM</strong> trekt het daarbinnen.</p>
+
+    <p><strong>Tijdzone</strong> bepaalt in welke zone de twee geldigheidsdatums worden ingevoerd — normaal die van de bioscoop, zodat een boeking die daar om middernacht begint als middernacht wordt getypt. De KDM zelf vermeldt de tijdstippen altijd in UTC, en ze staan onder de datums precies zoals ze worden geschreven.</p>
+
+    <h3 id="kdm-dkdm">DKDM's</h3>
+    <p>Om er een te <strong>ontvangen</strong>, stuurt u de distributeur het certificaat van deze installatie: <strong>Sleutels en DKDM's</strong> toont het, met zijn dnQualifier en vingerafdruk, en <strong>Certificaat exporteren…</strong> schrijft alleen het openbare certificaat — de privésleutel verlaat deze Mac nooit. Importeer de DKDM die u ontvangt met <strong>DKDM importeren…</strong> (of <strong>Archief&nbsp;&rsaquo;&nbsp;KDM importeren…</strong>): de sleutels openen het pakket hier, en <strong>KDM's uitgeven…</strong> geeft er de KDM's voor de bioscopen mee uit, binnen het venster dat hij toestaat.</p>
+    <p>Om er een <strong>uit te geven</strong>, voegt u het lab of de distributeur toe als bedrijf met zijn certificaat, zet u <strong>Uitgeven</strong> op DKDM en vinkt u het aan. Een DKDM loopt meestal maanden of jaren, en de bestanden heten <code>DKDM_…</code>. <strong>Ook een uitgeven aan deze installatie</strong> schrijft een archiefkopie, verzegeld voor AlphaDCP's eigen certificaat: bewaard bij de film opent die via KDM importeren… het pakket opnieuw, lang nadat de digest naast het pakket verdwenen is.</p>
+
+    <h3 id="kdm-trust">Wat de cabine controleert</h3>
+    <p>Een mediablok ontsleutelt een KDM wanneer die aan zijn eigen certificaat is gericht, wanneer het venster de voorstelling dekt, en wanneer dat certificaat zelf nog geldig is. AlphaDCP richt elke KDM aan het certificaat van de server en schrijft de apparatenlijst in de Modified Transitional 1-vorm die easyDCP en elk actueel programma gebruiken, wat op Interop- en SMPTE-systemen evengoed werkt.</p>
+    <div class="note">De bioscoop installeert niets. Een KDM bevat de volledige certificaatketen van het bedrijf dat hem ondertekende, en SMPTE ST 430-1 is zo ontworpen dat hij wordt aanvaard zonder dat de ontvanger een rootcertificaat bezit; ISDCF Doc 5 markeert de regel over vertrouwde roots als niet van toepassing op de ondertekeningsketen. Een geweigerde KDM is bijna altijd aan het verkeerde certificaat gericht — een projector die vervangen is sinds de bioscoop zijn CERTS stuurde — of valt buiten zijn venster.</div>
+
+    <h3 id="kdm-send">Versturen</h3>
+    <p>Het onderdeel <strong>Verzending</strong> verschijnt zodra de KDM's zijn geschreven, met één regel per bioscoop, het adres en de taal ingevuld vanuit het adresboek. De taal is die van de operateur, niet die van de AlphaDCP-interface. Klik op <strong>E-mail opstellen…</strong>.</p>
+    <p>Het bericht wordt in die taal geschreven en vermeldt de film, de composities, het geldigheidsvenster met de UTC-afwijking voluit, en de zalen waarvoor het bedoeld is — alles overgenomen uit de zojuist uitgevoerde run, niets overgetypt. Bijgevoegd zijn de KDM's van die bioscoop, en van geen enkele andere. Meer is niet nodig.</p>
+
+    <h3 id="kdm-history">Geschiedenis</h3>
+    <p>Elke uitgegeven KDM en DKDM staat in <strong>Geschiedenis</strong>, met de film, de ontvanger, het venster en of de e-mail is verstuurd. <strong>Opnieuw uitgeven…</strong> vult het tabblad Uitgeven opnieuw met dezelfde sleutelbron en dezelfde zalen, voor een venster van dezelfde lengte dat nu begint — het antwoord op een run die wordt verlengd.</p>
+    <div class="note">Stuur nooit een <code>.key</code>-bestand, de <code>.dcpdig</code>- of <code>.keys.json</code>-digest, of iets anders uit de map van de ondertekenaar mee. De contentsleutels reizen binnen in de KDM, versleuteld voor die ene server; de digest is uw enige middel om ooit nog een KDM voor het pakket uit te geven.</div>
+
+    <h3 id="kdm-shared">De bibliotheek delen tussen werkstations</h3>
+    <p>Het adresboek, de ontvangen DKDM's en de geschiedenis staan op deze Mac tot u ze deelt. Om meerdere werkstations dezelfde bibliotheek te geven, klikt u onder de zijbalk op <strong>Bibliotheek…</strong> en bij <strong>Gedeelde bibliotheek</strong> op <strong>Map kiezen…</strong>: een map op een servershare in uw lokale netwerk, zoals een NAS via SMB, of een map die een cloudclient zoals Nextcloud, Dropbox of Google Drive bijhoudt. Kies een lege map om de gedeelde bibliotheek te beginnen, en dezelfde map op elk ander werkstation om eraan deel te nemen. Wat elk werkstation al heeft, wordt samengevoegd, nooit vervangen.</p>
+    <p>Elk werkstation houdt een eigen volledige kopie en werkt daarmee. AlphaDCP synchroniseert enkele seconden na elke wijziging, elke vijftien seconden zolang het venster Sleutelbeheer open is, telkens wanneer de app naar de voorgrond komt, en met <strong>Nu synchroniseren</strong>. Wijzigen twee werkstations dezelfde locatie, dan wint de latere wijziging; wijzigingen aan verschillende locaties zitten elkaar nooit in de weg, en een verwijdering bereikt de andere werkstations in plaats van terug te komen. De dubbele kopieën die een synchronisatieclient bij een conflict naast een bestand achterlaat, worden op dezelfde manier beslecht. Hebben beide hem op hetzelfde moment gewijzigd, zonder de versie van de ander te kennen, dan wint toch de latere wijziging, maar de locatie houdt de zalen die aan beide kanten zijn toegevoegd, en de andere versie wordt apart bewaard in een map <code>Conflicts</code>; <strong>Bibliotheek…</strong> zegt hoeveel. Een locatie die op het ene werkstation wordt verwijderd terwijl een ander haar nog wijzigde, voordat die wijziging was aangekomen, komt terug met die wijziging in plaats van haar mee te nemen; een verwijdering na het zien van elke wijziging blijft staan.</p>
+    <p>De regel onder de zijbalk toont de stand van zaken: alleen op dit werkstation bewaard, gedeeld, gesynchroniseerd en wanneer, of “Gedeelde map niet bereikbaar — wijzigingen blijven op dit werkstation” wanneer de share niet is gekoppeld of de Mac offline is. Ondertussen gaat er niets verloren: de volgende ronde haalt alles in. <strong>Stoppen met delen</strong> laat dit werkstation zijn bibliotheek en de gedeelde map haar kopie voor de anderen.</p>
+    <div class="note">De gedeelde map bevat certificaten, DKDM's en de geschiedenis, nooit een privésleutel. Toch is het de lijst van elke zaal waaraan u levert: geef alleen toegang aan de mensen die sleutels uitgeven.</div>
+
+    <h3 id="kdm-backup">Back-ups</h3>
+    <p>In hetzelfde venster vraagt <strong>Back-ups</strong> om een <strong>Back-upmap</strong> — een cloudmap of een servershare houdt de kopieën buiten deze Mac — en hoe vaak (<strong>Back-up maken</strong>): nooit, elke dag of elke week. Een back-up die aan de beurt is, wordt gemaakt wanneer AlphaDCP start of het venster Sleutelbeheer opengaat; <strong>Nu back-up maken</strong> maakt er meteen een. Elke back-up is één zip, genoemd naar het werkstation en het tijdstip, zoals <code>KeyManagement-Backup-Studio-2026-11-09-1430.zip</code>, met het adresboek, de DKDM's en de geschiedenis. Hij bevat nooit een privésleutel. De laatste 30 back-ups van elk werkstation blijven bewaard, een aantal dat u kunt wijzigen, en alleen oudere back-ups van dit werkstation worden verwijderd.</p>
+    <p><strong>Terugzetten uit back-up…</strong> voegt een back-up samen met de bibliotheek: wat erin zit, komt terug, ook een per ongeluk verwijderde locatie, en uit de bibliotheek wordt niets verwijderd. Bij een gedeelde bibliotheek bereiken de teruggezette gegevens de andere werkstations bij de volgende synchronisatie. Een item dat dit werkstation nooit had, houdt de datum die het in de back-up draagt: een nieuwere versie in de gedeelde bibliotheek, of een verwijdering sindsdien, wint nog steeds. De back-up van vorige week terugzetten op een vervangende Mac maakt geen week werk op de andere werkstations ongedaan.</p>
+
+    <h3 id="kdm-signer">Eén ondertekenaar op elk werkstation</h3>
+    <p>Een DKDM is versleuteld voor één ondertekenaarscertificaat, en alleen een werkstation met de privésleutel van die ondertekenaar kan hem openen. Elke installatie van AlphaDCP maakt een eigen ondertekenaar aan. Bij een gedeelde bibliotheek verschijnt een DKDM die op het ene werkstation is ontvangen, op de andere dus gedimd in <strong>Sleutels en DKDM's</strong>, gemarkeerd als <strong>Geadresseerd aan een andere ondertekenaar</strong>, en wordt hij niet als sleutelbron aangeboden. Het onderdeel <strong>Ondertekenaar</strong> van <strong>Bibliotheek…</strong> noemt de ondertekenaar van dit werkstation en waarschuwt wanneer DKDM's in de bibliotheek aan een andere ondertekenaar zijn gericht.</p>
+    <p>De oplossing is één ondertekenaar, die van uw bedrijf, op elk werkstation. Kies op het werkstation waarvan u de ondertekenaar houdt — of nadat u daar het geregistreerde certificaat van uw bedrijf hebt geïnstalleerd — <strong>Ondertekenaar exporteren voor een ander werkstation…</strong>, in <strong>Bibliotheek…</strong> of onder <strong>Andere werkstations</strong> in <strong>Ondertekenaar beheren…</strong>, en typ twee keer een wachtzin van minstens 12 tekens. Het resultaat is één <code>.alphadcpsigner</code>-bestand met de naam van uw organisatie, met de certificaatketen en de ondertekeningssleutel, versleuteld met die wachtzin (AES-256-GCM, met een sleutel afgeleid via PBKDF2).</p>
+    <p>Kies op elk ander werkstation <strong>Ondertekenaar importeren van een ander werkstation…</strong>, selecteer het bestand en voer de wachtzin in. AlphaDCP noemt de gevonden ondertekenaar en vraagt bevestiging voordat de geïnstalleerde wordt vervangen; een verkeerde wachtzin verandert niets en wordt opnieuw gevraagd. Vanaf dan ondertekent het werkstation pakketten, KDM's en DKDM's namens uw bedrijf en opent het de DKDM's die eraan zijn geadresseerd. De ondertekenaar die hij vervangt, wordt niet verwijderd: hij blijft op deze Mac, en <strong>Vervangen ondertekenaar herstellen</strong> zet hem terug.</p>
+    <div class="note">Wie het bestand en de wachtzin heeft, kan namens uw bedrijf DCP's ondertekenen en DKDM's openen. AlphaDCP weigert het te schrijven in de sleutelbibliotheek, de gedeelde map of de back-upmap, omdat die naar andere computers worden gekopieerd. Vervoer het op een USB-stick of op een andere privéplek, geef de wachtzin apart door en verwijder het bestand zodra elk werkstation het heeft. Een werkstation dat een ondertekenaar heeft geïmporteerd, vernieuwt hem nooit zelf: wordt het certificaat van het oorspronkelijke werkstation vernieuwd, exporteer het dan opnieuw en importeer het op de andere.</div>
+
+    <h2 id="conformance">Conformiteit</h2>
+    <p>De bevindingenbalk onderaan het venster is de live conformiteitsstatus
+    van het project, bij elke wijziging opnieuw berekend. Als alles slaagt toont
+    hij een groen zegel met het gecontroleerde profiel; anders toont hij het
+    aantal fouten en waarschuwingen en de bepaling van de eerste bevinding. Een
+    klik op de balk opent het paneel — bevindingen gegroepeerd per compositie,
+    fouten vóór waarschuwingen — en een klik op een bevinding navigeert naar de
+    akt of compositie in kwestie.</p>
+    <figure>
+        <img src="img/12-findings.webp" alt="De bevindingenlade">
+        <figcaption>Bevindingen gegroepeerd per CPL. Elke noemt de clausule waar ze vandaan komt en is dus te toetsen aan de tekst.</figcaption>
+    </figure>
+    <p>Wat er wordt gecontroleerd:</p>
+    <ul>
+        <li><strong>RDD 52-markeringsregels</strong> (Bv2.1-projecten) — §8.5:
+        een speelfilm moet FFEC en FFMC dragen (fout); FFOC hoort frame 1 te
+        zijn en LFOC het laatste frame (waarschuwingen); een markering op een
+        niet-bestaande akt of buiten het bereik van zijn akt is een fout.</li>
+        <li><strong>Structurele regels</strong> — een compositie zonder akten;
+        uiteenlopende edit rates tussen composities; akten met en zonder
+        ondertitels door elkaar (RDD 52 §8.3.1); een ondertitelbron zonder
+        geladen inhoud; een aktlokale koppeling die de verkeerde akt noemt;
+        ondertitel-items die een aktsnede kruisen en gesplitst zullen
+        worden.</li>
+        <li><strong>Ondertitelinhoud</strong> — gecontroleerd op de items van
+        elke ondertitelbron zodra ze in het project zitten, geteld op de edit
+        rate van de compositie: spots korter dan 15 frames en tussenruimtes van
+        minder dan 2 frames tussen items, aansluitende items inbegrepen
+        (RDD 52 §7.2.5); regels langer dan 52 tekens (RDD 52 §7.2.7, een
+        aanbeveling). Dit zijn waarschuwingen, en elk noemt zijn items; ze
+        oplossen is het werk van AlphaSUB.</li>
+        <li><strong>Timecode-validatie</strong> bij de export — een track
+        waarvan de beeldsnelheid afwijkt van de edit rate van de compositie is
+        een fout; ondertitel-items die beginnen nadat het pakket eindigt (vallen
+        weg) of eroverheen lopen (worden afgekapt), negatieve timecodes en items
+        die uurgebaseerd lijken terwijl het pakket korter is, worden gemarkeerd
+        met de voorgestelde oplossing.</li>
+    </ul>
+
+    <h3>ClairMeta</h3>
+    <p>Voor diepere QC stuurt AlphaDCP <strong>ClairMeta</strong> aan, de
+    validator van de sector, als apart proces. Op een Mac met Apple Silicon
+    zit het in de app, met een eigen Python: er valt niets te installeren. Op
+    een Intel-Mac installeert <strong>Archief&nbsp;&rsaquo;&nbsp;ClairMeta
+    installeren…</strong> het in een eigen Python-omgeving van AlphaDCP, onder
+    Application Support — de systeem-Python blijft met rust, en verwijderen
+    vanuit hetzelfde venster verwijdert alles wat is geïnstalleerd.
+    Met
+    <strong>Na het exporteren valideren met ClairMeta</strong> aan (de
+    standaard) wordt elke geslaagde export automatisch gecontroleerd;
+    <strong>Een DCP valideren…</strong> in het exportvenster controleert op
+    verzoek elke pakketmap, door AlphaDCP geëxporteerd of niet.</p>
+    <p>De schakelaar <strong>diepgaande inspectie van de
+    ondertitelinhoud</strong> zet de meegeleverde asdcplib-tools op het pad van
+    ClairMeta, waarmee de volledige controlesuite — inclusief het unwrappen en
+    analyseren van de ondertitel-MXF's — op onversleutelde pakketten wordt
+    ingeschakeld. Zonder die schakelaar lopen alleen de snelle schema-,
+    handtekening- en naamgevingscontroles. Het rapport geeft één uitkomst, beschrijft het pakket en elke compositie, en
+    ordent de controles per categorie — pakketstructuur, PKL, compositie,
+    naamgeving, beeld, geluid, ondertitels, handtekeningen — elk met zijn
+    resultaat; wat er is gevonden, staat voluit bovenaan. <strong>Rapport
+    exporteren…</strong> schrijft het als zelfstandig HTML-document, in het
+    Engels, voor de klant of het lab.</p>
+
+    <h3>De eigen controles van AlphaDCP</h3>
+    <p>Elke QC-run — na een export, of via <strong>Een DCP
+    valideren…</strong> — draait ook de eigen controles van AlphaDCP en voegt
+    die samen in hetzelfde rapport en oordeel, zelfs wanneer ClairMeta zelf
+    niet kon draaien:</p>
+    <ul>
+        <li><strong>Ondertitellettertypen</strong> — elk lettertype dat een
+        ondertitelbestand declareert, zit in het pakket en dekt elk teken dat
+        de ondertitels gebruiken.</li>
+        <li><strong>Beeld</strong> — de MXF-header van elk beeldtrackbestand,
+        en zijn JPEG 2000-codestreams tegen de DCI-cinemaprofielen en het
+        DCI-plafond voor de datasnelheid. Per trackbestand worden tien frames
+        bemonsterd; met <strong>Diepgaande inspectie van de
+        ondertitelinhoud</strong> aan wordt elk frame gelezen.</li>
+        <li><strong>Handtekeningen</strong> — de XML-handtekening van elke CPL
+        en PKL wordt geverifieerd, en elk ondertekenaarscertificaat wordt
+        getoetst aan SMPTE ST 430-2. Een CPL die naar versleutelde essence
+        verwijst, moet ondertekend zijn. Een certificaat dat na januari 2038
+        nog geldig is, geeft een waarschuwing: servers die de tijd in 32 bits
+        bijhouden, kunnen het als al verlopen lezen.</li>
+    </ul>
+    <p>Versleutelde essence wordt gelezen met de sleutels die het project
+    heeft; zonder die sleutels zegt het rapport dat de asset niet is
+    gecontroleerd — nooit dat hij is geslaagd. Na een export wordt het
+    HTML-rapport naast het pakket bewaard als
+    <code>&lt;package&gt;_QC.html</code>, tenzij ClairMeta niet kon draaien.</p>
+
+    <h2 id="preferences">Voorkeuren</h2>
+    <p>Voorkeuren (<kbd>⌘,</kbd>) bevat de taal van de interface en de
+    monitoringinstellingen. Niets in dit venster verandert wat er in een pakket
+    wordt geschreven: monitoring is wat je ziet en hoort tijdens het
+    controleren, en pakketinstellingen horen bij het project. De klus van
+    vorige maand heropenen kan geen andere DCP opleveren omdat er tussendoor een
+    voorkeur is veranderd.</p>
+    <figure>
+        <img src="img/13-preferences.webp" alt="Voorkeuren">
+        <figcaption>De Voorkeuren, in zes tabbladen: Algemeen, Metadata, Taal, Video, Audio en Updates. De taal van de interface wordt gedeeld met AlphaSUB.</figcaption>
+    </figure>
+    <figure>
+        <img src="img/13-preferences-03.webp" alt="Audiomonitoring">
+        <figcaption>Het tabblad Audio: welk kanaal van het pakket op welke uitgang te horen is, het monitorniveau en het uitvoerapparaat.</figcaption>
+    </figure>
+
+    <h3>Algemeen</h3>
+    <p><strong>Start tonen wanneer AlphaDCP opent</strong> — zie
+    <a href="#home">Start en projecten</a>. De lijst met recente projecten kan
+    hier worden gewist; Project zoeken (<kbd>⌘⇧K</kbd>) en Laatste project
+    heropenen (<kbd>⌘⌥⇧K</kbd>) lezen dezelfde lijst.</p>
+
+    <h3>Metadata</h3>
+    <p>De waarden waarmee het tabblad Metadata van een nieuw project begint: inhoudssoort, facility, distributeur, keten, releasegebied en luminantie. Een veld dat hier leeg blijft, wordt uit de CPL weggelaten. Een geïmporteerde DCP behoudt zijn eigen waarden, en een project dat al open is neemt ze alleen over via <strong>Lege velden vullen met standaardwaarden</strong> in het tabblad Metadata.</p>
+
+    <h3>Taal</h3>
+    <p><strong>Taal van de interface</strong> schakelt de hele interface om,
+    inclusief de menubalk. Beschikbaar zijn Engels, Frans, Duits, Nederlands,
+    Spaans, Portugees en Italiaans. macOS leest deze instelling bij het
+    opstarten, dus de wijziging wordt pas na een herstart actief — de knop naast
+    de keuzelijst doet dat voor je.</p>
+    <p>AlphaSUB en AlphaDCP delen deze instelling: het is de standaard
+    <code>AppleLanguages</code>-override, dus wie in de ene app Frans instelt,
+    stelt het ook in de andere in. De meegeleverde gebruikershandleiding volgt
+    dezelfde keuze en valt terug op het Engels waar een vertaling nog niet
+    beschikbaar is.</p>
+
+    <h3>Video</h3>
+    <p><strong>Apple-kleurbeheer</strong> staat standaard aan. Gedecodeerde
+    X′Y′Z′ wordt via ColorSync omgezet voor het scherm waar je naar kijkt, en
+    dat is wat het beeld nauwkeurig maakt op een gekalibreerde monitor. Zet het
+    alleen uit om de onbeheerde weergave te zien — wat een speler die
+    schermprofielen negeert zou tonen.</p>
+    <p>Er is bewust <strong>geen HDR-schakelaar</strong>. DCP-beeld wordt van
+    X′Y′Z′ naar Rec.709 gedecodeerd, dus SDR, en op dit pad extended dynamic
+    range aanvragen is precies wat op een tweede scherm het pulseren van de
+    helderheid veroorzaakte. AlphaDCP vraagt er nooit om.</p>
+    <p><strong>Schermvullend scherm</strong> kiest naar welk scherm de
+    schermvullende weergave gaat, of laat dat elke keer opnieuw bepalen.
+    Schermidentiteiten veranderen als monitoren opnieuw worden aangesloten, dus
+    een scherm dat niet meer is aangesloten valt terug op vragen in plaats van
+    het beeld nergens heen te sturen.</p>
+    <p><strong>In het hoofdvenster blijven afspelen wanneer het beeld is
+    losgekoppeld</strong> tekent het beeld tegelijk in het hoofdvenster en op
+    het tweede scherm. Dat is handig bij het spotten tegen een projector, en het
+    loont om het op een tragere Mac uit te zetten — het is twee keer zoveel
+    decodeerwerk.</p>
+
+    <p>De <strong>kleurruimte voor monitoring</strong> is die waarin de
+    X′Y′Z′ van het DCP wordt gedecodeerd, een van zes: sRGB (web),
+    Rec.709 / BT.1886 (uitzending, gamma 2,4) — de standaard —, Rec.709
+    gamma 2,2 (consumentenmonitor), DCI P3 (bioscoop, gamma 2,6), P3-D65
+    (mastering, gamma 2,6) en Display P3 (P3-D65, sRGB-curve). Rec.709 past
+    bij een gewone monitor; DCI P3 is voor een gekalibreerde projector of
+    referentiedisplay, en is ook de omzetting die het beeld het minst
+    verandert, omdat ze het witpunt van het DCP deelt.</p>
+    <p><strong>Witpuntaanpassing</strong> — Geen (directe matrix), de
+    standaard, Bradford of Von Kries — moet overeenkomen met hoe het pakket is
+    gemaakt, want een DCP legt dat niet vast. Bradford past bij een pakket
+    waarvan het wit DCI-wit is: een dat met Bradford is gemaakt, of op een
+    bioscoopprojector is gegradeerd. Geen past bij een pakket dat zonder
+    aanpassing is gemaakt en waarvan het wit nog D65 is; met Bradford
+    afgespeeld ziet het er magenta-blauw uit. Met DCI P3 als
+    monitoringkleurruimte verandert de keuze niets.</p>
+    <p>Het <strong>videobereik</strong> is het
+    waardenvenster waarin het beeld wordt getoond — volledig bereik om een
+    pakket op een computerscherm te beoordelen; video- (legaal) bereik, zwart
+    op 16 en wit op 235, bij vergelijking met een SDI-monitor of een
+    broadcastketen. Alle vier gelden meteen voor het beeld op het scherm.</p>
+
+    <h3>Audio</h3>
+    <p>Een DCP draagt 5.1-, 7.1- of 16-kanaals MCA-geluid. Een Mac heeft meestal
+    twee luidsprekers, dus íéts moet bepalen wat je hoort.
+    <strong>Beluisteren</strong> maakt daar een expliciete keuze van in plaats
+    van een vaste downmix:</p>
+    <ul>
+        <li><strong>Stereo-downmix</strong> — elk kanaal teruggevouwen naar
+        twee. Wat een bioscoop zonder surrounds zou horen. Dit is de
+        standaard.</li>
+        <li><strong>Alleen L / R (geen downmix)</strong> — kanalen 1 en 2
+        discreet genomen, zonder dat C, LFE of de surrounds worden
+        meegemengd.</li>
+        <li><strong>Center — dialoog</strong> — kanaal 3 alleen, naar beide
+        oren gestuurd. Dit is de gebruikelijke manier om een ondertitel te
+        toetsen aan de zin die werkelijk wordt gesproken: een downmix begraaft
+        dialoog onder muziek en effecten, en het centerkanaal is waar het
+        dialoog zit.</li>
+        <li><strong>Eén kanaal…</strong> — elk gewenst kanaal, op nummer.
+        Handig om te bevestigen dat een surround- of toegankelijkheidskanaal
+        draagt wat het moet dragen.</li>
+    </ul>
+    <p>De kanalen zijn genummerd in D-Cinema-volgorde: 1&nbsp;L, 2&nbsp;R,
+    3&nbsp;C, 4&nbsp;LFE, 5&nbsp;Ls, 6&nbsp;Rs, daarna 7&nbsp;HI en
+    8&nbsp;VI-N. Daarna hangt de indeling van de soundfieldgroep af, dus kanalen
+    worden alleen op nummer weergegeven.</p>
+    <p><strong>Monitorniveau</strong> verhoogt of verlaagt het afspeelniveau.
+    Het geldt alleen voor de monitoring en wordt nooit in een pakket geschreven
+    — een DCP wordt tegen een vast referentieniveau gemasterd, en dit bestaat om
+    een stille passage hoorbaar te maken op laptopluidsprekers, niet om een mix
+    te veranderen.</p>
+    <p><strong>Uitvoerapparaat</strong> stuurt de monitoringaudio naar een
+    gekozen interface zonder de uitvoer van het hele systeem te wijzigen, zodat
+    DCP-monitoring van de ingebouwde luidsprekers af kan blijven. Alleen
+    apparaten die daadwerkelijk uitvoerkanalen hebben, worden weergegeven.</p>
+    <div class="note">Het wijzigen van de monitoring haalt het geluid opnieuw op
+    zodra een compositie weer wordt geopend, omdat de decodering anders is. Elke
+    instelling wordt apart in de cache bewaard, dus terugschakelen gaat
+    direct.</div>
+
+    <h3>Updates</h3>
+    <p>Het <strong>updatekanaal</strong> — <em>Stabiel</em> voor uitgebrachte
+    versies, <em>Bèta</em> voor de volgende lijn zolang die wordt getest — en
+    <strong>Controleren op updates…</strong>, dat ook in het menu AlphaDCP
+    staat. <strong>Help&nbsp;&rsaquo;&nbsp;Release notes…</strong> somt op wat
+    er in elke versie is veranderd. Een bèta kunt u op elk moment weer
+    verlaten.</p>
+
+    <h2 id="limits">Wat AlphaDCP nog niet kan</h2>
+    <p>Op één plek verzameld, zodat een beoordelaar een hiaat van een bug kan
+    onderscheiden. Elk punt is een bewuste grens van deze build en geen te
+    melden defect — behalve dat met <em>bekende bug</em>.</p>
+    <table>
+        <tr><th>Functie</th><th>Stand</th><th>Waarom, en wat in plaats daarvan</th></tr>
+        <tr><td>Beeld maken uit een videobestand of beeldsequentie</td><td>Video: ja · Sequentie: nog niet</td>
+            <td><strong>Archief ▸ Beeld maken van video…</strong> codeert een .mov/.mp4/.mkv naar een JPEG&nbsp;2000-beeld-MXF. Een losse beeldsequentie wordt nog niet aangenomen — wrap die in een MXF, of maak er eerst een video van.</td></tr>
+        <tr><td>Meerkanaals geluid uit gerouteerde WAV's schrijven</td><td>Ja</td>
+            <td>De WAV-bronnen van de routing worden als PCM-MXF in het pakket geschreven, met de bijpassende <code>MainSoundConfiguration</code> in de CPL.</td></tr>
+        <tr><td>Achteruit afspelen</td><td><strong>Bekende bug</strong></td>
+            <td>Het decodeervenster reikt verder vooruit dan achteruit, dus
+            achteruit afspelen raakt zonder beelden en toont niets. Ga in plaats
+            daarvan beeld voor beeld terug.</td></tr>
+        <tr><td>Een InterOp-pakket versleutelen</td><td>Niet aangeboden</td>
+            <td><strong>Versleutelen (AES-128)</strong> verschijnt alleen voor de
+            SMPTE-profielen. Maak een versleutelde levering als SMPTE 429 of
+            Bv2.1.</td></tr>
+        <tr><td>Handtekening of uitgevende keten van een KDM controleren</td><td>Bewuste keuze</td>
+            <td>AlphaDCP vertrouwt het bestand dat je aanwijst. Een vervalste KDM
+            kan alleen sleutels leveren die niet passen; de import meldt dat als
+            mismatch.</td></tr>
+        <tr><td>Markeringen buiten Bv2.1</td><td>Bewuste keuze</td>
+            <td><code>MainMarkers</code> hoort bij SMPTE ST&nbsp;429-7. Een
+            InterOp-CPL heeft helemaal geen markeertrack.</td></tr>
+    </table>
+
+    <h2 id="troubleshooting">Als er iets misgaat</h2>
+    <h3>De gebruikelijke oorzaken</h3>
+    <ul>
+        <li><strong>“Geen contentsleutels gevonden” bij de import.</strong> Het
+        pakket is versleuteld. Laad de KDM of het sleutelbestand — zie
+        <a href="#open">Versleutelde pakketten</a>. Wordt de KDM geweigerd, dan
+        noemt de melding de reden: verkeerde ontvanger, of buiten het
+        geldigheidsvenster.</li>
+        <li><strong>De timecode loopt maar het beeld blijft zwart.</strong> De
+        akt heeft geen beeld toegewezen, of het beeldbestand ontbreekt. De
+        structuur toont een lege plek; de bevindingenbalk noemt de akt.</li>
+        <li><strong>Er verschijnt niets bij achteruit shuttelen.</strong> In deze
+        build verwacht — zie <a href="#limits">Wat AlphaDCP nog niet kan</a>.</li>
+        <li><strong>De export waarschuwt dat een geluidsbron “niet wordt
+        geschreven”.</strong> De audioroutering zet hem op een kanaal waarvoor
+        het profiel van het project geen slot heeft: een InterOp- of
+        SMPTE 429-pakket legt zijn kanalen op volgorde, dus een kanaal dat de
+        soundfieldgroep van de mix niet gebruikt, wordt niet geschreven.
+        Controleer de routering tegen de mix.</li>
+        <li><strong>De handleiding is Engels terwijl de app dat niet is.</strong>
+        De vertaling voor die taal ontbreekt; Engels is de terugval.</li>
+        <li><strong>Een pakket van derden gaat niet open.</strong> Wijs de map
+        aan die <code>ASSETMAP</code> bevat, niet de bovenliggende map en geen
+        CPL-bestand. Weigert het nog steeds, dan zegt de melding wat niet gelezen
+        kon worden.</li>
+    </ul>
+    <h3>Een probleem melden</h3>
+    <p><strong>Help&nbsp;&rsaquo;&nbsp;Een bug melden…</strong> stuurt een
+    rapport met de diagnostische gegevens van de app en het systeem erbij, dus
+    er is niets te verzamelen; <strong>Help&nbsp;&rsaquo;&nbsp;Feedback
+    sturen…</strong> is voor ideeën. Een rapport waarmee iemand het probleem
+    kan reproduceren is meer waard dan een beschrijving, vermeld daarom
+    graag:</p>
+    <ul>
+        <li>de AlphaDCP-versie, via <strong>Over AlphaDCP</strong>;</li>
+        <li>het <strong>DCP-profiel</strong> van het project — InterOp,
+        SMPTE 429 of Bv2.1 — want de meeste regels verschillen;</li>
+        <li>wat de <strong>bevindingenbalk</strong> op dat moment toonde,
+        volledig;</li>
+        <li>of het pakket door AlphaDCP is gemaakt of ergens anders vandaan komt,
+        en uit welk gereedschap als je dat weet;</li>
+        <li>bij een afspeelprobleem, of het pakket versleuteld is.</li>
+    </ul>
+    <div class="note">Stuur nooit contentsleutels, KDM's of de essence van een
+    versleuteld pakket mee met een melding. Geen enkel bugrapport heeft ze nodig,
+    en een sleutel die je organisatie heeft verlaten kun je niet terughalen.</div>
+
+    <h2 id="standards">Normen</h2>
+    <p>Wat AlphaDCP implementeert, en waar elke specificatie in de interface
+    opduikt. Alle zijn door SMPTE gepubliceerd en vrij te lezen op
+    <code>pub.smpte.org</code>.</p>
+    <table>
+        <tr><th>Specificatie</th><th>Regelt</th><th>Waar je die tegenkomt</th></tr>
+        <tr><td>ST 429-2</td><td>Operationele DCP-beperkingen</td><td>Pakketstructuur en de profielbadge</td></tr>
+        <tr><td>ST 429-7</td><td>Composition Playlist</td><td>Composities, akten, markeringen</td></tr>
+        <tr><td>ST 429-8</td><td>Packing List</td><td>Geschreven bij export</td></tr>
+        <tr><td>ST 429-9</td><td>Asset Map</td><td>Wat <em>DCP importeren…</em> eerst leest</td></tr>
+        <tr><td>ST 429-16</td><td>CPL-metadata</td><td>De Metadata-inspector</td></tr>
+        <tr><td>ST 429-3 / -4 / -5</td><td>Geluid-, beeld- en timed-text-MXF</td><td>Akt-essence</td></tr>
+        <tr><td>ST 429-6</td><td>Versleutelde essence</td><td>Versleutelde pakketten, contentsleutels</td></tr>
+        <tr><td>ST 428-7</td><td>Ondertitel-XML</td><td>Ondertitels en DCP-ondertitelinstellingen</td></tr>
+        <tr><td>ST 430-1</td><td>Key Delivery Message</td><td>KDM's laden en uitgeven</td></tr>
+        <tr><td>RDD 52:2020</td><td>Het Bv2.1-constraintprofiel</td><td>Conformiteitsbevindingen; markeerregels</td></tr>
+        <tr><td>ISDCF DCNC</td><td>Pakketbenaming</td><td>Het benamingsblad</td></tr>
+    </table>
+    <p>Conformiteitsbevindingen noemen de clausule waar ze vandaan komen, dus een
+    waarschuwing kun je tegen de tekst nakijken in plaats van op goed vertrouwen
+    aannemen.</p>
+
+    <h2 id="shortcuts">Toetscombinaties</h2>
+    <table>
+        <tr><th>Actie</th><th>Toetscombinatie</th></tr>
+        <tr><td>Nieuw project / Openen / Bewaren / Bewaar als</td><td><kbd>⌘N</kbd> · <kbd>⌘O</kbd> · <kbd>⌘S</kbd> · <kbd>⇧⌘S</kbd></td></tr>
+        <tr><td>DCP importeren / Ondertitels importeren</td><td><kbd>⌘I</kbd> · <kbd>⌘⇧I</kbd></td></tr>
+        <tr><td>DCP exporteren</td><td><kbd>⌘E</kbd></td></tr>
+        <tr><td>Ongedaan maken / Opnieuw</td><td><kbd>⌘Z</kbd> · <kbd>⇧⌘Z</kbd></td></tr>
+        <tr><td>Afspelen / Pauzeren</td><td><kbd>Space</kbd> · <kbd>K</kbd> (op de tijdlijn pauzeert <kbd>K</kbd> alleen)</td></tr>
+        <tr><td>Shuttle achteruit / vooruit (tot 4×)</td><td><kbd>J</kbd> · <kbd>L</kbd></td></tr>
+        <tr><td>Eén frame stappen</td><td><kbd>←</kbd> · <kbd>→</kbd></td></tr>
+        <tr><td>Schermvullend</td><td><kbd>⌘F</kbd> (<kbd>Esc</kbd> sluit af)</td></tr>
+        <tr><td>Snijmes / terug naar selectie</td><td><kbd>C</kbd> · <kbd>V</kbd> (<kbd>⌥</kbd> ingedrukt = tijdelijk snijmes)</td></tr>
+        <tr><td>Akt knippen bij de afspeelkop</td><td><kbd>⌘B</kbd></td></tr>
+        <tr><td>Geselecteerde akten samenvoegen</td><td><kbd>⌘⌫</kbd></td></tr>
+        <tr><td>Verwijderen vóór / na de afspeelkop</td><td><kbd>⌥[</kbd> · <kbd>⌥]</kbd></td></tr>
+        <tr><td>Markering bij de afspeelkop toevoegen (Bv2.1)</td><td><kbd>M</kbd></td></tr>
+        <tr><td>Project zoeken / Laatste project heropenen</td><td><kbd>⌘⇧K</kbd> · <kbd>⌘⌥⇧K</kbd></td></tr>
+        <tr><td>Pakketnaam… / CPL dupliceren</td><td><kbd>⌘⇧N</kbd> · <kbd>⌘D</kbd></td></tr>
+        <tr><td>Video exporteren</td><td><kbd>⇧⌘E</kbd></td></tr>
+        <tr><td>Sleutelbeheer</td><td><kbd>⌥⌘K</kbd></td></tr>
+    </table>
+
+    <h2 id="credits">Met dank aan</h2>
+    <p>AlphaDCP is vrije software, verspreid onder de GNU General Public License, uitsluitend versie&nbsp;3 (GPL-3.0-only), met een aanvullende toestemming voor de Blackmagic DeckLink SDK. De broncode staat op <a href="https://github.com/cobaltfilms/AlphaDCP">github.com/cobaltfilms/AlphaDCP</a>; de licentieteksten (<code>LICENSE</code>, <code>LICENSE-DeckLink-exception.md</code>, <code>THIRD-PARTY.md</code>) staan in de map <code>Contents/Resources</code> van de app.</p>
+    <p>AlphaDCP bouwt voort op deze componenten van derden:</p>
+    <table>
+        <tr><th>Component</th><th>Gebruikt voor</th><th>Licentie</th></tr>
+        <tr><td><a href="https://github.com/cinecert/asdcplib">asdcplib</a>
+        (CineCert) — <code>asdcp-info</code>, <code>asdcp-unwrap</code></td>
+        <td>MXF's analyseren en unwrappen; diepgaande QC met ClairMeta</td>
+        <td>BSD 3-Clause</td></tr>
+        <tr><td><a href="https://github.com/GrokImageCompression/grok">Grok</a>
+        (<code>grk_decompress</code>)</td>
+        <td>Realtime JPEG 2000-decodering voor DCP-weergave, als apart
+        subproces</td>
+        <td>AGPL-3.0</td></tr>
+        <tr><td><a href="https://www.openssl.org">OpenSSL</a>
+        (<code>libcrypto</code>)</td>
+        <td>Cryptografie voor ondertekening, versleuteling en KDM's</td>
+        <td>Apache-2.0</td></tr>
+        <tr><td><a href="https://ffmpeg.org">ffmpeg / ffprobe</a></td>
+        <td>Audio-extractie, als aparte subprocessen</td>
+        <td>LGPL</td></tr>
+        <tr><td>Blackmagic Desktop Video SDK</td>
+        <td>DeckLink SDI/HDMI-uitvoer</td>
+        <td>Blackmagic license</td></tr>
+        <tr><td><a href="https://github.com/Ymagis/ClairMeta">ClairMeta</a></td>
+        <td>Diepgaande QC — op Apple Silicon meegeleverd met een eigen Python,
+        aangestuurd als subproces</td>
+        <td>BSD-3-Clause</td></tr>
+        <tr><td>Python-runtime voor ClairMeta: <a href="https://www.python.org">CPython</a> 3.12, dicttoxml, pycountry, lxml, cryptography, cffi, pycparser, freetype-py, <a href="https://freetype.org">FreeType</a>, python-dateutil, tzdata, xmltodict</td>
+        <td>Voert ClairMeta uit, als afzonderlijk proces. Elk onderdeel en zijn licentie staan in <code>THIRD-PARTY.md</code>. Portions of this software are copyright © 2023 The FreeType Project (freetype.org). All rights reserved.</td>
+        <td>PSF-2.0; dicttoxml GPL-2.0; pycountry LGPL-2.1-only; FreeType FTL; de overige BSD-3-Clause, Apache-2.0 of MIT</td></tr>
+    </table>
+    <p>Website: <a href="https://alpha-sub.com">alpha-sub.com</a>.</p>
+    <footer>AlphaDCP — DCP-mastering, native voor macOS.</footer>
+</main>
+</body>
+</html>

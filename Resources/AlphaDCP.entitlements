@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- AlphaDCP is NOT sandboxed (no app-sandbox key) so it can dlopen the
+	     Blackmagic DeckLinkAPI.framework from /Library/Frameworks at runtime.
+	     Under the hardened runtime, library validation must be disabled to
+	     load that framework: it is signed by Blackmagic, a different team.
+
+	     This file used to be deliberately empty, on the stated grounds that
+	     "AlphaDCP links neither AlphaSubVideo nor DeckLinkBridge". That stopped
+	     being true when the player and its panels were ported — AlphaDCPApp
+	     depends on AlphaSubVideo, which pulls in DeckLinkBridge, and AlphaDCP
+	     ships a DeckLink output sheet. The entitlement was never re-added, so
+	     CreateDeckLinkIteratorInstance() returned null on every downloaded
+	     build and the sheet reported "Blackmagic Desktop Video is not
+	     installed, or this build lacks the DeckLink SDK" on a Mac with both
+	     the driver and the vendored SDK present.
+
+	     The old comment ended by saying to re-add this key if AlphaDCP ever
+	     loaded a third-party framework at runtime. It does. This is that. -->
+	<key>com.apple.security.cs.disable-library-validation</key>
+	<true/>
+</dict>
+</plist>
