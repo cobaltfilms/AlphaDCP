@@ -2,6 +2,7 @@ import SwiftUI
 import AlphaDCPKit
 import AlphaSubDCPNaming
 import AlphaSubDCPRead
+import AlphaSubDCPWrite
 import AlphaSubUI
 
 // MARK: - CPL metadata editor
@@ -33,6 +34,30 @@ struct CPLMetadataEditor: View {
     /// The default is a no-op so the view compiles standalone — a real
     /// wiring is required for edits to land.
     var mutateMetadata: (@escaping (inout DCPCPLMetadata) -> Void) -> Void = { _ in }
+
+    /// What the composition's sound track file was measured as, with the
+    /// composition and file it was measured for: read off the main thread,
+    /// and only ever shown under the composition and file it describes.
+    @State private var measuredSound: (key: SoundKey, inputs: DCPSoundInputs)?
+
+    /// The subtitle language list, worked out off the main thread (it opens
+    /// the head of each referenced subtitle file), with the inputs it was
+    /// worked out from.
+    @State private var resolvedLanguages: (key: LanguageKey, list: DCPSubtitleLanguageList)?
+
+    struct SoundKey: Equatable {
+        var compositionID: UUID?
+        var path: String?
+    }
+
+    /// Everything `DCPSubtitleLanguageList.resolve` reads.
+    struct LanguageKey: Equatable {
+        var composition: DCPComposition?
+        var standard: DCPStandard
+        var sources: [DCPSubtitleSource]
+        var metadata: DCPCPLMetadata
+        var trackLanguages: [UUID: String]
+    }
 
     // MARK: Store access
 
@@ -82,6 +107,52 @@ struct CPLMetadataEditor: View {
             languagesSection
         }
         .formStyle(.grouped)
+        .task(id: soundKey) {
+            let key = soundKey
+            guard let composition, key.path != nil else { return }
+            let inputs = await Task.detached(priority: .utility) {
+                DCPSoundInputs.probe(composition)
+            }.value
+            // The selection or the file may have moved on while the file was
+            // read: a layout lands only under the composition it describes.
+            guard !Task.isCancelled, soundKey == key else { return }
+            measuredSound = (key, inputs)
+        }
+        .task(id: languageKey) {
+            let key = languageKey
+            guard let composition = key.composition else { return }
+            let project = store.project
+            let list = await Task.detached(priority: .utility) {
+                DCPSubtitleLanguageList.resolve(for: composition, in: project,
+                                                trackLanguages: key.trackLanguages)
+            }.value
+            guard !Task.isCancelled, languageKey == key else { return }
+            resolvedLanguages = (key, list)
+        }
+    }
+
+    /// The composition and the file `DCPSoundInputs.probe` reads — the probe
+    /// runs again when either changes, and not on every redraw.
+    private var soundKey: SoundKey {
+        SoundKey(compositionID: composition?.uuid,
+                 path: DCPSoundInputs.soundFilePath(of: composition))
+    }
+
+    private var languageKey: LanguageKey {
+        LanguageKey(composition: composition,
+                    standard: store.project.standard,
+                    sources: store.project.subtitleSources,
+                    metadata: metadata,
+                    trackLanguages: store.allTracks().mapValues { $0.language.rawValue })
+    }
+
+    /// What the CPL will state about the sound — the statement the export
+    /// panel, Update DCP and the planner write (`DCPSoundStatement`). The tab
+    /// adds no silent track: that is the Export window's choice.
+    private var soundStatement: DCPSoundStatement {
+        let measured = measuredSound.flatMap { $0.key == soundKey ? $0.inputs : nil }
+        return DCPSoundStatement.resolve(project: store.project, metadata: metadata,
+                                         inputs: measured ?? DCPSoundInputs())
     }
 
     // MARK: Identity
@@ -191,13 +262,25 @@ struct CPLMetadataEditor: View {
                     Text(LocalizedStringKey(kind.label)).tag(kind.value)
                 }
             }
-            if metadata.contentKind.lowercased() == "feature" {
+            if Self.showsFeatureMarkerNote(contentKind: metadata.contentKind,
+                                           profile: store.project.profile) {
                 Label("\"feature\" requires FFEC + FFMC markers (RDD 52 §8.5 / Bv2.1).",
                       systemImage: "info.circle")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
         }
+    }
+
+    /// Whether to say that "feature" requires FFEC and FFMC.
+    ///
+    /// The requirement is RDD 52 §8.5, a Bv2.1 clause: an InterOp package has
+    /// no marker track to put them in, and a plain SMPTE ST 429-2 package is
+    /// not bound by it. `Bv21MarkerRules` already stays silent outside Bv2.1
+    /// and the Markers tab exists only there; this note was the one place
+    /// still telling every project (GitHub issue cobaltfilms/AlphaDCP#12).
+    static func showsFeatureMarkerNote(contentKind: String, profile: DCPProfile) -> Bool {
+        profile.enforcesBv21 && contentKind.lowercased() == "feature"
     }
 
     /// The picker must never lose a value it doesn't know (e.g. imported from
@@ -227,11 +310,7 @@ struct CPLMetadataEditor: View {
                                help: String(localized: "ST 429-16 Facility — the house that mastered the package. Yours, not the distributor's.")) { committed in
                 edit { $0.facility = committed }
             }
-            OmittableTextRow(title: String(localized: "Release territory"),
-                             value: metadata.releaseTerritory,
-                               help: String(localized: "ST 429-16 ReleaseTerritory — the territory this release is for, as an ISDCF territory code (BE, FR, INT).")) { committed in
-                edit { $0.releaseTerritory = committed }
-            }
+            releaseTerritoryRows
             ratingsRows
             Button {
                 let defaults = DCPMetadataDefaults.load()
@@ -243,6 +322,56 @@ struct CPLMetadataEditor: View {
             .font(.callout)
             .help(String(localized: "Fills the fields left empty here with the values set in Settings ▸ Metadata. A field that already says something is never replaced."))
         }
+    }
+
+    /// ReleaseTerritory, in whichever spelling is typed (#42).
+    ///
+    /// The field asked for "an ISDCF territory code" while the CPL needs a
+    /// region subtag, and the two differ for the one value most packages use:
+    /// INT in the name, 001 in the CPL. Either is accepted now, and the line
+    /// under it shows both — the CPL receives the region code, the name the
+    /// ISDCF one.
+    @ViewBuilder
+    private var releaseTerritoryRows: some View {
+        LabeledContent {
+            HStack(spacing: 6) {
+                CommitTextField(placeholder: String(localized: "INT, 001, BE…"),
+                                text: metadata.releaseTerritory ?? "") { committed in
+                    // Typed INT, UK or be is stored as the CPL code it
+                    // produces (001, GB, BE), shown in the line below.
+                    let newValue = DCPReleaseTerritory.cplInput(committed)
+                    if newValue != metadata.releaseTerritory {
+                        edit { $0.releaseTerritory = newValue }
+                    }
+                }
+                Menu {
+                    ForEach(DCPReleaseTerritory.common, id: \.isdcf) { territory in
+                        Button(territory.menuLabel) {
+                            edit { $0.releaseTerritory = territory.cpl }
+                        }
+                    }
+                } label: {
+                    Image(systemName: "chevron.up.chevron.down")
+                }
+                .menuStyle(.borderlessButton)
+                .menuIndicator(.hidden)
+                .fixedSize()
+                .help(String(localized: "Choose a territory"))
+            }
+        } label: {
+            FieldLabel(String(localized: "Release territory"),
+                       help: String(localized: "ST 429-16 ReleaseTerritory — the territory this release is for. Type the ISDCF code (INT, BE, FR) or the CPL's region code (001 for international): the CPL receives the region code, the package name the ISDCF code."))
+        }
+        ReleaseTerritoryNote(stored: metadata.releaseTerritory, naming: model.naming,
+                             packageNameSource: store.project.compositions.first?.title) { fix in
+            edit { $0.releaseTerritory = fix }
+        }
+        // What the note reads of the naming helper is what the Export window
+        // will write only once the helper has read this project's name: the
+        // Package row asks for that too, but nothing ordered the two, and
+        // right after an import the note showed the helper's INT default.
+        .onAppear { ReleaseTerritoryNote.prepareNaming(model) }
+        .onChange(of: store.project.compositions.first?.title) { _, _ in ReleaseTerritoryNote.prepareNaming(model) }
     }
 
     /// Editable list of agency/rating pairs. An empty list means the
@@ -313,12 +442,14 @@ struct CPLMetadataEditor: View {
             // out of a CPL, so they are never "not specified". They used to be
             // shown unticked while the export wrote 48000, 14 fL and the raster
             // anyway — an empty box for a value that was in the package.
+            let statement = soundStatement
             RequiredNumberRow(title: String(localized: "Sound sample rate (Hz)"),
-                              value: Double(metadata.mainSoundSampleRateHz ?? 48000),
+                              value: Double(statement.sampleRateHz),
                               allowsDecimals: false,
                               help: String(localized: "ST 429-16 MainSoundSampleRate. A DCP sound track file is 48000; 96000 exists and is rare.")) { committed in
                 edit { $0.mainSoundSampleRateHz = Int(committed) }
             }
+            sampleRateNote(statement)
             pictureAreaRows
             RequiredNumberRow(title: String(localized: "Luminance (foot-lamberts)"),
                               value: metadata.luminanceFootLamberts ?? 14,
@@ -326,6 +457,12 @@ struct CPLMetadataEditor: View {
                               help: String(localized: "ST 429-16 Luminance — the screen luminance the grade was made for. 14 fL is the theatrical reference; a projectionist checks this number.")) { committed in
                 edit { $0.luminanceFootLamberts = committed }
             }
+            // #14: these rows used to carry a ticked, disabled checkbox that
+            // looked like a switch nobody could turn off. It only meant
+            // "always written"; that is said once, in words.
+            Text("The sample rate, the picture areas and the luminance are always written: SMPTE ST 429-16 requires them, so they cannot be left out. A value typed here replaces the one read from the essence.")
+                .font(.caption)
+                .foregroundStyle(.secondary)
         }
     }
 
@@ -381,8 +518,38 @@ struct CPLMetadataEditor: View {
     /// routing-generated value and a pointer to where it is edited. The
     /// export planner applies the same precedence, so what is shown here is
     /// what lands in the CPL.
+    /// Where the sample rate comes from, and the way back to the file's rate
+    /// once one has been stated. A project saved before the rate stopped
+    /// being seeded states 48000; its output is not changed behind its back,
+    /// it is told when the file says otherwise.
+    @ViewBuilder
+    private func sampleRateNote(_ statement: DCPSoundStatement) -> some View {
+        let fileRate = measuredSound.flatMap { $0.key == soundKey ? $0.inputs.measuredSampleRateHz : nil }
+        if statement.sampleRateOrigin == .soundTrackFile {
+            Text("Read from the sound track file.")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+        } else if let file = statement.mismatchedFileSampleRateHz {
+            Label("The sound track file runs at \(String(file)) Hz; the CPL will state \(String(statement.sampleRateHz)) Hz.",
+                  systemImage: "exclamationmark.triangle")
+                .font(.caption)
+                .foregroundStyle(.orange)
+        }
+        if statement.sampleRateOrigin == .stated, let fileRate {
+            Button {
+                edit { $0.mainSoundSampleRateHz = nil }
+            } label: {
+                Label("Use the File's Rate (\(String(fileRate)) Hz)", systemImage: "arrow.uturn.backward")
+            }
+            .buttonStyle(.borderless)
+            .font(.callout)
+            .help(String(localized: "Forgets the rate stated here, so the CPL states the rate the sound track file runs at."))
+        }
+    }
+
     @ViewBuilder
     private var soundConfigurationRow: some View {
+        let statement = soundStatement
         if let routing = store.project.audioRouting {
             LabeledContent("Sound configuration") {
                 Text(verbatim: routing.mainSoundConfiguration(for: store.project.profile))
@@ -390,22 +557,64 @@ struct CPLMetadataEditor: View {
             Text("Set by the audio routing — edit it in the Import Audio sheet.")
                 .font(.caption)
                 .foregroundStyle(.secondary)
+        } else if let channels = measuredChannels {
+            // Once the file is read, only a layout of its width can be
+            // written, so only those are offered: a choice the row would then
+            // refuse used to turn it read-only and lose what was stated
+            // (SDDS on an 8-channel file, then 5.1 picked). "From the sound
+            // track file" is the file's own layout.
+            Picker("Sound configuration", selection: binding(\.mainSoundConfiguration)) {
+                Text("From the sound track file: \(DCPSoundConfiguration.string(channels: channels) ?? String(channels))")
+                    .tag(String?.none)
+                ForEach(soundConfigOptions(channels: channels), id: \.value) { config in
+                    Text(LocalizedStringKey(config.label)).tag(String?.some(config.value))
+                }
+            }
+            Text("Read from the sound track file: only a layout of \(String(channels)) channels describes it, so only those are offered.")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+            // Only a stated layout whose channel count is not the file's is
+            // replaced: 5.1 + HI/VI in an 8-channel file describes it.
+            if let stated = statement.overriddenConfiguration {
+                Label("“\(stated)”, stated earlier, is not written: it does not describe the sound track file.",
+                      systemImage: "exclamationmark.triangle")
+                    .font(.caption)
+                    .foregroundStyle(.orange)
+            }
         } else {
             Picker("Sound configuration", selection: binding(\.mainSoundConfiguration)) {
                 Text("Not specified").tag(String?.none)
-                ForEach(soundConfigOptions, id: \.value) { config in
+                ForEach(soundConfigOptions(channels: nil), id: \.value) { config in
                     Text(LocalizedStringKey(config.label)).tag(String?.some(config.value))
                 }
+            }
+            if soundKey.path == nil {
+                Text("No sound track file on this CPL. If the Export window adds a silent track, the CPL states that track's layout instead.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
             }
         }
     }
 
-    private var soundConfigOptions: [(value: String, label: String)] {
+    /// The layouts the picker offers: those that describe a file of
+    /// `channels` channels when it has been read, and whatever is stated now,
+    /// so a stated value is always shown as the selection.
+    private func soundConfigOptions(channels: Int?) -> [(value: String, label: String)] {
+        let offered = Self.soundConfigurations.filter {
+            DCPSoundStatement.describes($0.value, channels: channels)
+        }
         guard let current = metadata.mainSoundConfiguration,
               !current.isEmpty,
-              !Self.soundConfigurations.contains(where: { $0.value == current })
-        else { return Self.soundConfigurations }
-        return Self.soundConfigurations + [(current, String(localized: "\(current) (custom)"))]
+              !offered.contains(where: { $0.value == current })
+        else { return offered }
+        let known = Self.soundConfigurations.first { $0.value == current }
+        return offered + [(current, known?.label ?? String(localized: "\(current) (custom)"))]
+    }
+
+    /// The channel count of the selected composition's sound track file, once
+    /// read; nil before, or with no file.
+    private var measuredChannels: Int? {
+        measuredSound.flatMap { $0.key == soundKey ? $0.inputs.measuredChannels : nil }
     }
 
     /// Stored and active picture area, shown as the CPL will state them.
@@ -502,16 +711,97 @@ struct CPLMetadataEditor: View {
 
     // MARK: Languages
 
+    /// What the CPL's MainSubtitleLanguageList will say, by the export's rule.
+    ///
+    /// The main language is the subtitle's own, not a field: this tab used to
+    /// edit a stored list that only an import fills and the export never
+    /// writes, so adding a French track left it empty while the CPL said "fr"
+    /// (#43). It is shown here and changed where it lives, on the track.
+    ///
+    /// Computed by the `.task` in `body`, not here: it reads the head of every
+    /// referenced subtitle file. Nil while the inputs have changed and the
+    /// new answer is not in yet.
+    private var subtitleLanguages: DCPSubtitleLanguageList? {
+        resolvedLanguages.flatMap { $0.key == languageKey ? $0.list : nil }
+    }
+
+    /// No reel of any CPL carries a subtitle, yet the project has tracks: the
+    /// Export window then writes one CPL per TICKED track, each listing that
+    /// track's language — a choice made there, so it is said rather than shown.
+    private var exportTakesTickedTracks: Bool {
+        !store.project.subtitleSources.isEmpty
+            && !store.project.compositions.contains { $0.reels.contains { $0.subtitle != nil } }
+    }
+
     private var languagesSection: some View {
-        Section("Languages") {
-            LanguageTokenField(title: "Main subtitle languages",
-                               languages: metadata.mainSubtitleLanguages) { committed in
-                edit { $0.mainSubtitleLanguages = committed }
+        let list = subtitleLanguages
+        return Section("Languages") {
+            LabeledContent {
+                HStack(spacing: 6) {
+                    if let main = list?.main {
+                        Text(verbatim: LanguageTokenField.displayName(for: main))
+                            .foregroundStyle(.secondary)
+                            .textSelection(.enabled)
+                    } else {
+                        Text("Not specified")
+                            .foregroundStyle(.secondary)
+                    }
+                    Image(systemName: "lock")
+                        .foregroundStyle(.tertiary)
+                }
+            } label: {
+                FieldLabel(String(localized: "Main subtitle language"),
+                           help: String(localized: "The first language of the CPL's ST 429-16 MainSubtitleLanguageList. It is the language of the subtitle this CPL carries, taken from its track, so the CPL and the subtitle file cannot disagree. Change the track's language to change it."))
+            }
+            mainLanguageOriginNote(list?.origin)
+            if let exported = list?.exportMain, let main = list?.main {
+                // Update DCP writes `main`; the Export window's planner fills
+                // an untagged first reel with the name's language first.
+                Label("Update DCP writes \(main). An export from the Export window writes \(exported): a reel before the one tagged \(main) states no language and takes the name's.",
+                      systemImage: "info.circle")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
             }
             LanguageTokenField(title: "Additional subtitle languages",
                                languages: metadata.additionalSubtitleLanguages) { committed in
                 edit { $0.additionalSubtitleLanguages = committed }
             }
+            if let written = list?.written, !written.isEmpty {
+                LabeledContent(String(localized: "Written to the CPL")) {
+                    Text(verbatim: written.joined(separator: " "))
+                        .foregroundStyle(.secondary)
+                        .textSelection(.enabled)
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func mainLanguageOriginNote(_ origin: DCPSubtitleLanguageList.Origin?) -> some View {
+        switch origin {
+        case .track(let name):
+            Text("From the subtitle track “\(name)”.")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+        case .subtitleFile:
+            Text("From the subtitle file this CPL references.")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+        case .unknown:
+            Label("The subtitle track states no language, so the CPL lists none. Set the track's language in its settings.",
+                  systemImage: "exclamationmark.triangle")
+                .font(.caption)
+                .foregroundStyle(.orange)
+        case .noSubtitles where exportTakesTickedTracks:
+            Text("No subtitle is placed on a reel. An export of tracks ticked in the Export window writes one CPL per track, each listing that track's language first.")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+        case .noSubtitles:
+            Text("This CPL carries no subtitle, so no language list is written.")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+        case nil:
+            EmptyView()
         }
     }
 }
@@ -586,9 +876,11 @@ private struct CommitTextField: View {
 
 // MARK: - Required number row
 
-/// A number row for an element the CPL always carries. The box is ticked and
-/// cannot be cleared — it says "this is written", which is the truth — and the
-/// field commits parsed numbers on Return or focus loss. A draft that is not a
+/// A number row for an element the CPL always carries, so it has no "not
+/// specified" state. It used to carry a ticked, disabled checkbox saying so,
+/// which read as a switch that could not be turned off (#14); the Technical
+/// section says it in words instead. The field commits parsed numbers on
+/// Return or focus loss. A draft that is not a
 /// number goes back to the current value, so a partial edit never writes
 /// garbage. `value` is nil only while there is nothing to state yet (a project
 /// with no picture has no raster), and the field is then empty and inert.
@@ -605,11 +897,6 @@ private struct RequiredNumberRow: View {
     var body: some View {
         LabeledContent {
             HStack(spacing: 6) {
-                Toggle("Specified", isOn: .constant(value != nil))
-                    .toggleStyle(.checkbox)
-                    .labelsHidden()
-                    .disabled(true)
-                    .help(String(localized: "Always written: SMPTE ST 429-16 requires this element in the composition metadata."))
                 TextField(title, text: $draft, prompt: Text("Not available yet"))
                     .labelsHidden()
                     .multilineTextAlignment(.trailing)
@@ -724,53 +1011,152 @@ private struct LanguageTokenField: View {
             .filter { !languages.contains($0.rfc5646Tag) }
     }
 
-    private func displayName(for tag: String) -> String {
+    static func displayName(for tag: String) -> String {
         guard let entry = ISDCFLanguageTable.entry(forBCP47: tag) else { return tag }
         return "\(entry.dcncLanguage) (\(tag))"
     }
+
+    private func displayName(for tag: String) -> String { Self.displayName(for: tag) }
 }
 
 // MARK: - Flow layout for tokens
 
 /// Minimal wrapping layout (macOS 13 `Layout` protocol) so language tokens
-/// flow left-to-right and wrap instead of clipping.
-private struct TokenFlowLayout: Layout {
+/// flow and wrap instead of clipping, each row against the trailing edge like
+/// every other value of the form.
+///
+/// It used to claim the whole width it was offered and lay its tokens out
+/// from the left of it, so one token sat in the middle of the row, away from
+/// both its label and the Add Language button under it (#43). It now takes
+/// only the width its widest row needs.
+struct TokenFlowLayout: Layout {
     var spacing: CGFloat = 4
+
+    /// The subviews' indices row by row, with each row's width and height.
+    struct Row: Equatable {
+        var indices: [Int]
+        var width: CGFloat
+        var height: CGFloat
+    }
+
+    static func rows(for sizes: [CGSize], maxWidth: CGFloat, spacing: CGFloat) -> [Row] {
+        var rows: [Row] = []
+        var current = Row(indices: [], width: 0, height: 0)
+        for (index, size) in sizes.enumerated() {
+            let widened = current.indices.isEmpty ? size.width : current.width + spacing + size.width
+            if !current.indices.isEmpty, widened > maxWidth {
+                rows.append(current)
+                current = Row(indices: [index], width: size.width, height: size.height)
+            } else {
+                current.indices.append(index)
+                current.width = widened
+                current.height = max(current.height, size.height)
+            }
+        }
+        if !current.indices.isEmpty { rows.append(current) }
+        return rows
+    }
 
     func sizeThatFits(proposal: ProposedViewSize,
                       subviews: Subviews, cache: inout ()) -> CGSize {
-        let maxWidth = proposal.width ?? .infinity
-        var x: CGFloat = 0
-        var y: CGFloat = 0
-        var rowHeight: CGFloat = 0
-        for subview in subviews {
-            let size = subview.sizeThatFits(.unspecified)
-            if x > 0, x + size.width > maxWidth {
-                x = 0
-                y += rowHeight + spacing
-                rowHeight = 0
-            }
-            x += size.width + spacing
-            rowHeight = max(rowHeight, size.height)
-        }
-        return CGSize(width: maxWidth, height: y + rowHeight)
+        let sizes = subviews.map { $0.sizeThatFits(.unspecified) }
+        let rows = Self.rows(for: sizes, maxWidth: proposal.width ?? .infinity, spacing: spacing)
+        let height = rows.map(\.height).reduce(0, +) + spacing * CGFloat(max(rows.count - 1, 0))
+        return CGSize(width: rows.map(\.width).max() ?? 0, height: height)
     }
 
     func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize,
                        subviews: Subviews, cache: inout ()) {
-        var x = bounds.minX
+        let sizes = subviews.map { $0.sizeThatFits(.unspecified) }
         var y = bounds.minY
-        var rowHeight: CGFloat = 0
-        for subview in subviews {
-            let size = subview.sizeThatFits(.unspecified)
-            if x > bounds.minX, x + size.width > bounds.maxX {
-                x = bounds.minX
-                y += rowHeight + spacing
-                rowHeight = 0
+        for row in Self.rows(for: sizes, maxWidth: bounds.width, spacing: spacing) {
+            var x = bounds.maxX - row.width
+            for index in row.indices {
+                subviews[index].place(at: CGPoint(x: x, y: y), proposal: ProposedViewSize(sizes[index]))
+                x += sizes[index].width + spacing
             }
-            subview.place(at: CGPoint(x: x, y: y), proposal: ProposedViewSize(size))
-            x += size.width + spacing
-            rowHeight = max(rowHeight, size.height)
+            y += row.height + spacing
         }
+    }
+}
+
+// MARK: - What the release territory field writes, and what the name says
+
+/// Under the Release territory field: this field writes the CPL's
+/// ReleaseTerritory and nothing else (#42). The package name takes its
+/// territory from the naming helper, so that one is shown as what the name
+/// carries, with a warning when the two describe different releases. What is
+/// shown is what is written. AlphaShared writes the registry's pairs in each
+/// place's own spelling (a stored UK reaches the CPL as GB, a stored GB is
+/// named UK), and the name's territory upper-cased; a CPL value the registry
+/// spells otherwise in some other way (`be`) is flagged with a one-click fix.
+/// Observes the naming helper itself, so a change there is shown at once.
+struct ReleaseTerritoryNote: View {
+    let stored: String?
+    @ObservedObject var naming: ISDCFNameModel
+    /// The name the helper must have read (the first CPL's title) for its
+    /// territory to be this project's. Until then it is a default or another
+    /// project's, and the note says nothing about the name.
+    let packageNameSource: String?
+    /// Stores a CPL code, as one undoable edit.
+    let fixCPL: (String) -> Void
+
+    var body: some View {
+        let written = DCPReleaseTerritory.written(stored)
+        // As the name writes it: AlphaShared's builder takes the registry's
+        // name code for a stored CPL tag (GB is named UK) and upper-cases it.
+        let helper = Self.helperTerritory(naming, packageNameSource: packageNameSource)
+        let stated = helper ?? ""
+        let name = stated.isEmpty ? "" : ISDCFNameBuilder.nameTerritory(stated).uppercased()
+        VStack(alignment: .leading, spacing: 2) {
+            if let written {
+                Text("In the CPL: \(DCPReleaseTerritory.describe(written))")
+                    .foregroundStyle(.secondary)
+                // Information, not a warning: the export corrects it, and says so.
+                if let correction = DCPReleaseTerritory.exportCorrection(of: stored) {
+                    Label("The imported CPL says \(correction.stated); it will be written \(DCPReleaseTerritory.describe(correction.written)).",
+                          systemImage: "info.circle")
+                        .foregroundStyle(.secondary)
+                }
+                if let fix = DCPReleaseTerritory.cplFix(for: stored) {
+                    Label("The ISDCF registry writes this territory \(fix) in a CPL.",
+                          systemImage: "exclamationmark.triangle")
+                        .foregroundStyle(.orange)
+                    Button("Use \(fix) in the CPL") { fixCPL(fix) }
+                        .buttonStyle(.borderless)
+                }
+            } else if let helper, let derived = DCPReleaseTerritory.cplCode(fromName: helper) {
+                Text("Not set here: an export from the Export window writes the naming helper's territory into the CPL, \(DCPReleaseTerritory.describe(derived)).")
+                    .foregroundStyle(.secondary)
+            }
+            if !name.isEmpty {
+                Text("The package name carries the naming helper's territory: \(name).")
+                    .foregroundStyle(.secondary)
+                if let written, DCPReleaseTerritory.nameAndCPLDisagree(cpl: written, name: name) {
+                    Label("The name says \(name) and the CPL \(written): set the same territory in the naming helper, or here.",
+                          systemImage: "exclamationmark.triangle")
+                        .foregroundStyle(.orange)
+                }
+            }
+        }
+        .font(.caption)
+    }
+
+    /// Has the helper read the project's name — not while the naming
+    /// helper is open: it holds the CPL it was opened on, and preparing it
+    /// for the export would re-read CPL 1 over it.
+    @MainActor
+    static func prepareNaming(_ model: AlphaDCPModel) {
+        guard model.namingRequest == nil else { return }
+        model.prepareNamingForExport()
+    }
+
+    /// The naming helper's territory, once the helper has read
+    /// `packageNameSource`; nil before — its INT default, or the previous
+    /// project's, is not this one's.
+    static func helperTerritory(_ naming: ISDCFNameModel, packageNameSource: String?) -> String? {
+        guard let packageNameSource, naming.seededFrom == packageNameSource else { return nil }
+        let stated = naming.territory.trimmingCharacters(in: .whitespaces)
+        return stated.isEmpty ? nil : stated
     }
 }

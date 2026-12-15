@@ -40,6 +40,15 @@ final class DCPQCSession: ObservableObject {
 
     var isRunning: Bool { phase == .running }
 
+    /// What checks a package: ClairMeta and AlphaDCP's own checks. Tests put
+    /// a stub here in place of the external tool.
+    typealias Runner = @Sendable (_ packageURL: URL, _ deep: Bool, _ contentKeys: [Data],
+                                  _ progress: QCProgressSink) async throws -> DCPValidator.Report
+    var runner: Runner = { packageURL, deep, keys, progress in
+        try await TimedTextFontQC.checked(packageURL: packageURL, deep: deep, contentKeys: keys,
+                                          progress: progress)
+    }
+
     /// The family of checks the report shows, chosen from the QC matrix;
     /// nil shows them all.
     @Published var focusedFamily: DCPQCFamily?
@@ -50,7 +59,7 @@ final class DCPQCSession: ObservableObject {
     func showForRender(phase: Phase, packageURL: URL?, progress: QCProgress = QCProgress(),
                        estimate: QCTimeEstimate = QCTimeEstimate(), startedAt: Date? = nil,
                        report: DCPValidator.Report? = nil, savedReportURL: URL? = nil,
-                       keysNote: String? = nil) {
+                       saveError: String? = nil, keysNote: String? = nil) {
         self.phase = phase
         self.packageURL = packageURL
         self.progress = progress
@@ -58,10 +67,17 @@ final class DCPQCSession: ObservableObject {
         self.startedAt = startedAt
         self.report = report
         self.savedReportURL = savedReportURL
+        self.saveError = saveError
         self.keysNote = keysNote
     }
 
     private var task: Task<Void, Never>?
+    /// Which run the session is showing: a run's late ending — a checker
+    /// whose own child tool kept its output open after a cancel — does not
+    /// touch the session once it shows another, or the cancel.
+    private var runID = 0
+    /// What the running check's starter asked to hear on a cancel.
+    private var cancelHandler: (() -> Void)?
     private var ticker: Timer?
     private var sink: QCProgressSink?
 
@@ -75,10 +91,14 @@ final class DCPQCSession: ObservableObject {
     ///     not found. Off for the QC after an export, whose keys were just
     ///     written beside the package.
     ///   - onFinish: called with the report (not for a cancelled run).
+    ///   - onCancel: called once a cancelled run has stopped.
+    /// - Returns: false when a check is already running: this one did not start.
+    @discardableResult
     func start(packageURL: URL, deep: Bool, sessionKeys: [UUID: Data] = [:],
                askForKeys: Bool = true,
-               onFinish: ((DCPValidator.Report, URL?) -> Void)? = nil) {
-        guard !isRunning else { return }
+               onFinish: ((DCPValidator.Report, URL?) -> Void)? = nil,
+               onCancel: (() -> Void)? = nil) -> Bool {
+        guard !isRunning else { return false }
         self.packageURL = packageURL
         focusedFamily = nil
         report = nil
@@ -100,23 +120,75 @@ final class DCPQCSession: ObservableObject {
         sink.setStage(.keys, .done)
 
         startTicker()
+        runID += 1
+        let id = runID
+        cancelHandler = onCancel
+        let runner = runner
         task = Task { [weak self] in
             do {
-                let report = try await TimedTextFontQC.checked(packageURL: packageURL, deep: deep,
-                                                               contentKeys: Array(keys.values),
-                                                               progress: sink)
-                self?.finish(report, packageURL: packageURL, onFinish: onFinish)
+                let report = try await runner(packageURL, deep, Array(keys.values), sink)
+                guard let self, self.runID == id else { return }
+                self.finish(report, packageURL: packageURL, onFinish: onFinish)
+            } catch where !(error is CancellationError) {
+                // Not a cancel: a check that could not run says so as a
+                // report, never as "cancelled".
+                guard let self, self.runID == id else { return }
+                self.finish(DCPValidator.Report(packageName: packageURL.lastPathComponent,
+                                                toolError: error.localizedDescription,
+                                                toolFailed: true, deepAnalysisRan: deep),
+                            packageURL: packageURL, onFinish: onFinish)
             } catch {
-                self?.stopTicker()
-                self?.phase = .cancelled
-                self?.finishedAt = Date()
+                guard let self, self.runID == id else { return }
+                self.markCancelled()
             }
         }
+        return true
     }
 
-    /// Stops the run: ClairMeta's process and the picture read.
+    /// The QC after an export, on the package just written: its keys were
+    /// written beside it, so nothing is asked. What becomes of it goes on the
+    /// queue row that wrote the package through `record` — running, its
+    /// verdict, or cancelled. Before #40 a cancelled run never said so, and the
+    /// row went on reading "Validating with ClairMeta…" for good.
+    /// - Returns: false when a check is already running: this one did not start
+    ///   and the row is left as it was.
+    @discardableResult
+    func startAfterExport(packageURL: URL, deep: Bool, sessionKeys: [UUID: Data],
+                          record: @escaping (DCPJobQueue.Job.QC) -> Void,
+                          onFinish: ((DCPValidator.Report, URL?) -> Void)? = nil) -> Bool {
+        guard !isRunning else { return false }
+        record(.running)
+        return start(packageURL: packageURL, deep: deep, sessionKeys: sessionKeys, askForKeys: false,
+                     onFinish: { report, saved in
+                         record(report.toolError.map { .toolFailed($0) }
+                                ?? .done(valid: report.valid, summary: QCWording.sentence(report)))
+                         onFinish?(report, saved)
+                     },
+                     onCancel: { record(.cancelled) })
+    }
+
+    /// Stops the run: ClairMeta's process and the picture read. Cancelling
+    /// the task sends the process its termination there and then (the
+    /// checker's cancellation handler runs synchronously). The session does
+    /// not wait for the run to wind down: a tool ClairMeta started itself can
+    /// keep its output open until it ends, and the session — the tab, the
+    /// queue row, a new check — must not wait on that (#40). The run's late
+    /// ending is ignored.
     func cancel() {
+        guard isRunning else { return }
         task?.cancel()
+        task = nil
+        markCancelled()
+    }
+
+    private func markCancelled() {
+        runID += 1
+        stopTicker()
+        phase = .cancelled
+        finishedAt = Date()
+        let handler = cancelHandler
+        cancelHandler = nil
+        handler?()
     }
 
     /// Back to the empty state (the window's "Check Another").
@@ -190,6 +262,7 @@ final class DCPQCSession: ObservableObject {
         }
         sink?.setStage(.report, .done)
         self.report = report
+        cancelHandler = nil
         stopTicker()
         phase = .finished
         finishedAt = Date()

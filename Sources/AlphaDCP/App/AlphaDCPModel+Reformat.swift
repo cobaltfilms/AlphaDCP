@@ -271,9 +271,15 @@ extension AlphaDCPModel {
     /// a detached panel's captured values are frozen at the moment it was torn
     /// off.
     func reformatTargetResolution() -> SubtitleReformatTarget.Resolution {
+        reformatTargetResolution(selecting: selectedBinItemID)
+    }
+
+    /// What the Reformat tab would be about with `selectedID` selected in
+    /// the Assets — asked before a click on a clip changes the selection.
+    func reformatTargetResolution(selecting selectedID: UUID?) -> SubtitleReformatTarget.Resolution {
         guard let store else { return .none }
         let selected = SubtitleReformatTarget.resolution(
-            selectedID: selectedBinItemID, store: store,
+            selectedID: selectedID, store: store,
             preferredCompositionID: selectedComposition?.uuid)
         switch selected {
         case .target(let target):
@@ -450,7 +456,7 @@ extension AlphaDCPModel {
         // file was put on a reel or another CPL came to carry the subtitle,
         // with every cue as it was.
         if let confirmed, confirmed != reformatConfirmation(for: plan) {
-            show(String(localized: "The project changed while the question was on screen. Nothing was reformatted."),
+            warn(String(localized: "The project changed while the question was on screen. Nothing was reformatted."),
                  duration: 8)
             return nil
         }

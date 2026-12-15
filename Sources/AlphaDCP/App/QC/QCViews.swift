@@ -29,7 +29,7 @@ struct QCProgressView: View {
                 HStack {
                     if let started = session.startedAt {
                         TimelineView(.periodic(from: started, by: 1)) { context in
-                            Text("Elapsed \(Self.clock(context.date.timeIntervalSince(started)))")
+                            Text(verbatim: String(localized: "Elapsed \(Self.clock(context.date.timeIntervalSince(started)))"))
                         }
                     }
                     Spacer()
@@ -43,12 +43,12 @@ struct QCProgressView: View {
                 stageRow(.keys, title: String(localized: "Content keys"), detail: session.keysNote
                          ?? (p.state(.keys) == .done ? String(localized: "Not encrypted") : nil))
                 stageRow(.clairMeta, title: String(localized: "ClairMeta (structure, hashes, naming)"),
-                         detail: clairMetaDetail(p))
-                if let hashing = hashingDetail(p) {
+                         detail: Self.clairMetaDetail(p))
+                if let hashing = Self.hashingDetail(p, throughput: session.estimate.throughput) {
                     subRow(hashing, fraction: p.hashingFileSize > 0
                            ? Double(p.hashingFileDone) / Double(p.hashingFileSize) : nil)
                 }
-                stageRow(.picture, title: String(localized: "JPEG 2000 frames"), detail: pictureDetail(p))
+                stageRow(.picture, title: String(localized: "JPEG 2000 frames"), detail: Self.pictureDetail(p))
                 stageRow(.fonts, title: String(localized: "Subtitle fonts"), detail: nil)
                 stageRow(.signatures, title: String(localized: "Signatures"), detail: nil)
                 stageRow(.report, title: String(localized: "Report beside the package"), detail: nil)
@@ -64,7 +64,7 @@ struct QCProgressView: View {
         return String(localized: "About \(Self.duration(remaining)) left")
     }
 
-    private func clairMetaDetail(_ p: QCProgress) -> String? {
+    static func clairMetaDetail(_ p: QCProgress) -> String? {
         switch p.state(.clairMeta) {
         case .waiting: return nil
         case .done: return String(localized: "Done")
@@ -74,18 +74,18 @@ struct QCProgressView: View {
         }
     }
 
-    private func hashingDetail(_ p: QCProgress) -> String? {
+    static func hashingDetail(_ p: QCProgress, throughput: Double?) -> String? {
         guard p.state(.clairMeta) == .running, p.packageBytes > 0, p.hashedBytes > 0,
               p.hashedBytes < p.packageBytes else { return nil }
         let file = p.hashingFile ?? ""
         var text = String(localized: "Hashing \(file) — \(Self.bytes(p.hashedBytes)) of \(Self.bytes(p.packageBytes))")
-        if let rate = session.estimate.throughput, rate > 0 {
+        if let rate = throughput, rate > 0 {
             text += " · " + Self.bytes(Int64(rate)) + "/s"
         }
         return text
     }
 
-    private func pictureDetail(_ p: QCProgress) -> String? {
+    static func pictureDetail(_ p: QCProgress) -> String? {
         switch p.state(.picture) {
         case .waiting: return nil
         case .done: return p.deep ? String(localized: "Every frame read") : String(localized: "Sample of frames read")
@@ -112,28 +112,73 @@ struct QCProgressView: View {
                 }
             }
             .frame(width: 16)
-            Text(title)
-                .foregroundStyle(state == .waiting ? Theme.text3 : Theme.text1)
-            if let detail {
-                Text(detail)
-                    .foregroundStyle(Theme.text2)
-                    .lineLimit(1).truncationMode(.middle)
+            // The detail beside the stage where it fits, under it in the
+            // navigator's narrow column.
+            ViewThatFits(in: .horizontal) {
+                HStack(alignment: .firstTextBaseline, spacing: 8) {
+                    stageTitle(title, state: state)
+                    // Counted short, so a long detail (a track file's name)
+                    // truncates on this line rather than flipping the row
+                    // onto two lines as it changes.
+                    if let detail {
+                        stageDetail(detail)
+                            .frame(minWidth: 0, idealWidth: Self.oneLineTextIdeal, alignment: .leading)
+                    }
+                    Spacer(minLength: 0)
+                }
+                VStack(alignment: .leading, spacing: 1) {
+                    stageTitle(title, state: state)
+                        .fixedSize(horizontal: false, vertical: true)
+                    if let detail { stageDetail(detail) }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
-            Spacer(minLength: 0)
         }
+    }
+
+    private func stageTitle(_ title: String, state: QCProgress.State) -> some View {
+        Text(title)
+            .foregroundStyle(state == .waiting ? Theme.text3 : Theme.text1)
+    }
+
+    private func stageDetail(_ detail: String) -> some View {
+        Text(detail)
+            .foregroundStyle(Theme.text2)
+            .lineLimit(1).truncationMode(.middle)
     }
 
     private func subRow(_ text: String, fraction: Double?) -> some View {
         HStack(spacing: 8) {
             Color.clear.frame(width: 16, height: 1)
-            Text(text).foregroundStyle(Theme.text2).lineLimit(1).truncationMode(.middle)
-            if let fraction {
-                ProgressView(value: min(1, fraction)).frame(width: 80).controlSize(.small)
+            // The bar beside the text where it fits, under it otherwise.
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 8) {
+                    Text(text).foregroundStyle(Theme.text2).lineLimit(1).truncationMode(.middle)
+                        // As the detail above: one truncating line, whatever
+                        // file is being hashed.
+                        .frame(minWidth: 0, idealWidth: Self.oneLineTextIdeal, alignment: .leading)
+                    if let fraction {
+                        ProgressView(value: min(1, fraction)).frame(width: 80).controlSize(.small)
+                    }
+                    Spacer(minLength: 0)
+                }
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(text).foregroundStyle(Theme.text2).lineLimit(2).truncationMode(.middle)
+                        .fixedSize(horizontal: false, vertical: true)
+                    if let fraction {
+                        ProgressView(value: min(1, fraction)).controlSize(.small)
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
-            Spacer(minLength: 0)
         }
         .font(Theme.mono(10.5))
     }
+
+    /// The width a truncating text counts for when the one-line layout is
+    /// chosen (`ViewThatFits` measures texts untruncated): enough to be
+    /// worth reading, so a narrow column still stacks.
+    static let oneLineTextIdeal: CGFloat = 120
 
     static func percent(_ fraction: Double) -> String {
         "\(Int((fraction * 100).rounded(.down))) %"
@@ -176,7 +221,8 @@ struct QCResultView: View {
                     Label(toolError, systemImage: "exclamationmark.triangle")
                         .foregroundStyle(DCPPalette.warning).textSelection(.enabled)
                 } else {
-                    Label(qc.summary, systemImage: qc.valid ? "checkmark.seal.fill" : "xmark.seal.fill")
+                    // Checks counted as the Quality Control tab counts them.
+                    Label(QCWording.sentence(qc), systemImage: qc.valid ? "checkmark.seal.fill" : "xmark.seal.fill")
                         .foregroundStyle(qc.valid ? DCPPalette.conformant : DCPPalette.error)
                         .font(compact ? .caption.weight(.semibold) : .headline)
                 }
@@ -190,7 +236,7 @@ struct QCResultView: View {
                 if compact {
                     findings(qc)
                 } else {
-                    QCReportDetailView(report: qc, focused: $session.focusedFamily)
+                    QCFamilyTable(report: qc, focused: $session.focusedFamily, narrow: false)
                         .padding(.top, 6)
                 }
             }
@@ -201,30 +247,60 @@ struct QCResultView: View {
     @ViewBuilder
     private func savedRow(_ qc: DCPValidator.Report) -> some View {
         if let saved = session.savedReportURL {
-            HStack(spacing: 6) {
-                Label(String(localized: "Report saved beside the package:"), systemImage: "doc.badge.arrow.up")
-                    .foregroundStyle(Theme.text2)
-                Text(saved.lastPathComponent)
-                    .font(Theme.mono(10)).foregroundStyle(Theme.text2)
-                    .lineLimit(1).truncationMode(.middle).textSelection(.enabled)
-                Button(String(localized: "Open")) { NSWorkspace.shared.open(saved) }
-                    .buttonStyle(.link)
-                Button(String(localized: "Show in Finder")) {
-                    NSWorkspace.shared.activateFileViewerSelecting([saved])
+            // One line where it fits; stacked in a narrow column.
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 6) {
+                    savedLabel
+                    // Its own width, truncated when short of room, as
+                    // before; counted short so a long name does not stack
+                    // the row in a wide window.
+                    savedName(saved)
+                        .frame(minWidth: 0, idealWidth: QCProgressView.oneLineTextIdeal, alignment: .leading)
+                    savedButtons(saved)
                 }
-                .buttonStyle(.link)
+                VStack(alignment: .leading, spacing: 3) {
+                    savedLabel
+                    savedName(saved)
+                    HStack(spacing: 10) { savedButtons(saved) }
+                }
             }
             .font(.caption)
         } else if let error = session.saveError {
-            HStack(spacing: 6) {
-                Label(String(localized: "The report could not be written beside the package: \(error)"),
-                      systemImage: "exclamationmark.triangle")
-                    .foregroundStyle(DCPPalette.warning)
-                Button(String(localized: "Save Report…")) { Self.saveReport(qc) }
-                    .buttonStyle(.link)
+            let failure = Label(String(localized: "The report could not be written beside the package: \(error)"),
+                                systemImage: "exclamationmark.triangle")
+                .foregroundStyle(DCPPalette.warning)
+            let save = Button(String(localized: "Save Report…")) { Self.saveReport(qc) }
+                .buttonStyle(.link)
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 6) { failure.fixedSize(); save }
+                VStack(alignment: .leading, spacing: 3) {
+                    failure.fixedSize(horizontal: false, vertical: true)
+                    save
+                }
             }
             .font(.caption)
         }
+    }
+
+    private var savedLabel: some View {
+        Label(String(localized: "Report saved beside the package:"), systemImage: "doc.badge.arrow.up")
+            .foregroundStyle(Theme.text2)
+    }
+
+    private func savedName(_ saved: URL) -> some View {
+        Text(saved.lastPathComponent)
+            .font(Theme.mono(10)).foregroundStyle(Theme.text2)
+            .lineLimit(1).truncationMode(.middle).textSelection(.enabled)
+    }
+
+    @ViewBuilder
+    private func savedButtons(_ saved: URL) -> some View {
+        Button(String(localized: "Open")) { NSWorkspace.shared.open(saved) }
+            .buttonStyle(.link)
+        Button(String(localized: "Show in Finder")) {
+            NSWorkspace.shared.activateFileViewerSelecting([saved])
+        }
+        .buttonStyle(.link)
     }
 
     @ViewBuilder
@@ -271,42 +347,79 @@ struct QCWindowView: View {
     var isWindow = true
     @Environment(\.consoleAccent) private var accent
 
+    /// The width the groups are laid out in: the table is "narrow" under
+    /// `QCGrid.narrowBelow`.
+    @State private var contentWidth: CGFloat = 0
+
+    private var padding: CGFloat { isWindow ? 16 : 8 }
+    private var narrow: Bool { contentWidth > 0 && contentWidth < QCGrid.narrowBelow }
+
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            // Every family of checks by name, for the open project's DCP.
-            if session.phase != .idle {
-                DCPQCMatrixView(session: session, model: model, jobs: model.jobs, projectOnly: false)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-            }
+        VStack(spacing: 0) {
+            // No row of family lights here: the table below lists every
+            // family with the same marks, and the status bar keeps the strip.
             switch session.phase {
             case .idle:
                 chooser
+                    .padding(padding)
             case .running:
-                QCProgressView(session: session)
-                HStack {
-                    Spacer()
-                    Button(String(localized: "Cancel QC"), role: .cancel) { session.cancel() }
-                        .keyboardShortcut(.cancelAction)
-                        .buttonStyle(.console(height: 24))
+                QCScrollArea {
+                    VStack(alignment: .leading, spacing: 12) {
+                        VStack(alignment: .leading, spacing: 4) {
+                            QCSectionHeader(title: String(localized: "Package"))
+                            QCRunGroup(session: session)
+                        }
+                        QCStageTable(session: session)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(padding)
+                }
+                QCFooter(padding: padding) { fill in
+                    Button(role: .cancel) { session.cancel() } label: {
+                        QCButtonLabel(title: String(localized: "Cancel QC"), fill: fill)
+                    }
+                    .keyboardShortcut(.cancelAction)
+                    .buttonStyle(.console(height: 24))
                 }
             case .finished:
-                ScrollView {
-                    QCResultView(session: session)
+                QCScrollArea {
+                    if let report = session.report {
+                        VStack(alignment: .leading, spacing: 12) {
+                            VStack(alignment: .leading, spacing: 4) {
+                                QCSectionHeader(title: String(localized: "Result"))
+                                QCSummaryGroup(session: session, report: report, narrow: narrow)
+                            }
+                            QCFamilyTable(report: report, focused: $session.focusedFamily, narrow: narrow,
+                                          width: contentWidth)
+                        }
                         .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(padding)
+                    }
                 }
                 footer
             case .cancelled:
-                Label(String(localized: "The QC was cancelled. No report was written."), systemImage: "stop.circle")
-                    .foregroundStyle(Theme.text2)
-                Spacer()
+                VStack(alignment: .leading, spacing: 4) {
+                    QCSectionHeader(title: String(localized: "Result"))
+                    QCBox {
+                        Label(String(localized: "The QC was cancelled. No report was written."), systemImage: "stop.circle")
+                            .font(Theme.ui(11.5))
+                            .foregroundStyle(Theme.text2)
+                            .padding(.horizontal, QCGrid.inset)
+                            .padding(.vertical, 6)
+                            .frame(maxWidth: .infinity, minHeight: 24, alignment: .leading)
+                    }
+                }
+                .padding(padding)
+                Spacer(minLength: 0)
                 footer
             }
         }
-        .padding(isWindow ? 20 : 12)
+        // The width the groups get, measured outside them: what they lay
+        // out never feeds back into it.
+        .onGeometryChange(for: CGFloat.self) { $0.size.width - 2 * padding } action: { contentWidth = $0 }
         .frame(minWidth: isWindow ? 560 : 0, minHeight: isWindow ? 380 : 0)
-        // To the window's edges, so its panel grey does too (the content
-        // stays centred, as it was in the window before).
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        // To the window's edges, so its panel grey does too.
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         // The console look: the panel grey and AlphaDCP's accent, in the
         // appearance Settings choose.
         .background(Theme.panel)
@@ -322,7 +435,10 @@ struct QCWindowView: View {
                  ? String(localized: "Drop a DCP folder here, or choose one.")
                  : String(localized: "Check the DCP open in AlphaDCP, or drop another one here."))
                 .font(.headline)
-            Text("ClairMeta and AlphaDCP's own checks run on it; the report is written beside the package. An encrypted package asks for its .dcpdig when its keys are not found.")
+                // Centred when it wraps, in the navigator; the window's
+                // single line is left exactly as it was.
+                .multilineTextAlignment(isWindow ? .leading : .center)
+            Text(verbatim: String(localized: "ClairMeta and AlphaDCP's own checks run on it; the report is written beside the package. An encrypted package asks for its .dcpdig when its keys are not found."))
                 .font(.caption).foregroundStyle(Theme.text2)
                 .multilineTextAlignment(.center)
                 .frame(maxWidth: 420)
@@ -382,179 +498,24 @@ struct QCWindowView: View {
         }
     }
 
+    /// Check Again and Check Another DCP…, pinned under a hairline.
     private var footer: some View {
-        HStack {
-            Spacer()
+        QCFooter(padding: padding) { fill in
             if let url = session.packageURL {
-                Button(String(localized: "Check Again")) {
+                Button {
                     session.start(packageURL: url, deep: deepAnalysis, sessionKeys: model.contentKeys)
+                } label: {
+                    QCButtonLabel(title: String(localized: "Check Again"), fill: fill)
                 }
                 .buttonStyle(.console(height: 24))
             }
-            Button(String(localized: "Check Another DCP…")) {
+            Button {
                 session.chooseAndStart(deep: deepAnalysis, sessionKeys: model.contentKeys)
+            } label: {
+                QCButtonLabel(title: String(localized: "Check Another DCP…"), fill: fill)
             }
             .keyboardShortcut(.defaultAction)
             .buttonStyle(.console(.primary, height: 24))
-        }
-    }
-}
-
-
-// MARK: - The report in full
-
-/// Every check of the report, family by family in the matrix's order: each
-/// family's verdict and counts, then its checks with every message. Families
-/// that need reading are open; the ones that passed are folded. With a family
-/// chosen in the matrix, only that one is shown.
-struct QCReportDetailView: View {
-    let report: DCPValidator.Report
-    @Binding var focused: DCPQCFamily?
-    @State private var expanded: Set<DCPQCFamily> = []
-    @State private var seeded = false
-
-    private var byFamily: [DCPQCFamily: [DCPValidator.CheckGroup]] {
-        Dictionary(grouping: report.groups, by: { DCPQCFamily.of($0) })
-    }
-
-    var body: some View {
-        let families = byFamily
-        let state = DCPQCMatrixState(report: report)
-        VStack(alignment: .leading, spacing: 10) {
-            if let family = focused {
-                HStack(spacing: 8) {
-                    Text(verbatim: family.title).font(.headline)
-                    Spacer()
-                    Button(String(localized: "Show All Families")) { focused = nil }
-                        .buttonStyle(.link)
-                }
-            }
-            ForEach(DCPQCFamily.allCases.filter { focused == nil || $0 == focused }) { family in
-                familySection(family, groups: families[family] ?? [], light: state.light(family))
-                    .id(family)
-            }
-        }
-        .onAppear(perform: seed)
-        .onChange(of: report.packageName) { _, _ in seeded = false; seed() }
-    }
-
-    /// Open what needs reading, once.
-    private func seed() {
-        guard !seeded else { return }
-        seeded = true
-        let state = DCPQCMatrixState(report: report)
-        expanded = Set(DCPQCFamily.allCases.filter { state.light($0) == .error || state.light($0) == .warning })
-    }
-
-    private func familySection(_ family: DCPQCFamily, groups: [DCPValidator.CheckGroup],
-                               light: DCPQCMatrixState.Light) -> some View {
-        let isOpen = Binding(get: { focused == family || expanded.contains(family) },
-                             set: { open in
-                                 if open { expanded.insert(family) } else { expanded.remove(family) }
-                             })
-        return DisclosureGroup(isExpanded: isOpen) {
-            VStack(alignment: .leading, spacing: 8) {
-                if groups.isEmpty {
-                    Text("Nothing of this family was checked in this package.")
-                        .foregroundStyle(Theme.text3)
-                }
-                ForEach(groups) { group in checkRow(group) }
-            }
-            .padding(.top, 6)
-            .padding(.leading, 4)
-        } label: {
-            HStack(spacing: 8) {
-                lightMark(light)
-                Text(verbatim: family.label)
-                    .font(Theme.ui(10, weight: .semibold))
-                    .tracking(0.7)
-                    .foregroundStyle(Theme.text2)
-                Text(verbatim: family.title)
-                    .font(.callout.weight(.semibold))
-                Spacer()
-                Text(verbatim: counts(groups))
-                    .font(Theme.mono(10.5))
-                    .foregroundStyle(Theme.text3)
-            }
-        }
-    }
-
-    private func counts(_ groups: [DCPValidator.CheckGroup]) -> String {
-        guard !groups.isEmpty else { return String(localized: "not checked") }
-        let failed = groups.filter { $0.status == .fail }.count
-        let warned = groups.filter { $0.status == .warn }.count
-        let passed = groups.filter { $0.status == .pass || $0.status == .note }.count
-        let skipped = groups.filter { $0.status == .skipped }.count
-        var parts: [String] = []
-        if failed > 0 { parts.append(String(localized: "\(String(failed)) failed")) }
-        if warned > 0 { parts.append(String(localized: "\(String(warned)) with warnings")) }
-        parts.append(String(localized: "\(String(passed)) passed"))
-        if skipped > 0 { parts.append(String(localized: "\(String(skipped)) did not apply")) }
-        return parts.joined(separator: " · ")
-    }
-
-    private func checkRow(_ group: DCPValidator.CheckGroup) -> some View {
-        let messages = group.runs.flatMap(\.messages)
-        return VStack(alignment: .leading, spacing: 4) {
-            HStack(alignment: .firstTextBaseline, spacing: 8) {
-                statusIcon(group.status)
-                Text(verbatim: group.name)
-                    .foregroundStyle(group.status == .skipped ? Theme.text3 : Theme.text1)
-                if !group.reference.isEmpty {
-                    Text(verbatim: group.reference)
-                        .font(Theme.mono(10))
-                        .foregroundStyle(Theme.text3)
-                }
-                Spacer(minLength: 8)
-                Text(verbatim: group.source.rawValue)
-                    .font(Theme.mono(9.5))
-                    .foregroundStyle(Theme.text3)
-            }
-            ForEach(messages) { message in
-                HStack(alignment: .firstTextBaseline, spacing: 6) {
-                    Circle().fill(levelColour(message.level)).frame(width: 5, height: 5)
-                    Text(verbatim: message.text)
-                        .font(.caption)
-                        .foregroundStyle(message.level == .error || message.level == .warning
-                                         ? levelColour(message.level) : Theme.text2)
-                        .textSelection(.enabled)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                .padding(.leading, 24)
-            }
-        }
-    }
-
-    private func statusIcon(_ status: DCPValidator.CheckResult.Status) -> some View {
-        let (symbol, colour): (String, Color) = {
-            switch status {
-            case .fail: return ("xmark.octagon.fill", DCPPalette.error)
-            case .warn: return ("exclamationmark.triangle.fill", DCPPalette.warning)
-            case .note: return ("info.circle", Theme.text2)
-            case .pass: return ("checkmark.circle.fill", DCPPalette.conformant)
-            case .skipped: return ("minus.circle", Theme.text3)
-            }
-        }()
-        return Image(systemName: symbol).foregroundStyle(colour).frame(width: 16)
-    }
-
-    private func lightMark(_ light: DCPQCMatrixState.Light) -> some View {
-        Group {
-            switch light {
-            case .error: RoundedRectangle(cornerRadius: 1).fill(DCPPalette.error).rotationEffect(.degrees(45))
-            case .warning: RoundedRectangle(cornerRadius: 1).fill(DCPPalette.warning).rotationEffect(.degrees(45))
-            case .ok: Circle().fill(DCPPalette.conformant)
-            case .notChecked: Circle().strokeBorder(Theme.text3, lineWidth: 1.2)
-            }
-        }
-        .frame(width: 7, height: 7)
-    }
-
-    private func levelColour(_ level: DCPValidator.Level) -> Color {
-        switch level {
-        case .error: return DCPPalette.error
-        case .warning: return DCPPalette.warning
-        default: return Theme.text3
         }
     }
 }

@@ -157,6 +157,26 @@ public final class DCPProjectStore {
         change(&project.packaging)
     }
 
+    /// The package's own name — `naming.manualOverride`, the field that has
+    /// always meant "the package's name, entire". Nil (or empty) leaves the
+    /// name to `DCPPackageName.resolve`: the one CPL's name, or the naming
+    /// helper's for several. Not an undo step by itself; the caller opens one.
+    /// Stored as given — a name still being typed keeps its spaces until the
+    /// typing ends (`DCPPackageName.folderNameBeingTyped`); `resolve` reads
+    /// it trimmed.
+    public func setPackageName(_ name: String?) {
+        project.naming.manualOverride = DCPPackageName.explicitName(name) == nil ? nil : name
+    }
+
+    /// Rename one CPL. False when there is no such CPL or the name is the same.
+    @discardableResult
+    public func setCompositionTitle(_ title: String, of compositionID: UUID) -> Bool {
+        guard let index = project.compositions.firstIndex(where: { $0.uuid == compositionID }),
+              project.compositions[index].title != title else { return false }
+        project.compositions[index].title = title
+        return true
+    }
+
     /// The in-memory content of an `.embedded` source, if loaded.
     public func track(for id: UUID) -> Track? {
         tracks[id]
@@ -376,6 +396,62 @@ public final class DCPProjectStore {
 
     public func removePoolAsset(_ id: UUID) {
         project.assetPool.assets.removeAll { $0.id == id }
+    }
+
+    /// Give the project the edit rate of the first picture brought into it
+    /// (#34), before `assets` are added to the bin.
+    ///
+    /// A new project starts at the rate picked in the New Project sheet, 24
+    /// unless changed. Made from existing essence, it kept that rate whatever
+    /// the picture ran at, and the first export stopped on a rate mismatch.
+    /// The picture is the only essence whose rate is the composition's, so it
+    /// decides — but only while there is nothing to disagree with it (see
+    /// `editRateToAdopt`). After that the rate is never changed behind the
+    /// operator's back; a picture at another rate is the conformance finding
+    /// it already is.
+    ///
+    /// - Returns: the rate adopted, or nil when nothing changed.
+    @discardableResult
+    public func adoptEditRate(ofFirstPictureIn assets: [DCPPoolAsset]) -> (num: Int, den: Int)? {
+        guard let picture = assets.first(where: { $0.kind == .picture }),
+              let rate = Self.editRateToAdopt(in: project, pictureRateNum: picture.editRateNum,
+                                              pictureRateDen: picture.editRateDen)
+        else { return nil }
+        for index in project.compositions.indices {
+            project.compositions[index].editRateNum = rate.num
+            project.compositions[index].editRateDen = rate.den
+        }
+        return rate
+    }
+
+    /// The rate a picture at `pictureRateNum/pictureRateDen` would give
+    /// `project`, or nil when it gives none.
+    ///
+    /// Only a project that holds nothing whose timing was already counted at
+    /// the current rate: at least one composition (New Project makes one), no
+    /// picture in the bin, nothing placed on any reel, and no subtitle, sound
+    /// or picture source — imported subtitles are conformed to the rate in
+    /// force when they arrive, so once there are some the rate stays. Nil too
+    /// when the rate is already the picture's.
+    public static func editRateToAdopt(in project: DCPProject,
+                                       pictureRateNum: Int,
+                                       pictureRateDen: Int) -> (num: Int, den: Int)? {
+        guard pictureRateNum > 0, pictureRateDen > 0,
+              !project.compositions.isEmpty,
+              !project.assetPool.assets.contains(where: { $0.kind == .picture }),
+              project.subtitleSources.isEmpty,
+              (project.soundSources ?? []).isEmpty,
+              (project.pictureSources ?? []).isEmpty,
+              project.compositions.allSatisfy({ composition in
+                  composition.reels.allSatisfy {
+                      $0.picture == nil && $0.sound == nil && $0.subtitle == nil
+                  }
+              }),
+              project.compositions.contains(where: {
+                  $0.editRateNum != pictureRateNum || $0.editRateDen != pictureRateDen
+              })
+        else { return nil }
+        return (pictureRateNum, pictureRateDen)
     }
 
     // MARK: Audio routing

@@ -68,8 +68,11 @@ public struct DCPMetadataDefaults: Equatable, Sendable {
 
     // MARK: Applying
 
-    /// The metadata a brand-new project starts with: these defaults, and the
-    /// two technical values ST 429-16 requires of every composition.
+    /// The metadata a brand-new project starts with: these defaults.
+    ///
+    /// The sample rate is not seeded (#14): stated, 48000 outranked the sound
+    /// track file, so a 96 kHz file in a new project was declared 48000.
+    /// Unstated, the CPL takes the file's rate, and 48000 when there is none.
     public func newProjectMetadata() -> DCPCPLMetadata {
         var metadata = DCPCPLMetadata(contentKind: contentKind)
         metadata.chain = chain
@@ -77,13 +80,13 @@ public struct DCPMetadataDefaults: Equatable, Sendable {
         metadata.facility = facility
         metadata.releaseTerritory = releaseTerritory
         metadata.luminanceFootLamberts = luminanceFootLamberts
-        metadata.mainSoundSampleRateHz = 48000
         return metadata
     }
 
     /// `metadata` with every field it leaves empty filled from these defaults.
     /// A field that already says something is never replaced — the content
-    /// kind included, which always says something.
+    /// kind included, which always says something. The sample rate is left
+    /// alone: empty, it follows the sound track file.
     public func fillingEmptyFields(of metadata: DCPCPLMetadata) -> DCPCPLMetadata {
         var result = metadata
         if result.chain == nil { result.chain = chain }
@@ -91,7 +94,6 @@ public struct DCPMetadataDefaults: Equatable, Sendable {
         if result.facility == nil { result.facility = facility }
         if result.releaseTerritory == nil { result.releaseTerritory = releaseTerritory }
         if result.luminanceFootLamberts == nil { result.luminanceFootLamberts = luminanceFootLamberts }
-        if result.mainSoundSampleRateHz == nil { result.mainSoundSampleRateHz = 48000 }
         return result
     }
 }

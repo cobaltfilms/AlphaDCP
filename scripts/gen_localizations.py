@@ -162,7 +162,6 @@ T.update({
     'On: each selected subtitle track becomes its own Version File (VF-1, VF-2 …), containing only that track. Off: one Version File holds every selected track as separate CPLs.': {'fr': 'Activé : chaque piste de sous-titres sélectionnée devient son propre Version File (VF-1, VF-2 …), ne contenant que cette piste. Désactivé : un seul Version File contient toutes les pistes sélectionnées sous forme de CPL distinctes.', 'de': 'Ein: Jede ausgewählte Untertitelspur wird ihr eigenes Version File (VF-1, VF-2 …) und enthält nur diese Spur. Aus: Ein Version File enthält alle ausgewählten Spuren als separate CPLs.', 'nl': "Aan: elke geselecteerde ondertiteltrack wordt een eigen Version File (VF-1, VF-2 …) met alleen die track. Uit: één Version File bevat alle geselecteerde tracks als afzonderlijke CPL's.", 'es': 'Activado: cada pista de subtítulos seleccionada se convierte en su propio Version File (VF-1, VF-2 …), con solo esa pista. Desactivado: un único Version File contiene todas las pistas seleccionadas como CPL separadas.', 'pt': 'Ativado: cada faixa de legendas selecionada vira seu próprio Version File (VF-1, VF-2 …), contendo apenas essa faixa. Desativado: um único Version File reúne todas as faixas selecionadas como CPLs separadas.', 'it': 'Attivo: ogni traccia di sottotitoli selezionata diventa il proprio Version File (VF-1, VF-2 …), contenente solo quella traccia. Disattivo: un unico Version File contiene tutte le tracce selezionate come CPL separate.'},
     'Open, version, QC and play Digital Cinema Packages.': {'fr': 'Ouvrez, versionnez, contrôlez et lisez des Digital Cinema Packages.', 'de': 'Digital Cinema Packages öffnen, versionieren, prüfen und abspielen.', 'nl': 'Digital Cinema Packages openen, versies beheren, controleren en afspelen.', 'es': 'Abrir, versionar, verificar y reproducir Digital Cinema Packages.', 'pt': 'Abrir, versionar, verificar e reproduzir Digital Cinema Packages.', 'it': 'Apri, versiona, controlla e riproduci Digital Cinema Packages.'},
     'Organization': {'fr': 'Organisation', 'de': 'Organisation', 'nl': 'Organisatie', 'es': 'Organización', 'pt': 'Organização', 'it': 'Organizzazione'},
-    'Original Version (OV)': {'fr': 'Original Version (OV)', 'de': 'Original Version (OV)', 'nl': 'Original Version (OV)', 'es': 'Original Version (OV)', 'pt': 'Original Version (OV)', 'it': 'Original Version (OV)'},
     'Package': {'fr': 'Paquet', 'de': 'Paket', 'nl': 'Pakket', 'es': 'Paquete', 'pt': 'Pacote', 'it': 'Pacchetto'},
     '%@ (%@ of %@)': {'fr': '%1$@ (%2$@ sur %3$@)', 'de': '%1$@ (%2$@ von %3$@)', 'nl': '%1$@ (%2$@ van %3$@)', 'es': '%1$@ (%2$@ de %3$@)', 'pt': '%1$@ (%2$@ de %3$@)', 'it': '%1$@ (%2$@ di %3$@)'},
     '%@ min': {'fr': '%1$@ min', 'de': '%1$@ Min.', 'nl': '%1$@ min', 'es': '%1$@ min', 'pt': '%1$@ min', 'it': '%1$@ min'},
@@ -253,9 +252,7 @@ T.update({
     'passed': {'fr': 'réussi', 'de': 'bestanden', 'nl': 'geslaagd', 'es': 'superado', 'pt': 'aprovado', 'it': 'superato'},
     'warning': {'fr': 'avertissement', 'de': 'Warnung', 'nl': 'waarschuwing', 'es': 'advertencia', 'pt': 'aviso', 'it': 'avviso'},
     '%@ did not apply': {'fr': '%1$@ sans objet', 'de': '%1$@ nicht anwendbar', 'nl': '%1$@ niet van toepassing', 'es': '%1$@ no aplicables', 'pt': '%1$@ não aplicáveis', 'it': '%1$@ non applicabili'},
-    '%@ failed': {'fr': '%1$@ en échec', 'de': '%1$@ fehlgeschlagen', 'nl': '%1$@ mislukt', 'es': '%1$@ fallidas', 'pt': '%1$@ com falha', 'it': '%1$@ non superati'},
     '%@ passed': {'fr': '%1$@ réussis', 'de': '%1$@ bestanden', 'nl': '%1$@ geslaagd', 'es': '%1$@ superadas', 'pt': '%1$@ aprovadas', 'it': '%1$@ superati'},
-    '%@ with warnings': {'fr': '%1$@ avec avertissements', 'de': '%1$@ mit Warnungen', 'nl': '%1$@ met waarschuwingen', 'es': '%1$@ con advertencias', 'pt': '%1$@ com avisos', 'it': '%1$@ con avvisi'},
     'Nothing of this family was checked in this package.': {'fr': "Rien de cette famille n'a été vérifié dans ce paquet.", 'de': 'Aus dieser Familie wurde in diesem Paket nichts geprüft.', 'nl': 'Niets uit deze familie is in dit pakket gecontroleerd.', 'es': 'No se ha comprobado nada de esta familia en este paquete.', 'pt': 'Nada desta família foi verificado neste pacote.', 'it': 'Nulla di questa famiglia è stato verificato in questo pacchetto.'},
     'Show All Families': {'fr': 'Afficher toutes les familles', 'de': 'Alle Familien anzeigen', 'nl': 'Alle families tonen', 'es': 'Mostrar todas las familias', 'pt': 'Mostrar todas as famílias', 'it': 'Mostra tutte le famiglie'},
     'Quality Control': {'fr': 'Contrôle qualité', 'de': 'Qualitätskontrolle', 'nl': 'Kwaliteitscontrole', 'es': 'Control de calidad', 'pt': 'Controle de qualidade', 'it': 'Controllo qualità'},
@@ -318,7 +315,6 @@ T.update({
     'Validate with ClairMeta after export': {'fr': "Valider avec ClairMeta après l'export", 'de': 'Nach dem Export mit ClairMeta prüfen', 'nl': 'Na het exporteren valideren met ClairMeta', 'es': 'Validar con ClairMeta después de exportar', 'pt': 'Validar com o ClairMeta após a exportação', 'it': "Valida con ClairMeta dopo l'esportazione"},
     'Validating…': {'fr': 'Validation…', 'de': 'Wird geprüft…', 'nl': 'Valideren…', 'es': 'Validando…', 'pt': 'Validando…', 'it': 'Validazione…'},
     'Validity': {'fr': 'Validité', 'de': 'Gültigkeit', 'nl': 'Geldigheid', 'es': 'Validez', 'pt': 'Validade', 'it': 'Validità'},
-    'Version File (VF)': {'fr': 'Version File (VF)', 'de': 'Version File (VF)', 'nl': 'Version File (VF)', 'es': 'Version File (VF)', 'pt': 'Version File (VF)', 'it': 'Version File (VF)'},
     'Viewing proxy %lld % — audio already loaded': {'fr': 'Proxy de visionnage %1$lld % — audio déjà chargé', 'de': 'Sichtungs-Proxy %1$lld % — Ton bereits geladen', 'nl': 'Kijkproxy %1$lld % — audio al geladen', 'es': 'Proxy de visionado %1$lld % — audio ya cargado', 'pt': 'Proxy de visualização %1$lld % — áudio já carregado', 'it': 'Proxy di visione %1$lld % — audio già caricato'},
     'When on, the bundled asdcp-unwrap and asdcp-info tools are put on the ClairMeta PATH so it can unwrap and probe the subtitle MXFs (the full ~288-check suite). When off, only the fast schema/signature/naming checks run — useful for a quick sanity check.': {'fr': "Lorsque cette option est activée, les outils asdcp-unwrap et asdcp-info fournis sont ajoutés au PATH de ClairMeta afin qu'il puisse désencapsuler et analyser les MXF de sous-titres (la suite complète d'environ 288 contrôles). Désactivée, seuls les contrôles rapides de schéma, de signature et de nommage sont effectués — pratique pour une vérification rapide.", 'de': 'Ist dies aktiviert, werden die mitgelieferten Tools asdcp-unwrap und asdcp-info in den PATH von ClairMeta gelegt, damit es die Untertitel-MXFs entpacken und prüfen kann (die vollständige Suite mit ca. 288 Prüfungen). Ist es aus, laufen nur die schnellen Schema-, Signatur- und Benennungsprüfungen — praktisch für eine kurze Kontrolle.', 'nl': "Als dit aanstaat, worden de meegeleverde tools asdcp-unwrap en asdcp-info op het PATH van ClairMeta gezet zodat het de ondertitel-MXF's kan uitpakken en analyseren (de volledige suite van ~288 controles). Staat het uit, dan lopen alleen de snelle schema-, handtekening- en naamgevingscontroles — handig voor een snelle check.", 'es': 'Cuando está activado, las herramientas asdcp-unwrap y asdcp-info incluidas se añaden al PATH de ClairMeta para que pueda desencapsular y analizar los MXF de subtítulos (la suite completa de unas 288 comprobaciones). Cuando está desactivado, solo se ejecutan las comprobaciones rápidas de esquema, firma y nomenclatura, útiles para una revisión rápida.', 'pt': 'Quando ativado, as ferramentas asdcp-unwrap e asdcp-info incluídas são colocadas no PATH do ClairMeta para que ele possa desencapsular e analisar os MXF de legendas (a suíte completa de ~288 verificações). Quando desativado, apenas as verificações rápidas de esquema, assinatura e nomenclatura são executadas — útil para uma checagem rápida.', 'it': 'Quando è attivo, gli strumenti asdcp-unwrap e asdcp-info inclusi vengono aggiunti al PATH di ClairMeta così da poter estrarre e analizzare gli MXF dei sottotitoli (la suite completa di circa 288 controlli). Quando è disattivo, vengono eseguiti solo i controlli rapidi di schema, firma e denominazione — utili per una verifica veloce.'},
     'Working…': {'fr': 'Traitement…', 'de': 'Wird bearbeitet…', 'nl': 'Bezig…', 'es': 'Procesando…', 'pt': 'Processando…', 'it': 'Elaborazione…'},
@@ -345,8 +341,6 @@ T.update({
     'XX': {'fr': 'XX', 'de': 'XX', 'nl': 'XX', 'es': 'XX', 'pt': 'XX', 'it': 'XX'},
     'This track is also assigned in CPL %lld — the same subtitle in two CPLs is usually a mistake.': {'fr': 'Cette piste est également assignée dans la CPL %1$lld — le même sous-titre dans deux CPL est généralement une erreur.', 'de': 'Diese Spur ist auch in CPL %1$lld zugewiesen — derselbe Untertitel in zwei CPLs ist meist ein Fehler.', 'nl': "Deze track is ook toegewezen in CPL %1$lld — dezelfde ondertitel in twee CPL's is meestal een vergissing.", 'es': 'Esta pista también está asignada en la CPL %1$lld: el mismo subtítulo en dos CPL suele ser un error.', 'pt': 'Esta faixa também está atribuída na CPL %1$lld — a mesma legenda em duas CPLs costuma ser um engano.', 'it': 'Questa traccia è assegnata anche nella CPL %1$lld — lo stesso sottotitolo in due CPL è di solito un errore.'},
     'The same subtitle track is used in CPL %lld and CPL %lld — both CPLs will carry identical subtitles.': {'fr': 'La même piste de sous-titres est utilisée dans la CPL %1$lld et la CPL %2$lld — les deux CPL porteront des sous-titres identiques.', 'de': 'Dieselbe Untertitelspur wird in CPL %1$lld und CPL %2$lld verwendet — beide CPLs enthalten identische Untertitel.', 'nl': "Dezelfde ondertiteltrack wordt gebruikt in CPL %1$lld en CPL %2$lld — beide CPL's krijgen identieke ondertitels.", 'es': 'La misma pista de subtítulos se usa en la CPL %1$lld y en la CPL %2$lld: ambas CPL llevarán subtítulos idénticos.', 'pt': 'A mesma faixa de legendas é usada na CPL %1$lld e na CPL %2$lld — ambas as CPLs terão legendas idênticas.', 'it': 'La stessa traccia di sottotitoli è usata nella CPL %1$lld e nella CPL %2$lld — entrambe le CPL avranno sottotitoli identici.'},
-    'Move CPL left': {'fr': 'Déplacer la CPL à gauche', 'de': 'CPL nach links', 'nl': 'CPL naar links', 'es': 'Mover la CPL a la izquierda', 'pt': 'Mover a CPL para a esquerda', 'it': 'Sposta la CPL a sinistra'},
-    'Move CPL right': {'fr': 'Déplacer la CPL à droite', 'de': 'CPL nach rechts', 'nl': 'CPL naar rechts', 'es': 'Mover la CPL a la derecha', 'pt': 'Mover a CPL para a direita', 'it': 'Sposta la CPL a destra'},
     'Auto (from tracks)': {'fr': "Auto (d'après les pistes)", 'de': 'Auto (aus den Spuren)', 'nl': 'Auto (uit de tracks)', 'es': 'Auto (según las pistas)', 'pt': 'Auto (a partir das faixas)', 'it': 'Auto (dalle tracce)'},
     'Custom modifiers': {'fr': 'Modificateurs personnalisés', 'de': 'Eigene Modifikatoren', 'nl': 'Aangepaste modifiers', 'es': 'Modificadores personalizados', 'pt': 'Modificadores personalizados', 'it': 'Modificatori personalizzati'},
     'Free-form modifier token(s) appended to the content type, written as typed — AltCut gives FTR-AltCut, ALTCUT gives FTR-ALTCUT.': {'fr': 'Modificateur(s) libre(s) ajouté(s) au type de contenu, écrit(s) tel(s) que saisi(s) — AltCut donne FTR-AltCut, ALTCUT donne FTR-ALTCUT.', 'de': 'Freie Modifikator-Token, an den Inhaltstyp angehängt und so geschrieben wie eingegeben — AltCut ergibt FTR-AltCut, ALTCUT ergibt FTR-ALTCUT.', 'nl': 'Vrije modifier(s) achter het inhoudstype, geschreven zoals getypt — AltCut geeft FTR-AltCut, ALTCUT geeft FTR-ALTCUT.', 'es': 'Modificador(es) libre(s) añadido(s) al tipo de contenido, escrito(s) tal como se teclea(n) — AltCut da FTR-AltCut, ALTCUT da FTR-ALTCUT.', 'pt': 'Modificador(es) livre(s) acrescentado(s) ao tipo de conteúdo, escrito(s) tal como digitado(s) — AltCut dá FTR-AltCut, ALTCUT dá FTR-ALTCUT.', 'it': 'Modificatore/i libero/i aggiunto/i al tipo di contenuto, scritto/i come digitato — AltCut dà FTR-AltCut, ALTCUT dà FTR-ALTCUT.'},
@@ -357,7 +351,6 @@ T.update({
     'Territory & Rating': {'fr': 'Territoire et classification', 'de': 'Gebiet & Altersfreigabe', 'nl': 'Territorium & kijkwijzer', 'es': 'Territorio y clasificación', 'pt': 'Território e classificação', 'it': 'Territorio e classificazione'},
     'Territory/Rating': {'fr': 'Territoire/classification', 'de': 'Gebiet/Altersfreigabe', 'nl': 'Territorium/kijkwijzer', 'es': 'Territorio/clasificación', 'pt': 'Território/classificação', 'it': 'Territorio/classificazione'},
     '%lld characters': {'fr': '%1$lld caractères', 'de': '%1$lld Zeichen', 'nl': '%1$lld tekens', 'es': '%1$lld caracteres', 'pt': '%1$lld caracteres', 'it': '%1$lld caratteri'},
-    '_': {'fr': '_', 'de': '_', 'nl': '_', 'es': '_', 'pt': '_', 'it': '_'},
     'DCP Reels, Assets & CPLs': {'fr': 'Bobines, assets et CPL DCP', 'de': 'DCP-Akte, Assets & CPLs', 'nl': "DCP-akten, assets & CPL's", 'es': 'Bobinas, recursos y CPL de DCP', 'pt': 'Bobinas, recursos e CPLs do DCP', 'it': 'Rulli, asset e CPL del DCP'},
     'Edit Rate': {'fr': 'Edit Rate', 'de': 'Edit Rate', 'nl': 'Edit rate', 'es': 'Edit Rate', 'pt': 'Edit Rate', 'it': 'Edit rate'},
     'Edit the reel structure: add reels from loose MXFs, swap or remove assets, split or merge reels.': {'fr': 'Modifiez la structure des bobines : ajoutez des bobines depuis des MXF isolés, remplacez ou supprimez des assets, scindez ou fusionnez des bobines.', 'de': 'Die Aktstruktur bearbeiten: Akte aus einzelnen MXFs hinzufügen, Assets tauschen oder entfernen, Akte teilen oder zusammenführen.', 'nl': "Bewerk de aktstructuur: akten toevoegen uit losse MXF's, assets vervangen of verwijderen, akten splitsen of samenvoegen.", 'es': 'Edita la estructura de bobinas: añade bobinas desde MXF sueltos, sustituye o elimina recursos, divide o fusiona bobinas.', 'pt': 'Edite a estrutura de bobinas: adicione bobinas a partir de MXF avulsos, troque ou remova recursos, divida ou junte bobinas.', 'it': 'Modifica la struttura dei rulli: aggiungi rulli da singoli MXF, sostituisci o rimuovi asset, dividi o unisci rulli.'},
@@ -400,7 +393,6 @@ T.update({
     'Config': {'fr': 'Configuration', 'de': 'Konfiguration', 'nl': 'Configuratie', 'es': 'Configuración', 'pt': 'Configuração', 'it': 'Configurazione'},
     'DCP Profile': {'fr': 'Profil DCP', 'de': 'DCP-Profil', 'nl': 'DCP-profiel', 'es': 'Perfil DCP', 'pt': 'Perfil DCP', 'it': 'Profilo DCP'},
     'DCP profile: %@': {'fr': 'Profil DCP : %1$@', 'de': 'DCP-Profil: %1$@', 'nl': 'DCP-profiel: %1$@', 'es': 'Perfil DCP: %1$@', 'pt': 'Perfil DCP: %1$@', 'it': 'Profilo DCP: %1$@'},
-    'Delete Composition': {'fr': 'Supprimer la composition', 'de': 'Komposition löschen', 'nl': 'Compositie verwijderen', 'es': 'Eliminar composición', 'pt': 'Eliminar composição', 'it': 'Elimina composizione'},
     'Discard': {'fr': 'Ignorer', 'de': 'Verwerfen', 'nl': 'Negeren', 'es': 'Descartar', 'pt': 'Descartar', 'it': 'Ignora'},
     'Drop video, audio, or subtitle files here': {'fr': 'Déposez des fichiers vidéo, audio ou de sous-titres ici', 'de': 'Video-, Audio- oder Untertiteldateien hier ablegen', 'nl': 'Sleep video-, audio- of ondertitelbestanden hierheen', 'es': 'Suelta aquí archivos de vídeo, audio o subtítulos', 'pt': 'Largue aqui ficheiros de vídeo, áudio ou legendas', 'it': 'Trascina qui file video, audio o di sottotitoli'},
     'Edit rate': {'fr': 'Edit rate', 'de': 'Edit Rate', 'nl': 'Edit rate', 'es': 'Edit rate', 'pt': 'Edit rate', 'it': 'Edit rate'},
@@ -462,7 +454,6 @@ T.update({
 
 # Release (version label).
 T.update({
-    'Release': {'fr': 'Version', 'de': 'Release', 'nl': 'Release', 'es': 'Versión', 'pt': 'Versão', 'it': 'Versione'},
 })
 
 # Strings that had drifted out of the catalog.
@@ -883,7 +874,6 @@ T.update({
     'Copy Path': {'fr': 'Copier le chemin', 'de': 'Pfad kopieren', 'nl': 'Pad kopiëren', 'es': 'Copiar ruta', 'pt': 'Copiar caminho', 'it': 'Copia percorso'},
     'Declared frame rate': {'fr': 'Cadence déclarée', 'de': 'Angegebene Bildrate', 'nl': 'Opgegeven beeldsnelheid', 'es': 'Cadencia declarada', 'pt': 'Cadência declarada', 'it': 'Frequenza dichiarata'},
     'Duplicate CPL': {'fr': 'Dupliquer la CPL', 'de': 'CPL duplizieren', 'nl': 'CPL dupliceren', 'es': 'Duplicar CPL', 'pt': 'Duplicar CPL', 'it': 'Duplica CPL'},
-    'Duplicate Composition': {'fr': 'Dupliquer la composition', 'de': 'Komposition duplizieren', 'nl': 'Compositie dupliceren', 'es': 'Duplicar composición', 'pt': 'Duplicar composição', 'it': 'Duplica composizione'},
     'Duplicate These Markers to All CPLs…': {'fr': 'Dupliquer ces marqueurs sur toutes les CPL…', 'de': 'Diese Marker auf alle CPLs duplizieren…', 'nl': "Deze markeringen naar alle CPL's dupliceren…", 'es': 'Duplicar estos marcadores en todas las CPL…', 'pt': 'Duplicar estes marcadores para todas as CPL…', 'it': 'Duplica questi marcatori su tutte le CPL…'},
     'Duplicate This CPL': {'fr': 'Dupliquer cette CPL', 'de': 'Diese CPL duplizieren', 'nl': 'Deze CPL dupliceren', 'es': 'Duplicar esta CPL', 'pt': 'Duplicar esta CPL', 'it': 'Duplica questa CPL'},
     'Duplicate the current CPL — reels, media, subtitles and markers are kept. Modify the copy before exporting: two CPLs cannot share a name or content.': {'fr': "Dupliquer la CPL courante — bobines, médias, sous-titres et marqueurs sont conservés. Modifiez la copie avant l'export : deux CPL ne peuvent partager ni nom ni contenu.", 'de': 'Die aktuelle CPL duplizieren — Akte, Medien, Untertitel und Marker bleiben erhalten. Die Kopie vor dem Export ändern: Zwei CPLs dürfen weder Name noch Inhalt teilen.', 'nl': "De huidige CPL dupliceren — akten, media, ondertitels en markeringen blijven behouden. Wijzig de kopie vóór de export: twee CPL's mogen noch naam noch inhoud delen.", 'es': 'Duplicar la CPL actual — se conservan bobinas, medios, subtítulos y marcadores. Modifique la copia antes de exportar: dos CPL no pueden compartir ni nombre ni contenido.', 'pt': 'Duplicar a CPL atual — rolos, média, legendas e marcadores são conservados. Modifique a cópia antes de exportar: duas CPL não podem partilhar nome nem conteúdo.', 'it': "Duplica la CPL corrente — rulli, media, sottotitoli e marcatori sono conservati. Modificare la copia prima dell'esportazione: due CPL non possono condividere né nome né contenuto."},
@@ -1085,7 +1075,6 @@ T.update({
     'Copy the generated package name to the clipboard.': {'fr': 'Copier le nom de paquet généré dans le presse-papiers.', 'de': 'Den erzeugten Paketnamen in die Zwischenablage kopieren.', 'nl': 'De gegenereerde pakketnaam naar het klembord kopiëren.', 'es': 'Copiar el nombre de paquete generado al portapapeles.', 'pt': 'Copiar o nome de pacote gerado para a área de transferência.', 'it': 'Copia negli appunti il nome del pacchetto generato.'},
     'Numbers this version file — VF-1, VF-2 — so several VFs cut against one OV can be told apart.': {'fr': 'Numérote ce fichier de version — VF-1, VF-2 — afin de distinguer plusieurs VF montées sur une même OV.', 'de': 'Nummeriert diese Version File — VF-1, VF-2 — damit mehrere gegen eine OV geschnittene VFs unterscheidbar sind.', 'nl': "Nummert dit version file — VF-1, VF-2 — zodat meerdere VF's tegen één OV te onderscheiden zijn.", 'es': 'Numera este archivo de versión — VF-1, VF-2 — para distinguir varias VF montadas sobre una misma OV.', 'pt': 'Numera este arquivo de versão — VF-1, VF-2 — para distinguir várias VF montadas sobre uma mesma OV.', 'it': 'Numera questo version file — VF-1, VF-2 — per distinguere più VF montate su una stessa OV.'},
     'Place this asset on a reel.': {'fr': 'Placer cet élément sur une bobine.', 'de': 'Dieses Element auf eine Reel legen.', 'nl': 'Dit element op een reel plaatsen.', 'es': 'Colocar este elemento en un rollo.', 'pt': 'Colocar este elemento em um rolo.', 'it': 'Colloca questo elemento su un rullo.'},
-    "The same choice as the export panel's — they are one value, so setting it here sets what the export writes.": {'fr': "Le même choix que dans le panneau d'export — c'est une seule valeur, la régler ici règle ce que l'export écrira.", 'de': 'Dieselbe Wahl wie im Export-Panel — es ist ein einziger Wert; hier gesetzt, bestimmt er, was der Export schreibt.', 'nl': 'Dezelfde keuze als in het exportpaneel — het is één waarde, dus hier instellen bepaalt wat de export schrijft.', 'es': 'La misma elección que en el panel de exportación — es un único valor, así que ajustarlo aquí ajusta lo que escribe la exportación.', 'pt': 'A mesma escolha do painel de exportação — é um único valor, então defini-lo aqui define o que a exportação grava.', 'it': "La stessa scelta del pannello di esportazione — è un unico valore, quindi impostarlo qui imposta ciò che l'esportazione scrive."},
     'The sound comes from WAV sources, which have to be written into a 429-3 track file — there is no MXF to copy.': {'fr': "Le son provient de sources WAV, qui doivent être écrites dans un fichier de piste 429-3 — il n'y a aucun MXF à copier.", 'de': 'Der Ton stammt aus WAV-Quellen, die in eine 429-3-Track-Datei geschrieben werden müssen — es gibt kein MXF zum Kopieren.', 'nl': 'Het geluid komt van WAV-bronnen, die in een 429-3-trackbestand geschreven moeten worden — er is geen MXF om te kopiëren.', 'es': 'El sonido procede de fuentes WAV, que deben escribirse en un archivo de pista 429-3 — no hay ningún MXF que copiar.', 'pt': 'O som vem de fontes WAV, que precisam ser gravadas em um arquivo de faixa 429-3 — não há MXF para copiar.', 'it': "Il suono proviene da sorgenti WAV, che vanno scritte in un file di traccia 429-3 — non c'è alcun MXF da copiare."},
     'There is no composition to place it on yet.': {'fr': "Il n'y a pas encore de composition où le placer.", 'de': 'Es gibt noch keine Komposition, auf die es gelegt werden könnte.', 'nl': 'Er is nog geen compositie om het op te plaatsen.', 'es': 'Todavía no hay ninguna composición donde colocarlo.', 'pt': 'Ainda não há composição onde colocá-lo.', 'it': "Non c'è ancora una composizione su cui collocarlo."},
     "“%@” is a WAV — a routing source, not reel essence. Use Import Audio… to route its channels into the package's sound track.": {'fr': "« %@ » est un WAV — une source de routage, pas de l'essence de bobine. Utilisez Importer de l'audio… pour router ses canaux vers la piste son du paquet.", 'de': '„%@“ ist eine WAV — eine Routing-Quelle, keine Reel-Essenz. Verwenden Sie „Audio importieren…“, um ihre Kanäle auf die Tonspur des Pakets zu routen.', 'nl': '“%@” is een WAV — een routeringsbron, geen reel-essence. Gebruik Audio importeren… om de kanalen naar de geluidstrack van het pakket te routeren.', 'es': '«%@» es un WAV — una fuente de enrutamiento, no esencia de rollo. Usa Importar audio… para enrutar sus canales a la pista de sonido del paquete.', 'pt': '“%@” é um WAV — uma fonte de roteamento, não essência de rolo. Use Importar áudio… para rotear seus canais para a faixa de som do pacote.', 'it': '«%@» è un WAV — una sorgente di routing, non essenza di rullo. Usa Importa audio… per instradare i suoi canali nella traccia sonora del pacchetto.'},
@@ -1181,7 +1170,6 @@ T.update({
     'written at export': {'fr': "écrit à l'export", 'de': 'wird beim Export geschrieben', 'nl': 'geschreven bij export', 'es': 'se escribe al exportar', 'pt': 'gravado na exportação', 'it': "scritto all'esportazione"},
     'From Sound Sources': {'fr': 'Depuis les sources son', 'de': 'Aus Tonquellen', 'nl': 'Uit geluidsbronnen', 'es': 'Desde fuentes de sonido', 'pt': 'Das fontes de som', 'it': 'Dalle sorgenti audio'},
     'Reel %@ sound ← “%@” — written as a sound track file at export.': {'fr': "Son de la bobine %@ ← « %@ » — écrit comme fichier son à l'export.", 'de': 'Ton von Reel %@ ← „%@“ — wird beim Export als Tonspurdatei geschrieben.', 'nl': 'Geluid van reel %@ ← “%@” — bij export als geluidstrackbestand geschreven.', 'es': 'Sonido del rollo %@ ← «%@»: se escribe como archivo de sonido al exportar.', 'pt': 'Som do rolo %@ ← “%@” — gravado como arquivo de som na exportação.', 'it': "Suono del rullo %@ ← «%@» — scritto come file audio all'esportazione."},
-    '%@ · written at export': {'fr': "%@ · écrit à l'export", 'de': '%@ · wird beim Export geschrieben', 'nl': '%@ · geschreven bij export', 'es': '%@ · se escribe al exportar', 'pt': '%@ · gravado na exportação', 'it': "%@ · scritto all'esportazione"},
     'Converted to a sound track file for each reel it is on, when the DCP is exported.': {'fr': "Converti en fichier son pour chaque bobine où il est placé, lors de l'export du DCP.", 'de': 'Wird beim DCP-Export für jede Reel, auf der sie liegt, in eine Tonspurdatei umgewandelt.', 'nl': 'Wordt bij het exporteren van de DCP omgezet naar een geluidstrackbestand voor elke reel waarop het staat.', 'es': 'Se convierte en un archivo de sonido para cada rollo en el que esté, al exportar el DCP.', 'pt': 'Convertido num arquivo de som para cada rolo em que estiver, ao exportar o DCP.', 'it': "Convertito in un file audio per ogni rullo in cui si trova, all'esportazione del DCP."},
     'Sound source': {'fr': 'Source son', 'de': 'Tonquelle', 'nl': 'Geluidsbron', 'es': 'Fuente de sonido', 'pt': 'Fonte de som', 'it': 'Sorgente audio'},
     'Layout': {'fr': 'Configuration', 'de': 'Belegung', 'nl': 'Indeling', 'es': 'Distribución', 'pt': 'Layout', 'it': 'Configurazione'},
@@ -1229,7 +1217,6 @@ T.update({
 T.update({
     '%@ audio channels in %@ tracks (%@)': {'fr': '%@ canaux audio dans %@ pistes (%@)', 'de': '%@ Audiokanäle in %@ Spuren (%@)', 'nl': '%@ audiokanalen in %@ sporen (%@)', 'es': '%@ canales de audio en %@ pistas (%@)', 'pt': '%@ canais de áudio em %@ faixas (%@)', 'it': '%@ canali audio in %@ tracce (%@)'},
     "%@ fps — the composition's rate": {'fr': '%@ i/s — la cadence de la composition', 'de': '%@ fps — die Rate der Komposition', 'nl': '%@ fps — de snelheid van de compositie', 'es': '%@ fps: la cadencia de la composición', 'pt': '%@ fps — a cadência da composição', 'it': '%@ fps — la frequenza della composizione'},
-    '%@ · encoded at export': {'fr': "%@ · encodé à l'export", 'de': '%@ · wird beim Export kodiert', 'nl': '%@ · gecodeerd bij export', 'es': '%@ · se codifica al exportar', 'pt': '%@ · codificado na exportação', 'it': "%@ · codificato all'esportazione"},
     '%@ · from “%@” · written at export': {'fr': "%@ · depuis « %@ » · écrit à l'export", 'de': '%@ · aus „%@“ · wird beim Export geschrieben', 'nl': '%@ · uit “%@” · geschreven bij export', 'es': '%@ · desde «%@» · se escribe al exportar', 'pt': '%@ · de “%@” · gravado na exportação', 'it': "%@ · da «%@» · scritto all'esportazione"},
     "An audio track of “%@” is too long for a WAV — split the video's sound into shorter or fewer-channel tracks.": {'fr': 'Une piste audio de « %@ » est trop longue pour un WAV — divisez le son de la vidéo en pistes plus courtes ou avec moins de canaux.', 'de': 'Eine Audiospur von „%@“ ist für eine WAV zu lang — teilen Sie den Ton des Videos in kürzere Spuren oder Spuren mit weniger Kanälen auf.', 'nl': 'Een audiospoor van “%@” is te lang voor een WAV — splits het geluid van de video in kortere sporen of sporen met minder kanalen.', 'es': 'Una pista de audio de «%@» es demasiado larga para un WAV: divide el sonido del vídeo en pistas más cortas o con menos canales.', 'pt': 'Uma faixa de áudio de “%@” é longa demais para um WAV — divida o som do vídeo em faixas mais curtas ou com menos canais.', 'it': 'Una traccia audio di «%@» è troppo lunga per un WAV — dividi il suono del video in tracce più brevi o con meno canali.'},
     'Becomes': {'fr': 'Devient', 'de': 'Wird zu', 'nl': 'Wordt', 'es': 'Se convierte en', 'pt': 'Torna-se', 'it': 'Diventa'},
@@ -2212,6 +2199,7 @@ T.update({
     'Reel %@ — %@: %@': {'fr': 'Bobine %1$@ — %2$@ : %3$@', 'de': 'Akt %1$@ — %2$@: %3$@', 'nl': 'Akt %1$@ — %2$@: %3$@', 'es': 'Bobina %1$@ — %2$@: %3$@', 'pt': 'Bobina %1$@ — %2$@: %3$@', 'it': 'Rullo %1$@ — %2$@: %3$@'},
     "Couldn't extract this DCP's audio (%@).": {'fr': "Impossible d'extraire l'audio de ce DCP (%1$@).", 'de': 'Der Ton dieses DCP konnte nicht extrahiert werden (%1$@).', 'nl': 'Kan de audio van deze DCP niet extraheren (%1$@).', 'es': 'No se ha podido extraer el audio de este DCP (%1$@).', 'pt': 'Não foi possível extrair o áudio deste DCP (%1$@).', 'it': "Impossibile estrarre l'audio di questo DCP (%1$@)."},
     "Encrypted DCP picture couldn't be played. %@ Audio still works.": {'fr': "L'image du DCP chiffré n'a pas pu être lue. %1$@ L'audio fonctionne toujours.", 'de': 'Das Bild des verschlüsselten DCP konnte nicht wiedergegeben werden. %1$@ Der Ton funktioniert weiterhin.', 'nl': 'Het beeld van de versleutelde DCP kon niet worden afgespeeld. %1$@ De audio werkt nog wel.', 'es': 'No se ha podido reproducir la imagen del DCP cifrado. %1$@ El audio sigue funcionando.', 'pt': 'Não foi possível reproduzir a imagem do DCP cifrado. %1$@ O áudio continua a funcionar.', 'it': "Impossibile riprodurre l'immagine del DCP cifrato. %1$@ L'audio funziona ancora."},
+    "This CPL is encrypted and its key is not loaded. File ▸ Import Content Keys… unlocks it.": {'fr': "Cette CPL est chiffrée et sa clé n'est pas chargée. Fichier ▸ Importer les clés de contenu… la déverrouille.", 'de': 'Diese CPL ist verschlüsselt und ihr Schlüssel ist nicht geladen. Datei ▸ Inhaltsschlüssel importieren… entsperrt sie.', 'nl': 'Deze CPL is versleuteld en de sleutel ervan is niet geladen. Bestand ▸ Contentsleutels importeren… ontgrendelt hem.', 'es': 'Esta CPL está cifrada y su clave no está cargada. Archivo ▸ Importar claves de contenido… la desbloquea.', 'pt': 'Esta CPL está cifrada e a sua chave não está carregada. Ficheiro ▸ Importar chaves de conteúdo… desbloqueia-a.', 'it': 'Questa CPL è cifrata e la sua chiave non è caricata. File ▸ Importa chiavi di contenuto… la sblocca.'},
     "DCP picture couldn't be played. %@": {'fr': "L'image du DCP n'a pas pu être lue. %1$@", 'de': 'Das DCP-Bild konnte nicht wiedergegeben werden. %1$@', 'nl': 'Het DCP-beeld kon niet worden afgespeeld. %1$@', 'es': 'No se ha podido reproducir la imagen del DCP. %1$@', 'pt': 'Não foi possível reproduzir a imagem do DCP. %1$@', 'it': "Impossibile riprodurre l'immagine del DCP. %1$@"},
     "AlphaDCP can't open %@.": {'fr': "AlphaDCP ne peut pas ouvrir %1$@.", 'de': 'AlphaDCP kann %1$@ nicht öffnen.', 'nl': 'AlphaDCP kan %1$@ niet openen.', 'es': 'AlphaDCP no puede abrir %1$@.', 'pt': 'O AlphaDCP não consegue abrir %1$@.', 'it': 'AlphaDCP non può aprire %1$@.'},
 
@@ -2983,6 +2971,46 @@ T.update({
     'Off, version 1 is left implied (SHR). On, it is written (SHR-1).': {'fr': 'Désactivé, la version 1 reste implicite (SHR). Activé, elle est écrite (SHR-1).', 'de': 'Aus: Version 1 bleibt implizit (SHR). Ein: Sie wird geschrieben (SHR-1).', 'nl': 'Uit: versie 1 blijft impliciet (SHR). Aan: ze wordt geschreven (SHR-1).', 'es': 'Desactivado, la versión 1 queda implícita (SHR). Activado, se escribe (SHR-1).', 'pt': 'Desativado, a versão 1 fica implícita (SHR). Ativado, é escrita (SHR-1).', 'it': 'Disattivato, la versione 1 resta implicita (SHR). Attivato, viene scritta (SHR-1).'},
 })
 
+# The Composition pane's list of CPLs, in place of the navigator's
+# Compositions tab (operators, 2026-12).
+T.update({
+    'Show Compositions as a List': {'fr': 'Afficher les compositions en liste', 'de': 'Kompositionen als Liste anzeigen', 'nl': 'Composities als lijst tonen', 'es': 'Mostrar las composiciones en lista', 'pt': 'Mostrar as composições em lista', 'it': 'Mostra le composizioni come elenco'},
+    # The Composition pane's placeholder: shipped in English until it took
+    # a "New Composition" button.
+    'Select a composition': {'fr': 'Sélectionnez une composition', 'de': 'Wählen Sie eine Komposition', 'nl': 'Selecteer een compositie', 'es': 'Selecciona una composición', 'pt': 'Selecione uma composição', 'it': 'Seleziona una composizione'},
+    # The Quality Control table (QCWording, QCTable). Counts are of checks;
+    # one key for one, so every language has its singular.
+    '%@ errors': {'fr': '%1$@ erreurs', 'de': '%1$@ Fehler', 'nl': '%1$@ fouten', 'es': '%1$@ errores', 'pt': '%1$@ erros', 'it': '%1$@ errori'},
+    '%@ warnings': {'fr': '%1$@ avertissements', 'de': '%1$@ Warnungen', 'nl': '%1$@ waarschuwingen', 'es': '%1$@ advertencias', 'pt': '%1$@ avisos', 'it': '%1$@ avvisi'},
+    '1 passed': {'fr': '1 réussi', 'de': '1 bestanden', 'nl': '1 geslaagd', 'es': '1 superada', 'pt': '1 aprovada', 'it': '1 superato'},
+    '1 did not apply': {'fr': '1 sans objet', 'de': '1 nicht anwendbar', 'nl': '1 niet van toepassing', 'es': '1 no aplicable', 'pt': '1 não aplicável', 'it': '1 non applicabile'},
+    'QC found 1 error.': {'fr': 'Le contrôle a trouvé 1 erreur.', 'de': 'QC hat 1 Fehler gefunden.', 'nl': 'QC vond 1 fout.', 'es': 'El control ha encontrado 1 error.', 'pt': 'O QC encontrou 1 erro.', 'it': 'Il QC ha rilevato 1 errore.'},
+    'QC found %@ errors.': {'fr': 'Le contrôle a trouvé %1$@ erreurs.', 'de': 'QC hat %1$@ Fehler gefunden.', 'nl': 'QC vond %1$@ fouten.', 'es': 'El control ha encontrado %1$@ errores.', 'pt': 'O QC encontrou %1$@ erros.', 'it': 'Il QC ha rilevato %1$@ errori.'},
+    'QC passed with 1 warning.': {'fr': 'Contrôle réussi, avec 1 avertissement.', 'de': 'QC bestanden, mit 1 Warnung.', 'nl': 'QC geslaagd, met 1 waarschuwing.', 'es': 'Control superado, con 1 advertencia.', 'pt': 'QC aprovado, com 1 aviso.', 'it': 'QC superato, con 1 avviso.'},
+    'QC passed with %@ warnings.': {'fr': 'Contrôle réussi, avec %1$@ avertissements.', 'de': 'QC bestanden, mit %1$@ Warnungen.', 'nl': 'QC geslaagd, met %1$@ waarschuwingen.', 'es': 'Control superado, con %1$@ advertencias.', 'pt': 'QC aprovado, com %1$@ avisos.', 'it': 'QC superato, con %1$@ avvisi.'},
+    'No errors': {'fr': 'Aucune erreur', 'de': 'Keine Fehler', 'nl': 'Geen fouten', 'es': 'Ningún error', 'pt': 'Nenhum erro', 'it': 'Nessun errore'},
+    'No warnings': {'fr': 'Aucun avertissement', 'de': 'Keine Warnungen', 'nl': 'Geen waarschuwingen', 'es': 'Ninguna advertencia', 'pt': 'Nenhum aviso', 'it': 'Nessun avviso'},
+    'None passed': {'fr': 'Aucun réussi', 'de': 'Keine bestanden', 'nl': 'Geen geslaagd', 'es': 'Ninguna superada', 'pt': 'Nenhuma aprovada', 'it': 'Nessuno superato'},
+    'Note': {'fr': 'Remarque', 'de': 'Hinweis', 'nl': 'Opmerking', 'es': 'Nota', 'pt': 'Nota', 'it': 'Nota'},
+    'Did not apply': {'fr': 'Sans objet', 'de': 'Nicht anwendbar', 'nl': 'Niet van toepassing', 'es': 'No aplicable', 'pt': 'Não aplicável', 'it': 'Non applicabile'},
+    'Passed': {'fr': 'Réussi', 'de': 'Bestanden', 'nl': 'Geslaagd', 'es': 'Superado', 'pt': 'Aprovado', 'it': 'Superato'},
+    'Passed with warnings': {'fr': 'Réussi avec avertissements', 'de': 'Bestanden mit Warnungen', 'nl': 'Geslaagd met waarschuwingen', 'es': 'Superado con advertencias', 'pt': 'Aprovado com avisos', 'it': 'Superato con avvisi'},
+    'Failed': {'fr': 'Échec', 'de': 'Nicht bestanden', 'nl': 'Niet geslaagd', 'es': 'No superado', 'pt': 'Reprovado', 'it': 'Non superato'},
+    'Incomplete': {'fr': 'Incomplet', 'de': 'Unvollständig', 'nl': 'Onvolledig', 'es': 'Incompleto', 'pt': 'Incompleto', 'it': 'Incompleto'},
+    'Result': {'fr': 'Résultat', 'de': 'Ergebnis', 'nl': 'Resultaat', 'es': 'Resultado', 'pt': 'Resultado', 'it': 'Risultato'},
+    'Checks': {'fr': 'Contrôles', 'de': 'Prüfungen', 'nl': 'Controles', 'es': 'Controles', 'pt': 'Verificações', 'it': 'Controlli'},
+    'Stages': {'fr': 'Étapes', 'de': 'Schritte', 'nl': 'Stappen', 'es': 'Etapas', 'pt': 'Etapas', 'it': 'Fasi'},
+    'Analysis': {'fr': 'Analyse', 'de': 'Analyse', 'nl': 'Analyse', 'es': 'Análisis', 'pt': 'Análise', 'it': 'Analisi'},
+    'Deep': {'fr': 'Approfondie', 'de': 'Tiefgehend', 'nl': 'Diepgaand', 'es': 'Profundo', 'pt': 'Profunda', 'it': 'Approfondita'},
+    'Keys': {'fr': 'Clés', 'de': 'Schlüssel', 'nl': 'Sleutels', 'es': 'Claves', 'pt': 'Chaves', 'it': 'Chiavi'},
+    'Report': {'fr': 'Rapport', 'de': 'Bericht', 'nl': 'Rapport', 'es': 'Informe', 'pt': 'Relatório', 'it': 'Rapporto'},
+    'Not saved': {'fr': 'Non enregistré', 'de': 'Nicht gespeichert', 'nl': 'Niet opgeslagen', 'es': 'No guardado', 'pt': 'Não guardado', 'it': 'Non salvato'},
+    # A finding's clause where no standard's clause applies (FindingsPanel).
+    'structural': {'fr': 'structure', 'de': 'Struktur', 'nl': 'structuur', 'es': 'estructura', 'pt': 'estrutura', 'it': 'struttura'},
+    'subtitles': {'fr': 'sous-titres', 'de': 'Untertitel', 'nl': 'ondertitels', 'es': 'subtítulos', 'pt': 'legendas', 'it': 'sottotitoli'},
+    'Show Compositions as Tabs': {'fr': 'Afficher les compositions en onglets', 'de': 'Kompositionen als Tabs anzeigen', 'nl': 'Composities als tabbladen tonen', 'es': 'Mostrar las composiciones en pestañas', 'pt': 'Mostrar as composições em separadores', 'it': 'Mostra le composizioni come schede'},
+})
+
 def build():
     cat = {"sourceLanguage": "en", "version": "1.0", "strings": {}}
     raw = [k for k in T if "\\(" in k]
@@ -3025,7 +3053,6 @@ T.update({
     "Caches": {'fr': 'Caches', 'de': 'Caches', 'nl': 'Caches', 'es': 'Cachés', 'pt': 'Caches', 'it': 'Cache'},
     "Measuring…": {'fr': 'Calcul…', 'de': 'Wird gemessen…', 'nl': 'Meten…', 'es': 'Midiendo…', 'pt': 'A medir…', 'it': 'Misurazione…'},
     "Clear Caches…": {'fr': 'Vider les caches…', 'de': 'Caches leeren…', 'nl': 'Caches legen…', 'es': 'Vaciar cachés…', 'pt': 'Limpar caches…', 'it': 'Svuota cache…'},
-    "Sound previews of linked sources and the sound read out of DCPs, kept so playback starts at once. AlphaDCP removes what has not been used for two weeks and keeps them under 15 GB. Clearing them costs the next play a wait, never a project.": {'fr': "Les aperçus du son des sources liées et le son extrait des DCP, gardés pour que la lecture démarre tout de suite. AlphaDCP supprime ce qui n'a pas servi depuis deux semaines et les garde sous 15 Go. Les vider coûte une attente à la lecture suivante, jamais un projet.", 'de': 'Tonvorschauen verknüpfter Quellen und der aus DCPs gelesene Ton, aufbewahrt, damit die Wiedergabe sofort beginnt. AlphaDCP entfernt, was seit zwei Wochen nicht benutzt wurde, und hält sie unter 15 GB. Leeren kostet bei der nächsten Wiedergabe Wartezeit, nie ein Projekt.', 'nl': 'Geluidsvoorbeelden van gekoppelde bronnen en het geluid dat uit DCP’s is gelezen, bewaard zodat het afspelen meteen begint. AlphaDCP verwijdert wat twee weken niet is gebruikt en houdt ze onder 15 GB. Legen kost bij het volgende afspelen wachttijd, nooit een project.', 'es': 'Las previsualizaciones de sonido de las fuentes vinculadas y el sonido leído de los DCP, guardados para que la reproducción empiece al instante. AlphaDCP elimina lo que no se ha usado en dos semanas y los mantiene por debajo de 15 GB. Vaciarlos cuesta una espera en la siguiente reproducción, nunca un proyecto.', 'pt': 'As pré-visualizações de som das fontes ligadas e o som lido dos DCP, guardados para que a reprodução comece de imediato. O AlphaDCP remove o que não foi usado há duas semanas e mantém-nos abaixo de 15 GB. Limpá-los custa uma espera na reprodução seguinte, nunca um projeto.', 'it': 'Le anteprime audio delle sorgenti collegate e l’audio letto dai DCP, conservati perché la riproduzione parta subito. AlphaDCP rimuove ciò che non è stato usato da due settimane e li mantiene sotto i 15 GB. Svuotarli costa un’attesa alla riproduzione successiva, mai un progetto.'},
     "%@ freed.": {'fr': '%1$@ libérés.', 'de': '%1$@ freigegeben.', 'nl': '%1$@ vrijgemaakt.', 'es': '%1$@ liberados.', 'pt': '%1$@ libertados.', 'it': '%1$@ liberati.'},
     "Clear Caches": {'fr': 'Vider les caches', 'de': 'Caches leeren', 'nl': 'Caches legen', 'es': 'Vaciar cachés', 'pt': 'Limpar caches', 'it': 'Svuota cache'},
     "Clear the caches?": {'fr': 'Vider les caches ?', 'de': 'Caches leeren?', 'nl': 'Caches legen?', 'es': '¿Vaciar las cachés?', 'pt': 'Limpar as caches?', 'it': 'Svuotare la cache?'},
@@ -3211,6 +3238,14 @@ T.update({
         "pt": "Pacote ↓  Saída →",
         "it": "Pacchetto ↓  Uscita →"
     },
+    "Reading this composition's sound. The picture can be played as soon as the sound is ready.": {
+        "fr": "Lecture du son de cette composition. L’image pourra être lue dès que le son sera prêt.",
+        "de": "Der Ton dieser Komposition wird gelesen. Das Bild kann abgespielt werden, sobald der Ton bereit ist.",
+        "nl": "Het geluid van deze compositie wordt gelezen. Het beeld kan worden afgespeeld zodra het geluid klaar is.",
+        "es": "Leyendo el sonido de esta composición. La imagen podrá reproducirse en cuanto el sonido esté listo.",
+        "pt": "A ler o som desta composição. A imagem pode ser reproduzida assim que o som estiver pronto.",
+        "it": "Lettura dell’audio di questa composizione. L’immagine potrà essere riprodotta appena l’audio è pronto."
+    },
     "Reading the sound again with %lld channels for the new routing…": {
         "fr": "Relecture du son sur %1$lld canaux pour le nouveau routage…",
         "de": "Ton wird für das neue Routing mit %1$lld Kanälen neu gelesen…",
@@ -3339,6 +3374,1423 @@ T.update({
         "pt": "Que canal do pacote se ouve em que saída, para este Mac e para SDI.",
         "it": "Quale canale del pacchetto si sente su quale uscita, per questo Mac e per SDI."
     }
+})
+
+# #43: the CPL's main subtitle language comes from its subtitle track.
+T.update({
+    'Main subtitle language': {'fr': 'Langue de sous-titres principale', 'de': 'Hauptuntertitelsprache', 'nl': 'Hoofdtaal ondertitels', 'es': 'Idioma de subtítulos principal', 'pt': 'Idioma de legendas principal', 'it': 'Lingua principale dei sottotitoli'},
+    "The first language of the CPL's ST 429-16 MainSubtitleLanguageList. It is the language of the subtitle this CPL carries, taken from its track, so the CPL and the subtitle file cannot disagree. Change the track's language to change it.": {'fr': "La première langue de la MainSubtitleLanguageList ST 429-16 de la CPL. C'est la langue du sous-titre que porte cette CPL, prise sur sa piste : la CPL et le fichier de sous-titres ne peuvent donc pas se contredire. Pour la changer, changez la langue de la piste.", 'de': 'Die erste Sprache der ST 429-16 MainSubtitleLanguageList der CPL. Es ist die Sprache des Untertitels, den diese CPL trägt, übernommen von seiner Spur – CPL und Untertiteldatei können sich also nicht widersprechen. Um sie zu ändern, ändern Sie die Sprache der Spur.', 'nl': 'De eerste taal van de ST 429-16 MainSubtitleLanguageList van de CPL. Het is de taal van de ondertitel die deze CPL draagt, overgenomen van zijn track, zodat de CPL en het ondertitelbestand elkaar niet kunnen tegenspreken. Wijzig de taal van de track om haar te wijzigen.', 'es': 'El primer idioma de la MainSubtitleLanguageList ST 429-16 de la CPL. Es el idioma del subtítulo que lleva esta CPL, tomado de su pista, así que la CPL y el archivo de subtítulos no pueden contradecirse. Para cambiarlo, cambia el idioma de la pista.', 'pt': 'O primeiro idioma da MainSubtitleLanguageList ST 429-16 da CPL. É o idioma da legenda que esta CPL leva, tirado da sua faixa, por isso a CPL e o ficheiro de legendas não se podem contradizer. Para o mudar, mude o idioma da faixa.', 'it': 'La prima lingua della MainSubtitleLanguageList ST 429-16 della CPL. È la lingua del sottotitolo che questa CPL contiene, presa dalla sua traccia, quindi la CPL e il file dei sottotitoli non possono contraddirsi. Per cambiarla, cambia la lingua della traccia.'},
+    'From the subtitle track “%@”.': {'fr': 'Depuis la piste de sous-titres « %1$@ ».', 'de': 'Aus der Untertitelspur „%1$@“.', 'nl': 'Uit de ondertiteltrack ‘%1$@’.', 'es': 'De la pista de subtítulos «%1$@».', 'pt': 'Da faixa de legendas “%1$@”.', 'it': 'Dalla traccia di sottotitoli “%1$@”.'},
+    'From the subtitle file this CPL references.': {'fr': 'Depuis le fichier de sous-titres auquel cette CPL renvoie.', 'de': 'Aus der Untertiteldatei, auf die diese CPL verweist.', 'nl': 'Uit het ondertitelbestand waarnaar deze CPL verwijst.', 'es': 'Del archivo de subtítulos al que remite esta CPL.', 'pt': 'Do ficheiro de legendas a que esta CPL faz referência.', 'it': 'Dal file di sottotitoli a cui rimanda questa CPL.'},
+    "The subtitle track states no language, so the CPL lists none. Set the track's language in its settings.": {'fr': "La piste de sous-titres n'indique aucune langue, la CPL n'en liste donc aucune. Réglez la langue de la piste dans ses réglages.", 'de': 'Die Untertitelspur nennt keine Sprache, daher führt die CPL keine auf. Legen Sie die Sprache der Spur in ihren Einstellungen fest.', 'nl': 'De ondertiteltrack vermeldt geen taal, dus de CPL vermeldt er geen. Stel de taal van de track in bij zijn instellingen.', 'es': 'La pista de subtítulos no indica ningún idioma, así que la CPL no enumera ninguno. Define el idioma de la pista en sus ajustes.', 'pt': 'A faixa de legendas não indica nenhum idioma, por isso a CPL não lista nenhum. Defina o idioma da faixa nas suas definições.', 'it': 'La traccia di sottotitoli non indica alcuna lingua, quindi la CPL non ne elenca nessuna. Imposta la lingua della traccia nelle sue impostazioni.'},
+    'This CPL carries no subtitle, so no language list is written.': {'fr': "Cette CPL ne porte aucun sous-titre : aucune liste de langues n'est écrite.", 'de': 'Diese CPL trägt keinen Untertitel, daher wird keine Sprachliste geschrieben.', 'nl': 'Deze CPL draagt geen ondertitel, dus er wordt geen talenlijst geschreven.', 'es': 'Esta CPL no lleva subtítulos, así que no se escribe ninguna lista de idiomas.', 'pt': 'Esta CPL não leva legendas, por isso não é escrita nenhuma lista de idiomas.', 'it': 'Questa CPL non contiene sottotitoli, quindi non viene scritto alcun elenco di lingue.'},
+    'Written to the CPL': {'fr': 'Écrit dans la CPL', 'de': 'In die CPL geschrieben', 'nl': 'In de CPL geschreven', 'es': 'Escrito en la CPL', 'pt': 'Escrito na CPL', 'it': 'Scritto nella CPL'},
+})
+
+# #34: a new project takes the edit rate of its first picture.
+T.update({
+    'Edit rate set to %@ fps, the rate of “%@”: the first picture of a project with nothing in it yet.': {'fr': 'Cadence réglée sur %1$@ i/s, celle de « %2$@ » : la première image d\'un projet encore vide.', 'de': 'Bildrate auf %1$@ fps gesetzt, die von „%2$@“: das erste Bild eines noch leeren Projekts.', 'nl': 'Beeldsnelheid ingesteld op %1$@ fps, die van ‘%2$@’: het eerste beeld van een nog leeg project.', 'es': 'Cadencia fijada en %1$@ fps, la de «%2$@»: la primera imagen de un proyecto aún vacío.', 'pt': 'Cadência definida para %1$@ fps, a de “%2$@”: a primeira imagem de um projeto ainda vazio.', 'it': 'Cadenza impostata a %1$@ fps, quella di “%2$@”: la prima immagine di un progetto ancora vuoto.'},
+})
+
+# #14: what the sound track file determines, and the Technical rows.
+T.update({
+    'Read from the sound track file.': {'fr': 'Lu dans le fichier son.', 'de': 'Aus der Tonspurdatei gelesen.', 'nl': 'Gelezen uit het geluidstrackbestand.', 'es': 'Leído del archivo de pista de sonido.', 'pt': 'Lido do ficheiro de faixa de som.', 'it': 'Letto dal file della traccia audio.'},
+    'The sample rate, the picture areas and the luminance are always written: SMPTE ST 429-16 requires them, so they cannot be left out. A value typed here replaces the one read from the essence.': {'fr': "La fréquence d'échantillonnage, les zones d'image et la luminance sont toujours écrites : SMPTE ST 429-16 les exige, elles ne peuvent donc pas être omises. Une valeur saisie ici remplace celle lue dans l'essence.", 'de': 'Abtastrate, Bildbereiche und Leuchtdichte werden immer geschrieben: SMPTE ST 429-16 verlangt sie, daher können sie nicht weggelassen werden. Ein hier eingegebener Wert ersetzt den aus der Essenz gelesenen.', 'nl': 'De samplefrequentie, de beeldgebieden en de luminantie worden altijd geschreven: SMPTE ST 429-16 vereist ze, dus ze kunnen niet worden weggelaten. Een hier ingevoerde waarde vervangt die uit de essence.', 'es': 'La frecuencia de muestreo, las áreas de imagen y la luminancia se escriben siempre: SMPTE ST 429-16 las exige, así que no pueden omitirse. Un valor escrito aquí sustituye al leído de la esencia.', 'pt': 'A frequência de amostragem, as áreas de imagem e a luminância são sempre escritas: a SMPTE ST 429-16 exige-as, por isso não podem ser omitidas. Um valor escrito aqui substitui o lido da essência.', 'it': "La frequenza di campionamento, le aree dell'immagine e la luminanza vengono sempre scritte: SMPTE ST 429-16 le richiede, quindi non possono essere omesse. Un valore inserito qui sostituisce quello letto dall'essenza."},
+    '“%@”, stated earlier, is not written: it does not describe the sound track file.': {'fr': '« %1$@ », indiqué auparavant, n\'est pas écrit : il ne décrit pas le fichier son.', 'de': '„%1$@“, zuvor angegeben, wird nicht geschrieben: Es beschreibt die Tonspurdatei nicht.', 'nl': '‘%1$@’, eerder opgegeven, wordt niet geschreven: het beschrijft het geluidstrackbestand niet.', 'es': '«%1$@», indicado antes, no se escribe: no describe el archivo de pista de sonido.', 'pt': '“%1$@”, indicado antes, não é escrito: não descreve o ficheiro de faixa de som.', 'it': '“%1$@”, indicato in precedenza, non viene scritto: non descrive il file della traccia audio.'},
+})
+
+# #42: ReleaseTerritory in both spellings (INT in the name, 001 in the CPL).
+T.update({
+    'Choose a territory': {'fr': 'Choisir un territoire', 'de': 'Territorium wählen', 'nl': 'Een territorium kiezen', 'es': 'Elegir un territorio', 'pt': 'Escolher um território', 'it': 'Scegli un territorio'},
+    'INT, 001, BE…': {'fr': 'INT, 001, BE…', 'de': 'INT, 001, BE…', 'nl': 'INT, 001, BE…', 'es': 'INT, 001, BE…', 'pt': 'INT, 001, BE…', 'it': 'INT, 001, BE…'},
+    'International': {'fr': 'International', 'de': 'International', 'nl': 'Internationaal', 'es': 'Internacional', 'pt': 'Internacional', 'it': 'Internazionale'},
+    "ST 429-16 ReleaseTerritory — the territory this release is for. Type the ISDCF code (INT, BE, FR) or the CPL's region code (001 for international): the CPL receives the region code, the package name the ISDCF code.": {'fr': "ST 429-16 ReleaseTerritory — le territoire auquel cette sortie est destinée. Saisissez le code ISDCF (INT, BE, FR) ou le code de région de la CPL (001 pour l'international) : la CPL reçoit le code de région, le nom du package le code ISDCF.", 'de': 'ST 429-16 ReleaseTerritory — das Territorium, für das diese Veröffentlichung bestimmt ist. Geben Sie den ISDCF-Code (INT, BE, FR) oder den Regionscode der CPL (001 für international) ein: Die CPL erhält den Regionscode, der Paketname den ISDCF-Code.', 'nl': 'ST 429-16 ReleaseTerritory — het territorium waarvoor deze release bedoeld is. Typ de ISDCF-code (INT, BE, FR) of de regiocode van de CPL (001 voor internationaal): de CPL krijgt de regiocode, de pakketnaam de ISDCF-code.', 'es': 'ST 429-16 ReleaseTerritory — el territorio al que va destinado este lanzamiento. Escribe el código ISDCF (INT, BE, FR) o el código de región de la CPL (001 para internacional): la CPL recibe el código de región y el nombre del paquete el código ISDCF.', 'pt': 'ST 429-16 ReleaseTerritory — o território a que este lançamento se destina. Escreva o código ISDCF (INT, BE, FR) ou o código de região da CPL (001 para internacional): a CPL recebe o código de região, o nome do pacote o código ISDCF.', 'it': "ST 429-16 ReleaseTerritory — il territorio a cui è destinata questa uscita. Inserisci il codice ISDCF (INT, BE, FR) o il codice di regione della CPL (001 per internazionale): la CPL riceve il codice di regione, il nome del pacchetto il codice ISDCF."},
+    "The territory this release is for, as an ISDCF code — BE, FR, INT for international. It drives the CPL's ReleaseTerritory too, as its region code: 001 for INT.": {'fr': "Le territoire auquel cette sortie est destinée, en code ISDCF — BE, FR, INT pour l'international. Il détermine aussi le ReleaseTerritory de la CPL, sous forme de code de région : 001 pour INT.", 'de': 'Das Territorium, für das diese Veröffentlichung bestimmt ist, als ISDCF-Code — BE, FR, INT für international. Es bestimmt auch das ReleaseTerritory der CPL, als Regionscode: 001 für INT.', 'nl': 'Het territorium waarvoor deze release bedoeld is, als ISDCF-code — BE, FR, INT voor internationaal. Het bepaalt ook het ReleaseTerritory van de CPL, als regiocode: 001 voor INT.', 'es': 'El territorio al que va destinado este lanzamiento, como código ISDCF — BE, FR, INT para internacional. También determina el ReleaseTerritory de la CPL, como código de región: 001 para INT.', 'pt': 'O território a que este lançamento se destina, como código ISDCF — BE, FR, INT para internacional. Também determina o ReleaseTerritory da CPL, como código de região: 001 para INT.', 'it': 'Il territorio a cui è destinata questa uscita, come codice ISDCF — BE, FR, INT per internazionale. Determina anche il ReleaseTerritory della CPL, come codice di regione: 001 per INT.'},
+    'e.g. BE, FR, INT or 001': {'fr': 'p. ex. BE, FR, INT ou 001', 'de': 'z. B. BE, FR, INT oder 001', 'nl': 'bijv. BE, FR, INT of 001', 'es': 'p. ej. BE, FR, INT o 001', 'pt': 'p. ex. BE, FR, INT ou 001', 'it': 'ad es. BE, FR, INT o 001'},
+})
+
+# #14, #42, #43: what the tab shows is what every export path writes.
+T.update({
+    'In the CPL: %@': {'fr': 'Dans la CPL : %1$@', 'de': 'In der CPL: %1$@', 'nl': 'In de CPL: %1$@', 'es': 'En la CPL: %1$@', 'pt': 'Na CPL: %1$@', 'it': 'Nella CPL: %1$@'},
+    "Not set here: an export from the Export window writes the naming helper's territory into the CPL, %@.": {'fr': "Non renseigné ici : un export depuis la fenêtre Exporter écrit dans la CPL le territoire de l'assistant de nommage, %1$@.", 'de': 'Hier nicht gesetzt: Ein Export aus dem Exportfenster schreibt das Territorium des Benennungsassistenten in die CPL, %1$@.', 'nl': 'Hier niet ingesteld: een export vanuit het exportvenster schrijft het territorium van de naamhulp in de CPL, %1$@.', 'es': 'No definido aquí: una exportación desde la ventana Exportar escribe en la CPL el territorio del asistente de nombres, %1$@.', 'pt': 'Não definido aqui: uma exportação a partir da janela Exportar escreve na CPL o território do assistente de nomes, %1$@.', 'it': "Non impostato qui: un'esportazione dalla finestra Esporta scrive nella CPL il territorio dell'assistente di denominazione, %1$@."},
+    "The package name carries the naming helper's territory: %@.": {'fr': "Le nom du package porte le territoire de l'assistant de nommage : %1$@.", 'de': 'Der Paketname trägt das Territorium des Benennungsassistenten: %1$@.', 'nl': 'De pakketnaam draagt het territorium van de naamhulp: %1$@.', 'es': 'El nombre del paquete lleva el territorio del asistente de nombres: %1$@.', 'pt': 'O nome do pacote leva o território do assistente de nomes: %1$@.', 'it': "Il nome del pacchetto porta il territorio dell'assistente di denominazione: %1$@."},
+    'The name says %@ and the CPL %@: set the same territory in the naming helper, or here.': {'fr': "Le nom dit %1$@ et la CPL %2$@ : indiquez le même territoire dans l'assistant de nommage, ou ici.", 'de': 'Der Name sagt %1$@ und die CPL %2$@: Setzen Sie dasselbe Territorium im Benennungsassistenten oder hier.', 'nl': 'De naam zegt %1$@ en de CPL %2$@: stel hetzelfde territorium in bij de naamhulp, of hier.', 'es': 'El nombre dice %1$@ y la CPL %2$@: indica el mismo territorio en el asistente de nombres, o aquí.', 'pt': 'O nome diz %1$@ e a CPL %2$@: defina o mesmo território no assistente de nomes, ou aqui.', 'it': "Il nome dice %1$@ e la CPL %2$@: imposta lo stesso territorio nell'assistente di denominazione, o qui."},
+    'In the name: %@. In the CPL, unless the Metadata tab states another: %@.': {'fr': "Dans le nom : %1$@. Dans la CPL, sauf si l'onglet Métadonnées en indique un autre : %2$@.", 'de': 'Im Namen: %1$@. In der CPL, sofern der Tab „Metadaten“ kein anderes angibt: %2$@.', 'nl': 'In de naam: %1$@. In de CPL, tenzij het tabblad Metadata een ander opgeeft: %2$@.', 'es': 'En el nombre: %1$@. En la CPL, salvo que la pestaña Metadatos indique otro: %2$@.', 'pt': 'No nome: %1$@. Na CPL, salvo se o separador Metadados indicar outro: %2$@.', 'it': 'Nel nome: %1$@. Nella CPL, salvo che la scheda Metadati ne indichi un altro: %2$@.'},
+    'The sound track file runs at %@ Hz; the CPL will state %@ Hz.': {'fr': 'Le fichier son est à %1$@ Hz ; la CPL indiquera %2$@ Hz.', 'de': 'Die Tondatei läuft mit %1$@ Hz; die CPL wird %2$@ Hz angeben.', 'nl': 'Het geluidsbestand loopt op %1$@ Hz; de CPL vermeldt %2$@ Hz.', 'es': 'El archivo de sonido va a %1$@ Hz; la CPL indicará %2$@ Hz.', 'pt': 'O ficheiro de som está a %1$@ Hz; a CPL vai indicar %2$@ Hz.', 'it': 'Il file audio è a %1$@ Hz; la CPL indicherà %2$@ Hz.'},
+    "Use the File's Rate (%@ Hz)": {'fr': 'Utiliser la fréquence du fichier (%1$@ Hz)', 'de': 'Abtastrate der Datei verwenden (%1$@ Hz)', 'nl': 'Frequentie van het bestand gebruiken (%1$@ Hz)', 'es': 'Usar la frecuencia del archivo (%1$@ Hz)', 'pt': 'Usar a frequência do ficheiro (%1$@ Hz)', 'it': 'Usa la frequenza del file (%1$@ Hz)'},
+    'Forgets the rate stated here, so the CPL states the rate the sound track file runs at.': {'fr': "Oublie la fréquence indiquée ici : la CPL indique alors celle du fichier son.", 'de': 'Verwirft die hier angegebene Abtastrate, sodass die CPL die der Tondatei angibt.', 'nl': 'Vergeet de hier opgegeven frequentie, zodat de CPL die van het geluidsbestand vermeldt.', 'es': 'Olvida la frecuencia indicada aquí, así la CPL indica la del archivo de sonido.', 'pt': 'Esquece a frequência indicada aqui, para que a CPL indique a do ficheiro de som.', 'it': 'Dimentica la frequenza indicata qui, così la CPL indica quella del file audio.'},
+    "No sound track file on this CPL. If the Export window adds a silent track, the CPL states that track's layout instead.": {'fr': "Aucun fichier son sur cette CPL. Si la fenêtre Exporter ajoute une piste silencieuse, la CPL indique à la place la disposition de cette piste.", 'de': 'Keine Tondatei in dieser CPL. Fügt das Exportfenster eine stille Spur hinzu, gibt die CPL stattdessen deren Belegung an.', 'nl': 'Geen geluidsbestand in deze CPL. Als het exportvenster een stille track toevoegt, vermeldt de CPL in plaats daarvan de indeling van die track.', 'es': 'Esta CPL no tiene archivo de sonido. Si la ventana Exportar añade una pista silenciosa, la CPL indica en su lugar la disposición de esa pista.', 'pt': 'Esta CPL não tem ficheiro de som. Se a janela Exportar acrescentar uma faixa silenciosa, a CPL indica em vez disso a disposição dessa faixa.', 'it': 'Nessun file audio in questa CPL. Se la finestra Esporta aggiunge una traccia muta, la CPL indica invece la disposizione di quella traccia.'},
+    "No subtitle is placed on a reel. An export of tracks ticked in the Export window writes one CPL per track, each listing that track's language first.": {'fr': "Aucun sous-titre n'est placé sur une bobine. Un export des pistes cochées dans la fenêtre Exporter écrit une CPL par piste, chacune listant d'abord la langue de sa piste.", 'de': 'Auf keiner Rolle liegt ein Untertitel. Ein Export der im Exportfenster angehakten Spuren schreibt eine CPL pro Spur, jede mit der Sprache ihrer Spur an erster Stelle.', 'nl': 'Er staat geen ondertitel op een reel. Een export van de tracks die in het exportvenster zijn aangevinkt schrijft één CPL per track, elk met de taal van die track als eerste.', 'es': 'No hay ningún subtítulo colocado en una bobina. Una exportación de las pistas marcadas en la ventana Exportar escribe una CPL por pista, cada una con el idioma de su pista en primer lugar.', 'pt': 'Nenhuma legenda está colocada numa bobina. Uma exportação das faixas assinaladas na janela Exportar escreve uma CPL por faixa, cada uma com o idioma da sua faixa em primeiro lugar.', 'it': 'Nessun sottotitolo è posto su una bobina. Un\'esportazione delle tracce spuntate nella finestra Esporta scrive una CPL per traccia, ciascuna con la lingua della sua traccia per prima.'},
+})
+
+
+# Territory as stored, sound layouts the file allows, language order.
+T.update({
+    'The ISDCF registry writes this territory %@ in a CPL.': {'fr': 'Le registre ISDCF écrit ce territoire %1$@ dans une CPL.', 'de': 'Das ISDCF-Register schreibt dieses Territorium in einer CPL als %1$@.', 'nl': 'Het ISDCF-register schrijft dit territorium in een CPL als %1$@.', 'es': 'El registro ISDCF escribe este territorio %1$@ en una CPL.', 'pt': 'O registo ISDCF escreve este território %1$@ numa CPL.', 'it': 'Il registro ISDCF scrive questo territorio %1$@ in una CPL.'},
+    'Use %@ in the CPL': {'fr': 'Utiliser %1$@ dans la CPL', 'de': '%1$@ in der CPL verwenden', 'nl': '%1$@ gebruiken in de CPL', 'es': 'Usar %1$@ en la CPL', 'pt': 'Usar %1$@ na CPL', 'it': 'Usa %1$@ nella CPL'},
+    'The ISDCF registry writes this territory %@ in a name.': {'fr': 'Le registre ISDCF écrit ce territoire %1$@ dans un nom.', 'de': 'Das ISDCF-Register schreibt dieses Territorium in einem Namen als %1$@.', 'nl': 'Het ISDCF-register schrijft dit territorium in een naam als %1$@.', 'es': 'El registro ISDCF escribe este territorio %1$@ en un nombre.', 'pt': 'O registo ISDCF escreve este território %1$@ num nome.', 'it': 'Il registro ISDCF scrive questo territorio %1$@ in un nome.'},
+    'Use %@ in the name': {'fr': 'Utiliser %1$@ dans le nom', 'de': '%1$@ im Namen verwenden', 'nl': '%1$@ gebruiken in de naam', 'es': 'Usar %1$@ en el nombre', 'pt': 'Usar %1$@ no nome', 'it': 'Usa %1$@ nel nome'},
+    'From the sound track file: %@': {'fr': 'Depuis le fichier son : %1$@', 'de': 'Aus der Tondatei: %1$@', 'nl': 'Uit het geluidsbestand: %1$@', 'es': 'Del archivo de sonido: %1$@', 'pt': 'Do ficheiro de som: %1$@', 'it': 'Dal file audio: %1$@'},
+    'Read from the sound track file: only a layout of %@ channels describes it, so only those are offered.': {'fr': 'Lu dans le fichier son : seule une disposition à %1$@ canaux le décrit, seules celles-ci sont donc proposées.', 'de': 'Aus der Tondatei gelesen: Nur eine Belegung mit %1$@ Kanälen beschreibt sie, daher werden nur diese angeboten.', 'nl': 'Gelezen uit het geluidsbestand: alleen een indeling met %1$@ kanalen beschrijft het, dus alleen die worden aangeboden.', 'es': 'Leído del archivo de sonido: solo una disposición de %1$@ canales lo describe, así que solo se ofrecen esas.', 'pt': 'Lido do ficheiro de som: só uma disposição de %1$@ canais o descreve, por isso só essas são oferecidas.', 'it': 'Letto dal file audio: solo una disposizione a %1$@ canali lo descrive, quindi vengono proposte solo quelle.'},
+    "Update DCP writes %@. An export from the Export window writes %@: a reel before the one tagged %@ states no language and takes the name's.": {'fr': "Mettre à jour le DCP écrit %1$@. Un export depuis la fenêtre Exporter écrit %2$@ : une bobine avant celle marquée %3$@ n'indique aucune langue et prend celle du nom.", 'de': 'DCP aktualisieren schreibt %1$@. Ein Export aus dem Exportfenster schreibt %2$@: Eine Rolle vor der mit %3$@ gekennzeichneten nennt keine Sprache und übernimmt die des Namens.', 'nl': 'DCP bijwerken schrijft %1$@. Een export vanuit het exportvenster schrijft %2$@: een reel vóór die met %3$@ vermeldt geen taal en neemt die van de naam.', 'es': 'Actualizar DCP escribe %1$@. Una exportación desde la ventana Exportar escribe %2$@: una bobina anterior a la marcada %3$@ no indica idioma y toma el del nombre.', 'pt': 'Atualizar DCP escreve %1$@. Uma exportação a partir da janela Exportar escreve %2$@: uma bobina antes da marcada %3$@ não indica idioma e toma o do nome.', 'it': "Aggiorna DCP scrive %1$@. Un'esportazione dalla finestra Esporta scrive %2$@: una bobina prima di quella contrassegnata %3$@ non indica alcuna lingua e prende quella del nome."},
+})
+
+# GitHub issue cobaltfilms/AlphaDCP#9 — encryption chosen and shown in the
+# main window, one project setting with the export window's toggle.
+T.update({
+    'A KDM is needed to play it. The content keys are written to a .dcpdig key file — required to issue KDMs. Keep it safe and out of the DCP.': {
+        'fr': 'Une KDM est nécessaire pour le lire. Les clés de contenu sont écrites dans un fichier de clés .dcpdig — nécessaire pour émettre les KDM. Conservez-le en lieu sûr et hors du DCP.',
+        'de': 'Zum Abspielen ist eine KDM nötig. Die Inhaltsschlüssel werden in eine .dcpdig-Schlüsseldatei geschrieben — erforderlich zum Ausstellen von KDMs. Bewahren Sie sie sicher und außerhalb des DCP auf.',
+        'nl': 'Er is een KDM nodig om het af te spelen. De inhoudssleutels worden in een .dcpdig-sleutelbestand geschreven — nodig om KDM’s uit te geven. Bewaar het veilig en buiten de DCP.',
+        'es': 'Hace falta una KDM para reproducirlo. Las claves de contenido se escriben en un archivo de claves .dcpdig, necesario para emitir KDM. Guárdalo en lugar seguro y fuera del DCP.',
+        'pt': 'É necessária uma KDM para o reproduzir. As chaves de conteúdo são escritas num arquivo de chaves .dcpdig — necessário para emitir KDMs. Guarde-o em local seguro e fora do DCP.',
+        'it': 'Serve una KDM per riprodurlo. Le chiavi di contenuto vengono scritte in un file di chiavi .dcpdig — necessario per emettere le KDM. Conservalo al sicuro e fuori dal DCP.',
+    },
+    'An encrypted DCP is always signed.': {
+        'fr': 'Un DCP chiffré est toujours signé.',
+        'de': 'Ein verschlüsseltes DCP wird immer signiert.',
+        'nl': 'Een versleutelde DCP wordt altijd ondertekend.',
+        'es': 'Un DCP cifrado siempre se firma.',
+        'pt': 'Um DCP criptografado é sempre assinado.',
+        'it': 'Un DCP cifrato è sempre firmato.',
+    },
+    'Encrypt DCP at Export (All Assets)': {
+        'fr': 'Chiffrer le DCP à l’export (tous les assets)',
+        'de': 'DCP beim Export verschlüsseln (alle Assets)',
+        'nl': 'DCP versleutelen bij export (alle assets)',
+        'es': 'Cifrar el DCP al exportar (todos los recursos)',
+        'pt': 'Criptografar o DCP ao exportar (todos os recursos)',
+        'it': 'Cifra il DCP all’esportazione (tutti gli asset)',
+    },
+    'Encrypted DCP — a KDM will be needed to play it.': {
+        'fr': 'DCP chiffré — une KDM sera nécessaire pour le lire.',
+        'de': 'Verschlüsseltes DCP — zum Abspielen wird eine KDM nötig sein.',
+        'nl': 'Versleutelde DCP — er is een KDM nodig om het af te spelen.',
+        'es': 'DCP cifrado: hará falta una KDM para reproducirlo.',
+        'pt': 'DCP criptografado — será necessária uma KDM para o reproduzir.',
+        'it': 'DCP cifrato — servirà una KDM per riprodurlo.',
+    },
+    'Encrypted at export (AES-128). A KDM is needed to play the package; its content keys are written to a .dcpdig key file.': {
+        'fr': 'Chiffré à l’export (AES-128). Une KDM est nécessaire pour lire le paquet\xa0; ses clés de contenu sont écrites dans un fichier de clés .dcpdig.',
+        'de': 'Beim Export verschlüsselt (AES-128). Zum Abspielen des Pakets ist eine KDM nötig; seine Inhaltsschlüssel werden in eine .dcpdig-Schlüsseldatei geschrieben.',
+        'nl': 'Versleuteld bij export (AES-128). Er is een KDM nodig om het pakket af te spelen; de inhoudssleutels worden in een .dcpdig-sleutelbestand geschreven.',
+        'es': 'Cifrado al exportar (AES-128). Hace falta una KDM para reproducir el paquete; sus claves de contenido se escriben en un archivo de claves .dcpdig.',
+        'pt': 'Criptografado ao exportar (AES-128). É necessária uma KDM para reproduzir o pacote; as suas chaves de conteúdo são escritas num arquivo de chaves .dcpdig.',
+        'it': 'Cifrato all’esportazione (AES-128). Serve una KDM per riprodurre il pacchetto; le sue chiavi di contenuto vengono scritte in un file di chiavi .dcpdig.',
+    },
+    'Encryption needs a SMPTE package.': {
+        'fr': 'Le chiffrement nécessite un paquet SMPTE.',
+        'de': 'Verschlüsselung erfordert ein SMPTE-Paket.',
+        'nl': 'Versleuteling vereist een SMPTE-pakket.',
+        'es': 'El cifrado requiere un paquete SMPTE.',
+        'pt': 'A criptografia requer um pacote SMPTE.',
+        'it': 'La cifratura richiede un pacchetto SMPTE.',
+    },
+    'Encryption requires a rewrap: Copy MXF would put the source picture and sound in the package as they are, unencrypted.': {
+        'fr': 'Le chiffrement impose une réencapsulation\xa0: Copier le MXF mettrait l’image et le son source dans le paquet tels quels, non chiffrés.',
+        'de': 'Verschlüsselung erfordert ein Neu-Wrappen: „MXF kopieren“ würde Bild und Ton der Quelle unverändert und unverschlüsselt ins Paket legen.',
+        'nl': 'Versleuteling vereist opnieuw wrappen: MXF kopiëren zou het bronbeeld en -geluid ongewijzigd en onversleuteld in het pakket zetten.',
+        'es': 'El cifrado requiere reenvolver: Copiar el MXF pondría la imagen y el sonido de origen en el paquete tal cual, sin cifrar.',
+        'pt': 'A criptografia exige reencapsular: Copiar o MXF colocaria a imagem e o som de origem no pacote tal como estão, sem criptografia.',
+        'it': 'La cifratura richiede di riavvolgere: Copia MXF metterebbe immagine e audio sorgente nel pacchetto così come sono, non cifrati.',
+    },
+    'Marked to be encrypted at export, but an InterOp package cannot be encrypted. Switch the standard to SMPTE, or turn encryption off.': {
+        'fr': 'Marqué pour être chiffré à l’export, mais un paquet InterOp ne peut pas être chiffré. Passez le Standard en SMPTE, ou désactivez le chiffrement.',
+        'de': 'Für die Verschlüsselung beim Export markiert, aber ein InterOp-Paket kann nicht verschlüsselt werden. Stellen Sie den Standard auf SMPTE um oder schalten Sie die Verschlüsselung aus.',
+        'nl': 'Gemarkeerd om bij export te versleutelen, maar een InterOp-pakket kan niet versleuteld worden. Zet de standaard op SMPTE, of schakel versleuteling uit.',
+        'es': 'Marcado para cifrarse al exportar, pero un paquete InterOp no se puede cifrar. Cambia el estándar a SMPTE o desactiva el cifrado.',
+        'pt': 'Marcado para ser criptografado ao exportar, mas um pacote InterOp não pode ser criptografado. Mude o padrão para SMPTE ou desative a criptografia.',
+        'it': 'Contrassegnato per essere cifrato all’esportazione, ma un pacchetto InterOp non può essere cifrato. Passa lo standard a SMPTE o disattiva la cifratura.',
+    },
+    'Off: the package is written in the clear. Encryption is saved with the project: File ▸ Encrypt DCP at Export (All Assets), or right-click any asset or CPL in the main window.': {
+        'fr': 'Désactivé\xa0: le paquet est écrit en clair. Le chiffrement est enregistré avec le projet\xa0: Fichier ▸ Chiffrer le DCP à l’export (tous les assets), ou clic droit sur un asset ou une CPL dans la fenêtre principale.',
+        'de': 'Aus: Das Paket wird unverschlüsselt geschrieben. Die Verschlüsselung wird mit dem Projekt gespeichert: Ablage ▸ DCP beim Export verschlüsseln (alle Assets), oder Rechtsklick auf ein Asset oder eine CPL im Hauptfenster.',
+        'nl': 'Uit: het pakket wordt onversleuteld geschreven. Versleuteling wordt met het project bewaard: Archief ▸ DCP versleutelen bij export (alle assets), of klik met de rechtermuisknop op een asset of CPL in het hoofdvenster.',
+        'es': 'Desactivado: el paquete se escribe sin cifrar. El cifrado se guarda con el proyecto: Archivo ▸ Cifrar el DCP al exportar (todos los recursos), o clic derecho en cualquier recurso o CPL de la ventana principal.',
+        'pt': 'Desativado: o pacote é escrito sem criptografia. A criptografia é guardada com o projeto: Arquivo ▸ Criptografar o DCP ao exportar (todos os recursos), ou clique com o botão direito num recurso ou CPL da janela principal.',
+        'it': 'Disattivato: il pacchetto viene scritto in chiaro. La cifratura è salvata con il progetto: File ▸ Cifra il DCP all’esportazione (tutti gli asset), oppure clic destro su un asset o una CPL nella finestra principale.',
+    },
+    'Signing & Encryption': {
+        'fr': 'Signature et chiffrement',
+        'de': 'Signatur und Verschlüsselung',
+        'nl': 'Ondertekening en versleuteling',
+        'es': 'Firma y cifrado',
+        'pt': 'Assinatura e criptografia',
+        'it': 'Firma e cifratura',
+    },
+    'This DCP will be encrypted: its subtitle track files.': {
+        'fr': 'Ce DCP sera chiffré\xa0: ses fichiers de sous-titres.',
+        'de': 'Dieses DCP wird verschlüsselt: seine Untertitel-Trackdateien.',
+        'nl': 'Deze DCP wordt versleuteld: de ondertitel-trackbestanden.',
+        'es': 'Este DCP se cifrará: sus archivos de pista de subtítulos.',
+        'pt': 'Este DCP será criptografado: os seus arquivos de faixa de legendas.',
+        'it': 'Questo DCP sarà cifrato: i suoi file di traccia dei sottotitoli.',
+    },
+    'This DCP will be encrypted: picture, sound and subtitles.': {
+        'fr': 'Ce DCP sera chiffré\xa0: image, son et sous-titres.',
+        'de': 'Dieses DCP wird verschlüsselt: Bild, Ton und Untertitel.',
+        'nl': 'Deze DCP wordt versleuteld: beeld, geluid en ondertitels.',
+        'es': 'Este DCP se cifrará: imagen, sonido y subtítulos.',
+        'pt': 'Este DCP será criptografado: imagem, som e legendas.',
+        'it': 'Questo DCP sarà cifrato: immagine, audio e sottotitoli.',
+    },
+    'This project is marked to be encrypted at export, but an InterOp package cannot be encrypted. Switch the standard to SMPTE, or turn encryption off.': {
+        'fr': 'Ce projet est marqué pour être chiffré à l’export, mais un paquet InterOp ne peut pas être chiffré. Passez le Standard en SMPTE, ou désactivez le chiffrement.',
+        'de': 'Dieses Projekt ist für die Verschlüsselung beim Export markiert, aber ein InterOp-Paket kann nicht verschlüsselt werden. Stellen Sie den Standard auf SMPTE um oder schalten Sie die Verschlüsselung aus.',
+        'nl': 'Dit project is gemarkeerd om bij export te versleutelen, maar een InterOp-pakket kan niet versleuteld worden. Zet de standaard op SMPTE, of schakel versleuteling uit.',
+        'es': 'Este proyecto está marcado para cifrarse al exportar, pero un paquete InterOp no se puede cifrar. Cambia el estándar a SMPTE o desactiva el cifrado.',
+        'pt': 'Este projeto está marcado para ser criptografado ao exportar, mas um pacote InterOp não pode ser criptografado. Mude o padrão para SMPTE ou desative a criptografia.',
+        'it': 'Questo progetto è contrassegnato per essere cifrato all’esportazione, ma un pacchetto InterOp non può essere cifrato. Passa lo standard a SMPTE o disattiva la cifratura.',
+    },
+})
+
+# GitHub issue cobaltfilms/AlphaDCP#40 — the export window's options, the QC
+# after export included, all above the Export button.
+T.update({
+    'After Export': {
+        'fr': 'Après l’export',
+        'de': 'Nach dem Export',
+        'nl': 'Na de export',
+        'es': 'Después de exportar',
+        'pt': 'Depois de exportar',
+        'it': 'Dopo l’esportazione',
+    },
+    'ClairMeta validates the package as soon as it is written.': {
+        'fr': 'ClairMeta valide le paquet dès qu’il est écrit.',
+        'de': 'ClairMeta prüft das Paket, sobald es geschrieben ist.',
+        'nl': 'ClairMeta valideert het pakket zodra het geschreven is.',
+        'es': 'ClairMeta valida el paquete en cuanto se escribe.',
+        'pt': 'O ClairMeta valida o pacote assim que é escrito.',
+        'it': 'ClairMeta convalida il pacchetto appena viene scritto.',
+    },
+    'No QC after export.': {
+        'fr': 'Pas de QC après l’export.',
+        'de': 'Keine QC nach dem Export.',
+        'nl': 'Geen QC na de export.',
+        'es': 'Sin QC después de exportar.',
+        'pt': 'Sem QC depois de exportar.',
+        'it': 'Nessun QC dopo l’esportazione.',
+    },
+})
+
+# GitHub issue cobaltfilms/AlphaDCP#9 — the old per-Mac switch,
+# Update DCP, the signer an encrypted DCP needs, nothing to encrypt in a VF.
+T.update({
+    'This DCP will be encrypted at export.': {
+        'fr': 'Ce DCP sera chiffré à l’export.',
+        'de': 'Dieses DCP wird beim Export verschlüsselt.',
+        'nl': 'Deze DCP wordt bij het exporteren versleuteld.',
+        'es': 'Este DCP se cifrará al exportar.',
+        'pt': 'Este DCP será criptografado na exportação.',
+        'it': 'Questo DCP sarà cifrato all’esportazione.',
+    },
+    'Its picture and sound will be rewrapped into new track files with new UUIDs — a new package identity: Version Files made against the unencrypted OV will not reference it.': {
+        'fr': 'Son image et son son seront réencapsulés dans de nouveaux fichiers de piste aux nouveaux UUID — une nouvelle identité de paquet : les Version Files faites sur l’OV non chiffrée ne le référenceront pas.',
+        'de': 'Bild und Ton werden in neue Track-Dateien mit neuen UUIDs umverpackt — eine neue Paketidentität: Version Files, die gegen die unverschlüsselte OV erstellt wurden, verweisen nicht darauf.',
+        'nl': 'Beeld en geluid worden opnieuw verpakt in nieuwe trackbestanden met nieuwe UUID’s — een nieuwe pakketidentiteit: Version Files die tegen de onversleutelde OV zijn gemaakt, verwijzen er niet naar.',
+        'es': 'Su imagen y su sonido se reempaquetarán en nuevos archivos de pista con nuevos UUID — una nueva identidad de paquete: las Version Files hechas sobre la OV sin cifrar no lo referenciarán.',
+        'pt': 'A imagem e o som serão reempacotados em novos arquivos de faixa com novos UUID — uma nova identidade de pacote: as Version Files feitas sobre a OV não criptografada não o referenciarão.',
+        'it': 'Immagine e suono saranno reincapsulati in nuovi file di traccia con nuovi UUID — una nuova identità del pacchetto: le Version File create sulla OV non cifrata non lo referenzieranno.',
+    },
+    'Encrypt this DCP?': {
+        'fr': 'Chiffrer ce DCP ?',
+        'de': 'Dieses DCP verschlüsseln?',
+        'nl': 'Deze DCP versleutelen?',
+        'es': '¿Cifrar este DCP?',
+        'pt': 'Criptografar este DCP?',
+        'it': 'Cifrare questo DCP?',
+    },
+    'Encrypt This DCP': {
+        'fr': 'Chiffrer ce DCP',
+        'de': 'Dieses DCP verschlüsseln',
+        'nl': 'Deze DCP versleutelen',
+        'es': 'Cifrar este DCP',
+        'pt': 'Criptografar este DCP',
+        'it': 'Cifra questo DCP',
+    },
+    'Export Unencrypted': {
+        'fr': 'Exporter sans chiffrement',
+        'de': 'Unverschlüsselt exportieren',
+        'nl': 'Onversleuteld exporteren',
+        'es': 'Exportar sin cifrar',
+        'pt': 'Exportar sem criptografia',
+        'it': 'Esporta senza cifratura',
+    },
+    "An encrypted DCP must be signed, and this Mac's signer could not be used: %@ Fix it in Manage Signer…, or turn encryption off.": {
+        'fr': 'Un DCP chiffré doit être signé, et le signataire de ce Mac n’a pas pu être utilisé : %1$@ Corrigez-le dans Gérer le signataire…, ou désactivez le chiffrement.',
+        'de': 'Ein verschlüsseltes DCP muss signiert sein, und der Signierer dieses Mac konnte nicht verwendet werden: %1$@ Beheben Sie das unter „Signierer verwalten…“ oder schalten Sie die Verschlüsselung aus.',
+        'nl': 'Een versleutelde DCP moet ondertekend zijn, en de ondertekenaar van deze Mac kon niet worden gebruikt: %1$@ Los het op in Ondertekenaar beheren…, of zet versleuteling uit.',
+        'es': 'Un DCP cifrado debe firmarse, y no se pudo usar el firmante de este Mac: %1$@ Corrígelo en Gestionar el firmante… o desactiva el cifrado.',
+        'pt': 'Um DCP criptografado tem de ser assinado, e não foi possível usar o signatário deste Mac: %1$@ Corrija-o em Gerenciar o signatário…, ou desative a criptografia.',
+        'it': 'Un DCP cifrato deve essere firmato, e non è stato possibile usare il firmatario di questo Mac: %1$@ Correggilo in Gestisci il firmatario…, oppure disattiva la cifratura.',
+    },
+    'This project is marked to be encrypted at export, but Update DCP does not encrypt: the package keeps its picture, sound and subtitle files exactly as they are. To deliver it encrypted, use Export DCP… instead.': {
+        'fr': 'Ce projet est marqué pour être chiffré à l’export, mais Mettre à jour le DCP ne chiffre pas : le paquet garde ses fichiers image, son et sous-titres tels quels. Pour le livrer chiffré, utilisez plutôt Exporter le DCP…',
+        'de': 'Dieses Projekt ist zum Verschlüsseln beim Export markiert, aber „DCP aktualisieren“ verschlüsselt nicht: Das Paket behält seine Bild-, Ton- und Untertiteldateien genau so, wie sie sind. Um es verschlüsselt auszuliefern, verwenden Sie stattdessen „DCP exportieren…“.',
+        'nl': 'Dit project is gemarkeerd om bij export versleuteld te worden, maar DCP bijwerken versleutelt niet: het pakket houdt zijn beeld-, geluids- en ondertitelbestanden precies zoals ze zijn. Gebruik DCP exporteren… om het versleuteld te leveren.',
+        'es': 'Este proyecto está marcado para cifrarse al exportar, pero Actualizar el DCP no cifra: el paquete conserva sus archivos de imagen, sonido y subtítulos tal como están. Para entregarlo cifrado, usa Exportar el DCP… en su lugar.',
+        'pt': 'Este projeto está marcado para ser criptografado na exportação, mas Atualizar o DCP não criptografa: o pacote mantém os seus arquivos de imagem, som e legendas tal como estão. Para o entregar criptografado, use Exportar o DCP…',
+        'it': 'Questo progetto è contrassegnato per la cifratura all’esportazione, ma Aggiorna il DCP non cifra: il pacchetto mantiene i suoi file di immagine, suono e sottotitoli così come sono. Per consegnarlo cifrato, usa invece Esporta il DCP…',
+    },
+    'Nothing to encrypt in this VF: it writes no subtitle track file, and its picture and sound stay as they are in the Original Version. It is exported unencrypted.': {
+        'fr': 'Rien à chiffrer dans cette VF : elle n’écrit aucun fichier de piste de sous-titres, et son image et son son restent tels quels dans l’Original Version. Elle est exportée sans chiffrement.',
+        'de': 'In dieser VF gibt es nichts zu verschlüsseln: Sie schreibt keine Untertitel-Track-Datei, und Bild und Ton bleiben so, wie sie in der Original Version sind. Sie wird unverschlüsselt exportiert.',
+        'nl': 'Niets te versleutelen in deze VF: ze schrijft geen ondertiteltrackbestand, en beeld en geluid blijven zoals ze in de Original Version zijn. Ze wordt onversleuteld geëxporteerd.',
+        'es': 'Nada que cifrar en esta VF: no escribe ningún archivo de pista de subtítulos, y su imagen y su sonido quedan como están en la Original Version. Se exporta sin cifrar.',
+        'pt': 'Nada a criptografar nesta VF: não grava nenhum arquivo de faixa de legendas, e a imagem e o som ficam como estão na Original Version. É exportada sem criptografia.',
+        'it': 'Niente da cifrare in questa VF: non scrive alcun file di traccia di sottotitoli, e immagine e suono restano come sono nella Original Version. Viene esportata senza cifratura.',
+    },
+    'Nothing to encrypt in this package: it writes no track file. It is exported unencrypted.': {
+        'fr': 'Rien à chiffrer dans ce paquet : il n’écrit aucun fichier de piste. Il est exporté sans chiffrement.',
+        'de': 'In diesem Paket gibt es nichts zu verschlüsseln: Es schreibt keine Track-Datei. Es wird unverschlüsselt exportiert.',
+        'nl': 'Niets te versleutelen in dit pakket: het schrijft geen trackbestand. Het wordt onversleuteld geëxporteerd.',
+        'es': 'Nada que cifrar en este paquete: no escribe ningún archivo de pista. Se exporta sin cifrar.',
+        'pt': 'Nada a criptografar neste pacote: não grava nenhum arquivo de faixa. É exportado sem criptografia.',
+        'it': 'Niente da cifrare in questo pacchetto: non scrive alcun file di traccia. Viene esportato senza cifratura.',
+    },
+    'nothing to encrypt': {
+        'fr': 'rien à chiffrer',
+        'de': 'nichts zu verschlüsseln',
+        'nl': 'niets te versleutelen',
+        'es': 'nada que cifrar',
+        'pt': 'nada a criptografar',
+        'it': 'niente da cifrare',
+    },
+})
+
+
+# GitHub issue cobaltfilms/AlphaDCP#9 — the first-export
+# question says what each answer does, and the per-Mac setting is visible.
+T.update({
+    'Encryption is now chosen per project and saved with it. This Mac encrypts new projects, and this project is not marked to be encrypted.': {
+        'fr': 'Le chiffrement se choisit désormais par projet et est enregistré avec lui. Ce Mac chiffre les nouveaux projets, et ce projet n’est pas marqué pour être chiffré.',
+        'de': 'Die Verschlüsselung wird jetzt pro Projekt gewählt und mit ihm gespeichert. Dieser Mac verschlüsselt neue Projekte, und dieses Projekt ist nicht zum Verschlüsseln markiert.',
+        'nl': 'Versleuteling wordt nu per project gekozen en ermee bewaard. Deze Mac versleutelt nieuwe projecten, en dit project is niet gemarkeerd om versleuteld te worden.',
+        'es': 'El cifrado se elige ahora por proyecto y se guarda con él. Este Mac cifra los proyectos nuevos, y este proyecto no está marcado para cifrarse.',
+        'pt': 'A criptografia passa a ser escolhida por projeto e guardada com ele. Este Mac criptografa os projetos novos, e este projeto não está marcado para ser criptografado.',
+        'it': 'La cifratura ora si sceglie per progetto e viene salvata con esso. Questo Mac cifra i nuovi progetti, e questo progetto non è contrassegnato per la cifratura.',
+    },
+    'Encrypt: the picture and sound are rewrapped into new track files with new identifiers — Version Files made against the unencrypted OV will not reference it — and a key file is written.': {
+        'fr': 'Chiffrer : l’image et le son sont réencapsulés dans de nouveaux fichiers de piste aux nouveaux identifiants — les Version Files faites sur l’OV non chiffrée ne le référenceront pas — et un fichier de clés est écrit.',
+        'de': 'Verschlüsseln: Bild und Ton werden in neue Track-Dateien mit neuen Kennungen umverpackt — Version Files, die gegen die unverschlüsselte OV erstellt wurden, verweisen nicht darauf — und eine Schlüsseldatei wird geschrieben.',
+        'nl': 'Versleutelen: beeld en geluid worden opnieuw verpakt in nieuwe trackbestanden met nieuwe identificatoren — Version Files die tegen de onversleutelde OV zijn gemaakt, verwijzen er niet naar — en er wordt een sleutelbestand geschreven.',
+        'es': 'Cifrar: la imagen y el sonido se reempaquetan en nuevos archivos de pista con nuevos identificadores — las Version Files hechas sobre la OV sin cifrar no lo referenciarán — y se escribe un archivo de claves.',
+        'pt': 'Criptografar: a imagem e o som são reempacotados em novos arquivos de faixa com novos identificadores — as Version Files feitas sobre a OV não criptografada não o referenciarão — e é gravado um arquivo de chaves.',
+        'it': 'Cifra: immagine e suono vengono reincapsulati in nuovi file di traccia con nuovi identificatori — le Version File create sulla OV non cifrata non lo referenzieranno — e viene scritto un file di chiavi.',
+    },
+    'Export Unencrypted: the track files are copied as they are.': {
+        'fr': 'Exporter sans chiffrement : les fichiers de piste sont copiés tels quels.',
+        'de': 'Unverschlüsselt exportieren: Die Track-Dateien werden unverändert kopiert.',
+        'nl': 'Onversleuteld exporteren: de trackbestanden worden gekopieerd zoals ze zijn.',
+        'es': 'Exportar sin cifrar: los archivos de pista se copian tal como están.',
+        'pt': 'Exportar sem criptografia: os arquivos de faixa são copiados tal como estão.',
+        'it': 'Esporta senza cifratura: i file di traccia vengono copiati così come sono.',
+    },
+    'Encrypt: picture, sound and subtitles are encrypted, and a key file is written.': {
+        'fr': 'Chiffrer : l’image, le son et les sous-titres sont chiffrés, et un fichier de clés est écrit.',
+        'de': 'Verschlüsseln: Bild, Ton und Untertitel werden verschlüsselt, und eine Schlüsseldatei wird geschrieben.',
+        'nl': 'Versleutelen: beeld, geluid en ondertitels worden versleuteld, en er wordt een sleutelbestand geschreven.',
+        'es': 'Cifrar: la imagen, el sonido y los subtítulos se cifran, y se escribe un archivo de claves.',
+        'pt': 'Criptografar: a imagem, o som e as legendas são criptografados, e é gravado um arquivo de chaves.',
+        'it': 'Cifra: immagine, suono e sottotitoli vengono cifrati, e viene scritto un file di chiavi.',
+    },
+    'Export Unencrypted: the package is written in the clear.': {
+        'fr': 'Exporter sans chiffrement : le paquet est écrit en clair.',
+        'de': 'Unverschlüsselt exportieren: Das Paket wird unverschlüsselt geschrieben.',
+        'nl': 'Onversleuteld exporteren: het pakket wordt onversleuteld geschreven.',
+        'es': 'Exportar sin cifrar: el paquete se escribe sin cifrar.',
+        'pt': 'Exportar sem criptografia: o pacote é gravado sem criptografia.',
+        'it': 'Esporta senza cifratura: il pacchetto viene scritto in chiaro.',
+    },
+    'Encrypt: its subtitle track files are encrypted, and a key file is written.': {
+        'fr': 'Chiffrer : ses fichiers de piste de sous-titres sont chiffrés, et un fichier de clés est écrit.',
+        'de': 'Verschlüsseln: Seine Untertitel-Track-Dateien werden verschlüsselt, und eine Schlüsseldatei wird geschrieben.',
+        'nl': 'Versleutelen: de ondertiteltrackbestanden worden versleuteld, en er wordt een sleutelbestand geschreven.',
+        'es': 'Cifrar: sus archivos de pista de subtítulos se cifran, y se escribe un archivo de claves.',
+        'pt': 'Criptografar: os seus arquivos de faixa de legendas são criptografados, e é gravado um arquivo de chaves.',
+        'it': 'Cifra: i suoi file di traccia dei sottotitoli vengono cifrati, e viene scritto un file di chiavi.',
+    },
+    'Export Unencrypted: its subtitle track files are written in the clear.': {
+        'fr': 'Exporter sans chiffrement : ses fichiers de piste de sous-titres sont écrits en clair.',
+        'de': 'Unverschlüsselt exportieren: Seine Untertitel-Track-Dateien werden unverschlüsselt geschrieben.',
+        'nl': 'Onversleuteld exporteren: de ondertiteltrackbestanden worden onversleuteld geschreven.',
+        'es': 'Exportar sin cifrar: sus archivos de pista de subtítulos se escriben sin cifrar.',
+        'pt': 'Exportar sem criptografia: os seus arquivos de faixa de legendas são gravados sem criptografia.',
+        'it': 'Esporta senza cifratura: i suoi file di traccia dei sottotitoli vengono scritti in chiaro.',
+    },
+    "Encrypt: nothing new is encrypted; the key file for the Original Version's encrypted picture and sound is written for this VF.": {
+        'fr': 'Chiffrer : rien de nouveau n’est chiffré ; le fichier de clés de l’image et du son chiffrés de l’Original Version est écrit pour cette VF.',
+        'de': 'Verschlüsseln: Nichts Neues wird verschlüsselt; die Schlüsseldatei für das verschlüsselte Bild und den verschlüsselten Ton der Original Version wird für diese VF geschrieben.',
+        'nl': 'Versleutelen: er wordt niets nieuws versleuteld; het sleutelbestand voor het versleutelde beeld en geluid van de Original Version wordt voor deze VF geschreven.',
+        'es': 'Cifrar: no se cifra nada nuevo; el archivo de claves de la imagen y el sonido cifrados de la Original Version se escribe para esta VF.',
+        'pt': 'Criptografar: nada de novo é criptografado; o arquivo de chaves da imagem e do som criptografados da Original Version é gravado para esta VF.',
+        'it': 'Cifra: niente di nuovo viene cifrato; il file di chiavi per immagine e suono cifrati della Original Version viene scritto per questa VF.',
+    },
+    'Export Unencrypted: no key file is written for this VF.': {
+        'fr': 'Exporter sans chiffrement : aucun fichier de clés n’est écrit pour cette VF.',
+        'de': 'Unverschlüsselt exportieren: Für diese VF wird keine Schlüsseldatei geschrieben.',
+        'nl': 'Onversleuteld exporteren: er wordt geen sleutelbestand voor deze VF geschreven.',
+        'es': 'Exportar sin cifrar: no se escribe ningún archivo de claves para esta VF.',
+        'pt': 'Exportar sem criptografia: não é gravado nenhum arquivo de chaves para esta VF.',
+        'it': 'Esporta senza cifratura: non viene scritto alcun file di chiavi per questa VF.',
+    },
+    'Encrypt is saved in the project. Export Unencrypted is remembered for this project on this Mac.': {
+        'fr': 'Chiffrer est enregistré dans le projet. Exporter sans chiffrement est mémorisé pour ce projet sur ce Mac.',
+        'de': '„Verschlüsseln“ wird im Projekt gespeichert. „Unverschlüsselt exportieren“ wird für dieses Projekt auf diesem Mac gemerkt.',
+        'nl': 'Versleutelen wordt in het project bewaard. Onversleuteld exporteren wordt voor dit project op deze Mac onthouden.',
+        'es': 'Cifrar se guarda en el proyecto. Exportar sin cifrar se recuerda para este proyecto en este Mac.',
+        'pt': 'Criptografar é guardado no projeto. Exportar sem criptografia fica memorizado para este projeto neste Mac.',
+        'it': 'Cifra viene salvato nel progetto. Esporta senza cifratura viene ricordato per questo progetto su questo Mac.',
+    },
+    'This project was set to export unencrypted on this Mac.': {
+        'fr': 'Ce projet a été réglé pour être exporté sans chiffrement sur ce Mac.',
+        'de': 'Dieses Projekt wurde auf diesem Mac auf unverschlüsselten Export gesetzt.',
+        'nl': 'Dit project is op deze Mac ingesteld om onversleuteld te exporteren.',
+        'es': 'Este proyecto se configuró para exportarse sin cifrar en este Mac.',
+        'pt': 'Este projeto foi definido para ser exportado sem criptografia neste Mac.',
+        'it': 'Questo progetto è stato impostato per l’esportazione senza cifratura su questo Mac.',
+    },
+    "Nothing new is encrypted: this VF references the Original Version's encrypted picture and sound. Its key file is written; a KDM for this VF is needed to play it.": {
+        'fr': 'Rien de nouveau n’est chiffré : cette VF référence l’image et le son chiffrés de l’Original Version. Son fichier de clés est écrit ; une KDM pour cette VF est nécessaire pour la lire.',
+        'de': 'Nichts Neues wird verschlüsselt: Diese VF verweist auf das verschlüsselte Bild und den verschlüsselten Ton der Original Version. Ihre Schlüsseldatei wird geschrieben; zum Abspielen ist eine KDM für diese VF nötig.',
+        'nl': 'Er wordt niets nieuws versleuteld: deze VF verwijst naar het versleutelde beeld en geluid van de Original Version. Haar sleutelbestand wordt geschreven; er is een KDM voor deze VF nodig om ze af te spelen.',
+        'es': 'No se cifra nada nuevo: esta VF referencia la imagen y el sonido cifrados de la Original Version. Se escribe su archivo de claves; hace falta una KDM para esta VF para reproducirla.',
+        'pt': 'Nada de novo é criptografado: esta VF referencia a imagem e o som criptografados da Original Version. O seu arquivo de chaves é gravado; é necessária uma KDM para esta VF para a reproduzir.',
+        'it': 'Niente di nuovo viene cifrato: questa VF referenzia immagine e suono cifrati della Original Version. Il suo file di chiavi viene scritto; serve una KDM per questa VF per riprodurla.',
+    },
+    'references encrypted OV · key file': {
+        'fr': 'référence une OV chiffrée · fichier de clés',
+        'de': 'verweist auf verschlüsselte OV · Schlüsseldatei',
+        'nl': 'verwijst naar versleutelde OV · sleutelbestand',
+        'es': 'referencia una OV cifrada · archivo de claves',
+        'pt': 'referencia uma OV criptografada · arquivo de chaves',
+        'it': 'referenzia una OV cifrata · file di chiavi',
+    },
+    'Encrypt new projects': {
+        'fr': 'Chiffrer les nouveaux projets',
+        'de': 'Neue Projekte verschlüsseln',
+        'nl': 'Nieuwe projecten versleutelen',
+        'es': 'Cifrar los proyectos nuevos',
+        'pt': 'Criptografar os projetos novos',
+        'it': 'Cifra i nuovi progetti',
+    },
+    'A SMPTE project created on this Mac starts marked to be encrypted. Imported packages and projects made before are not marked: they ask once, at their first export on this Mac.': {
+        'fr': 'Un projet SMPTE créé sur ce Mac est d’emblée marqué pour être chiffré. Les paquets importés et les projets plus anciens ne sont pas marqués : ils posent la question une fois, à leur premier export sur ce Mac.',
+        'de': 'Ein auf diesem Mac erstelltes SMPTE-Projekt ist von Anfang an zum Verschlüsseln markiert. Importierte Pakete und ältere Projekte werden nicht markiert: Sie fragen einmal, beim ersten Export auf diesem Mac.',
+        'nl': 'Een SMPTE-project dat op deze Mac wordt gemaakt, is meteen gemarkeerd om versleuteld te worden. Geïmporteerde pakketten en oudere projecten worden niet gemarkeerd: zij vragen het één keer, bij hun eerste export op deze Mac.',
+        'es': 'Un proyecto SMPTE creado en este Mac empieza marcado para cifrarse. Los paquetes importados y los proyectos anteriores no se marcan: preguntan una vez, en su primera exportación en este Mac.',
+        'pt': 'Um projeto SMPTE criado neste Mac começa marcado para ser criptografado. Os pacotes importados e os projetos anteriores não são marcados: perguntam uma vez, na primeira exportação neste Mac.',
+        'it': 'Un progetto SMPTE creato su questo Mac parte contrassegnato per la cifratura. I pacchetti importati e i progetti precedenti non vengono contrassegnati: chiedono una volta, alla prima esportazione su questo Mac.',
+    },
+})
+
+
+# View ▸ Reset Layout: the window layout is kept per Mac (GitHub issue cobaltfilms/AlphaDCP#26).
+T.update({
+    "Reset Layout": {'fr': 'Réinitialiser la disposition', 'de': 'Layout zurücksetzen', 'nl': 'Indeling herstellen', 'es': 'Restablecer la disposición', 'pt': 'Repor a disposição', 'it': 'Ripristina il layout'},
+})
+
+# Settings ▸ General ▸ Caches: retention, size limit and location (GitHub issue cobaltfilms/AlphaDCP#32).
+T.update({
+    "Remove when unused for": {'fr': 'Supprimer ce qui n’a pas servi depuis', 'de': 'Entfernen, wenn unbenutzt seit', 'nl': 'Verwijderen als ongebruikt sinds', 'es': 'Eliminar si no se usan durante', 'pt': 'Remover se não forem usadas há', 'it': 'Rimuovi se inutilizzate da'},
+    "Keep them under": {'fr': 'Les garder sous', 'de': 'Unter dieser Größe halten', 'nl': 'Onder deze grootte houden', 'es': 'Mantenerlas por debajo de', 'pt': 'Mantê-las abaixo de', 'it': 'Mantienile sotto'},
+    "Location": {'fr': 'Emplacement', 'de': 'Speicherort', 'nl': 'Locatie', 'es': 'Ubicación', 'pt': 'Localização', 'it': 'Posizione'},
+    "Reset to Default": {'fr': 'Rétablir par défaut', 'de': 'Auf Standard zurücksetzen', 'nl': 'Standaard herstellen', 'es': 'Restablecer', 'pt': 'Repor a predefinição', 'it': 'Ripristina predefinito'},
+    "No limit": {'fr': 'Sans limite', 'de': 'Keine Grenze', 'nl': 'Geen limiet', 'es': 'Sin límite', 'pt': 'Sem limite', 'it': 'Nessun limite'},
+    "%lld GB": {'fr': '%1$lld Go', 'de': '%1$lld GB', 'nl': '%1$lld GB', 'es': '%1$lld GB', 'pt': '%1$lld GB', 'it': '%1$lld GB'},
+    "%lld days": {'fr': '%1$lld jours', 'de': '%1$lld Tage', 'nl': '%1$lld dagen', 'es': '%1$lld días', 'pt': '%1$lld dias', 'it': '%1$lld giorni'},
+    "“%@” is not available — its disk may not be connected. The previews are kept in the default location until it is back; playback and export carry on.": {'fr': '« %1$@ » n’est pas disponible — son disque n’est peut-être pas connecté. Les aperçus sont gardés à l’emplacement par défaut jusqu’à son retour ; la lecture et l’export continuent.', 'de': '„%1$@“ ist nicht verfügbar — das Laufwerk ist vielleicht nicht angeschlossen. Die Vorschauen liegen am Standardort, bis es wieder da ist; Wiedergabe und Export laufen weiter.', 'nl': '‘%1$@’ is niet beschikbaar — de schijf is misschien niet aangesloten. De voorbeelden staan op de standaardlocatie tot hij terug is; afspelen en exporteren gaan door.', 'es': '«%1$@» no está disponible: quizá su disco no está conectado. Las previsualizaciones se guardan en la ubicación por omisión hasta que vuelva; la reproducción y la exportación continúan.', 'pt': '“%1$@” não está disponível — o disco pode não estar ligado. As pré-visualizações ficam na localização predefinida até ele voltar; a reprodução e a exportação continuam.', 'it': '“%1$@” non è disponibile — il disco forse non è collegato. Le anteprime restano nella posizione predefinita finché non torna; riproduzione ed esportazione proseguono.'},
+    "Sound previews of linked sources and the sound read out of DCPs, kept so playback starts at once. Clearing them costs the next play a wait, never a project.": {'fr': 'Les aperçus du son des sources liées et le son extrait des DCP, gardés pour que la lecture démarre tout de suite. Les vider coûte une attente à la lecture suivante, jamais un projet.', 'de': 'Tonvorschauen verknüpfter Quellen und der aus DCPs gelesene Ton, aufbewahrt, damit die Wiedergabe sofort beginnt. Leeren kostet bei der nächsten Wiedergabe Wartezeit, nie ein Projekt.', 'nl': 'Geluidsvoorbeelden van gekoppelde bronnen en het geluid dat uit DCP’s is gelezen, bewaard zodat het afspelen meteen begint. Legen kost bij het volgende afspelen wachttijd, nooit een project.', 'es': 'Las previsualizaciones de sonido de las fuentes vinculadas y el sonido leído de los DCP, guardados para que la reproducción empiece al instante. Vaciarlos cuesta una espera en la siguiente reproducción, nunca un proyecto.', 'pt': 'As pré-visualizações de som das fontes ligadas e o som lido dos DCP, guardados para que a reprodução comece de imediato. Limpá-los custa uma espera na reprodução seguinte, nunca um projeto.', 'it': 'Le anteprime audio delle sorgenti collegate e l’audio letto dai DCP, conservati perché la riproduzione parta subito. Svuotarli costa un’attesa alla riproduzione successiva, mai un progetto.'},
+    "Clear the previews in the old location?": {'fr': 'Vider les aperçus de l’ancien emplacement ?', 'de': 'Vorschauen am alten Ort leeren?', 'nl': 'Voorbeelden op de oude locatie legen?', 'es': '¿Vaciar las previsualizaciones de la ubicación anterior?', 'pt': 'Limpar as pré-visualizações da localização antiga?', 'it': 'Svuotare le anteprime della posizione precedente?'},
+    "Clear Old Previews": {'fr': 'Vider les anciens aperçus', 'de': 'Alte Vorschauen leeren', 'nl': 'Oude voorbeelden legen', 'es': 'Vaciar las previsualizaciones anteriores', 'pt': 'Limpar as pré-visualizações antigas', 'it': 'Svuota le anteprime precedenti'},
+    "Leave Them": {'fr': 'Les laisser', 'de': 'Belassen', 'nl': 'Laten staan', 'es': 'Dejarlas', 'pt': 'Deixá-las', 'it': 'Lasciale'},
+    "Nothing was moved: previews are made again in the new location when they are needed. Left where they are, the old ones are still trimmed at every launch.": {'fr': 'Rien n’a été déplacé : les aperçus sont refaits au nouvel emplacement quand on en a besoin. Laissés en place, les anciens sont toujours nettoyés à chaque lancement.', 'de': 'Es wurde nichts verschoben: Vorschauen werden bei Bedarf am neuen Ort neu erstellt. Bleiben die alten liegen, werden sie weiterhin bei jedem Start ausgedünnt.', 'nl': 'Er is niets verplaatst: voorbeelden worden op de nieuwe locatie opnieuw gemaakt wanneer ze nodig zijn. Blijven de oude staan, dan worden ze nog steeds bij elke start opgeschoond.', 'es': 'No se ha movido nada: las previsualizaciones se vuelven a crear en la nueva ubicación cuando se necesitan. Si se dejan donde están, las antiguas se siguen recortando en cada arranque.', 'pt': 'Nada foi movido: as pré-visualizações são refeitas na nova localização quando forem precisas. Deixadas onde estão, as antigas continuam a ser aparadas em cada arranque.', 'it': 'Non è stato spostato nulla: le anteprime vengono rifatte nella nuova posizione quando servono. Lasciate dove sono, quelle vecchie vengono ancora sfoltite a ogni avvio.'},
+    "Nothing was moved: previews are made again in the new location when they are needed. Left where they are, the old ones are no longer looked after by AlphaDCP.": {'fr': 'Rien n’a été déplacé : les aperçus sont refaits au nouvel emplacement quand on en a besoin. Laissés en place, les anciens ne sont plus gérés par AlphaDCP.', 'de': 'Es wurde nichts verschoben: Vorschauen werden bei Bedarf am neuen Ort neu erstellt. Bleiben die alten liegen, kümmert sich AlphaDCP nicht mehr um sie.', 'nl': 'Er is niets verplaatst: voorbeelden worden op de nieuwe locatie opnieuw gemaakt wanneer ze nodig zijn. Blijven de oude staan, dan beheert AlphaDCP ze niet meer.', 'es': 'No se ha movido nada: las previsualizaciones se vuelven a crear en la nueva ubicación cuando se necesitan. Si se dejan donde están, AlphaDCP ya no se ocupa de las antiguas.', 'pt': 'Nada foi movido: as pré-visualizações são refeitas na nova localização quando forem precisas. Deixadas onde estão, as antigas deixam de ser geridas pelo AlphaDCP.', 'it': 'Non è stato spostato nulla: le anteprime vengono rifatte nella nuova posizione quando servono. Lasciate dove sono, quelle vecchie non sono più gestite da AlphaDCP.'},
+    "Use This Folder": {'fr': 'Utiliser ce dossier', 'de': 'Diesen Ordner verwenden', 'nl': 'Deze map gebruiken', 'es': 'Usar esta carpeta', 'pt': 'Usar esta pasta', 'it': 'Usa questa cartella'},
+    "AlphaDCP keeps its previews in a folder named AlphaDCP inside the folder you choose.": {'fr': 'AlphaDCP garde ses aperçus dans un dossier nommé AlphaDCP à l’intérieur du dossier choisi.', 'de': 'AlphaDCP legt seine Vorschauen in einem Ordner namens AlphaDCP im gewählten Ordner ab.', 'nl': 'AlphaDCP bewaart zijn voorbeelden in een map met de naam AlphaDCP in de gekozen map.', 'es': 'AlphaDCP guarda sus previsualizaciones en una carpeta llamada AlphaDCP dentro de la carpeta que elijas.', 'pt': 'O AlphaDCP guarda as suas pré-visualizações numa pasta chamada AlphaDCP dentro da pasta escolhida.', 'it': 'AlphaDCP conserva le sue anteprime in una cartella chiamata AlphaDCP dentro la cartella scelta.'},
+})
+
+# Settings ▸ Caches: the settings govern AlphaDCP's previews only (#32).
+T.update({
+    "AlphaDCP can't keep its previews in “%@”. Choose another folder.": {'fr': 'AlphaDCP ne peut pas garder ses aperçus dans « %1$@ ». Choisissez un autre dossier.', 'de': 'AlphaDCP kann seine Vorschauen nicht in „%1$@“ ablegen. Wählen Sie einen anderen Ordner.', 'nl': 'AlphaDCP kan zijn voorbeelden niet in ‘%1$@’ bewaren. Kies een andere map.', 'es': 'AlphaDCP no puede guardar sus previsualizaciones en «%1$@». Elige otra carpeta.', 'pt': 'O AlphaDCP não consegue guardar as pré-visualizações em “%1$@”. Escolha outra pasta.', 'it': 'AlphaDCP non può conservare le sue anteprime in “%1$@”. Scegli un’altra cartella.'},
+    "The limits and the location apply to AlphaDCP's sound previews, kept in a folder named AlphaDCP inside the location; nothing else there is touched. The sound read out of DCPs is shared with AlphaSUB and kept by the shared rule: two weeks unused, 15 GB.": {'fr': 'Les limites et l’emplacement s’appliquent aux aperçus du son d’AlphaDCP, gardés dans un dossier nommé AlphaDCP à cet emplacement ; rien d’autre n’y est touché. Le son extrait des DCP est partagé avec AlphaSUB et suit la règle commune : deux semaines sans usage, 15 Go.', 'de': 'Die Grenzen und der Speicherort gelten für die Tonvorschauen von AlphaDCP, abgelegt in einem Ordner namens AlphaDCP an diesem Ort; sonst wird dort nichts angerührt. Der aus DCPs gelesene Ton wird mit AlphaSUB geteilt und folgt der gemeinsamen Regel: zwei Wochen unbenutzt, 15 GB.', 'nl': 'De limieten en de locatie gelden voor de geluidsvoorbeelden van AlphaDCP, bewaard in een map met de naam AlphaDCP op die locatie; verder wordt daar niets aangeraakt. Het geluid dat uit DCP’s is gelezen, wordt gedeeld met AlphaSUB en volgt de gedeelde regel: twee weken ongebruikt, 15 GB.', 'es': 'Los límites y la ubicación se aplican a las previsualizaciones de sonido de AlphaDCP, guardadas en una carpeta llamada AlphaDCP dentro de la ubicación; no se toca nada más allí. El sonido leído de los DCP se comparte con AlphaSUB y sigue la regla común: dos semanas sin uso, 15 GB.', 'pt': 'Os limites e a localização aplicam-se às pré-visualizações de som do AlphaDCP, guardadas numa pasta chamada AlphaDCP dentro da localização; nada mais lá é tocado. O som lido dos DCP é partilhado com o AlphaSUB e segue a regra comum: duas semanas sem uso, 15 GB.', 'it': 'I limiti e la posizione valgono per le anteprime audio di AlphaDCP, conservate in una cartella chiamata AlphaDCP nella posizione; nient’altro lì viene toccato. L’audio letto dai DCP è condiviso con AlphaSUB e segue la regola comune: due settimane senza uso, 15 GB.'},
+})
+
+# AlphaShared 2026-12 follow-ups: a key destination that fails the check made
+# before encoding is said, and the export can be stopped there.
+T.update({
+    'A chosen key destination cannot take the content keys.': {'fr': 'Une destination de clés choisie ne peut pas recevoir les clés de contenu.', 'de': 'Ein gewähltes Schlüsselziel kann die Inhaltsschlüssel nicht aufnehmen.', 'nl': 'Een gekozen sleutelbestemming kan de inhoudssleutels niet ontvangen.', 'es': 'Un destino de claves elegido no puede recibir las claves de contenido.', 'pt': 'Um destino de chaves escolhido não pode receber as chaves de conteúdo.', 'it': 'Una destinazione delle chiavi scelta non può ricevere le chiavi di contenuto.'},
+    'These key destinations failed the check made before encoding:': {'fr': 'Ces destinations de clés ont échoué à la vérification faite avant l’encodage :', 'de': 'Diese Schlüsselziele haben die Prüfung vor der Kodierung nicht bestanden:', 'nl': 'Deze sleutelbestemmingen zijn niet door de controle vóór het coderen gekomen:', 'es': 'Estos destinos de claves no han superado la comprobación hecha antes de la codificación:', 'pt': 'Estes destinos de chaves falharam a verificação feita antes da codificação:', 'it': 'Queste destinazioni delle chiavi non hanno superato il controllo fatto prima della codifica:'},
+    'The content keys will be saved in the other destinations. Continue to export without a copy where it failed, or stop now, make that destination reachable or choose another, and export again.': {'fr': 'Les clés de contenu seront enregistrées dans les autres destinations. Continuez pour exporter sans copie là où la vérification a échoué, ou arrêtez maintenant, rendez cette destination accessible ou choisissez-en une autre, puis exportez à nouveau.', 'de': 'Die Inhaltsschlüssel werden in den anderen Zielen gesichert. Fahren Sie fort, um ohne Kopie am fehlgeschlagenen Ziel zu exportieren, oder brechen Sie jetzt ab, machen Sie dieses Ziel erreichbar oder wählen Sie ein anderes, und exportieren Sie erneut.', 'nl': 'De inhoudssleutels worden in de andere bestemmingen bewaard. Ga verder om te exporteren zonder kopie waar de controle mislukte, of stop nu, maak die bestemming bereikbaar of kies een andere, en exporteer opnieuw.', 'es': 'Las claves de contenido se guardarán en los otros destinos. Continúa para exportar sin copia donde ha fallado, o detén ahora, haz accesible ese destino o elige otro, y vuelve a exportar.', 'pt': 'As chaves de conteúdo serão guardadas nos outros destinos. Continue para exportar sem cópia onde falhou, ou pare agora, torne esse destino acessível ou escolha outro, e exporte novamente.', 'it': 'Le chiavi di contenuto saranno salvate nelle altre destinazioni. Continua per esportare senza copia dove il controllo è fallito, oppure fermati ora, rendi raggiungibile quella destinazione o scegline un\'altra, ed esporta di nuovo.'},
+    'Continue Export': {'fr': 'Continuer l’export', 'de': 'Export fortsetzen', 'nl': 'Export voortzetten', 'es': 'Continuar la exportación', 'pt': 'Continuar a exportação', 'it': 'Continua l’esportazione'},
+    'Stop Export': {'fr': 'Arrêter l’export', 'de': 'Export abbrechen', 'nl': 'Export stoppen', 'es': 'Detener la exportación', 'pt': 'Parar a exportação', 'it': 'Interrompi l’esportazione'},
+    'The export was stopped before anything was written.': {'fr': 'L’export a été arrêté avant que quoi que ce soit ne soit écrit.', 'de': 'Der Export wurde abgebrochen, bevor etwas geschrieben wurde.', 'nl': 'De export is gestopt voordat er iets werd geschreven.', 'es': 'La exportación se detuvo antes de escribir nada.', 'pt': 'A exportação foi parada antes de qualquer coisa ser escrita.', 'it': 'L’esportazione è stata interrotta prima che venisse scritto qualcosa.'},
+})
+
+# Package name and CPL names (#7, #8, #10, cobaltfilms/AlphaSub#16, #39).
+T.update({
+    "A package of one CPL is named after it, as the export writes the CPL's name, and follows it when the CPL is renamed.": {
+        "fr": "Un package d'une seule CPL porte le nom de celle-ci, tel que l'export l'écrit, et le suit quand la CPL est renommée.",
+        "de": "Ein Paket mit einer einzigen CPL trägt deren Namen, so wie der Export ihn schreibt, und folgt ihm, wenn die CPL umbenannt wird.",
+        "nl": "Een pakket met één CPL draagt de naam daarvan, zoals de export die schrijft, en volgt die wanneer de CPL een andere naam krijgt.",
+        "es": "Un paquete de una sola CPL lleva el nombre de esta, tal como lo escribe la exportación, y lo sigue cuando la CPL se renombra.",
+        "pt": "Um pacote de uma só CPL tem o nome dela, tal como a exportação o escreve, e acompanha-o quando a CPL é renomeada.",
+        "it": "Un pacchetto con una sola CPL ne porta il nome, come lo scrive l'esportazione, e lo segue quando la CPL viene rinominata.",
+    },
+    "A package of several CPLs needs a name of its own. Until one is typed here, the naming helper's name is used.": {
+        "fr": "Un package de plusieurs CPL a besoin d'un nom à lui. Tant qu'aucun n'est saisi ici, le nom de l'assistant de nommage est utilisé.",
+        "de": "Ein Paket mit mehreren CPLs braucht einen eigenen Namen. Solange hier keiner eingegeben ist, wird der Name der Benennungshilfe verwendet.",
+        "nl": "Een pakket met meerdere CPL's heeft een eigen naam nodig. Zolang hier geen naam is getypt, wordt de naam van de naamgevingshulp gebruikt.",
+        "es": "Un paquete de varias CPL necesita un nombre propio. Mientras no se escriba uno aquí, se usa el nombre del asistente de nomenclatura.",
+        "pt": "Um pacote de várias CPL precisa de um nome próprio. Enquanto não for escrito um aqui, é usado o nome do assistente de nomenclatura.",
+        "it": "Un pacchetto con più CPL ha bisogno di un nome proprio. Finché non se ne digita uno qui, si usa il nome dell'assistente di denominazione.",
+    },
+    "Copy the generated name to the clipboard.": {
+        "fr": "Copier le nom généré dans le presse-papiers.",
+        "de": "Den erzeugten Namen in die Zwischenablage kopieren.",
+        "nl": "De gegenereerde naam naar het klembord kopiëren.",
+        "es": "Copiar el nombre generado al portapapeles.",
+        "pt": "Copiar o nome gerado para a área de transferência.",
+        "it": "Copia il nome generato negli appunti.",
+    },
+    "Follows the CPL's name": {
+        "fr": "Suit le nom de la CPL",
+        "de": "Folgt dem Namen der CPL",
+        "nl": "Volgt de naam van de CPL",
+        "es": "Sigue el nombre de la CPL",
+        "pt": "Segue o nome da CPL",
+        "it": "Segue il nome della CPL",
+    },
+    "Give the package folder this name. Undo (⌘Z) puts the previous one back.": {
+        "fr": "Donner ce nom au dossier du package. Annuler (⌘Z) remet le précédent.",
+        "de": "Dem Paketordner diesen Namen geben. Widerrufen (⌘Z) stellt den vorherigen wieder her.",
+        "nl": "De pakketmap deze naam geven. Ongedaan maken (⌘Z) zet de vorige terug.",
+        "es": "Dar este nombre a la carpeta del paquete. Deshacer (⌘Z) restaura el anterior.",
+        "pt": "Dar este nome à pasta do pacote. Desfazer (⌘Z) repõe o anterior.",
+        "it": "Dare questo nome alla cartella del pacchetto. Annulla (⌘Z) ripristina il precedente.",
+    },
+    "Name the package after its CPL again, and follow it when the CPL is renamed.": {
+        "fr": "Redonner au package le nom de sa CPL, et le suivre quand la CPL est renommée.",
+        "de": "Das Paket wieder nach seiner CPL benennen und ihr folgen, wenn die CPL umbenannt wird.",
+        "nl": "Het pakket weer naar zijn CPL noemen, en die volgen wanneer de CPL een andere naam krijgt.",
+        "es": "Volver a dar al paquete el nombre de su CPL, y seguirlo cuando la CPL se renombre.",
+        "pt": "Voltar a dar ao pacote o nome da sua CPL, e segui-lo quando a CPL for renomeada.",
+        "it": "Ridare al pacchetto il nome della sua CPL, e seguirlo quando la CPL viene rinominata.",
+    },
+    "Name the package with the naming helper — the name it builds is written here.": {
+        "fr": "Nommer le package avec l'assistant de nommage — le nom qu'il construit est écrit ici.",
+        "de": "Das Paket mit der Benennungshilfe benennen — der erzeugte Name wird hier eingetragen.",
+        "nl": "Het pakket een naam geven met de naamgevingshulp — de naam die die opbouwt, komt hier te staan.",
+        "es": "Nombrar el paquete con el asistente de nomenclatura — el nombre que construye se escribe aquí.",
+        "pt": "Nomear o pacote com o assistente de nomenclatura — o nome que ele constrói é escrito aqui.",
+        "it": "Denominare il pacchetto con l'assistente di denominazione — il nome che costruisce viene scritto qui.",
+    },
+    "Name this CPL with the naming helper — the name it builds is written into this field.": {
+        "fr": "Nommer cette CPL avec l'assistant de nommage — le nom qu'il construit est écrit dans ce champ.",
+        "de": "Diese CPL mit der Benennungshilfe benennen — der erzeugte Name wird in dieses Feld eingetragen.",
+        "nl": "Deze CPL een naam geven met de naamgevingshulp — de naam die die opbouwt, komt in dit veld te staan.",
+        "es": "Nombrar esta CPL con el asistente de nomenclatura — el nombre que construye se escribe en este campo.",
+        "pt": "Nomear esta CPL com o assistente de nomenclatura — o nome que ele constrói é escrito neste campo.",
+        "it": "Denominare questa CPL con l'assistente di denominazione — il nome che costruisce viene scritto in questo campo.",
+    },
+    "Naming the CPL “%@”": {
+        "fr": "Nom de la CPL « %@ »",
+        "de": "Name der CPL „%@“",
+        "nl": "Naam van de CPL ‘%@’",
+        "es": "Nombre de la CPL «%@»",
+        "pt": "Nome da CPL «%@»",
+        "it": "Nome della CPL «%@»",
+    },
+    "Naming the package folder": {
+        "fr": "Nom du dossier du package",
+        "de": "Name des Paketordners",
+        "nl": "Naam van de pakketmap",
+        "es": "Nombre de la carpeta del paquete",
+        "pt": "Nome da pasta do pacote",
+        "it": "Nome della cartella del pacchetto",
+    },
+    "Package folder": {
+        "fr": "Dossier du package",
+        "de": "Paketordner",
+        "nl": "Pakketmap",
+        "es": "Carpeta del paquete",
+        "pt": "Pasta do pacote",
+        "it": "Cartella del pacchetto",
+    },
+    "Package name": {
+        "fr": "Nom du package",
+        "de": "Paketname",
+        "nl": "Pakketnaam",
+        "es": "Nombre del paquete",
+        "pt": "Nome do pacote",
+        "it": "Nome del pacchetto",
+    },
+    "Set here or by the naming helper. Renaming a CPL does not change it.": {
+        "fr": "Défini ici ou par l'assistant de nommage. Renommer une CPL ne le change pas.",
+        "de": "Hier oder mit der Benennungshilfe festgelegt. Das Umbenennen einer CPL ändert ihn nicht.",
+        "nl": "Hier of met de naamgevingshulp ingesteld. Een CPL hernoemen verandert hem niet.",
+        "es": "Definido aquí o con el asistente de nomenclatura. Renombrar una CPL no lo cambia.",
+        "pt": "Definido aqui ou pelo assistente de nomenclatura. Renomear uma CPL não o altera.",
+        "it": "Impostato qui o con l'assistente di denominazione. Rinominare una CPL non lo cambia.",
+    },
+    "Several CPLs — the naming helper's name": {
+        "fr": "Plusieurs CPL — le nom de l'assistant de nommage",
+        "de": "Mehrere CPLs — der Name der Benennungshilfe",
+        "nl": "Meerdere CPL's — de naam van de naamgevingshulp",
+        "es": "Varias CPL — el nombre del asistente de nomenclatura",
+        "pt": "Várias CPL — o nome do assistente de nomenclatura",
+        "it": "Più CPL — il nome dell'assistente di denominazione",
+    },
+    "The folder keeps its name, “%@”. The package name set in the main window, “%@”, is the name Export writes a new package under.": {
+        "fr": "Le dossier garde son nom, « %1$@ ». Le nom de package défini dans la fenêtre principale, « %2$@ », est celui sous lequel Exporter écrit un nouveau package.",
+        "de": "Der Ordner behält seinen Namen, „%1$@“. Der im Hauptfenster festgelegte Paketname, „%2$@“, ist der Name, unter dem Exportieren ein neues Paket schreibt.",
+        "nl": "De map houdt zijn naam, ‘%1$@’. De pakketnaam die in het hoofdvenster is ingesteld, ‘%2$@’, is de naam waaronder Exporteren een nieuw pakket schrijft.",
+        "es": "La carpeta conserva su nombre, «%1$@». El nombre de paquete definido en la ventana principal, «%2$@», es el nombre con el que Exportar escribe un paquete nuevo.",
+        "pt": "A pasta mantém o nome, «%1$@». O nome de pacote definido na janela principal, «%2$@», é o nome com que Exportar escreve um pacote novo.",
+        "it": "La cartella mantiene il suo nome, «%1$@». Il nome del pacchetto impostato nella finestra principale, «%2$@», è quello con cui Esporta scrive un nuovo pacchetto.",
+    },
+    "The package folder's name, as the export writes it. Type to give the package a name of its own.": {
+        "fr": "Le nom du dossier du package, tel que l'export l'écrit. Saisissez-en un pour donner au package son propre nom.",
+        "de": "Der Name des Paketordners, wie der Export ihn schreibt. Tippen Sie, um dem Paket einen eigenen Namen zu geben.",
+        "nl": "De naam van de pakketmap, zoals de export die schrijft. Typ om het pakket een eigen naam te geven.",
+        "es": "El nombre de la carpeta del paquete, tal como lo escribe la exportación. Escribe para dar al paquete un nombre propio.",
+        "pt": "O nome da pasta do pacote, tal como a exportação o escreve. Escreva para dar ao pacote um nome próprio.",
+        "it": "Il nome della cartella del pacchetto, come lo scrive l'esportazione. Digita per dare al pacchetto un nome proprio.",
+    },
+    "The package folder's name, from the Package row at the top of the main window's Compositions list.": {
+        "fr": "Le nom du dossier du package, défini dans la ligne Package en haut de la liste Compositions de la fenêtre principale.",
+        "de": "Der Name des Paketordners, aus der Zeile Paket oben in der Kompositionsliste des Hauptfensters.",
+        "nl": "De naam van de pakketmap, uit de rij Pakket bovenaan de lijst Composities in het hoofdvenster.",
+        "es": "El nombre de la carpeta del paquete, de la fila Paquete en la parte superior de la lista Composiciones de la ventana principal.",
+        "pt": "O nome da pasta do pacote, da linha Pacote no topo da lista Composições da janela principal.",
+        "it": "Il nome della cartella del pacchetto, dalla riga Pacchetto in cima all'elenco Composizioni della finestra principale.",
+    },
+    "The package's own name": {
+        "fr": "Le nom propre du package",
+        "de": "Der eigene Name des Pakets",
+        "nl": "De eigen naam van het pakket",
+        "es": "El nombre propio del paquete",
+        "pt": "O nome próprio do pacote",
+        "it": "Il nome proprio del pacchetto",
+    },
+    "Use for the CPL": {
+        "fr": "Utiliser pour la CPL",
+        "de": "Für die CPL verwenden",
+        "nl": "Gebruiken voor de CPL",
+        "es": "Usar para la CPL",
+        "pt": "Usar para a CPL",
+        "it": "Usa per la CPL",
+    },
+    "Use for the Package": {
+        "fr": "Utiliser pour le package",
+        "de": "Für das Paket verwenden",
+        "nl": "Gebruiken voor het pakket",
+        "es": "Usar para el paquete",
+        "pt": "Usar para o pacote",
+        "it": "Usa per il pacchetto",
+    },
+    "Use the CPL's name": {
+        "fr": "Reprendre le nom de la CPL",
+        "de": "Namen der CPL verwenden",
+        "nl": "Naam van de CPL gebruiken",
+        "es": "Usar el nombre de la CPL",
+        "pt": "Usar o nome da CPL",
+        "it": "Usa il nome della CPL",
+    },
+    "Write this name into the CPL's title. Undo (⌘Z) puts the previous one back.": {
+        "fr": "Écrire ce nom dans le titre de la CPL. Annuler (⌘Z) remet le précédent.",
+        "de": "Diesen Namen in den Titel der CPL schreiben. Widerrufen (⌘Z) stellt den vorherigen wieder her.",
+        "nl": "Deze naam in de titel van de CPL schrijven. Ongedaan maken (⌘Z) zet de vorige terug.",
+        "es": "Escribir este nombre en el título de la CPL. Deshacer (⌘Z) restaura el anterior.",
+        "pt": "Escrever este nome no título da CPL. Desfazer (⌘Z) repõe o anterior.",
+        "it": "Scrivere questo nome nel titolo della CPL. Annulla (⌘Z) ripristina il precedente.",
+    },
+    "not named yet": {
+        "fr": "pas encore nommée",
+        "de": "noch nicht benannt",
+        "nl": "nog geen naam",
+        "es": "aún sin nombre",
+        "pt": "ainda sem nome",
+        "it": "non ancora nominata",
+    },
+    "Several CPLs now: no longer the CPL's name, “%@”.": {
+        "fr": "Plusieurs CPL désormais : ce n’est plus le nom de la CPL, « %@ ».",
+        "de": "Jetzt mehrere CPLs: nicht mehr der Name der CPL, „%@“.",
+        "nl": "Nu meerdere CPL’s: niet langer de naam van de CPL, ‘%@’.",
+        "es": "Ahora hay varias CPL: ya no es el nombre de la CPL, «%@».",
+        "pt": "Agora há várias CPL: já não é o nome da CPL, «%@».",
+        "it": "Ora ci sono più CPL: non è più il nome della CPL, «%@».",
+    },
+    "The package followed its one CPL's name until a second CPL was added. Type a name here to choose the package's own.": {
+        "fr": "Le paquet suivait le nom de son unique CPL jusqu’à l’ajout d’une deuxième CPL. Saisissez un nom ici pour donner au paquet le sien.",
+        "de": "Das Paket folgte dem Namen seiner einzigen CPL, bis eine zweite CPL hinzukam. Geben Sie hier einen Namen ein, um dem Paket einen eigenen zu geben.",
+        "nl": "Het pakket volgde de naam van zijn enige CPL tot er een tweede CPL bijkwam. Typ hier een naam om het pakket een eigen naam te geven.",
+        "es": "El paquete seguía el nombre de su única CPL hasta que se añadió una segunda. Escriba aquí un nombre para darle al paquete uno propio.",
+        "pt": "O pacote seguia o nome da sua única CPL até ser adicionada uma segunda. Escreva aqui um nome para dar ao pacote um próprio.",
+        "it": "Il pacchetto seguiva il nome della sua unica CPL finché non ne è stata aggiunta una seconda. Digita qui un nome per dare al pacchetto il suo.",
+    },
+    "Each CPL is written under its own name, as the main window and the reel editor show it.": {
+        "fr": "Chaque CPL est écrite sous son propre nom, tel que la fenêtre principale et l’éditeur de bobines l’affichent.",
+        "de": "Jede CPL wird unter ihrem eigenen Namen geschrieben, so wie das Hauptfenster und der Rollen-Editor ihn zeigen.",
+        "nl": "Elke CPL wordt geschreven onder zijn eigen naam, zoals het hoofdvenster en de reel-editor die tonen.",
+        "es": "Cada CPL se escribe con su propio nombre, tal como lo muestran la ventana principal y el editor de rollos.",
+        "pt": "Cada CPL é escrita com o seu próprio nome, tal como a janela principal e o editor de bobinas o mostram.",
+        "it": "Ogni CPL viene scritta con il proprio nome, come lo mostrano la finestra principale e l’editor delle bobine.",
+    },
+    "Follows the CPL's name — the CPL is not named yet": {
+        "fr": "Suit le nom de la CPL — la CPL n’est pas encore nommée",
+        "de": "Folgt dem Namen der CPL — die CPL ist noch nicht benannt",
+        "nl": "Volgt de naam van de CPL — de CPL heeft nog geen naam",
+        "es": "Sigue el nombre de la CPL — la CPL aún no tiene nombre",
+        "pt": "Segue o nome da CPL — a CPL ainda não tem nome",
+        "it": "Segue il nome della CPL — la CPL non ha ancora un nome",
+    },
+    "subtitle language": {
+        "fr": "langue des sous-titres", "de": "Untertitelsprache", "nl": "ondertitelingstaal",
+        "es": "idioma de los subtítulos", "pt": "idioma das legendas", "it": "lingua dei sottotitoli",
+    },
+    "OV/VF": {
+        "fr": "OV/VF", "de": "OV/VF", "nl": "OV/VF", "es": "OV/VF", "pt": "OV/VF", "it": "OV/VF",
+    },
+    "standard": {
+        "fr": "norme", "de": "Standard", "nl": "standaard", "es": "estándar", "pt": "norma", "it": "standard",
+    },
+    "frame rate": {
+        "fr": "cadence", "de": "Bildrate", "nl": "beeldsnelheid", "es": "cadencia", "pt": "cadência", "it": "frequenza fotogrammi",
+    },
+    "aspect": {
+        "fr": "format d’image", "de": "Bildformat", "nl": "beeldverhouding", "es": "relación de aspecto", "pt": "proporção", "it": "formato",
+    },
+    "content kind": {
+        "fr": "type de contenu", "de": "Inhaltsart", "nl": "soort inhoud", "es": "tipo de contenido", "pt": "tipo de conteúdo", "it": "tipo di contenuto",
+    },
+    "version": {
+        "fr": "version", "de": "Version", "nl": "versie", "es": "versión", "pt": "versão", "it": "versione",
+    },
+    "territory": {
+        "fr": "territoire", "de": "Territorium", "nl": "territorium", "es": "territorio", "pt": "território", "it": "territorio",
+    },
+    "Not named yet — “CPL n” is the label a new CPL is given, not a name.": {
+        "fr": "Pas encore nommée — « CPL n » est l’étiquette d’une nouvelle CPL, pas un nom.",
+        "de": "Noch nicht benannt — „CPL n“ ist die Bezeichnung einer neuen CPL, kein Name.",
+        "nl": "Nog geen naam — ‘CPL n’ is het label van een nieuwe CPL, geen naam.",
+        "es": "Aún sin nombre — «CPL n» es la etiqueta de una CPL nueva, no un nombre.",
+        "pt": "Ainda sem nome — «CPL n» é a etiqueta de uma CPL nova, não um nome.",
+        "it": "Non ancora nominata — «CPL n» è l’etichetta di una nuova CPL, non un nome.",
+    },
+    "Says something this export does not: %@.": {
+        "fr": "Dit autre chose que cet export : %@.",
+        "de": "Sagt etwas, das dieser Export nicht tut: %@.",
+        "nl": "Zegt iets wat deze export niet doet: %@.",
+        "es": "Dice algo que esta exportación no hace: %@.",
+        "pt": "Diz algo que esta exportação não faz: %@.",
+        "it": "Dice qualcosa che questa esportazione non fa: %@.",
+    },
+    "Dated another day — written as it is unless updated.": {
+        "fr": "Datée d’un autre jour — écrite telle quelle si elle n’est pas mise à jour.",
+        "de": "Mit einem anderen Tag datiert — wird so geschrieben, wenn sie nicht aktualisiert wird.",
+        "nl": "Gedateerd op een andere dag — zo geschreven tenzij bijgewerkt.",
+        "es": "Fechada otro día — se escribe tal cual salvo que se actualice.",
+        "pt": "Datada de outro dia — escrita tal como está, a menos que seja atualizada.",
+        "it": "Datata un altro giorno — scritta così com’è se non aggiornata.",
+    },
+    "“%@” is not named yet: a title of the form “CPL n” is the label a new CPL is given, not a name, so it is not written. Name it in the reel editor, or use the name proposed for it below.": {
+        "fr": "« %@ » n’est pas encore nommée : un titre de la forme « CPL n » est l’étiquette d’une nouvelle CPL, pas un nom, et n’est donc pas écrit. Nommez-la dans l’éditeur de bobines, ou utilisez le nom proposé ci-dessous.",
+        "de": "„%@“ ist noch nicht benannt: Ein Titel der Form „CPL n“ ist die Bezeichnung einer neuen CPL, kein Name, und wird daher nicht geschrieben. Benennen Sie sie im Rollen-Editor oder verwenden Sie den unten vorgeschlagenen Namen.",
+        "nl": "‘%@’ heeft nog geen naam: een titel van de vorm ‘CPL n’ is het label van een nieuwe CPL, geen naam, en wordt dus niet geschreven. Geef hem een naam in de reel-editor, of gebruik de naam die hieronder wordt voorgesteld.",
+        "es": "«%@» aún no tiene nombre: un título de la forma «CPL n» es la etiqueta de una CPL nueva, no un nombre, así que no se escribe. Póngale uno en el editor de rollos o use el nombre propuesto abajo.",
+        "pt": "«%@» ainda não tem nome: um título da forma «CPL n» é a etiqueta de uma CPL nova, não um nome, por isso não é escrito. Dê-lhe um no editor de bobinas ou use o nome proposto abaixo.",
+        "it": "«%@» non ha ancora un nome: un titolo della forma «CPL n» è l’etichetta di una nuova CPL, non un nome, quindi non viene scritto. Assegnalo nell’editor delle bobine, o usa il nome proposto qui sotto.",
+    },
+    "Some names say something this export does not do. Update them below before exporting.": {
+        "fr": "Certains noms disent autre chose que ce que fait cet export. Mettez-les à jour ci-dessous avant d’exporter.",
+        "de": "Einige Namen sagen etwas, das dieser Export nicht tut. Aktualisieren Sie sie unten vor dem Export.",
+        "nl": "Sommige namen zeggen iets wat deze export niet doet. Werk ze hieronder bij voordat u exporteert.",
+        "es": "Algunos nombres dicen algo que esta exportación no hace. Actualícelos abajo antes de exportar.",
+        "pt": "Alguns nomes dizem algo que esta exportação não faz. Atualize-os abaixo antes de exportar.",
+        "it": "Alcuni nomi dicono qualcosa che questa esportazione non fa. Aggiornali qui sotto prima di esportare.",
+    },
+    "Update Names": {
+        "fr": "Mettre à jour les noms", "de": "Namen aktualisieren", "nl": "Namen bijwerken",
+        "es": "Actualizar nombres", "pt": "Atualizar nomes", "it": "Aggiorna i nomi",
+    },
+    "Write every corrected name above. A CPL's title changes in one undo step (⌘Z).": {
+        "fr": "Écrit chaque nom corrigé ci-dessus. Les titres des CPL changent en une seule étape d’annulation (⌘Z).",
+        "de": "Schreibt jeden oben korrigierten Namen. Die Titel der CPLs ändern sich in einem Widerrufschritt (⌘Z).",
+        "nl": "Schrijft elke hierboven gecorrigeerde naam. De titels van de CPL’s veranderen in één ongedaan-maakstap (⌘Z).",
+        "es": "Escribe cada nombre corregido arriba. Los títulos de las CPL cambian en un solo paso de deshacer (⌘Z).",
+        "pt": "Escreve cada nome corrigido acima. Os títulos das CPL mudam num só passo de anular (⌘Z).",
+        "it": "Scrive ogni nome corretto qui sopra. I titoli delle CPL cambiano in un solo passo di annullamento (⌘Z).",
+    },
+    "Some CPL names say something this package does not.": {
+        "fr": "Certains noms de CPL disent autre chose que ce paquet.",
+        "de": "Einige CPL-Namen sagen etwas, das dieses Paket nicht ist.",
+        "nl": "Sommige CPL-namen zeggen iets wat dit pakket niet is.",
+        "es": "Algunos nombres de CPL dicen algo que este paquete no es.",
+        "pt": "Alguns nomes de CPL dizem algo que este pacote não é.",
+        "it": "Alcuni nomi di CPL dicono qualcosa che questo pacchetto non è.",
+    },
+})
+
+# -- The name check: what Update Names writes, and Update DCP's questions.
+T.update({
+    "Date it today": {
+        "fr": "Dater d’aujourd’hui", "de": "Auf heute datieren", "nl": "Dateren op vandaag",
+        "es": "Fechar hoy", "pt": "Datar de hoje", "it": "Datare a oggi",
+    },
+    "Replace the date in this name with today's. Unticked, the name keeps the date it has.": {
+        "fr": "Remplace la date de ce nom par celle d’aujourd’hui. Décoché, le nom garde sa date.",
+        "de": "Ersetzt das Datum in diesem Namen durch das heutige. Ohne Häkchen behält der Name sein Datum.",
+        "nl": "Vervangt de datum in deze naam door die van vandaag. Niet aangevinkt houdt de naam zijn datum.",
+        "es": "Sustituye la fecha de este nombre por la de hoy. Sin marcar, el nombre conserva su fecha.",
+        "pt": "Substitui a data deste nome pela de hoje. Desmarcado, o nome mantém a data que tem.",
+        "it": "Sostituisce la data di questo nome con quella di oggi. Senza spunta, il nome mantiene la sua data.",
+    },
+    "Write the corrected names above: every name this export refuses, and the changes ticked. CPL titles change in one undo step (⌘Z).": {
+        "fr": "Écrit les noms corrigés ci-dessus : chaque nom que cet export refuse, et les changements cochés. Les titres des CPL changent en une seule étape d’annulation (⌘Z).",
+        "de": "Schreibt die oben korrigierten Namen: jeden Namen, den dieser Export ablehnt, und die angekreuzten Änderungen. Die Titel der CPLs ändern sich in einem Widerrufschritt (⌘Z).",
+        "nl": "Schrijft de hierboven gecorrigeerde namen: elke naam die deze export weigert, en de aangevinkte wijzigingen. De titels van de CPL’s veranderen in één ongedaan-maakstap (⌘Z).",
+        "es": "Escribe los nombres corregidos arriba: cada nombre que esta exportación rechaza y los cambios marcados. Los títulos de las CPL cambian en un solo paso de deshacer (⌘Z).",
+        "pt": "Escreve os nomes corrigidos acima: cada nome que esta exportação recusa e as alterações assinaladas. Os títulos das CPL mudam num só passo de anular (⌘Z).",
+        "it": "Scrive i nomi corretti qui sopra: ogni nome che questa esportazione rifiuta e le modifiche spuntate. I titoli delle CPL cambiano in un solo passo di annullamento (⌘Z).",
+    },
+    "%@: the name says %@, the Metadata tab says %@. Both are written as they are.": {
+        "fr": "%1$@ : le nom dit %2$@, l’onglet Métadonnées dit %3$@. Les deux sont écrits tels quels.",
+        "de": "%1$@: Der Name sagt %2$@, der Tab Metadaten sagt %3$@. Beide werden so geschrieben, wie sie sind.",
+        "nl": "%1$@: de naam zegt %2$@, het tabblad Metadata zegt %3$@. Beide worden geschreven zoals ze zijn.",
+        "es": "%1$@: el nombre dice %2$@, la pestaña Metadatos dice %3$@. Ambos se escriben tal como están.",
+        "pt": "%1$@: o nome diz %2$@, o separador Metadados diz %3$@. Ambos são escritos como estão.",
+        "it": "%1$@: il nome dice %2$@, la scheda Metadati dice %3$@. Entrambi vengono scritti così come sono.",
+    },
+    "The name says %@ subtitles and this CPL has no subtitle track. Burned-in subtitles are written in lower case.": {
+        "fr": "Le nom annonce des sous-titres %@ et cette CPL n’a pas de piste de sous-titres. Des sous-titres incrustés s’écrivent en minuscules.",
+        "de": "Der Name nennt Untertitel %@, und diese CPL hat keine Untertitelspur. Eingebrannte Untertitel werden klein geschrieben.",
+        "nl": "De naam vermeldt ondertitels %@ en deze CPL heeft geen ondertitelspoor. Ingebrande ondertitels worden in kleine letters geschreven.",
+        "es": "El nombre indica subtítulos %@ y esta CPL no tiene pista de subtítulos. Los subtítulos incrustados se escriben en minúsculas.",
+        "pt": "O nome indica legendas %@ e esta CPL não tem faixa de legendas. As legendas incrustadas escrevem-se em minúsculas.",
+        "it": "Il nome indica sottotitoli %@ e questa CPL non ha una traccia di sottotitoli. I sottotitoli impressi si scrivono in minuscolo.",
+    },
+    "%@: this could not be read from the name with certainty, so the name is not corrected.": {
+        "fr": "%@ : cela n’a pas pu être lu dans le nom avec certitude, le nom n’est donc pas corrigé.",
+        "de": "%@: Das ließ sich im Namen nicht sicher lesen, daher wird der Name nicht korrigiert.",
+        "nl": "%@: dit kon niet met zekerheid uit de naam worden gelezen, dus de naam wordt niet gecorrigeerd.",
+        "es": "%@: no se ha podido leer con certeza en el nombre, así que el nombre no se corrige.",
+        "pt": "%@: não foi possível ler isto no nome com certeza, por isso o nome não é corrigido.",
+        "it": "%@: non è stato possibile leggerlo nel nome con certezza, quindi il nome non viene corretto.",
+    },
+    "Change the name: write %@": {
+        "fr": "Changer le nom : écrire %@", "de": "Namen ändern: %@ schreiben", "nl": "De naam wijzigen: %@ schrijven",
+        "es": "Cambiar el nombre: escribir %@", "pt": "Alterar o nome: escrever %@", "it": "Cambiare il nome: scrivere %@",
+    },
+    "Only the name changes. The Metadata tab and the picture are not touched; unticked, the name is written as it is.": {
+        "fr": "Seul le nom change. L’onglet Métadonnées et l’image ne sont pas touchés ; décoché, le nom est écrit tel quel.",
+        "de": "Nur der Name ändert sich. Der Tab Metadaten und das Bild bleiben unberührt; ohne Häkchen wird der Name so geschrieben, wie er ist.",
+        "nl": "Alleen de naam verandert. Het tabblad Metadata en het beeld blijven onaangeroerd; niet aangevinkt wordt de naam geschreven zoals hij is.",
+        "es": "Solo cambia el nombre. La pestaña Metadatos y la imagen no se tocan; sin marcar, el nombre se escribe tal como está.",
+        "pt": "Só o nome muda. O separador Metadados e a imagem não são tocados; desmarcado, o nome é escrito como está.",
+        "it": "Cambia solo il nome. La scheda Metadati e l’immagine non vengono toccate; senza spunta, il nome viene scritto così com’è.",
+    },
+    "Checking the key folders…": {
+        "fr": "Vérification des dossiers de clés…", "de": "Schlüsselordner werden geprüft…", "nl": "Sleutelmappen controleren…",
+        "es": "Comprobando las carpetas de claves…", "pt": "A verificar as pastas de chaves…", "it": "Verifica delle cartelle delle chiavi…",
+    },
+    "The folders chosen for the content keys are checked before the export is queued. Click to stop: nothing is queued.": {
+        "fr": "Les dossiers choisis pour les clés de contenu sont vérifiés avant la mise en file de l’export. Cliquez pour arrêter : rien n’est mis en file.",
+        "de": "Die für die Inhaltsschlüssel gewählten Ordner werden geprüft, bevor der Export eingereiht wird. Zum Abbrechen klicken: Nichts wird eingereiht.",
+        "nl": "De mappen die voor de inhoudssleutels zijn gekozen, worden gecontroleerd voordat de export in de wachtrij komt. Klik om te stoppen: er komt niets in de wachtrij.",
+        "es": "Las carpetas elegidas para las claves de contenido se comprueban antes de poner la exportación en cola. Haga clic para detener: no se pone nada en cola.",
+        "pt": "As pastas escolhidas para as chaves de conteúdo são verificadas antes de a exportação entrar na fila. Clique para parar: nada entra na fila.",
+        "it": "Le cartelle scelte per le chiavi di contenuto vengono verificate prima di mettere in coda l’esportazione. Fare clic per interrompere: nulla viene messo in coda.",
+    },
+    "Each name below is shown with a corrected one, which can be edited. Nothing is renamed until the update is confirmed.": {
+        "fr": "Chaque nom ci-dessous est suivi d’un nom corrigé, qui peut être modifié. Rien n’est renommé tant que la mise à jour n’est pas confirmée.",
+        "de": "Jeder Name unten wird mit einem korrigierten Namen gezeigt, der bearbeitet werden kann. Nichts wird umbenannt, bevor die Aktualisierung bestätigt ist.",
+        "nl": "Elke naam hieronder wordt getoond met een gecorrigeerde naam, die kan worden bewerkt. Er wordt niets hernoemd voordat de update is bevestigd.",
+        "es": "Cada nombre de abajo se muestra con uno corregido, que se puede editar. Nada cambia de nombre hasta que se confirme la actualización.",
+        "pt": "Cada nome abaixo é mostrado com um nome corrigido, que pode ser editado. Nada muda de nome até a atualização ser confirmada.",
+        "it": "Ogni nome qui sotto è mostrato con un nome corretto, che si può modificare. Nulla viene rinominato finché l’aggiornamento non è confermato.",
+    },
+    "These CPL names are rewritten in the package and in this project:": {
+        "fr": "Ces noms de CPL sont réécrits dans le package et dans ce projet :",
+        "de": "Diese CPL-Namen werden im Paket und in diesem Projekt neu geschrieben:",
+        "nl": "Deze CPL-namen worden in het pakket en in dit project herschreven:",
+        "es": "Estos nombres de CPL se reescriben en el paquete y en este proyecto:",
+        "pt": "Estes nomes de CPL são reescritos no pacote e neste projeto:",
+        "it": "Questi nomi di CPL vengono riscritti nel pacchetto e in questo progetto:",
+    },
+    "The folder keeps its name, “%@”: Update DCP rewrites the package where it is and never renames it. “%@”, the name the main window shows for the package, is the name Export writes a new package under.": {
+        "fr": "Le dossier garde son nom, « %1$@ » : Mettre à jour le DCP réécrit le package là où il est et ne le renomme jamais. « %2$@ », le nom que la fenêtre principale affiche pour le package, est celui sous lequel Exporter écrit un nouveau package.",
+        "de": "Der Ordner behält seinen Namen, „%1$@“: DCP aktualisieren schreibt das Paket an Ort und Stelle neu und benennt es nie um. „%2$@“, der Name, den das Hauptfenster für das Paket zeigt, ist der Name, unter dem Exportieren ein neues Paket schreibt.",
+        "nl": "De map houdt zijn naam, ‘%1$@’: DCP bijwerken herschrijft het pakket waar het staat en hernoemt het nooit. ‘%2$@’, de naam die het hoofdvenster voor het pakket toont, is de naam waaronder Exporteren een nieuw pakket schrijft.",
+        "es": "La carpeta conserva su nombre, «%1$@»: Actualizar DCP reescribe el paquete donde está y nunca le cambia el nombre. «%2$@», el nombre que la ventana principal muestra para el paquete, es el nombre con el que Exportar escribe un paquete nuevo.",
+        "pt": "A pasta mantém o nome, «%1$@»: Atualizar DCP reescreve o pacote onde está e nunca lhe muda o nome. «%2$@», o nome que a janela principal mostra para o pacote, é o nome com que Exportar escreve um pacote novo.",
+        "it": "La cartella mantiene il suo nome, «%1$@»: Aggiorna DCP riscrive il pacchetto dove si trova e non lo rinomina mai. «%2$@», il nome che la finestra principale mostra per il pacchetto, è quello con cui Esporta scrive un nuovo pacchetto.",
+    },
+})
+
+# Audio meters: source and output, solo, placement, routing from the meters;
+# editing a sound asset's channels (GitHub issues cobaltfilms/AlphaDCP#18, #24, #27, #28).
+T.update({
+    "Audio Routing… — which channel is heard on which output": {'fr': 'Routage audio… — quel canal est entendu sur quelle sortie', 'de': 'Audio-Routing… — welcher Kanal auf welchem Ausgang zu hören ist', 'nl': 'Audiorouting… — welk kanaal op welke uitgang te horen is', 'es': 'Enrutamiento de audio… — qué canal se oye en qué salida', 'pt': 'Encaminhamento de áudio… — que canal se ouve em que saída', 'it': 'Instradamento audio… — quale canale si sente su quale uscita'},
+    "Solo": {'fr': 'Solo', 'de': 'Solo', 'nl': 'Solo', 'es': 'Solo', 'pt': 'Solo', 'it': 'Solo'},
+    "A solo is on: only the soloed channels are heard. Click to clear every solo. Monitoring only — nothing is written into the package.": {'fr': 'Un solo est actif : seuls les canaux en solo sont entendus. Cliquez pour retirer tous les solos. Écoute uniquement — rien n’est écrit dans le package.', 'de': 'Ein Solo ist aktiv: Nur die Solo-Kanäle sind zu hören. Klicken, um alle Solos aufzuheben. Nur zum Abhören — nichts wird in das Paket geschrieben.', 'nl': 'Er staat een solo aan: alleen de solokanalen zijn te horen. Klik om alle solo’s op te heffen. Alleen voor het beluisteren — er wordt niets in het pakket geschreven.', 'es': 'Hay un solo activo: solo se oyen los canales en solo. Haz clic para quitar todos los solos. Solo para la escucha: no se escribe nada en el paquete.', 'pt': 'Há um solo ativo: só se ouvem os canais em solo. Clique para retirar todos os solos. Apenas para escuta — nada é escrito no pacote.', 'it': 'È attivo un solo: si sentono solo i canali in solo. Fai clic per togliere tutti i solo. Solo per l’ascolto — nel pacchetto non viene scritto nulla.'},
+    "Clear Solo": {'fr': 'Retirer le solo', 'de': 'Solo aufheben', 'nl': 'Solo opheffen', 'es': 'Quitar el solo', 'pt': 'Retirar o solo', 'it': 'Togli il solo'},
+    "Beside the Viewer": {'fr': 'À côté du visualiseur', 'de': 'Neben dem Viewer', 'nl': 'Naast de viewer', 'es': 'Junto al visor', 'pt': 'Ao lado do visualizador', 'it': 'Accanto al visore'},
+    "Bottom of the Inspector": {'fr': 'En bas de l’inspecteur', 'de': 'Unten im Inspektor', 'nl': 'Onder in de inspector', 'es': 'Abajo del inspector', 'pt': 'No fundo do inspetor', 'it': 'In fondo all’ispettore'},
+    "Audio Meters Position": {'fr': 'Position des vumètres', 'de': 'Position der Audiopegel', 'nl': 'Positie van de audiometers', 'es': 'Posición de los medidores de audio', 'pt': 'Posição dos medidores de áudio', 'it': 'Posizione dei misuratori audio'},
+    "Where the meters sit: beside the viewer, vertical, or at the bottom of the inspector, horizontal": {'fr': 'Où se placent les vumètres : à côté du visualiseur, verticaux, ou en bas de l’inspecteur, horizontaux', 'de': 'Wo die Pegel stehen: neben dem Viewer, senkrecht, oder unten im Inspektor, waagerecht', 'nl': 'Waar de meters staan: naast de viewer, verticaal, of onder in de inspector, horizontaal', 'es': 'Dónde van los medidores: junto al visor, en vertical, o abajo del inspector, en horizontal', 'pt': 'Onde ficam os medidores: ao lado do visualizador, na vertical, ou no fundo do inspetor, na horizontal', 'it': 'Dove stanno i misuratori: accanto al visore, in verticale, o in fondo all’ispettore, in orizzontale'},
+    "Output · muted": {'fr': 'Sortie · muette', 'de': 'Ausgabe · stumm', 'nl': 'Uitvoer · gedempt', 'es': 'Salida · silenciada', 'pt': 'Saída · silenciada', 'it': 'Uscita · muta'},
+    "Output · %@": {'fr': 'Sortie · %1$@', 'de': 'Ausgabe · %1$@', 'nl': 'Uitvoer · %1$@', 'es': 'Salida · %1$@', 'pt': 'Saída · %1$@', 'it': 'Uscita · %1$@'},
+    "Nothing is routed to an interface: the player's own output is heard, and there is no output to meter.": {'fr': 'Rien n’est routé vers une interface : c’est la sortie propre du lecteur qui est entendue, et il n’y a pas de sortie à mesurer.', 'de': 'Nichts ist auf ein Interface geroutet: Zu hören ist die eigene Ausgabe des Players, und es gibt keine Ausgabe zu messen.', 'nl': 'Er is niets naar een interface gerouteerd: de eigen uitvoer van de speler is te horen, en er is geen uitvoer om te meten.', 'es': 'No hay nada enrutado a una interfaz: se oye la salida propia del reproductor y no hay salida que medir.', 'pt': 'Nada está encaminhado para uma interface: ouve-se a saída própria do leitor e não há saída a medir.', 'it': 'Nulla è instradato verso un’interfaccia: si sente l’uscita propria del lettore e non c’è un’uscita da misurare.'},
+    "Solo %@: hear it alone. Option-click to solo only this channel. For listening only — nothing is written into the package.": {'fr': 'Solo %1$@ : l’entendre seul. Option-clic pour ne mettre en solo que ce canal. Pour l’écoute uniquement — rien n’est écrit dans le package.', 'de': 'Solo %1$@: allein anhören. Wahltaste-Klick, um nur diesen Kanal solo zu schalten. Nur zum Abhören — nichts wird in das Paket geschrieben.', 'nl': 'Solo %1$@: alleen beluisteren. Option-klik om alleen dit kanaal solo te zetten. Alleen voor het beluisteren — er wordt niets in het pakket geschreven.', 'es': 'Solo %1$@: oírlo aislado. Opción-clic para dejar en solo solo este canal. Solo para la escucha: no se escribe nada en el paquete.', 'pt': 'Solo %1$@: ouvi-lo sozinho. Option-clique para pôr em solo apenas este canal. Apenas para escuta — nada é escrito no pacote.', 'it': 'Solo %1$@: ascoltarlo da solo. Opzione-clic per mettere in solo solo questo canale. Solo per l’ascolto — nel pacchetto non viene scritto nulla.'},
+    "%@ reaches no output in this routing, so its solo is silence. Open Audio Routing to send it somewhere.": {'fr': '%1$@ n’atteint aucune sortie dans ce routage : son solo est donc du silence. Ouvrez le routage audio pour l’envoyer quelque part.', 'de': '%1$@ erreicht in diesem Routing keinen Ausgang, sein Solo ist also Stille. Öffnen Sie das Audio-Routing, um ihn irgendwohin zu schicken.', 'nl': '%1$@ bereikt in deze routing geen uitgang, dus zijn solo is stilte. Open de audiorouting om het ergens heen te sturen.', 'es': '%1$@ no llega a ninguna salida en este enrutamiento, así que su solo es silencio. Abre el enrutamiento de audio para enviarlo a algún sitio.', 'pt': '%1$@ não chega a nenhuma saída neste encaminhamento, por isso o seu solo é silêncio. Abra o encaminhamento de áudio para o enviar para algum lado.', 'it': '%1$@ non raggiunge nessuna uscita in questo instradamento, quindi il suo solo è silenzio. Apri l’instradamento audio per mandarlo da qualche parte.'},
+    "Solo %@": {'fr': 'Solo %1$@', 'de': 'Solo %1$@', 'nl': 'Solo %1$@', 'es': 'Solo %1$@', 'pt': 'Solo %1$@', 'it': 'Solo %1$@'},
+    "Source: the package's channels, before routing. Output: what the interface is sent. Click to clear the clip indicators.": {'fr': 'Source : les canaux du package, avant routage. Sortie : ce qui est envoyé à l’interface. Cliquez pour effacer les témoins de saturation.', 'de': 'Quelle: die Kanäle des Pakets vor dem Routing. Ausgabe: was an das Interface geht. Zum Zurücksetzen der Übersteuerungsanzeigen klicken.', 'nl': 'Bron: de kanalen van het pakket, vóór de routing. Uitvoer: wat naar de interface gaat. Klik om de clipindicatoren te wissen.', 'es': 'Origen: los canales del paquete, antes del enrutamiento. Salida: lo que se envía a la interfaz. Haz clic para borrar los indicadores de saturación.', 'pt': 'Origem: os canais do pacote, antes do encaminhamento. Saída: o que é enviado para a interface. Clique para limpar os indicadores de saturação.', 'it': 'Sorgente: i canali del pacchetto, prima dell’instradamento. Uscita: ciò che viene inviato all’interfaccia. Fai clic per azzerare gli indicatori di saturazione.'},
+    "A solo is on — only the soloed channels are heard. Clear it from the meters.": {'fr': 'Un solo est actif — seuls les canaux en solo sont entendus. Retirez-le depuis les vumètres.', 'de': 'Ein Solo ist aktiv — nur die Solo-Kanäle sind zu hören. Heben Sie es bei den Audiopegeln auf.', 'nl': 'Er staat een solo aan — alleen de solokanalen zijn te horen. Hef hem op bij de audiometers.', 'es': 'Hay un solo activo: solo se oyen los canales en solo. Quítalo desde los medidores.', 'pt': 'Há um solo ativo — só se ouvem os canais em solo. Retire-o nos medidores.', 'it': 'È attivo un solo — si sentono solo i canali in solo. Toglilo dai misuratori.'},
+    "Edit Audio Channels…": {'fr': 'Modifier les canaux audio…', 'de': 'Audiokanäle bearbeiten…', 'nl': 'Audiokanalen bewerken…', 'es': 'Editar los canales de audio…', 'pt': 'Editar os canais de áudio…', 'it': 'Modifica i canali audio…'},
+    "This sound track file is already wrapped: its channels and their layout are inside it. Unwrap Essence… gives its WAV back, to import again with another layout.": {'fr': 'Ce fichier de piste son est déjà encapsulé : ses canaux et leur disposition sont à l’intérieur. Extraire l’essence… rend son WAV, à importer de nouveau avec une autre disposition.', 'de': 'Diese Tonspurdatei ist bereits gewrappt: Ihre Kanäle und deren Belegung stecken darin. Essenz entpacken… gibt ihr WAV zurück, um es mit einer anderen Belegung erneut zu importieren.', 'nl': 'Dit geluidstrackbestand is al ingepakt: de kanalen en hun indeling zitten erin. Essentie uitpakken… geeft de WAV terug, om opnieuw te importeren met een andere indeling.', 'es': 'Este archivo de pista de sonido ya está encapsulado: sus canales y su disposición están dentro. Extraer la esencia… devuelve su WAV, para importarlo de nuevo con otra disposición.', 'pt': 'Este ficheiro de pista de som já está encapsulado: os seus canais e a disposição estão lá dentro. Extrair a essência… devolve o WAV, para o importar de novo com outra disposição.', 'it': 'Questo file di traccia audio è già incapsulato: i suoi canali e la loro disposizione sono al suo interno. Estrai l’essenza… restituisce il suo WAV, da importare di nuovo con un’altra disposizione.'},
+    "A WAV gets its channel layout when it becomes a sound asset.": {'fr': 'Un WAV reçoit sa disposition de canaux quand il devient un asset son.', 'de': 'Ein WAV erhält seine Kanalbelegung, wenn es zu einem Ton-Asset wird.', 'nl': 'Een WAV krijgt zijn kanaalindeling wanneer het een geluidsasset wordt.', 'es': 'Un WAV recibe su disposición de canales cuando se convierte en un recurso de sonido.', 'pt': 'Um WAV recebe a disposição de canais quando se torna um recurso de som.', 'it': 'Un WAV riceve la sua disposizione dei canali quando diventa un asset audio.'},
+})
+
+# Audio meters: a solo auditioned on 1–2, silent on SDI, or not
+# applied (cobaltfilms/AlphaDCP#27).
+T.update({
+    "Nothing is routed to an interface: the player's own mix is heard.": {'fr': 'Rien n’est routé vers une interface : c’est le mixage du lecteur qui est entendu.', 'de': 'Nichts ist auf ein Interface geroutet: Zu hören ist die eigene Mischung des Players.', 'nl': 'Er is niets naar een interface gerouteerd: de eigen mix van de speler is te horen.', 'es': 'No hay nada enrutado a una interfaz: se oye la mezcla propia del reproductor.', 'pt': 'Nada está encaminhado para uma interface: ouve-se a mistura do próprio leitor.', 'it': 'Nulla è instradato a un’interfaccia: si sente il mix del lettore stesso.'},
+    "Shuttle and reverse play the full mix; the solo returns at normal speed.": {'fr': 'La lecture rapide et la lecture arrière font entendre le mixage complet ; le solo revient à vitesse normale.', 'de': 'Shuttle und Rückwärtswiedergabe spielen die ganze Mischung; das Solo kehrt bei normaler Geschwindigkeit zurück.', 'nl': 'Shuttle en achteruit spelen de volledige mix; de solo keert terug op normale snelheid.', 'es': 'El avance rápido y la marcha atrás reproducen la mezcla completa; el solo vuelve a velocidad normal.', 'pt': 'O avanço rápido e a reprodução inversa tocam a mistura completa; o solo volta à velocidade normal.', 'it': 'Shuttle e riproduzione all’indietro suonano il mix completo; il solo torna a velocità normale.'},
+    "%@: not in this routing, heard on outputs 1–2.": {'fr': '%1$@ : absent de ce routage, entendu sur les sorties 1–2.', 'de': '%1$@: nicht in diesem Routing, zu hören auf den Ausgängen 1–2.', 'nl': '%1$@: niet in deze routing, te horen op uitgangen 1–2.', 'es': '%1$@: no está en este enrutamiento, se oye en las salidas 1–2.', 'pt': '%1$@: fora deste encaminhamento, ouvido nas saídas 1–2.', 'it': '%1$@: non è in questo instradamento, si sente sulle uscite 1–2.'},
+    "%@: not sent to SDI, silent on the card.": {'fr': '%1$@ : non envoyé en SDI, muet sur la carte.', 'de': '%1$@: nicht an SDI gesendet, auf der Karte stumm.', 'nl': '%1$@: niet naar SDI gestuurd, stil op de kaart.', 'es': '%1$@: no se envía a SDI, en silencio en la tarjeta.', 'pt': '%1$@: não enviado para SDI, em silêncio na placa.', 'it': '%1$@: non inviato all’SDI, muto sulla scheda.'},
+    "Solo · not applied": {'fr': 'Solo · non appliqué', 'de': 'Solo · nicht angewendet', 'nl': 'Solo · niet toegepast', 'es': 'Solo · no aplicado', 'pt': 'Solo · não aplicado', 'it': 'Solo · non applicato'},
+    "A solo is set but not heard now: the full mix is. Click to clear every solo.": {'fr': 'Un solo est réglé mais n’est pas entendu maintenant : c’est le mixage complet qui l’est. Cliquez pour retirer tous les solos.', 'de': 'Ein Solo ist gesetzt, aber jetzt nicht zu hören: Zu hören ist die ganze Mischung. Klicken, um alle Solos aufzuheben.', 'nl': 'Er staat een solo, maar die is nu niet te horen: de volledige mix wel. Klik om alle solo’s op te heffen.', 'es': 'Hay un solo puesto, pero ahora no se oye: se oye la mezcla completa. Haz clic para quitar todos los solos.', 'pt': 'Há um solo definido, mas agora não se ouve: ouve-se a mistura completa. Clique para retirar todos os solos.', 'it': 'È impostato un solo, ma ora non si sente: si sente il mix completo. Fai clic per togliere tutti i solo.'},
+    "%@ is not in this routing: while soloed it is heard on outputs 1–2. Click to take the solo off.": {'fr': '%1$@ est absent de ce routage : en solo, il est entendu sur les sorties 1–2. Cliquez pour retirer le solo.', 'de': '%1$@ ist nicht in diesem Routing: Solo geschaltet ist er auf den Ausgängen 1–2 zu hören. Klicken, um das Solo aufzuheben.', 'nl': '%1$@ zit niet in deze routing: solo is het te horen op uitgangen 1–2. Klik om de solo op te heffen.', 'es': '%1$@ no está en este enrutamiento: en solo se oye en las salidas 1–2. Haz clic para quitar el solo.', 'pt': '%1$@ não está neste encaminhamento: em solo ouve-se nas saídas 1–2. Clique para retirar o solo.', 'it': '%1$@ non è in questo instradamento: in solo si sente sulle uscite 1–2. Fai clic per togliere il solo.'},
+    "%@ is not sent to SDI: its solo is silent on the card. Open Audio Routing to send it there.": {'fr': '%1$@ n’est pas envoyé en SDI : son solo est muet sur la carte. Ouvrez le routage audio pour l’y envoyer.', 'de': '%1$@ wird nicht an SDI gesendet: Sein Solo ist auf der Karte stumm. Öffnen Sie das Audio-Routing, um ihn dorthin zu senden.', 'nl': '%1$@ wordt niet naar SDI gestuurd: de solo is stil op de kaart. Open de audiorouting om het daarheen te sturen.', 'es': '%1$@ no se envía a SDI: su solo está en silencio en la tarjeta. Abre el enrutamiento de audio para enviarlo allí.', 'pt': '%1$@ não é enviado para SDI: o seu solo está em silêncio na placa. Abra o encaminhamento de áudio para o enviar para lá.', 'it': '%1$@ non è inviato all’SDI: il suo solo è muto sulla scheda. Apri l’instradamento audio per mandarlo lì.'},
+    "Solo %@ is set but not heard now: the full mix is.": {'fr': 'Le solo %1$@ est réglé mais n’est pas entendu maintenant : c’est le mixage complet qui l’est.', 'de': 'Solo %1$@ ist gesetzt, aber jetzt nicht zu hören: Zu hören ist die ganze Mischung.', 'nl': 'Solo %1$@ staat aan, maar is nu niet te horen: de volledige mix wel.', 'es': 'El solo %1$@ está puesto, pero ahora no se oye: se oye la mezcla completa.', 'pt': 'O solo %1$@ está definido, mas agora não se ouve: ouve-se a mistura completa.', 'it': 'Il solo %1$@ è impostato, ma ora non si sente: si sente il mix completo.'},
+    "On, heard on outputs 1–2": {'fr': 'Activé, entendu sur les sorties 1–2', 'de': 'Ein, zu hören auf den Ausgängen 1–2', 'nl': 'Aan, te horen op uitgangen 1–2', 'es': 'Activado, se oye en las salidas 1–2', 'pt': 'Ligado, ouvido nas saídas 1–2', 'it': 'Attivato, si sente sulle uscite 1–2'},
+    "On, not sent to SDI": {'fr': 'Activé, non envoyé en SDI', 'de': 'Ein, nicht an SDI gesendet', 'nl': 'Aan, niet naar SDI gestuurd', 'es': 'Activado, no se envía a SDI', 'pt': 'Ligado, não enviado para SDI', 'it': 'Attivato, non inviato all’SDI'},
+    "On, not applied": {'fr': 'Activé, non appliqué', 'de': 'Ein, nicht angewendet', 'nl': 'Aan, niet toegepast', 'es': 'Activado, no aplicado', 'pt': 'Ligado, não aplicado', 'it': 'Attivato, non applicato'},
+    "A solo is set but not applied now — the full mix is heard. Clear it from the meters.": {'fr': 'Un solo est réglé mais n’est pas appliqué maintenant — c’est le mixage complet qui est entendu. Retirez-le depuis les vumètres.', 'de': 'Ein Solo ist gesetzt, aber jetzt nicht angewendet — zu hören ist die ganze Mischung. Heben Sie es bei den Audiopegeln auf.', 'nl': 'Er staat een solo, maar die is nu niet toegepast — de volledige mix is te horen. Hef hem op bij de audiometers.', 'es': 'Hay un solo puesto, pero ahora no se aplica: se oye la mezcla completa. Quítalo desde los medidores.', 'pt': 'Há um solo definido, mas agora não está aplicado — ouve-se a mistura completa. Retire-o nos medidores.', 'it': 'È impostato un solo, ma ora non è applicato — si sente il mix completo. Toglilo dai misuratori.'},
+    "Solo on %@: only the soloed channels are heard, not this whole routing.": {'fr': 'Solo sur %1$@ : seuls les canaux en solo sont entendus, pas tout ce routage.', 'de': 'Solo auf %1$@: Nur die Solo-Kanäle sind zu hören, nicht dieses ganze Routing.', 'nl': 'Solo op %1$@: alleen de solokanalen zijn te horen, niet deze hele routing.', 'es': 'Solo en %1$@: solo se oyen los canales en solo, no todo este enrutamiento.', 'pt': 'Solo em %1$@: só se ouvem os canais em solo, não todo este encaminhamento.', 'it': 'Solo su %1$@: si sentono solo i canali in solo, non tutto questo instradamento.'},
+})
+
+# Audio meters: a channel not read cannot be soloed; Read All
+# Channels; an audition into muted outputs (cobaltfilms/AlphaDCP#27).
+T.update({
+    "Read All Channels": {'fr': 'Lire tous les canaux', 'de': 'Alle Kanäle lesen', 'nl': 'Alle kanalen lezen', 'es': 'Leer todos los canales', 'pt': 'Ler todos os canais', 'it': 'Leggi tutti i canali'},
+    "Read the sound again with every channel of the package, as a routing that uses them would, so any channel can be soloed. Playback keeps its position.": {'fr': 'Relire le son avec tous les canaux du package, comme le ferait un routage qui les utilise, pour pouvoir mettre n’importe quel canal en solo. La lecture garde sa position.', 'de': 'Den Ton mit allen Kanälen des Pakets neu lesen, wie es ein Routing täte, das sie nutzt, damit jeder Kanal solo geschaltet werden kann. Die Wiedergabe behält ihre Position.', 'nl': 'Het geluid opnieuw lezen met alle kanalen van het pakket, zoals een routing die ze gebruikt zou doen, zodat elk kanaal solo kan. De weergave houdt haar positie.', 'es': 'Volver a leer el sonido con todos los canales del paquete, como lo haría un enrutamiento que los usa, para poder poner cualquier canal en solo. La reproducción conserva su posición.', 'pt': 'Ler de novo o som com todos os canais do pacote, como faria um encaminhamento que os usa, para que qualquer canal possa ser posto em solo. A reprodução mantém a posição.', 'it': 'Rileggere il suono con tutti i canali del pacchetto, come farebbe un instradamento che li usa, così che ogni canale possa andare in solo. La riproduzione mantiene la posizione.'},
+    "Outputs 1–2 are muted: the auditioned channels are silent.": {'fr': 'Les sorties 1–2 sont coupées : les canaux écoutés sont muets.', 'de': 'Die Ausgänge 1–2 sind stummgeschaltet: Die abgehörten Kanäle sind still.', 'nl': 'Uitgangen 1–2 zijn gedempt: de beluisterde kanalen zijn stil.', 'es': 'Las salidas 1–2 están silenciadas: los canales escuchados no suenan.', 'pt': 'As saídas 1–2 estão silenciadas: os canais escutados não se ouvem.', 'it': 'Le uscite 1–2 sono mute: i canali ascoltati sono silenziosi.'},
+    "%@: not read with this routing.": {'fr': '%1$@ : non lu avec ce routage.', 'de': '%1$@: mit diesem Routing nicht gelesen.', 'nl': '%1$@: niet gelezen met deze routing.', 'es': '%1$@: no leído con este enrutamiento.', 'pt': '%1$@: não lido com este encaminhamento.', 'it': '%1$@: non letto con questo instradamento.'},
+    "%@ was not read with this routing, so it cannot be soloed. Read All Channels reads every channel.": {'fr': '%1$@ n’a pas été lu avec ce routage : il ne peut donc pas être mis en solo. Lire tous les canaux lit chaque canal.', 'de': '%1$@ wurde mit diesem Routing nicht gelesen und kann daher nicht solo geschaltet werden. „Alle Kanäle lesen“ liest jeden Kanal.', 'nl': '%1$@ is met deze routing niet gelezen en kan dus niet solo. Alle kanalen lezen leest elk kanaal.', 'es': '%1$@ no se leyó con este enrutamiento, así que no puede ponerse en solo. Leer todos los canales lee cada canal.', 'pt': '%1$@ não foi lido com este encaminhamento, por isso não pode ser posto em solo. Ler todos os canais lê cada canal.', 'it': '%1$@ non è stato letto con questo instradamento, quindi non può andare in solo. Leggi tutti i canali legge ogni canale.'},
+    "Reading All Channels…": {'fr': 'Lecture de tous les canaux…', 'de': 'Alle Kanäle werden gelesen…', 'nl': 'Alle kanalen worden gelezen…', 'es': 'Leyendo todos los canales…', 'pt': 'A ler todos os canais…', 'it': 'Lettura di tutti i canali…'},
+    "after shuttle or reverse": {'fr': 'après la lecture rapide ou arrière', 'de': 'nach Shuttle oder Rückwärtswiedergabe', 'nl': 'na shuttle of achteruit', 'es': 'tras el avance rápido o la marcha atrás', 'pt': 'depois do avanço rápido ou da reprodução inversa', 'it': 'dopo shuttle o riproduzione all’indietro'},
+    "Not read with this routing": {'fr': 'Non lu avec ce routage', 'de': 'Mit diesem Routing nicht gelesen', 'nl': 'Niet gelezen met deze routing', 'es': 'No leído con este enrutamiento', 'pt': 'Não lido com este encaminhamento', 'it': 'Non letto con questo instradamento'},
+})
+
+# Findings drawer: the level of a finding that is not a fault (what a check
+# could not look at), as the QC draws it.
+T.update({
+    'Information': {'fr': 'Information', 'de': 'Information', 'nl': 'Informatie', 'es': 'Información', 'pt': 'Informação', 'it': 'Informazione'},
+})
+
+# ── The name check: what the files say is a notice; Update DCP's notices ────
+T.update({
+    "%@: the name says %@, the files say %@. The name is written as it is.": {
+        "fr": "%1$@ : le nom dit %2$@, les fichiers disent %3$@. Le nom est écrit tel quel.",
+        "de": "%1$@: Der Name sagt %2$@, die Dateien sagen %3$@. Der Name wird so geschrieben, wie er ist.",
+        "nl": "%1$@: de naam zegt %2$@, de bestanden zeggen %3$@. De naam wordt geschreven zoals hij is.",
+        "es": "%1$@: el nombre dice %2$@, los archivos dicen %3$@. El nombre se escribe tal como está.",
+        "pt": "%1$@: o nome diz %2$@, os ficheiros dizem %3$@. O nome é escrito como está.",
+        "it": "%1$@: il nome dice %2$@, i file dicono %3$@. Il nome viene scritto così com’è.",
+    },
+    "Not refused — these names are written as they are:": {
+        "fr": "Non refusé — ces noms sont écrits tels quels :",
+        "de": "Nicht abgelehnt – diese Namen werden so geschrieben, wie sie sind:",
+        "nl": "Niet geweigerd — deze namen worden geschreven zoals ze zijn:",
+        "es": "No rechazado: estos nombres se escriben tal como están:",
+        "pt": "Não recusado — estes nomes são escritos como estão:",
+        "it": "Non rifiutato — questi nomi vengono scritti così come sono:",
+    },
+})
+
+# ── Encrypted export: a key folder still being checked ──────────────────────
+T.update({
+    "Still checking “%@”: the check started earlier has not answered yet.": {
+        "fr": "Vérification de « %@ » toujours en cours : la vérification lancée plus tôt n’a pas encore répondu.",
+        "de": "„%@“ wird noch geprüft: Die zuvor gestartete Prüfung hat noch nicht geantwortet.",
+        "nl": "“%@” wordt nog gecontroleerd: de eerder gestarte controle heeft nog niet geantwoord.",
+        "es": "Aún se está comprobando «%@»: la comprobación iniciada antes todavía no ha respondido.",
+        "pt": "Ainda a verificar “%@”: a verificação iniciada antes ainda não respondeu.",
+        "it": "Verifica di “%@” ancora in corso: la verifica avviata prima non ha ancora risposto.",
+    },
+})
+
+# ── Naming helper: OV | VF switch ──────────
+T.update({
+    "OV, Original Version: a self-contained package with its picture and sound. VF, Version File: references an existing package's picture and sound.": {
+        "fr": "OV, Original Version : un package autonome, avec son image et son son. VF, Version File : fait référence à l’image et au son d’un package existant.",
+        "de": "OV, Original Version: ein in sich geschlossenes Paket mit Bild und Ton. VF, Version File: verweist auf Bild und Ton eines vorhandenen Pakets.",
+        "nl": "OV, Original Version: een op zichzelf staand pakket met beeld en geluid. VF, Version File: verwijst naar het beeld en geluid van een bestaand pakket.",
+        "es": "OV, Original Version: un paquete autocontenido, con su imagen y su sonido. VF, Version File: hace referencia a la imagen y el sonido de un paquete existente.",
+        "pt": "OV, Original Version: um pacote autossuficiente, com a sua imagem e o seu som. VF, Version File: faz referência à imagem e ao som de um pacote existente.",
+        "it": "OV, Original Version: un pacchetto autonomo, con immagine e suono. VF, Version File: fa riferimento all’immagine e al suono di un pacchetto esistente.",
+    },
+})
+
+# ── Naming helper: the convention's fields ──────────
+T.update({
+    "Burned-in subtitles": {
+        "fr": "Sous-titres incrustés",
+        "de": "Eingebrannte Untertitel",
+        "nl": "Ingebrande ondertitels",
+        "es": "Subtítulos incrustados",
+        "pt": "Legendas gravadas na imagem",
+        "it": "Sottotitoli impressi",
+    },
+    "On, the subtitle code is written in lower case (EN-fr): by the convention, subtitles burned into the picture rather than carried as a subtitle track.": {
+        "fr": "Activé, le code des sous-titres est écrit en minuscules (EN-fr) : selon la convention, des sous-titres incrustés dans l’image plutôt que portés par une piste de sous-titres.",
+        "de": "Ein: Der Untertitelcode wird kleingeschrieben (EN-fr) – laut Konvention ins Bild eingebrannte Untertitel statt einer Untertitelspur.",
+        "nl": "Aan: de ondertitelcode wordt in kleine letters geschreven (EN-fr) — volgens de conventie ondertitels die in het beeld zijn ingebrand in plaats van in een ondertitelspoor.",
+        "es": "Activado, el código de subtítulos se escribe en minúsculas (EN-fr): según la convención, subtítulos incrustados en la imagen en lugar de llevarse en una pista de subtítulos.",
+        "pt": "Ativado, o código das legendas é escrito em minúsculas (EN-fr): segundo a convenção, legendas gravadas na imagem em vez de transportadas numa faixa de legendas.",
+        "it": "Attivato, il codice dei sottotitoli è scritto in minuscolo (EN-fr): secondo la convenzione, sottotitoli impressi nell’immagine anziché portati da una traccia di sottotitoli.",
+    },
+    "Captions": {
+        "fr": "Sous-titres codés",
+        "de": "Captions",
+        "nl": "Captions",
+        "es": "Subtítulos (captions)",
+        "pt": "Legendas (captions)",
+        "it": "Didascalie",
+    },
+    "Closes the language field: CCAP for closed captions, OCAP or OPNCAP for open captions. None leaves it off.": {
+        "fr": "Termine le champ de langue : CCAP pour des sous-titres codés fermés, OCAP ou OPNCAP pour des sous-titres ouverts. Aucun : rien n’est ajouté.",
+        "de": "Schließt das Sprachfeld ab: CCAP für Closed Captions, OCAP oder OPNCAP für Open Captions. Keine: Es wird nichts angehängt.",
+        "nl": "Sluit het taalveld af: CCAP voor closed captions, OCAP of OPNCAP voor open captions. Geen: er wordt niets toegevoegd.",
+        "es": "Cierra el campo de idioma: CCAP para subtítulos cerrados, OCAP u OPNCAP para subtítulos abiertos. Ninguno: no se añade nada.",
+        "pt": "Fecha o campo de idioma: CCAP para legendas fechadas, OCAP ou OPNCAP para legendas abertas. Nenhum: nada é acrescentado.",
+        "it": "Chiude il campo della lingua: CCAP per didascalie chiuse, OCAP o OPNCAP per didascalie aperte. Nessuno: non viene aggiunto nulla.",
+    },
+    "24 fps — not written, the convention's default": {
+        "fr": "24 i/s — non écrit, valeur par défaut de la convention",
+        "de": "24 B/s – nicht geschrieben, Standard der Konvention",
+        "nl": "24 fps — niet geschreven, de standaard van de conventie",
+        "es": "24 fps — no se escribe, valor por defecto de la convención",
+        "pt": "24 fps — não é escrito, valor predefinido da convenção",
+        "it": "24 fps — non scritto, valore predefinito della convenzione",
+    },
+    "Studio & Facility": {
+        "fr": "Studio et établissement",
+        "de": "Studio und Betrieb",
+        "nl": "Studio en faciliteit",
+        "es": "Estudio e instalación",
+        "pt": "Estúdio e instalação",
+        "it": "Studio e struttura",
+    },
+})
+
+# ── Naming presets ──────────
+T.update({
+    "%@ is not a naming presets file this version can read.": {
+        "fr": "%@ n’est pas un fichier de préréglages de nommage que cette version sait lire.",
+        "de": "%@ ist keine Namensvorlagen-Datei, die diese Version lesen kann.",
+        "nl": "%@ is geen bestand met naamvoorinstellingen dat deze versie kan lezen.",
+        "es": "%@ no es un archivo de ajustes de nomenclatura que esta versión pueda leer.",
+        "pt": "%@ não é um ficheiro de predefinições de nomenclatura que esta versão consiga ler.",
+        "it": "%@ non è un file di preimpostazioni di denominazione che questa versione sappia leggere.",
+    },
+    "Add a preset": {
+        "fr": "Ajouter un préréglage",
+        "de": "Vorlage hinzufügen",
+        "nl": "Voorinstelling toevoegen",
+        "es": "Añadir un ajuste",
+        "pt": "Adicionar uma predefinição",
+        "it": "Aggiungi una preimpostazione",
+    },
+    "Aspect ratio presets": {
+        "fr": "Préréglages de format d’image",
+        "de": "Bildformat-Vorlagen",
+        "nl": "Voorinstellingen voor beeldverhouding",
+        "es": "Ajustes de relación de aspecto",
+        "pt": "Predefinições de proporção de imagem",
+        "it": "Preimpostazioni del rapporto d’aspetto",
+    },
+    "Choose a preset": {
+        "fr": "Choisir un préréglage",
+        "de": "Vorlage wählen",
+        "nl": "Voorinstelling kiezen",
+        "es": "Elegir un ajuste",
+        "pt": "Escolher uma predefinição",
+        "it": "Scegli una preimpostazione",
+    },
+    "Code": {
+        "fr": "Code",
+        "de": "Code",
+        "nl": "Code",
+        "es": "Código",
+        "pt": "Código",
+        "it": "Codice",
+    },
+    "Custom modifier presets": {
+        "fr": "Préréglages de modificateurs personnalisés",
+        "de": "Vorlagen für eigene Modifikatoren",
+        "nl": "Voorinstellingen voor eigen modifiers",
+        "es": "Ajustes de modificadores personalizados",
+        "pt": "Predefinições de modificadores personalizados",
+        "it": "Preimpostazioni dei modificatori personalizzati",
+    },
+    "Delete the selected presets": {
+        "fr": "Supprimer les préréglages sélectionnés",
+        "de": "Ausgewählte Vorlagen löschen",
+        "nl": "Geselecteerde voorinstellingen verwijderen",
+        "es": "Eliminar los ajustes seleccionados",
+        "pt": "Eliminar as predefinições selecionadas",
+        "it": "Elimina le preimpostazioni selezionate",
+    },
+    "Description": {
+        "fr": "Description",
+        "de": "Beschreibung",
+        "nl": "Beschrijving",
+        "es": "Descripción",
+        "pt": "Descrição",
+        "it": "Descrizione",
+    },
+    "Facility presets": {
+        "fr": "Préréglages d’établissement",
+        "de": "Betriebs-Vorlagen",
+        "nl": "Voorinstellingen voor faciliteit",
+        "es": "Ajustes de instalación",
+        "pt": "Predefinições de instalação",
+        "it": "Preimpostazioni della struttura",
+    },
+    "Kept on this Mac": {
+        "fr": "Conservés sur ce Mac",
+        "de": "Auf diesem Mac gespeichert",
+        "nl": "Bewaard op deze Mac",
+        "es": "Guardados en este Mac",
+        "pt": "Guardadas neste Mac",
+        "it": "Conservate su questo Mac",
+    },
+    "Manage Presets…": {
+        "fr": "Gérer les préréglages…",
+        "de": "Vorlagen verwalten …",
+        "nl": "Voorinstellingen beheren…",
+        "es": "Gestionar ajustes…",
+        "pt": "Gerir predefinições…",
+        "it": "Gestisci preimpostazioni…",
+    },
+    "Naming presets": {
+        "fr": "Préréglages de nommage",
+        "de": "Namensvorlagen",
+        "nl": "Naamvoorinstellingen",
+        "es": "Ajustes de nomenclatura",
+        "pt": "Predefinições de nomenclatura",
+        "it": "Preimpostazioni di denominazione",
+    },
+    "Naming presets folder": {
+        "fr": "Dossier des préréglages de nommage",
+        "de": "Ordner der Namensvorlagen",
+        "nl": "Map met naamvoorinstellingen",
+        "es": "Carpeta de ajustes de nomenclatura",
+        "pt": "Pasta das predefinições de nomenclatura",
+        "it": "Cartella delle preimpostazioni di denominazione",
+    },
+    "Studio presets": {
+        "fr": "Préréglages de studio",
+        "de": "Studio-Vorlagen",
+        "nl": "Voorinstellingen voor studio",
+        "es": "Ajustes de estudio",
+        "pt": "Predefinições de estúdio",
+        "it": "Preimpostazioni dello studio",
+    },
+    "The presets folder can't be reached — showing the presets last read from it; they can't be changed until it is back.": {
+        "fr": "Le dossier des préréglages est inaccessible — les derniers préréglages lus sont affichés ; ils ne peuvent pas être modifiés avant son retour.",
+        "de": "Der Vorlagenordner ist nicht erreichbar – angezeigt werden die zuletzt daraus gelesenen Vorlagen; sie können erst geändert werden, wenn er wieder da ist.",
+        "nl": "De map met voorinstellingen is niet bereikbaar — de laatst gelezen voorinstellingen worden getoond; ze kunnen pas worden gewijzigd als de map terug is.",
+        "es": "No se puede acceder a la carpeta de ajustes: se muestran los últimos ajustes leídos de ella; no se pueden cambiar hasta que vuelva a estar disponible.",
+        "pt": "Não é possível aceder à pasta das predefinições — são mostradas as últimas predefinições lidas; não podem ser alteradas até a pasta voltar.",
+        "it": "La cartella delle preimpostazioni non è raggiungibile — vengono mostrate le ultime preimpostazioni lette; non possono essere modificate finché non torna disponibile.",
+    },
+    "The presets folder can't be reached: %@": {
+        "fr": "Le dossier des préréglages est inaccessible : %@",
+        "de": "Der Vorlagenordner ist nicht erreichbar: %@",
+        "nl": "De map met voorinstellingen is niet bereikbaar: %@",
+        "es": "No se puede acceder a la carpeta de ajustes: %@",
+        "pt": "Não é possível aceder à pasta das predefinições: %@",
+        "it": "La cartella delle preimpostazioni non è raggiungibile: %@",
+    },
+    "The studio, facility, custom modifier and aspect ratio presets the naming helper offers, one JSON file per list. Choose a folder on a server share, or one kept by a cloud client, for every station that chooses it to share them. When it can't be reached, the presets last read from it are offered and can't be changed until it is back.": {
+        "fr": "Les préréglages de studio, d’établissement, de modificateurs personnalisés et de format d’image que propose l’assistant de nommage, un fichier JSON par liste. Choisissez un dossier sur un partage serveur, ou un dossier tenu à jour par un client cloud, pour que tous les postes qui le choisissent les partagent. S’il est inaccessible, les derniers préréglages lus sont proposés et ne peuvent pas être modifiés avant son retour.",
+        "de": "Die Studio-, Betriebs-, Modifikator- und Bildformat-Vorlagen, die der Namensassistent anbietet, eine JSON-Datei pro Liste. Wählen Sie einen Ordner auf einer Serverfreigabe oder einen, den ein Cloud-Client abgleicht, damit alle Arbeitsplätze, die ihn wählen, dieselben Vorlagen nutzen. Ist er nicht erreichbar, werden die zuletzt gelesenen Vorlagen angeboten und können erst geändert werden, wenn er wieder da ist.",
+        "nl": "De voorinstellingen voor studio, faciliteit, eigen modifiers en beeldverhouding die de naamhulp aanbiedt, één JSON-bestand per lijst. Kies een map op een servershare, of een map die een cloudclient bijhoudt, zodat alle werkplekken die haar kiezen ze delen. Als ze niet bereikbaar is, worden de laatst gelezen voorinstellingen aangeboden en kunnen ze pas worden gewijzigd als ze terug is.",
+        "es": "Los ajustes de estudio, instalación, modificadores personalizados y relación de aspecto que ofrece el asistente de nomenclatura, un archivo JSON por lista. Elige una carpeta en un recurso compartido del servidor, o una que mantenga un cliente en la nube, para que todos los puestos que la elijan los compartan. Si no se puede acceder a ella, se ofrecen los últimos ajustes leídos y no se pueden cambiar hasta que vuelva.",
+        "pt": "As predefinições de estúdio, instalação, modificadores personalizados e proporção de imagem que o assistente de nomenclatura oferece, um ficheiro JSON por lista. Escolha uma pasta numa partilha de servidor, ou uma mantida por um cliente na nuvem, para que todos os postos que a escolham as partilhem. Se não estiver acessível, são oferecidas as últimas predefinições lidas, que não podem ser alteradas até a pasta voltar.",
+        "it": "Le preimpostazioni di studio, struttura, modificatori personalizzati e rapporto d’aspetto che l’assistente di denominazione offre, un file JSON per elenco. Scegli una cartella su una condivisione di server, o una mantenuta da un client cloud, perché tutte le postazioni che la scelgono le condividano. Se non è raggiungibile, vengono offerte le ultime preimpostazioni lette, che non possono essere modificate finché non torna disponibile.",
+    },
+    "Use This Mac's Folder": {
+        "fr": "Utiliser le dossier de ce Mac",
+        "de": "Ordner dieses Macs verwenden",
+        "nl": "Map van deze Mac gebruiken",
+        "es": "Usar la carpeta de este Mac",
+        "pt": "Usar a pasta deste Mac",
+        "it": "Usa la cartella di questo Mac",
+    },
+    "What the code stands for. For a studio or facility, it is written into the CPL's Distributor or Facility when a name using the code is accepted.": {
+        "fr": "Ce que désigne le code. Pour un studio ou un établissement, il est écrit dans le Distributor ou la Facility de la CPL quand un nom utilisant ce code est accepté.",
+        "de": "Wofür der Code steht. Bei einem Studio oder Betrieb wird es in Distributor bzw. Facility der CPL geschrieben, wenn ein Name mit diesem Code übernommen wird.",
+        "nl": "Waar de code voor staat. Voor een studio of faciliteit wordt dit in de Distributor of Facility van de CPL geschreven wanneer een naam met deze code wordt aanvaard.",
+        "es": "Lo que representa el código. Para un estudio o una instalación, se escribe en el Distributor o la Facility de la CPL cuando se acepta un nombre con ese código.",
+        "pt": "O que o código representa. Para um estúdio ou uma instalação, é escrito no Distributor ou na Facility da CPL quando é aceite um nome com esse código.",
+        "it": "Ciò che il codice rappresenta. Per uno studio o una struttura, viene scritto nel Distributor o nella Facility della CPL quando viene accettato un nome con quel codice.",
+    },
+})
+
+# ── Naming helper: Use changes only the fields changed ──────────
+T.update({
+    "Rebuild Name": {
+        "fr": "Reconstruire le nom",
+        "de": "Namen neu aufbauen",
+        "nl": "Naam opnieuw opbouwen",
+        "es": "Reconstruir el nombre",
+        "pt": "Reconstruir o nome",
+        "it": "Ricostruisci il nome",
+    },
+    "This title is not a convention name; Use will replace it with:": {
+        "fr": "Ce titre n’est pas un nom de la convention ; Utiliser le remplacera par :",
+        "de": "Dieser Titel ist kein Name nach der Konvention; „Verwenden“ ersetzt ihn durch:",
+        "nl": "Deze titel is geen naam volgens de conventie; Gebruiken vervangt hem door:",
+        "es": "Este título no es un nombre de la convención; Usar lo sustituirá por:",
+        "pt": "Este título não é um nome da convenção; Usar vai substituí-lo por:",
+        "it": "Questo titolo non è un nome della convenzione; Usa lo sostituirà con:",
+    },
+    "Use also sets the CPL's Distributor to “%@”.": {
+        "fr": "Utiliser définit aussi le Distributor de la CPL à « %@ ».",
+        "de": "„Verwenden“ setzt auch den Distributor der CPL auf „%@“.",
+        "nl": "Gebruiken zet ook de Distributor van de CPL op “%@”.",
+        "es": "Usar también establece el Distributor de la CPL en «%@».",
+        "pt": "Usar também define o Distributor da CPL como «%@».",
+        "it": "Usa imposta anche il Distributor della CPL su «%@».",
+    },
+    "Use also sets the CPL's Facility to “%@”.": {
+        "fr": "Utiliser définit aussi la Facility de la CPL à « %@ ».",
+        "de": "„Verwenden“ setzt auch die Facility der CPL auf „%@“.",
+        "nl": "Gebruiken zet ook de Facility van de CPL op “%@”.",
+        "es": "Usar también establece la Facility de la CPL en «%@».",
+        "pt": "Usar também define a Facility da CPL como «%@».",
+        "it": "Usa imposta anche la Facility della CPL su «%@».",
+    },
+    "Write the whole name from these fields — today's date, the title as the convention shortens it, the modifiers in the convention's order — instead of changing only the fields you changed.": {
+        "fr": "Écrire tout le nom à partir de ces champs — la date du jour, le titre tel que la convention le raccourcit, les modificateurs dans l’ordre de la convention — au lieu de ne changer que les champs modifiés.",
+        "de": "Den ganzen Namen aus diesen Feldern schreiben – mit heutigem Datum, dem Titel so gekürzt, wie die Konvention es tut, und den Modifikatoren in ihrer Reihenfolge –, statt nur die geänderten Felder zu ändern.",
+        "nl": "De hele naam uit deze velden schrijven — de datum van vandaag, de titel zoals de conventie hem inkort, de modifiers in de volgorde van de conventie — in plaats van alleen de gewijzigde velden te veranderen.",
+        "es": "Escribir el nombre completo a partir de estos campos —la fecha de hoy, el título tal como la convención lo acorta, los modificadores en el orden de la convención— en lugar de cambiar solo los campos que cambiaste.",
+        "pt": "Escrever o nome completo a partir destes campos — a data de hoje, o título tal como a convenção o encurta, os modificadores na ordem da convenção — em vez de alterar só os campos que alterou.",
+        "it": "Scrivere l’intero nome da questi campi — la data di oggi, il titolo come la convenzione lo abbrevia, i modificatori nell’ordine della convenzione — invece di cambiare solo i campi modificati.",
+    },
+})
+
+# ── Naming presets: permission ──────────
+T.update({
+    "You don't have permission to use the presets folder — showing the presets last read from it; they can't be changed until that is fixed.": {
+        "fr": "Vous n’avez pas l’autorisation d’utiliser le dossier des préréglages — les derniers préréglages lus sont affichés ; ils ne peuvent pas être modifiés tant que ce n’est pas réglé.",
+        "de": "Sie haben keine Berechtigung für den Vorlagenordner – angezeigt werden die zuletzt daraus gelesenen Vorlagen; sie können erst geändert werden, wenn das behoben ist.",
+        "nl": "U hebt geen toestemming om de map met voorinstellingen te gebruiken — de laatst gelezen voorinstellingen worden getoond; ze kunnen pas worden gewijzigd als dat is opgelost.",
+        "es": "No tienes permiso para usar la carpeta de ajustes: se muestran los últimos ajustes leídos de ella; no se pueden cambiar hasta que se resuelva.",
+        "pt": "Não tem permissão para usar a pasta das predefinições — são mostradas as últimas predefinições lidas; não podem ser alteradas até isso ser resolvido.",
+        "it": "Non hai il permesso di usare la cartella delle preimpostazioni — vengono mostrate le ultime preimpostazioni lette; non possono essere modificate finché non viene risolto.",
+    },
+    "You don't have permission to use the presets folder: %@": {
+        "fr": "Vous n’avez pas l’autorisation d’utiliser le dossier des préréglages : %@",
+        "de": "Sie haben keine Berechtigung für den Vorlagenordner: %@",
+        "nl": "U hebt geen toestemming om de map met voorinstellingen te gebruiken: %@",
+        "es": "No tienes permiso para usar la carpeta de ajustes: %@",
+        "pt": "Não tem permissão para usar a pasta das predefinições: %@",
+        "it": "Non hai il permesso di usare la cartella delle preimpostazioni: %@",
+    },
+})
+
+# ── Naming helper: Write It, and the field a change cannot be written for ──────────
+T.update({
+    "%@ can't be written into this name: it has no place for it.": {
+        "fr": "%@ ne peut pas être écrit dans ce nom : il n’y a pas de place.",
+        "de": "%@ lässt sich nicht in diesen Namen schreiben: Er hat keinen Platz dafür.",
+        "nl": "%@ kan niet in deze naam worden geschreven: er is geen plaats voor.",
+        "es": "%@ no se puede escribir en este nombre: no tiene sitio para ello.",
+        "pt": "%@ não pode ser escrito neste nome: não tem lugar para isso.",
+        "it": "%@ non può essere scritto in questo nome: non ha un posto per esso.",
+    },
+    "%@ can't be written into this name: its place there can't be told with certainty.": {
+        "fr": "%@ ne peut pas être écrit dans ce nom : sa place n’y est pas certaine.",
+        "de": "%@ lässt sich nicht in diesen Namen schreiben: Sein Platz darin ist nicht sicher erkennbar.",
+        "nl": "%@ kan niet in deze naam worden geschreven: de plaats ervan is niet met zekerheid te bepalen.",
+        "es": "%@ no se puede escribir en este nombre: su lugar en él no se puede determinar con certeza.",
+        "pt": "%@ não pode ser escrito neste nome: o seu lugar nele não pode ser determinado com certeza.",
+        "it": "%@ non può essere scritto in questo nome: il suo posto non si può stabilire con certezza.",
+    },
+    "%@ can't be written into this name: written there, the name would no longer read as meant.": {
+        "fr": "%@ ne peut pas être écrit dans ce nom : écrit là, le nom ne se lirait plus comme voulu.",
+        "de": "%@ lässt sich nicht in diesen Namen schreiben: Dort geschrieben, würde der Name nicht mehr wie gemeint gelesen.",
+        "nl": "%@ kan niet in deze naam worden geschreven: daar geschreven zou de naam niet meer lezen zoals bedoeld.",
+        "es": "%@ no se puede escribir en este nombre: escrito ahí, el nombre ya no se leería como se pretende.",
+        "pt": "%@ não pode ser escrito neste nome: escrito aí, o nome deixaria de ser lido como pretendido.",
+        "it": "%@ non può essere scritto in questo nome: scritto lì, il nome non si leggerebbe più come previsto.",
+    },
+    "Don't Write It": {
+        "fr": "Ne pas l’écrire",
+        "de": "Nicht schreiben",
+        "nl": "Niet schrijven",
+        "es": "No escribirlo",
+        "pt": "Não escrever",
+        "it": "Non scriverlo",
+    },
+    "Not in the name": {
+        "fr": "Absent du nom",
+        "de": "Nicht im Namen",
+        "nl": "Niet in de naam",
+        "es": "No está en el nombre",
+        "pt": "Não está no nome",
+        "it": "Non è nel nome",
+    },
+    "The name says %@": {
+        "fr": "Le nom dit %@",
+        "de": "Der Name sagt %@",
+        "nl": "De naam zegt %@",
+        "es": "El nombre dice %@",
+        "pt": "O nome diz %@",
+        "it": "Il nome dice %@",
+    },
+    "Tick Rebuild Name to write the whole name from the fields instead.": {
+        "fr": "Cochez Reconstruire le nom pour écrire tout le nom à partir des champs.",
+        "de": "Wählen Sie „Namen neu aufbauen“, um den ganzen Namen aus den Feldern zu schreiben.",
+        "nl": "Vink Naam opnieuw opbouwen aan om de hele naam uit de velden te schrijven.",
+        "es": "Marca Reconstruir el nombre para escribir el nombre completo a partir de los campos.",
+        "pt": "Assinale Reconstruir o nome para escrever o nome completo a partir dos campos.",
+        "it": "Spunta Ricostruisci il nome per scrivere l’intero nome dai campi.",
+    },
+    "Write It": {
+        "fr": "L’écrire",
+        "de": "Schreiben",
+        "nl": "Schrijven",
+        "es": "Escribirlo",
+        "pt": "Escrever",
+        "it": "Scriverlo",
+    },
+    "Write this field's value into the name. Until then the name keeps what it says.": {
+        "fr": "Écrire la valeur de ce champ dans le nom. D’ici là, le nom garde ce qu’il dit.",
+        "de": "Den Wert dieses Felds in den Namen schreiben. Bis dahin behält der Name, was er sagt.",
+        "nl": "De waarde van dit veld in de naam schrijven. Tot dan houdt de naam wat hij zegt.",
+        "es": "Escribir el valor de este campo en el nombre. Hasta entonces, el nombre conserva lo que dice.",
+        "pt": "Escrever o valor deste campo no nome. Até lá, o nome mantém o que diz.",
+        "it": "Scrivere il valore di questo campo nel nome. Fino ad allora il nome mantiene ciò che dice.",
+    },
+})
+
+# ── Audio meters: the banks' short headers ──────────────────────────────────
+T.update({
+    "Src": {"fr": "Src", "de": "Que", "nl": "Bron", "es": "Ori", "pt": "Ori", "it": "Sor"},
+    "Out": {"fr": "Sor", "de": "Aus", "nl": "Uit", "es": "Sal", "pt": "Saí", "it": "Usc"},
+})
+
+# ── Audio meters: the Output bank in shuttle and reverse ────────────────────
+T.update({
+    "Not metered": {"fr": "Non mesuré", "de": "Nicht gemessen", "nl": "Niet gemeten", "es": "Sin medir", "pt": "Sem medição", "it": "Non misurato"},
+    "Shuttle and reverse are played by the player's own output, which is not metered: the full mix is heard. The outputs are metered again at normal speed.": {
+        "fr": "Le shuttle et la lecture arrière passent par la sortie propre du lecteur, qui n’est pas mesurée : le mixage complet est entendu. Les sorties sont de nouveau mesurées à vitesse normale.",
+        "de": "Shuttle und Rückwärtswiedergabe laufen über die eigene Ausgabe des Players, die nicht gemessen wird: Der vollständige Mix ist zu hören. Bei normaler Geschwindigkeit werden die Ausgänge wieder gemessen.",
+        "nl": "Shuttle en achteruit afspelen lopen via de eigen uitvoer van de speler, die niet gemeten wordt: de volledige mix is te horen. Op normale snelheid worden de uitgangen weer gemeten.",
+        "es": "El shuttle y la reproducción inversa pasan por la salida propia del reproductor, que no se mide: se oye la mezcla completa. A velocidad normal las salidas vuelven a medirse.",
+        "pt": "O shuttle e a reprodução inversa passam pela saída própria do leitor, que não é medida: ouve-se a mistura completa. À velocidade normal as saídas voltam a ser medidas.",
+        "it": "Lo shuttle e la riproduzione all’indietro passano per l’uscita propria del lettore, che non è misurata: si sente il mix completo. A velocità normale le uscite tornano a essere misurate.",
+    },
+})
+
+# ── Metadata tab: an imported territory the export corrects ─────────────────
+T.update({
+    "The imported CPL says %@; it will be written %@.": {
+        "fr": "La CPL importée indique %1$@ ; elle sera écrite %2$@.",
+        "de": "Die importierte CPL gibt %1$@ an; geschrieben wird %2$@.",
+        "nl": "De geïmporteerde CPL vermeldt %1$@; er wordt %2$@ geschreven.",
+        "es": "La CPL importada indica %1$@; se escribirá %2$@.",
+        "pt": "A CPL importada indica %1$@; será escrito %2$@.",
+        "it": "La CPL importata indica %1$@; verrà scritto %2$@.",
+    },
+})
+
+# ── Naming helper: notices written as the Export window corrects them ──────────
+T.update({
+    "Write %@": {
+        "fr": "Écrire %@",
+        "de": "%@ schreiben",
+        "nl": "%@ schrijven",
+        "es": "Escribir %@",
+        "pt": "Escrever %@",
+        "it": "Scrivi %@",
+    },
+    "Write the Export window's correction into the name. Only the name changes: the Metadata tab is not touched.": {
+        "fr": "Écrire dans le nom la correction de la fenêtre Exporter. Seul le nom change : l’onglet Métadonnées n’est pas modifié.",
+        "de": "Die Korrektur des Exportfensters in den Namen schreiben. Nur der Name ändert sich: Der Tab „Metadaten“ bleibt unverändert.",
+        "nl": "De correctie van het exportvenster in de naam schrijven. Alleen de naam verandert: het tabblad Metadata blijft ongewijzigd.",
+        "es": "Escribir en el nombre la corrección de la ventana Exportar. Solo cambia el nombre: la pestaña Metadatos no se modifica.",
+        "pt": "Escrever no nome a correção da janela Exportar. Só o nome muda: o separador Metadados não é alterado.",
+        "it": "Scrivere nel nome la correzione della finestra Esporta. Cambia solo il nome: la scheda Metadati non viene toccata.",
+    },
+    "%@ can't be written into this name: “%@” reads as a resolution or a sound configuration (2K, 4K, 8K, MOS, or a code starting 10, 20, 51 or 71), so the name would read as having no studio.": {
+        "fr": "%1$@ ne peut pas être écrit dans ce nom : « %2$@ » se lit comme une résolution ou une configuration sonore (2K, 4K, 8K, MOS, ou un code commençant par 10, 20, 51 ou 71) ; le nom se lirait alors sans studio.",
+        "de": "%1$@ kann nicht in diesen Namen geschrieben werden: „%2$@“ wird als Auflösung oder Tonkonfiguration gelesen (2K, 4K, 8K, MOS oder ein Code, der mit 10, 20, 51 oder 71 beginnt), der Name würde also ohne Studio gelesen.",
+        "nl": "%1$@ kan niet in deze naam worden geschreven: “%2$@” wordt gelezen als een resolutie of een geluidsconfiguratie (2K, 4K, 8K, MOS, of een code die begint met 10, 20, 51 of 71), dus de naam zou zonder studio worden gelezen.",
+        "es": "%1$@ no se puede escribir en este nombre: «%2$@» se lee como una resolución o una configuración de sonido (2K, 4K, 8K, MOS, o un código que empieza por 10, 20, 51 o 71), así que el nombre se leería sin estudio.",
+        "pt": "%1$@ não pode ser escrito neste nome: “%2$@” lê-se como uma resolução ou uma configuração de som (2K, 4K, 8K, MOS, ou um código que começa por 10, 20, 51 ou 71), pelo que o nome seria lido sem estúdio.",
+        "it": "%1$@ non può essere scritto in questo nome: “%2$@” si legge come una risoluzione o una configurazione audio (2K, 4K, 8K, MOS, o un codice che inizia con 10, 20, 51 o 71), quindi il nome risulterebbe senza studio.",
+    },
+})
+
+# ── A composition with no sound of its own: the silent transport ───────────
+T.update({
+    "No track": {
+        "fr": "Aucune piste",
+        "de": "Keine Spur",
+        "nl": "Geen track",
+        "es": "Sin pista",
+        "pt": "Sem faixa",
+        "it": "Nessuna traccia",
+    },
+    "Not in this package": {
+        "fr": "Pas dans ce paquet",
+        "de": "Nicht in diesem Paket",
+        "nl": "Niet in dit pakket",
+        "es": "No está en este paquete",
+        "pt": "Não está neste pacote",
+        "it": "Non in questo pacchetto",
+    },
+    "This composition has no sound track. It plays in silence.": {
+        "fr": "Cette composition n'a pas de piste son. Elle est lue en silence.",
+        "de": "Diese Komposition hat keine Tonspur. Sie wird ohne Ton abgespielt.",
+        "nl": "Deze compositie heeft geen geluidstrack. Ze wordt zonder geluid afgespeeld.",
+        "es": "Esta composición no tiene pista de sonido. Se reproduce en silencio.",
+        "pt": "Esta composição não tem faixa de som. É reproduzida em silêncio.",
+        "it": "Questa composizione non ha traccia audio. Viene riprodotta in silenzio.",
+    },
+    "This composition's sound track is referenced but not in this package, as in a Version File, whose sound is in its Original Version. It plays in silence. Open the package that holds it, or place that package beside this one.": {
+        "fr": "La piste son de cette composition est référencée mais n'est pas dans ce paquet, comme dans un fichier de version, dont le son est dans son Original Version. Elle est lue en silence. Ouvrez le paquet qui la contient, ou placez ce paquet à côté de celui-ci.",
+        "de": "Die Tonspur dieser Komposition wird referenziert, ist aber nicht in diesem Paket – wie bei einer Version File, deren Ton in ihrer Original Version ist. Sie wird ohne Ton abgespielt. Öffnen Sie das Paket, das sie enthält, oder legen Sie dieses Paket neben dieses hier.",
+        "nl": "Het geluidstrack van deze compositie wordt verwezen maar zit niet in dit pakket, zoals bij een Version File, waarvan het geluid in de Original Version zit. Ze wordt zonder geluid afgespeeld. Open het pakket dat het bevat, of plaats dat pakket naast dit pakket.",
+        "es": "La pista de sonido de esta composición está referenciada pero no está en este paquete, como en un Version File, cuyo sonido está en su Original Version. Se reproduce en silencio. Abra el paquete que la contiene o coloque ese paquete junto a este.",
+        "pt": "A faixa de som desta composição é referenciada mas não está neste pacote, como num Version File, cujo som está na sua Original Version. É reproduzida em silêncio. Abra o pacote que a contém, ou coloque esse pacote junto deste.",
+        "it": "La traccia audio di questa composizione è referenziata ma non è in questo pacchetto, come in un Version File, il cui audio è nella sua Original Version. Viene riprodotta in silenzio. Apri il pacchetto che la contiene, o metti quel pacchetto accanto a questo.",
+    },
+    "No sound in this composition": {
+        "fr": "Aucun son dans cette composition",
+        "de": "Kein Ton in dieser Komposition",
+        "nl": "Geen geluid in deze compositie",
+        "es": "Sin sonido en esta composición",
+        "pt": "Sem som nesta composição",
+        "it": "Nessun audio in questa composizione",
+    },
+    "Sound not in this package": {
+        "fr": "Son absent de ce paquet",
+        "de": "Ton nicht in diesem Paket",
+        "nl": "Geluid niet in dit pakket",
+        "es": "Sonido no incluido en este paquete",
+        "pt": "Som não incluído neste pacote",
+        "it": "Audio non in questo pacchetto",
+    },
 })
 
 if __name__ == "__main__":

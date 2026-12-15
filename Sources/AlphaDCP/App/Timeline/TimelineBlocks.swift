@@ -181,6 +181,29 @@ enum TimelineClip {
                                       color: ink, in: context)
         context.restoreGState()
     }
+
+    /// A label already fitted and measured (`TimelineLabelFitter`): drawn
+    /// without measuring or truncating anything, and cut by the clip's edge
+    /// where only part of the clip is on screen.
+    static func drawLabel(in context: CGContext, frame: CGRect, label: TimelineFittedLabel, background: NSColor,
+                          ink: NSColor, style: TimelineStyle) {
+        guard frame.width >= 24, frame.height >= 12, !label.text.isEmpty else { return }
+        let tag = CGRect(x: frame.minX, y: frame.minY, width: min(label.width + 12, frame.width),
+                         height: min(15, frame.height))
+        let radius = min(cornerRadius, frame.width / 2, frame.height / 2)
+        context.saveGState()
+        context.addPath(CGPath(roundedRect: frame, cornerWidth: radius, cornerHeight: radius, transform: nil))
+        context.clip()
+        context.addPath(TimelineDrawing.roundedPath(tag, bottomRight: 4))
+        context.setFillColor(background.cgColor)
+        context.fillPath()
+        context.clip(to: tag.insetBy(dx: 6, dy: 0))
+        TimelineDrawing.draw(label.text,
+                             at: CGPoint(x: tag.minX + 6,
+                                         y: TimelineDrawing.textTop(centredOn: tag.midY, font: style.clipLabelFont)),
+                             font: style.clipLabelFont, color: ink, in: context)
+        context.restoreGState()
+    }
 }
 
 // MARK: - Cue block

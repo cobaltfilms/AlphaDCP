@@ -149,7 +149,8 @@ extension AlphaDCPModel {
         if !failures.isEmpty {
             summary += " " + String(localized: "\(failures.count) file(s) could not be read.")
         }
-        show(summary)
+        post(summary, kind: failures.isEmpty ? .information : .warning,
+             untilDismissed: !failures.isEmpty)
     }
 
     /// Brings a subtitle MXF in as BOTH an asset and, when it can be unwrapped,
@@ -259,6 +260,13 @@ extension AlphaDCPModel {
     /// the one panel whose file filter invites it. Everything else — MXF, WAV,
     /// DCP subtitle XML — goes into the Assets as the file it is.
     func importFiles(_ dropped: [URL]) {
+        importFiles(dropped, probing: DCPAssetImporter.importAssets(at:))
+    }
+
+    /// `probing` reads the essence files — the real importer, or a stand-in
+    /// for a test that has no picture MXF to hand.
+    func importFiles(_ dropped: [URL],
+                     probing: ([URL]) -> (assets: [DCPPoolAsset], failures: [(URL, String)])) {
         guard let store, !dropped.isEmpty else { return }
         let videos = dropped.filter { AssetImportService.isVideoContainer($0) }
         // A DCP's own subtitle XML — CineCanvas or ST 428-7 — goes where
@@ -277,6 +285,21 @@ extension AlphaDCPModel {
         var warnings: [String] = []
         var messages: [String] = []
 
+        // The essence is read first, and the rate taken from its picture
+        // (#34) BEFORE the subtitles of the same drop are imported: those are
+        // conformed to the composition's rate as they arrive, and conforming
+        // them at the sheet's 24 to then run the CPL at 25 would put every cue
+        // on the wrong grid.
+        let (imported, failures) = essence.isEmpty
+            ? ([], []) : probing(essence)
+        if !imported.isEmpty {
+            markDirty()
+            store.snapshotForUndo()
+            if let adopted = adoptEditRate(ofFirstPictureIn: imported, snapshot: false) {
+                messages.append(adopted)
+            }
+        }
+
         if !subtitles.isEmpty {
             importSubtitles(at: subtitles)
             warnings += exportWarnings
@@ -284,12 +307,7 @@ extension AlphaDCPModel {
         }
 
         if !essence.isEmpty {
-            let (imported, failures) = DCPAssetImporter.importAssets(at: essence)
-            if !imported.isEmpty {
-                markDirty()
-                store.snapshotForUndo()
-                for asset in imported { store.addPoolAsset(asset) }
-            }
+            for asset in imported { store.addPoolAsset(asset) }
             // A subtitle MXF is both, as Import Subtitles… makes it: the
             // delivered file in the bin, and its cues as a subtitle track.
             var cueFailures: [String] = []
@@ -323,7 +341,13 @@ extension AlphaDCPModel {
             String(localized: "“\($0.lastPathComponent)” — Create Picture from Video takes one file at a time; choose it again once this one is queued.")
         }
         exportWarnings = warnings
-        if !messages.isEmpty { message = messages.joined(separator: " ") }
+        // Through show/warn, not set directly: a message set here had no timer
+        // and stayed until clicked, under a warning sign, for "Added 1 asset
+        // to the bin" (#17, #36). A file that could not be read is a warning.
+        if !messages.isEmpty {
+            let text = messages.joined(separator: " ")
+            if warnings.isEmpty { show(text) } else { warnUntilDismissed(text) }
+        }
         if let video = videos.first {
             createPictureFromVideo(source: video)
         }
@@ -358,7 +382,7 @@ extension AlphaDCPModel {
         if !warnings.isEmpty {
             exportWarnings = warnings
             if videos.isEmpty {
-                show(warnings.count == 1
+                warn(warnings.count == 1
                      ? warnings[0]
                      : String(localized: "\(warnings.count) files are not DCP picture essence — see the warnings."),
                      duration: 8)
@@ -428,7 +452,7 @@ extension AlphaDCPModel {
             return
         }
         guard let source = DCPSoundSource(routing: routing) else {
-            show(String(localized: "The routing has no source files, or their length is unknown — nothing to wrap."))
+            warn(String(localized: "The routing has no source files, or their length is unknown — nothing to wrap."))
             return
         }
         let target = pendingSoundTarget
@@ -475,7 +499,7 @@ extension AlphaDCPModel {
     private func saveEditedSoundSource(_ id: UUID, routing: DCPAudioRouting) {
         guard let store else { return }
         guard DCPSoundSource(routing: routing) != nil else {
-            show(String(localized: "The routing has no source files, or their length is unknown — nothing to wrap."))
+            warn(String(localized: "The routing has no source files, or their length is unknown — nothing to wrap."))
             return
         }
         // The undo step holds the routing as it was BEFORE the sheet opened,
@@ -505,7 +529,7 @@ extension AlphaDCPModel {
                 let number = "\($0.reel)"
                 return String(localized: "“\(name)” is now shorter than reel \(number) of “\($0.composition)” needs — shorten that reel's sound or use a longer file before exporting.")
             }
-            show(String(localized: "“\(name)” updated, but it is now too short for reel \(reel) — see the warnings."), duration: 12)
+            warn(String(localized: "“\(name)” updated, but it is now too short for reel \(reel) — see the warnings."), duration: 12)
         } else {
             show(String(localized: "“\(name)” updated. Every reel it is on uses the new routing."), duration: 8)
         }
@@ -537,14 +561,59 @@ extension AlphaDCPModel {
         guard let store, !urls.isEmpty else { return }
 
         let (assets, failures) = DCPAssetImporter.importAssets(at: urls)
+        let adopted = adoptEditRate(ofFirstPictureIn: assets, snapshot: true)
         for asset in assets { store.addPoolAsset(asset) }
         if !assets.isEmpty { markDirty() }
         let reasons = failures.map { "\($0.0.lastPathComponent): \($0.1)" }
         exportWarnings = keepingWarnings ? exportWarnings + reasons : reasons
-        if keepingWarnings && failures.isEmpty { return }
-        show(failures.isEmpty
+        if keepingWarnings && failures.isEmpty {
+            // The caller's warning about the files it kept back is on screen:
+            // the edit-rate sentence joins it rather than replacing it.
+            if let adopted { addToMessage(adopted) }
+            return
+        }
+        let added = failures.isEmpty
              ? String(localized: "Added \(assets.count) asset(s).")
-             : String(localized: "Added \(assets.count); \(failures.count) could not be imported — see the warnings."))
+             : String(localized: "Added \(assets.count); \(failures.count) could not be imported — see the warnings.")
+        post([adopted, added].compactMap { $0 }.joined(separator: " "),
+             kind: failures.isEmpty ? .information : .warning,
+             untilDismissed: !failures.isEmpty)
+    }
+
+    /// `text` after the message on screen, as one message of that message's
+    /// kind — and held if it was held; on its own when nothing is shown.
+    func addToMessage(_ text: String) {
+        guard let current = message else { return show(text) }
+        let held = heldMessage?.text == current
+        post([current, text].joined(separator: " "), kind: messageKind, untilDismissed: held)
+    }
+
+    /// The project takes the edit rate of the first picture brought into it
+    /// while it holds nothing else (#34) — see
+    /// `DCPProjectStore.editRateToAdopt`. Asked before the assets are added
+    /// to the bin. Returns the sentence that says so.
+    ///
+    /// Only the compositions change, inside an undo step: CPLs added later
+    /// take the first one's rate, so there is no second copy of it (the
+    /// model's `defaultEditRate`) for undo to leave behind.
+    func adoptEditRate(ofFirstPictureIn assets: [DCPPoolAsset], snapshot: Bool) -> String? {
+        guard let store,
+              let picture = assets.first(where: { $0.kind == .picture }),
+              DCPProjectStore.editRateToAdopt(in: store.project,
+                                              pictureRateNum: picture.editRateNum,
+                                              pictureRateDen: picture.editRateDen) != nil
+        else { return nil }
+        if snapshot { store.snapshotForUndo() }
+        guard let rate = store.adoptEditRate(ofFirstPictureIn: assets) else { return nil }
+        markDirty()
+        return Self.editRateAdoptedMessage(rate: rate, pictureName: picture.name)
+    }
+
+    static func editRateAdoptedMessage(rate: (num: Int, den: Int), pictureName: String) -> String {
+        let fps = rate.den == 1
+            ? "\(rate.num)"
+            : String(format: "%.3f", Double(rate.num) / Double(rate.den))
+        return String(localized: "Edit rate set to \(fps) fps, the rate of “\(pictureName)”: the first picture of a project with nothing in it yet.")
     }
 }
 

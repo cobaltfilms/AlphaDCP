@@ -53,12 +53,12 @@ extension AlphaDCPModel {
     /// Open one subtitle source in AlphaSUB and start taking its corrections.
     func editInAlphaSub(sourceID: UUID) {
         guard let store, let track = store.track(for: sourceID) else {
-            show(String(localized: "That subtitle source has no cues loaded to edit."))
+            warn(String(localized: "That subtitle source has no cues loaded to edit."))
             return
         }
         guard let app = NSWorkspace.shared.urlForApplication(
                 withBundleIdentifier: SubtitleHandoff.alphaSubBundleID) else {
-            show(String(localized: "AlphaSUB is not installed on this Mac."))
+            warn(String(localized: "AlphaSUB is not installed on this Mac."))
             return
         }
 
@@ -73,7 +73,7 @@ extension AlphaDCPModel {
                 bindings: handoffBindings(for: [sourceID]),
                 referenceMedia: referenceMediaURL)
         } catch {
-            show(error.localizedDescription)
+            warn(error.localizedDescription)
             return
         }
 
@@ -90,7 +90,7 @@ extension AlphaDCPModel {
                                 configuration: configuration) { [weak self] _, error in
             guard let error else { return }
             Task { @MainActor in
-                self?.show(String(localized: "Could not open AlphaSUB: \(error.localizedDescription)"))
+                self?.warn(String(localized: "Could not open AlphaSUB: \(error.localizedDescription)"))
                 self?.stopEditingInAlphaSub(sourceID: sourceID)
             }
         }
@@ -149,12 +149,12 @@ extension AlphaDCPModel {
     func openPackageInAlphaSub() {
         guard let store else { return }
         guard let path = packagePathForOpening(store.project) else {
-            show(String(localized: "This project has no source package on disk to open."))
+            warn(String(localized: "This project has no source package on disk to open."))
             return
         }
         guard let app = NSWorkspace.shared.urlForApplication(
                 withBundleIdentifier: SubtitleHandoff.alphaSubBundleID) else {
-            show(String(localized: "AlphaSUB is not installed on this Mac."))
+            warn(String(localized: "AlphaSUB is not installed on this Mac."))
             return
         }
 
@@ -164,7 +164,7 @@ extension AlphaDCPModel {
                                 configuration: configuration) { [weak self] _, error in
             guard let error else { return }
             Task { @MainActor in
-                self?.show(String(localized: "Could not open AlphaSUB: \(error.localizedDescription)"))
+                self?.warn(String(localized: "Could not open AlphaSUB: \(error.localizedDescription)"))
             }
         }
         // Naming the alternative matters more than it looks. AlphaSUB's DCP
@@ -172,7 +172,7 @@ extension AlphaDCPModel {
         // and writes an AlphaSUB project that nothing reads back — which reads
         // exactly like the round trip being broken. It is not; it is a
         // different door, and the one that comes home is worth pointing at.
-        show(String(localized: "Opening the package in AlphaSUB. Edits there are saved as an AlphaSUB project and do NOT come back — use File ▸ Edit All Subtitles in AlphaSUB for a round trip."),
+        warn(String(localized: "Opening the package in AlphaSUB. Edits there are saved as an AlphaSUB project and do NOT come back — use File ▸ Edit All Subtitles in AlphaSUB for a round trip."),
              duration: 10)
     }
 
@@ -220,7 +220,7 @@ extension AlphaDCPModel {
             return source.compositionID == compositionUUID
         }
         guard !sources.isEmpty else {
-            show(String(localized: "That CPL has no subtitle source to edit."))
+            warn(String(localized: "That CPL has no subtitle source to edit."))
             return
         }
         let title = store.project.compositions
@@ -241,7 +241,7 @@ extension AlphaDCPModel {
         guard let store else { return }
         let ids = store.project.subtitleSources.map(\.id)
         guard !ids.isEmpty else {
-            show(String(localized: "This project has no subtitle sources to edit."))
+            warn(String(localized: "This project has no subtitle sources to edit."))
             return
         }
         editInAlphaSub(sourceIDs: ids, documentName: store.project.title,
@@ -261,7 +261,7 @@ extension AlphaDCPModel {
         guard let store else { return }
         guard let app = NSWorkspace.shared.urlForApplication(
                 withBundleIdentifier: SubtitleHandoff.alphaSubBundleID) else {
-            show(String(localized: "AlphaSUB is not installed on this Mac."))
+            warn(String(localized: "AlphaSUB is not installed on this Mac."))
             return
         }
 
@@ -279,7 +279,7 @@ extension AlphaDCPModel {
             return (track, id)
         }
         guard !pairs.isEmpty else {
-            show(String(localized: "None of those subtitle sources have cues loaded to edit."))
+            warn(String(localized: "None of those subtitle sources have cues loaded to edit."))
             return
         }
 
@@ -293,7 +293,7 @@ extension AlphaDCPModel {
                                       bindings: handoffBindings(for: pairs.map(\.sourceID)),
                                       referenceMedia: referenceMediaURL)
         } catch {
-            show(error.localizedDescription)
+            warn(error.localizedDescription)
             return
         }
 
@@ -312,7 +312,7 @@ extension AlphaDCPModel {
             Task { @MainActor in
                 guard let self else { return }
                 if let error {
-                    self.show(String(localized: "Could not open AlphaSUB: \(error.localizedDescription)"))
+                    self.warn(String(localized: "Could not open AlphaSUB: \(error.localizedDescription)"))
                     for pair in pairs { self.stopEditingInAlphaSub(sourceID: pair.sourceID) }
                 } else {
                     self.show(String(localized: "Editing \(pairs.count) subtitle track(s) in AlphaSUB — each save comes back here."))
@@ -376,7 +376,7 @@ extension AlphaDCPModel {
             Task { @MainActor in self?.absorbHandoffEdits() }
         }
         if handoffWatcher == nil {
-            show(String(localized: "Corrections made in AlphaSUB will not come back automatically."))
+            warn(String(localized: "Corrections made in AlphaSUB will not come back automatically."))
         }
     }
 

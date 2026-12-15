@@ -15,7 +15,12 @@ import Foundation
 // Severities are aligned with what a common commercial validator reports, so
 // the two reports can be read side by side. Where that validator is narrower
 // than the standard — the descriptor sample rate — the finding says so in its
-// detail rather than pretending the standard forbids it.
+// detail rather than pretending the standard forbids it. The frame rate is
+// judged against the standard the package is built to, SMPTE ST 429-2, by
+// MXF-PIC-FORMAT. DCI-MXF-PIC-RATE only notes, for the record, a rate the
+// DCI specification does not name: it was a warning limited to {24, 48}, and
+// it flagged every conformant 25 fps package while that validator itself
+// reports nothing for one (GitHub issue cobaltfilms/AlphaDCP#41).
 
 enum PictureDescriptorRules {
     static var all: [ValidationRule] {
@@ -43,8 +48,8 @@ enum PictureDescriptorRules {
                  clause: "SMPTE ST 429-4 §7.5.2 Table 4", severity: .warning, needsDescriptor: true, check: layout),
             Rule(id: "MXF-PIC-RANGE", name: "RGBA descriptor with a 12-bit component range",
                  clause: "SMPTE ST 429-4 §7.5.1, §7.5.2 Table 4", severity: .warning, needsDescriptor: true, check: range),
-            Rule(id: "DCI-MXF-PIC-RATE", name: "Descriptor sample rate is 24 or 48 fps",
-                 clause: "SMPTE ST 429-4 §7.5.2 Table 4; ST 429-2 §8.3", severity: .warning, needsDescriptor: true, check: sampleRate),
+            Rule(id: "DCI-MXF-PIC-RATE", name: "Frame rate is one the DCI specification names (24 fps; 48 fps in 2K)",
+                 clause: "DCI DCSS v1.5 §3.1.4.2", severity: .info, needsDescriptor: true, check: sampleRate),
             Rule(id: "MXF-PIC-EDIT-RATE", name: "Edit rate matches the frame rate",
                  clause: "SMPTE ST 429-2 §8.3", severity: .error, needsDescriptor: true, check: editRate),
             Rule(id: "MXF-PIC-FORMAT", name: "Picture size and frame rate are an ST 429-2 format",
@@ -366,17 +371,27 @@ enum PictureDescriptorRules {
         return ct == .twoK ? [24, 25, 30, 48, 50, 60] : ct == .fourK ? [24, 25, 30] : []
     }
 
+    /// DCI DCSS v1.5 §3.1.4.2: 24.000 Hz, and 48.000 Hz for 2K only. A
+    /// stereoscopic 2K file is 48 (24 per eye), the one rate ST 429-2 gives it.
+    static func dciRates(_ ct: Container, stereoscopic: Bool) -> [Int] {
+        if stereoscopic { return ct == .twoK ? [48] : [] }
+        return ct == .twoK ? [24, 48] : ct == .fourK ? [24] : []
+    }
+
+    /// A note, never a defect: SMPTE ST 429-2 §8.3 Table 1 (and ST 429-4
+    /// Table 4) allow 25, 30, 50 and 60 fps, servers play them, and a SMPTE
+    /// package is not measured against the DCI subset unless a delivery spec
+    /// asks for it. Only a rate ST 429-2 allows for this container is noted:
+    /// one it does not allow is MXF-PIC-FORMAT's warning, not a second finding.
     @Sendable static func sampleRate(_ f: Fact) -> [Issue] {
         let ct = container(of: f)
-        guard ct != .unknown, let r = sampleRate(of: f) else { return [] }
-        let easy = [MXFHeaderDump.Rational(24, 1), MXFHeaderDump.Rational(48, 1)]
-        guard !easy.contains(where: { $0.same(as: r) }) else { return [] }
-        let allowed = standardRates(ct, stereoscopic: f.isStereoscopic)
-        let byStandard = r.den > 0 && allowed.contains { MXFHeaderDump.Rational($0, 1).same(as: r) }
-        return [(.warning, "the descriptor SampleRate \(r) is outside {24, 48} fps.",
-                 byStandard
-                    ? "SMPTE ST 429-2 §8.3 allows \(allowed.map(String.init).joined(separator: ", ")) fps for a \(ct.label) picture; easyDCP's MXF check flags every other rate."
-                    : "Not allowed by SMPTE ST 429-2 §8.3 either.")]
+        guard ct != .unknown, let r = sampleRate(of: f), r.isValid else { return [] }
+        let stereo = f.isStereoscopic
+        func listed(_ rates: [Int]) -> Bool { rates.contains { MXFHeaderDump.Rational($0, 1).same(as: r) } }
+        let allowed = standardRates(ct, stereoscopic: stereo)
+        guard listed(allowed), !listed(dciRates(ct, stereoscopic: stereo)) else { return [] }
+        return [(.info, "the picture runs at \(r) fps, a SMPTE ST 429-2 frame rate for a \(ct.label) picture that the DCI specification does not name.",
+                 "Not a defect: SMPTE ST 429-2 §8.3 Table 1 allows \(allowed.map(String.init).joined(separator: ", ")) fps for a \(ct.label) picture. DCI DCSS v1.5 §3.1.4.2 names 24 fps, and 48 fps for 2K only; this matters only where a delivery is specified as DCI-compliant.")]
     }
 
     @Sendable static func editRate(_ f: Fact) -> [Issue] {
@@ -404,20 +419,26 @@ enum PictureDescriptorRules {
         let stereo = f.isStereoscopic
         let kind = stereo ? "stereoscopic" : "mono"
         let sizes = formats.filter { !stereo || $0.ct == .twoK }
-        guard let fmt = sizes.first(where: { $0.w == w && $0.h == h }) else {
-            return [(.warning, "\(w)×\(h) is not a ST 429-2 picture size for a \(kind) picture.",
-                     "SMPTE ST 429-2 §8.3 Table 1 lists 2048×858, 1998×1080, 2048×1080\(stereo ? "" : ", 4096×1716, 3996×2160 and 4096×2160").")]
+        var out: [Issue] = []
+        let fmt = sizes.first(where: { $0.w == w && $0.h == h })
+        if fmt == nil {
+            out.append((.warning, "\(w)×\(h) is not a ST 429-2 picture size for a \(kind) picture.",
+                        "SMPTE ST 429-2 §8.3 Table 1 lists 2048×858, 1998×1080, 2048×1080\(stereo ? "" : ", 4096×1716, 3996×2160 and 4096×2160")."))
         }
+        // The rate is judged even when the size is not a format: this is the
+        // one rule that says a rate is outside the standard (DCI-MXF-PIC-RATE
+        // used to say it too, and only for a known container).
         let allRates = Set(sizes.flatMap { standardRates($0.ct, stereoscopic: stereo) })
         guard allRates.contains(where: { MXFHeaderDump.Rational($0, 1).same(as: r) }) else {
-            return [(.warning, "\(r) fps is not a ST 429-2 frame rate for a \(kind) picture.",
-                     "SMPTE ST 429-2 §8.3 Table 1.")]
+            out.append((.warning, "\(r) fps is not a ST 429-2 frame rate for a \(kind) picture.",
+                        "SMPTE ST 429-2 §8.3 Table 1."))
+            return out
         }
-        guard standardRates(fmt.ct, stereoscopic: stereo).contains(where: { MXFHeaderDump.Rational($0, 1).same(as: r) }) else {
-            return [(.warning, "\(w)×\(h) at \(r) fps is not a combination listed in ST 429-2 Table 1.",
-                     "SMPTE ST 429-2 §8.3 Table 1.")]
+        if let fmt, !standardRates(fmt.ct, stereoscopic: stereo).contains(where: { MXFHeaderDump.Rational($0, 1).same(as: r) }) {
+            out.append((.warning, "\(w)×\(h) at \(r) fps is not a combination listed in ST 429-2 Table 1.",
+                        "SMPTE ST 429-2 §8.3 Table 1."))
         }
-        return []
+        return out
     }
 
     @Sendable static func fill(_ f: Fact) -> [Issue] {

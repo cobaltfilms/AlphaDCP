@@ -88,15 +88,32 @@ struct ReelEditorContent: View {
                 }
             }
 
-            cplTabStrip
+            // The tabs open into the page they edit: the selected tab is the
+            // page's colour and is laid over its top edge (#44).
+            VStack(alignment: .leading, spacing: 0) {
+                cplTabStrip
+                    .padding(.bottom, -CPLTabStrip.pageOverlap)
+                    .zIndex(1)
 
-            compositionHeader
+                VStack(alignment: .leading, spacing: 14) {
+                    compositionHeader
 
-            reelsList
+                    reelsList
 
-            Divider().padding(.vertical, 2)
+                    Divider().padding(.vertical, 2)
 
-            addReelRow
+                    addReelRow
+                }
+                .padding(12)
+                .background {
+                    UnevenRoundedRectangle(bottomLeadingRadius: 6, bottomTrailingRadius: 6,
+                                           topTrailingRadius: 6)
+                        .fill(CPLTabStrip.pageFill)
+                    UnevenRoundedRectangle(bottomLeadingRadius: 6, bottomTrailingRadius: 6,
+                                           topTrailingRadius: 6)
+                        .strokeBorder(CPLTabStrip.edge, lineWidth: Theme.Metrics.hairline)
+                }
+            }
 
             if let probeError = model.probeError {
                 Label(probeError, systemImage: "exclamationmark.triangle")
@@ -191,84 +208,25 @@ extension ReelEditorContent {
 
     // MARK: CPL tabs
 
-    /// One tab per composition (CPL). The selected tab drives the whole sheet
+    /// One tab per composition (CPL). The selected tab drives the whole page
     /// below (title, edit rate, reels). "+" duplicates the selected
     /// composition — the multi-CPL case: same media, another language's
-    /// subtitles assigned per reel.
+    /// subtitles assigned per reel. Dragging a tab reorders the CPLs.
     private var cplTabStrip: some View {
-        HStack(spacing: 6) {
-            ForEach(Array(model.compositions.indices), id: \.self) { i in
-                HStack(spacing: 2) {
-                    Button { model.selectedCPL = i } label: {
-                        Text(model.tabTitle(for: i))
-                            .font(.caption)
-                            .padding(.horizontal, 8).padding(.vertical, 4)
-                            .frame(minWidth: 44)
-                    }
-                    .buttonStyle(.plain)
-                    .background(model.selectedCPL == i ? Color.accentColor.opacity(0.18) : Color.clear)
-                    .clipShape(RoundedRectangle(cornerRadius: 5))
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 5)
-                            .stroke(model.selectedCPL == i ? Color.accentColor : Color.secondary.opacity(0.35))
-                    )
-                    .contextMenu {
-                        // The "+" at the end of the strip duplicates the
-                        // SELECTED CPL; right-clicking a tab duplicates the
-                        // one you actually clicked.
-                        Button(String(localized: "Duplicate CPL")) { model.addCPL(at: i) }
-                        Divider()
-                        Button(String(localized: "Move Left")) { model.moveCPL(at: i, by: -1) }
-                            .disabled(i == 0)
-                        Button(String(localized: "Move Right")) { model.moveCPL(at: i, by: 1) }
-                            .disabled(i == model.compositions.count - 1)
-                        Divider()
-                        Button(String(localized: "Remove CPL"), role: .destructive) { model.removeCPL(at: i) }
-                            .disabled(model.compositions.count <= 1)
-                    }
-                    if model.selectedCPL == i, model.compositions.count > 1 {
-                        Button { model.moveCPL(at: i, by: -1) } label: {
-                            Image(systemName: "chevron.left").font(.system(size: 8, weight: .bold))
-                        }
-                        .buttonStyle(.plain).foregroundStyle(.secondary)
-                        .disabled(i == 0)
-                        .help(String(localized: "Move CPL left"))
-                        Button { model.moveCPL(at: i, by: 1) } label: {
-                            Image(systemName: "chevron.right").font(.system(size: 8, weight: .bold))
-                        }
-                        .buttonStyle(.plain).foregroundStyle(.secondary)
-                        .disabled(i == model.compositions.count - 1)
-                        .help(String(localized: "Move CPL right"))
-                    }
-                    if model.compositions.count > 1 {
-                        Button(role: .destructive) { model.removeCPL(at: i) } label: {
-                            Image(systemName: "xmark")
-                                .font(.system(size: 8, weight: .bold))
-                        }
-                        .buttonStyle(.plain)
-                        .foregroundStyle(.secondary)
-                        .help(String(localized: "Remove this CPL"))
-                    }
-                }
-            }
-            // A menu, not a bare "+": the strip's plus duplicated the current
-            // CPL, which is the common case but not the only one — and there
-            // was no way at all to make an empty CPL from here.
-            Menu {
-                Button(String(localized: "Duplicate This CPL")) { model.addCPL() }
-                Button(String(localized: "New Empty CPL")) { model.addEmptyCPL() }
-            } label: {
-                Image(systemName: "plus")
-                    .font(.caption)
-            } primaryAction: {
-                model.addCPL()
-            }
-            .menuStyle(.borderlessButton)
-            .menuIndicator(.hidden)
-            .fixedSize()
-            .help(String(localized: "Duplicate the current CPL — reels, media, subtitles and markers are kept. Modify the copy before exporting: two CPLs cannot share a name or content."))
-            Spacer()
-        }
+        let compositions = model.compositions
+        let labels = model.tabLabels
+        let selected = model.selectedCPL
+        return CPLTabStrip(
+            // One label per CPL, in the same order.
+            tabs: zip(compositions, labels).map { CPLTabStrip.Tab(id: $0.uuid, label: $1) },
+            selectedID: compositions.indices.contains(selected) ? compositions[selected].uuid : nil,
+            onSelect: { model.selectedCPL = $0 },
+            onMove: { model.moveCPL(from: $0, to: $1) },
+            onMoveBy: { model.moveCPL(at: $0, by: $1) },
+            onDuplicate: { model.addCPL(at: $0) },
+            onRemove: { model.removeCPL(at: $0) },
+            onDuplicateSelected: { model.addCPL() },
+            onAddEmpty: { model.addEmptyCPL() })
     }
 
     // MARK: Composition header
@@ -279,8 +237,33 @@ extension ReelEditorContent {
                 Text("Content Title")
                     .font(.caption).foregroundStyle(.secondary)
                     .frame(width: 100, alignment: .leading)
-                TextField("Composition title", text: $model.composition.title)
-                    .textFieldStyle(.roundedBorder)
+                // Committed after a pause in typing, on Return, on leaving
+                // the field, on switching CPL and before anything reads the
+                // project — not per keystroke. Each keystroke used to be a project
+                // edit, and every project edit redraws the whole window, so a
+                // rename typed at ~100 ms a letter (#35).
+                //
+                // A CPL that has not been named ("CPL 2") shows an empty field
+                // under the ISDCF name the helper would propose — the place
+                // the name goes, said in the name's own form (#10) — and the
+                // helper opens from here, writing back into this field (#8).
+                let composition = model.composition
+                CommittedTitleField(title: composition.title,
+                                    compositionID: composition.uuid,
+                                    pendingEdits: document.pendingEdits,
+                                    placeholder: document.proposedName(for: composition),
+                                    onFocusChange: { focused in
+                                        document.noteNamingFocus(.composition(composition.uuid),
+                                                                 focused: focused)
+                                    }) { id, title in
+                    model.setTitle(title, ofComposition: id)
+                }
+                NamingHelperButton(help: String(localized: "Name this CPL with the naming helper — the name it builds is written into this field.")) {
+                    document.openNamingHelper(for: .composition(composition.uuid))
+                }
+                // Not from the Export window's reel editor: the helper is a
+                // sheet of the main window, which cannot show it from there.
+                .disabled(!document.canOpenNamingHelper)
             }
             HStack(spacing: 8) {
                 Text("Edit Rate")
@@ -379,11 +362,14 @@ extension ReelEditorContent {
         VStack(alignment: .leading, spacing: 6) {
             reelHeader(index: index, reel: reel)
             assetSlotRow(index: index, kind: .picture, asset: reel.picture)
+                .modifier(EssenceLink(essence: document.essence(.picture, of: reel), document: document))
             assetSlotRow(index: index, kind: .sound, asset: reel.sound)
+                .modifier(EssenceLink(essence: document.essence(.sound, of: reel), document: document))
             if let ref = reel.sound, ref.sourceTrackID != nil {
                 soundSpanRow(index: index, ref: ref)
             }
             assetSlotRow(index: index, kind: .subtitle, asset: reel.subtitle)
+                .modifier(EssenceLink(essence: document.essence(.subtitle, of: reel), document: document))
         }
         .padding(8)
         .padding(.leading, 4)
@@ -453,7 +439,7 @@ extension ReelEditorContent {
                 Button {
                     model.splitReel(at: index)
                 } label: {
-                    Label(String(localized: "Split"), systemImage: "scissors")
+                    Label(String(localized: "Split"), systemImage: CutSymbol.name)
                 }
                 .buttonStyle(.borderless)
                 .font(.caption)
@@ -1149,29 +1135,40 @@ final class ReelEditorModel: ObservableObject {
         document.syncDCPPlaybackTimebase()
     }
 
+    /// Renames one CPL, found by id rather than by the tab showing now: the
+    /// title field commits when it loses focus, which can be after another tab
+    /// was clicked. One undo step per committed rename; no edit at all when
+    /// the title is unchanged, so leaving the field does not dirty the project.
+    /// A typed title is one line (a pasted newline is flattened), and what it
+    /// states otherwise than the title it replaces — kind, version,
+    /// territory — follows into the CPL's metadata in the same undo step, so
+    /// `FTR-3` is never written over version 2.
+    func setTitle(_ typed: String, ofComposition id: UUID) {
+        let title = DCPPackageName.flattenedTitle(typed)
+        var set = compositions
+        guard !title.isEmpty, let index = set.firstIndex(where: { $0.uuid == id }),
+              set[index].title != title else { return }
+        beginUndoStep()
+        let old = set[index].title
+        set[index].title = title
+        compositions = set
+        document.titleCommitted(id, replacing: old)
+    }
+
     // MARK: CPL tabs
 
-    /// Tab label: "CPL n" plus the composition's language badge — the
-    /// explicit CPL language when set; on Auto, the language of the track the
-    /// first reel's subtitle points at (or the asset's own tag), normalized
-    /// to the uppercase DCNC code ("FR", "EN").
-    func tabTitle(for index: Int) -> String {
-        var label = "CPL \(index + 1)"
-        guard compositions.indices.contains(index) else { return label }
-        // The same derivation the export name uses — deriving it separately
-        // here is what let the badge read "(EN)" while the package was written
-        // as IT-XX.
-        let tracks = projectSubtitleTracks
-        // The PAIR — "EN-FR", not "FR". The two halves answer different
-        // questions, and a tab reading "(FR)" on a French-subtitled English
-        // film looks like the audio is French. `languageLabel` shows the
-        // subtitle half alone when the package has not been named yet, rather
-        // than inventing an audio language.
-        let lang = compositions[index].languageLabel { id in
-            tracks.first(where: { $0.id == id })?.language
+    /// Every tab's label, in tab order — see `CPLTabLabel` for the rule: the
+    /// language codes of the CPL's name (else of what it holds), then the
+    /// name fields that tell the project's CPLs apart.
+    ///
+    /// All at once, because a tab's label depends on the others' names. Read
+    /// from the project's titles, so a title being typed shows once its draft
+    /// is committed (0.4 s after the last keystroke), never the field's text.
+    var tabLabels: [CPLTabLabel.Label] {
+        let sources = document.store.project.subtitleSources
+        return CPLTabLabel.labels(for: compositions) { id in
+            sources.first(where: { $0.id == id })?.language
         }
-        if !lang.isEmpty { label += " (\(lang))" }
-        return label
     }
 
     /// Duplicates a composition as a new CPL, inserted right after it.
@@ -1186,12 +1183,16 @@ final class ReelEditorModel: ObservableObject {
     /// natural next language version — e.g. EN when an unused English track
     /// exists), or stays Auto when every track is already assigned.
     func addCPL(at sourceIndex: Int? = nil) {
+        document.commitPendingEdits()
         var set = compositions
         guard !set.isEmpty else { return }
         let i = min(max(sourceIndex ?? selectedCPL, 0), set.count - 1)
         var copy = set[i]
         copy.uuid = UUID()
         copy.title = AlphaDCPModel.duplicateTitle(of: set[i].title, among: set.map(\.title))
+        // While it is "CPL n", it is proposed the name it was copied from,
+        // in its own language — not the helper's, which is the first CPL's.
+        document.noteCopy(copy, of: set[i])
         // Fresh reel Ids. A CPL's reels are its own — two CPLs in one package
         // sharing a Reel Id is a conformance smell, and inside the app it gave
         // the two CPLs' reel rows the same identity, which is one reason the
@@ -1229,6 +1230,7 @@ final class ReelEditorModel: ObservableObject {
     /// Bin's "Place on Reel", the timeline lanes and the slot menus all need a
     /// reel to aim at.
     func addEmptyCPL() {
+        document.commitPendingEdits()
         var set = compositions
         let template = set.indices.contains(selectedCPL) ? set[selectedCPL] : set.first
         var fresh = DCPComposition(uuid: UUID(),
@@ -1245,21 +1247,38 @@ final class ReelEditorModel: ObservableObject {
         probeInfo = String(localized: "New empty CPL added with one reel — assign its picture, sound and subtitle below.")
     }
 
-    /// Moves a CPL tab by a signed delta (clamped; no-op out of bounds). The
-    /// tab order IS the export order — the versions land in the package in
-    /// this order.
+    /// Moves a CPL tab by a signed delta (clamped; no-op out of bounds) —
+    /// the tab menu's Move Left / Move Right.
     func moveCPL(at index: Int, by delta: Int) {
-        var set = compositions
-        let target = index + delta
-        guard set.indices.contains(index), set.indices.contains(target) else { return }
+        moveCPL(from: index, to: index + delta)
+    }
+
+    /// Moves a CPL tab to another place — a dropped tab, or one step from the
+    /// menu. The tab order IS the export order: the versions land in the
+    /// package in this order, and it is saved with the project.
+    ///
+    /// One undo step; nothing at all for a move onto its own place. Through
+    /// the store's own reorder, not a copy of the CPL list written back. The
+    /// selected CPL stays selected, wherever it now is: the selection is its
+    /// id, and the tab moved need not be the selected one.
+    func moveCPL(from source: Int, to destination: Int) {
+        document.commitPendingEdits()
+        let set = compositions
+        guard set.indices.contains(source), set.indices.contains(destination),
+              source != destination else { return }
+        let selectedID = set.indices.contains(selectedCPL) ? set[selectedCPL].uuid : nil
+        document.snapshotForUndo()
+        objectWillChange.send()
+        document.store.moveComposition(from: source, to: destination)
+        document.markDirty()
+        // The next edit is a step of its own, not part of this move.
         beginUndoStep()
-        set.swapAt(index, target)
-        compositions = set
-        selectedCPL = target
+        if let selectedID { shownCompositionID = selectedID }
     }
 
     /// Removes a CPL tab. At least one composition must remain.
     func removeCPL(at index: Int) {
+        document.commitPendingEdits()
         var set = compositions
         guard set.count > 1, set.indices.contains(index) else {
             probeInfo = nil
@@ -1740,14 +1759,37 @@ final class ReelEditorModel: ObservableObject {
                 let result = try await Task.detached(priority: .userInitiated) {
                     try MXFProbe.probe(url: url)
                 }.value
+                let adopted = adoptEditRate(ofEssence: result.kind, rateNum: result.editRateNum,
+                                            rateDen: result.editRateDen, named: url.lastPathComponent)
                 ReelEditor.addReel(&composition, from: result, filePath: url.path)
                 probeError = nil
-                probeInfo = String(localized: "Added reel: \(result.essenceTypeLabel) · \(result.durationEditUnits) frames · \(result.standard.displayName).")
+                probeInfo = [adopted, String(localized: "Added reel: \(result.essenceTypeLabel) · \(result.durationEditUnits) frames · \(result.standard.displayName).")]
+                    .compactMap { $0 }.joined(separator: " ")
             } catch {
                 probeError = error.localizedDescription
                 probeInfo = nil
             }
         }
+    }
+
+    /// #34, for a picture placed straight from the reel editor rather than
+    /// through the Assets: every CPL of a project with nothing in it yet takes
+    /// the picture's rate, by the store's rule, in the same undo step as the
+    /// placement that follows. Returns the sentence that says so.
+    func adoptEditRate(ofEssence kind: DCPAssetKind, rateNum: Int, rateDen: Int,
+                       named name: String) -> String? {
+        guard kind == .picture,
+              let rate = DCPProjectStore.editRateToAdopt(in: document.store.project,
+                                                         pictureRateNum: rateNum,
+                                                         pictureRateDen: rateDen)
+        else { return nil }
+        var set = compositions
+        for index in set.indices {
+            set[index].editRateNum = rate.num
+            set[index].editRateDen = rate.den
+        }
+        compositions = set
+        return AlphaDCPModel.editRateAdoptedMessage(rate: rate, pictureName: name)
     }
 
     private func probeAndAssign(url: URL) {
@@ -1762,6 +1804,9 @@ final class ReelEditorModel: ObservableObject {
                 } else {
                     probeError = nil
                 }
+                let adopted = slot.kind == .picture
+                    ? adoptEditRate(ofEssence: result.kind, rateNum: result.editRateNum,
+                                    rateDen: result.editRateDen, named: url.lastPathComponent) : nil
                 var asset = result.assetRef(filePath: url.path)
                 // A subtitle MXF referenced here is user-authored, so it drives
                 // the composition-based export (copied verbatim into the package).
@@ -1771,7 +1816,8 @@ final class ReelEditorModel: ObservableObject {
                                        kind: slot.kind,
                                        asset: asset)
                 document.reelAssetsChanged(compositionID: composition.uuid)
-                probeInfo = String(localized: "Assigned \(result.essenceTypeLabel) (\(result.durationEditUnits) frames) to \(slotName(slot.kind)).")
+                probeInfo = [adopted, String(localized: "Assigned \(result.essenceTypeLabel) (\(result.durationEditUnits) frames) to \(slotName(slot.kind)).")]
+                    .compactMap { $0 }.joined(separator: " ")
             } catch {
                 probeError = error.localizedDescription
                 probeInfo = nil
@@ -1830,5 +1876,88 @@ private struct FrameTimecodeField: View {
             return
         }
         onCommit(Int(timecode.totalFrames))
+    }
+}
+
+
+/// The CPL's title, edited as a draft and written to the project when the
+/// operator stops typing, presses Return or leaves the field — and before
+/// anything reads the project (`AlphaDCPModel.commitPendingEdits`).
+///
+/// The draft belongs to the CPL it was started on, so a commit that lands
+/// after the tabs moved to another CPL still renames the right one.
+private struct CommittedTitleField: View {
+    let title: String
+    let compositionID: UUID
+    let pendingEdits: PendingEdits
+    /// Shown while the field is empty: the ISDCF name proposed for this CPL.
+    var placeholder: String = ""
+    /// The cursor came or went — for the menu's Naming Helper…, which names
+    /// the field the cursor is in.
+    var onFocusChange: (Bool) -> Void = { _ in }
+    let commit: (UUID, String) -> Void
+
+    @StateObject private var draft = TitleDraft()
+    @FocusState private var focused: Bool
+
+    var body: some View {
+        TextField("Composition title", text: $draft.text,
+                  // A proposal, not the CPL's name: in the naming
+                  // placeholders' one style, so it cannot pass for a title.
+                  prompt: placeholder.isEmpty ? nil : NamingPlaceholder.text(placeholder))
+            .textFieldStyle(.roundedBorder)
+            .font(.callout.monospaced())
+            .focused($focused)
+            .onAppear(perform: start)
+            .onChange(of: draft.text) { _, _ in draft.edited() }
+            .onSubmit { draft.flush() }
+            .onChange(of: focused) { _, isFocused in
+                if !isFocused { draft.flush() }
+                onFocusChange(isFocused)
+            }
+            .onChange(of: compositionID) { _, _ in
+                draft.flush()
+                start()
+                if focused { onFocusChange(true) }
+            }
+            // Whether or not the field has focus: a change made elsewhere
+            // (the naming helper, ⌘Z) must not be overwritten by the next
+            // commit of an older draft. Ignored for another CPL's title on a
+            // tab switch, which the handler above deals with.
+            .onChange(of: title) { _, newTitle in
+                draft.projectTitleChanged(to: newTitle, for: compositionID)
+            }
+            .onDisappear {
+                draft.flush()
+                // A field that is gone is not where the cursor is.
+                onFocusChange(false)
+            }
+    }
+
+    private func start() {
+        draft.start(title: title, compositionID: compositionID,
+                    registry: pendingEdits, blankForUnnamed: true, commit: commit)
+    }
+}
+
+/// A reel slot in the Composition pane pointing at its row in the Assets
+/// (#30): hovering lights the row there, a click selects it. A click on the
+/// slot's own buttons and menus stays theirs — the tap is simultaneous, and a
+/// slot with no Bin row (an OV's file) does nothing.
+private struct EssenceLink: ViewModifier {
+    let essence: DCPReelEssence?
+    let document: AlphaDCPDocument
+
+    func body(content: Content) -> some View {
+        if let id = essence?.binItemID {
+            content
+                .onHover { inside in
+                    if inside { document.hoverEssence(id) } else { document.endHoverEssence(id) }
+                }
+                .simultaneousGesture(TapGesture().onEnded { document.selectEssence(id) })
+                .onDisappear { document.endHoverEssence(id) }
+        } else {
+            content
+        }
     }
 }

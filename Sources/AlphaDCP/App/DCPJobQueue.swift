@@ -1,6 +1,7 @@
 import Foundation
 import SwiftUI
 import AlphaDCPKit
+import AlphaSubDCPRead
 
 // MARK: - The authoring job queue
 //
@@ -61,6 +62,8 @@ final class DCPJobQueue: ObservableObject {
             /// thing from a package that failed validation, and saying so is
             /// the difference between "fix your DCP" and "fix your tooling".
             case toolFailed(String)
+            /// Stopped by the operator: no verdict, no report (#40).
+            case cancelled
         }
 
         var isTerminal: Bool {
@@ -293,6 +296,18 @@ final class DCPJobQueue: ObservableObject {
         }
     }
 
+    /// Cancel the running job whose `Cancellation` this is — a Stop that
+    /// comes from inside the job (the key-destination question), ending it
+    /// as a Cancel from its row would: Cancelled, and its folders removed.
+    func cancelRunning(_ cancellation: Cancellation) {
+        guard runningCancellation === cancellation,
+              let job = jobs.first(where: { $0.state == .running }) else {
+            cancellation.cancel()
+            return
+        }
+        cancel(job.id)
+    }
+
     func clearFinished() {
         jobs.removeAll { $0.isTerminal }
     }
@@ -399,7 +414,12 @@ final class DCPJobQueue: ObservableObject {
         let wasCancelled = cancelledIDs.contains(id)
 
         if let index = jobs.firstIndex(where: { $0.id == id }) {
-            if cancelledIDs.contains(id) {
+            if cancelledIDs.contains(id), case .failure(let error) = result,
+               let leftovers = Self.keyFileLeftovers(error) {
+                // Cancelled, but undoing its key files left some behind: the
+                // paths are what the operator needs, not the word Cancelled.
+                jobs[index].state = .failed(leftovers)
+            } else if cancelledIDs.contains(id) {
                 jobs[index].state = .cancelled
             } else {
                 switch result {
@@ -422,6 +442,13 @@ final class DCPJobQueue: ObservableObject {
             onFinish?(urls)
         }
         pump()
+    }
+
+    /// What a failed undo of an export's key files left on disk, said by the
+    /// error itself (paths included); nil for any other error.
+    nonisolated static func keyFileLeftovers(_ error: Error) -> String? {
+        guard case DCPKeyBundle.KeyFileError.undoIncomplete = error else { return nil }
+        return error.localizedDescription
     }
 
     /// ~10 Hz coalescer. `@unchecked Sendable` because it is a lock around two

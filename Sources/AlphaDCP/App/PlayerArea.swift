@@ -45,28 +45,35 @@ struct PlayerArea: View {
     /// key, so the pane and the player can never disagree about whether the
     /// timeline is on screen.
     @AppStorage(PaneFoldKey.centre) private var timelineFolded = false
-    /// Per-channel output meters. Owned here rather than by the model: it taps
-    /// the audio render thread and publishes at 30 Hz, and putting that on the
-    /// model would redraw every view that observes it thirty times a second.
+    /// The audio meters, source and output: the model's one bank (so the
+    /// inspector and a torn-off window show the same), attached by this view.
     ///
-    /// Held, NOT observed — `@State`, not `@StateObject`. The meter and scope
-    /// views observe their own monitor; this view only owns them. Observed
-    /// here, every meter tick re-ran this whole body — picture, scopes, two
-    /// transport bars — and re-measured the window's minimum size through
-    /// both `ViewThatFits`, rebuilding their scroll views and AppKit labels
-    /// thirty times a second, at rest as much as in playback (2026-11-13:
-    /// ~60% CPU on an idle M1 Max with the meters and scopes up).
-    @State private var meters = AudioMeterBridge()
+    /// Held, NOT observed. The meter and scope views observe their own
+    /// monitor; this view only holds them. Observed here, every meter tick
+    /// re-ran this whole body — picture, scopes, two transport bars — and
+    /// re-measured the window's minimum size through both `ViewThatFits`,
+    /// rebuilding their scroll views and AppKit labels thirty times a second,
+    /// at rest as much as in playback (2026-11-13: ~60% CPU on an idle M1 Max
+    /// with the meters and scopes up).
+    private var meters: AudioMeterBridge { model.audioMeters }
     /// The one fact about the meters this view lays out by.
-    @State private var meterChannelCount = 0
+    @State private var meterShape = AudioMeterBridge.Shape(sources: 0, outputs: 0)
     /// Waveform / parade / vectorscope. Owned here for the same reason the
     /// meters are, and held unobserved for the same reason too.
     @State private var scopes = ScopeMonitor()
-    @AppStorage("dcp.showAudioMeters") private var showAudioMeters = false
-    @AppStorage("dcp.showVideoScopes") private var showVideoScopes = false
-    /// The scopes' own settings — brightness, graticule, which are shown —
-    /// kept between launches. They were reset to the defaults every time.
-    @AppStorage("dcp.scopeConfiguration") private var storedScopeConfiguration = ""
+    @AppStorage(PanelVisibilityKey.audioMeters) private var showAudioMeters = false
+    /// Beside the viewer, or at the bottom of the inspector (#24).
+    @AppStorage(PanelVisibilityKey.audioMetersPlacement) private var meterPlacement: AudioMeterPlacement = .default
+    /// A folded inspector shows no meters: they are then here.
+    @AppStorage(PaneFoldKey.inspector) private var inspectorFolded = false
+    /// The picture's row, measured, so the meters never take more than
+    /// 40 % of it.
+    @State private var playerRowWidth: CGFloat = 0
+    @AppStorage(PanelVisibilityKey.videoScopes) private var showVideoScopes = false
+    @Environment(\.openWindow) private var openWindow
+    // The scopes' own settings — brightness, graticule, which are shown —
+    // are kept between launches by `ScopeSettingsStorage`, NOT through an
+    // @AppStorage here: see there for why.
     let composition: DCPComposition?
     /// Subtitles to draw over the picture, already flattened onto composition
     /// time by `SubtitleTimebase` — the same values the timeline's cue bars
@@ -162,30 +169,37 @@ struct PlayerArea: View {
         VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: 0) {
                 picture
-                if showAudioMeters, !isDetached(Self.metersPanelID) {
+                if showAudioMeters,
+                   AudioMeterPlacement.effective(chosen: meterPlacement, inspectorFolded: inspectorFolded) == .viewer,
+                   !isDetached(Self.metersPanelID) {
                     Hairline(axis: .vertical)
-                    VStack(spacing: 2) {
-                        detachControl(Self.metersPanelID,
-                                      title: String(localized: "Audio Meters")) {
-                            AudioMeterView(bridge: meters)
-                        }
-                        AudioMeterView(bridge: meters)
-                    }
-                    .frame(width: meterWidth)
-                    .padding(.vertical, 6)
-                    .padding(.horizontal, 4)
-                    .background(Theme.panel)
-                    .transition(.move(edge: .trailing).combined(with: .opacity))
+                    AudioMeterPanel(bridge: meters, solo: model.monitorSolo, axis: .vertical,
+                                    openRouting: openRouting,
+                                    onDetach: AudioMeterPanel.detachAction(panels: panels, model: model,
+                                                                           openRouting: openRouting),
+                                    readAllChannels: { model.readAllChannels() })
+                        .frame(width: AudioMeterPanel.verticalWidth(for: meterShape,
+                                                                    playerWidth: playerRowWidth))
+                        .padding(.vertical, 6)
+                        .padding(.horizontal, 4)
+                        .background(Theme.panel)
+                        .transition(.move(edge: .trailing).combined(with: .opacity))
                 }
             }
+            // Width only, and only when it changes: a window resize, not a
+            // meter tick.
+            .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { playerRowWidth = $0 }
             if showVideoScopes, !isDetached(Self.scopesPanelID) {
                 Hairline()
                 // The tear-off button goes into the strip's title row, next
                 // to its settings button: beside the strip it took a column
                 // of the instruments' width for itself.
                 VideoScopesView(monitor: scopes) {
+                    // The strip's buttons share one 20 pt box (AlphaShared's
+                    // `ScopeControls.buttonSide`); this one answers in all of
+                    // it, as the settings button does.
                     detachControl(Self.scopesPanelID,
-                                  title: String(localized: "Video Scopes")) {
+                                  title: String(localized: "Video Scopes"), hitSide: 20) {
                         VideoScopesView(monitor: scopes)
                     }
                 }
@@ -233,11 +247,10 @@ struct PlayerArea: View {
         // The console's well under everything; also makes the whole area a
         // drop/click target, as the near-transparent fill before it did.
         .background(Theme.well)
-        // Attached whatever the toggle says. The tap costs a per-buffer scan
-        // of already-resident samples; tying it to visibility would mean the
-        // meters start from silence every time the panel is opened, and the
-        // first thing an operator does with a meter is look at it after
-        // something sounded wrong.
+        // The tap's sink is attached whatever the toggle says: it costs a
+        // per-buffer scan of already-resident samples. The display timer and
+        // the pull of the output's peaks run only while a meter panel is on
+        // screen — it registers itself (AudioMeterBridge.addViewer).
         .onAppear {
             meters.attach(to: engine)
             meters.packagePeaks = packagePeaks
@@ -250,17 +263,16 @@ struct PlayerArea: View {
         // costs a raster over a quarter-million samples several times a
         // second; a meter costs a scan of samples the tap already has.
         .onAppear {
-            if let saved = ScopeMonitor.Configuration(encoded: storedScopeConfiguration) {
+            if let saved = ScopeSettingsStorage.load() {
                 scopes.configuration = saved
             }
             updateScopeAttachment()
         }
-        .onReceive(meters.$bank.map(\.channelCount).removeDuplicates()) { count in
-            if count != meterChannelCount { meterChannelCount = count }
+        .onReceive(meters.$shape.removeDuplicates()) { shape in
+            if shape != meterShape { meterShape = shape }
         }
         .onReceive(scopes.$configuration.dropFirst()) { configuration in
-            let encoded = configuration.encoded
-            if encoded != storedScopeConfiguration { storedScopeConfiguration = encoded }
+            ScopeSettingsStorage.save(configuration)
         }
         .onChange(of: showVideoScopes) { _, _ in updateScopeAttachment() }
         .onChange(of: model.dcpPicture == nil) { _, _ in updateScopeAttachment() }
@@ -287,10 +299,10 @@ struct PlayerArea: View {
     /// copy: a second meter bank fed by its own tap would drift against the
     /// first, and two instruments disagreeing is worse than one.
     @ViewBuilder
-    private func detachControl<Content: View>(_ id: String, title: String,
+    private func detachControl<Content: View>(_ id: String, title: String, hitSide: CGFloat? = nil,
                                               @ViewBuilder content: @escaping () -> Content) -> some View {
         if let panels {
-            DetachButton(isDetached: panels.isDetached(id)) {
+            DetachButton(isDetached: panels.isDetached(id), hitSide: hitSide) {
                 if panels.isDetached(id) {
                     panels.reattach(id: id)
                 } else {
@@ -321,12 +333,9 @@ struct PlayerArea: View {
         scopes.stop()
     }
 
-    /// Wide enough for the channel count actually playing: 16 bars need more
-    /// room than 6, and a fixed width either wastes the picture's space or
-    /// clips the surrounds off the end.
-    private var meterWidth: CGFloat {
-        let channels = max(2, meterChannelCount)
-        return CGFloat(channels) * 12 + 34
+    /// The meters' control for the Audio Routing window (#27).
+    private func openRouting() {
+        AudioMeterCommands.openRouting { openWindow(id: $0) }
     }
 
     /// The scrub bar and mini timeline, borrowed verbatim from the player
@@ -336,13 +345,13 @@ struct PlayerArea: View {
     /// something to reconcile, not read.
     private var foldedTimelineChrome: some View {
         VStack(spacing: 4) {
-            DCPPlayerProgressBar(engine: engine, compact: true)
+            DCPPlayerProgressBar(model: model, engine: engine, compact: true)
             MiniTimeline(composition: composition,
                          cueSpans: cueSpans,
                          currentTime: engine.currentTime,
                          duration: engine.duration,
                          frameRate: engine.frameRate,
-                         onSeek: { engine.seek(to: $0) })
+                         onSeek: { model.seek(to: $0) })
                 .padding(.horizontal, 12)
         }
         .padding(.vertical, 6)
@@ -382,10 +391,9 @@ struct PlayerArea: View {
     // MARK: Picture (the console's viewer)
     //
     // The picture at its own aspect ratio, 14 pt in (less in a short pane),
-    // on the background the viewer settings choose: black, dark or mid grey,
-    // and the point of grey is to see where the frame really ends, so the
-    // well around the picture is that colour too, as the whole pane was
-    // before. On black only, a soft shadow sets the picture off; on grey
+    // in a well of the viewer setting's shade — dark grey being the
+    // window's panel surface (`surround(for:)`). The setting's shade is the
+    // picture's letterbox. On black only, a soft shadow sets the picture off; on grey
     // nothing is drawn at its edge, since a dark line there would read as
     // blanking. Everything drawn over the picture (cues, guides, statistics)
     // is drawn over it still, measured against the same frame.
@@ -421,11 +429,21 @@ struct PlayerArea: View {
         return pictureAspect
     }
 
-    /// Around the picture: the viewer background the settings choose,
-    /// before a picture opens too (the placeholder sat on it before the
-    /// console look).
+    /// Around the picture, before a picture opens too (`surround(for:)`).
     private var wellColor: Color {
-        viewerGuides.background.color
+        Self.surround(for: viewerGuides.background)
+    }
+
+    /// What the player paints around the picture's frame.
+    ///
+    /// "Dark grey" is the panel surface, as every other pane of the window
+    /// (#20): it painted a lighter grey (#2E2E2E) than the panels round it.
+    /// "Black" stays true black — chosen to see the picture as a dark
+    /// auditorium does — and "Mid grey" keeps its light surround, chosen to
+    /// judge the frame's edge against something light. The letterbox inside
+    /// the frame is the chosen shade, as before (`DCPPictureHostView`).
+    static func surround(for background: ViewerBackground) -> Color {
+        background == .darkGrey ? Theme.panel : background.color
     }
 
     @ViewBuilder
@@ -459,6 +477,20 @@ struct PlayerArea: View {
                         placeholder
                             .frame(width: proxy.size.width, height: proxy.size.height)
                     }
+                }
+            }
+
+            // Over a picture, at the top: the window's own messages, the
+            // picture diagnostics among them, come up from the bottom. With no
+            // picture the placeholder says it instead.
+            if model.showsSoundReadingNotice, model.dcpPicture != nil {
+                VStack {
+                    soundReadingNotice
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 8)
+                        .background(.regularMaterial, in: Capsule())
+                        .padding(.top, 16)
+                    Spacer()
                 }
             }
 
@@ -548,6 +580,17 @@ struct PlayerArea: View {
         }
     }
 
+    /// The transport is waiting for the composition's sound, and says so for
+    /// as long as it lasts.
+    private var soundReadingNotice: some View {
+        HStack(spacing: 8) {
+            ProgressView().controlSize(.small)
+            Text("Reading this composition's sound. The picture can be played as soon as the sound is ready.")
+                .font(.callout)
+                .foregroundStyle(.secondary)
+        }
+    }
+
     @ViewBuilder
     private var placeholder: some View {
         VStack(spacing: 12) {
@@ -568,6 +611,11 @@ struct PlayerArea: View {
                 Text("Import a DCP, or place a picture MXF on a reel.")
                     .font(.caption)
                     .foregroundStyle(.tertiary)
+            }
+            // A sound-only composition, or one whose picture did not open,
+            // still waits for its sound before the transport works.
+            if model.showsSoundReadingNotice {
+                soundReadingNotice
             }
         }
     }
@@ -605,8 +653,9 @@ private struct TransportBar: View {
                 jkl
                 frameStep
             }
-            // Only the transport itself goes dead without media.
-            .disabled(!engine.isVideoLoaded)
+            // Only the transport itself goes dead without media — and while
+            // the sound of the composition on screen is still being read.
+            .disabled(!engine.isVideoLoaded || model.isWaitingForSound)
 
             Spacer(minLength: 4)
             speedPill
@@ -650,19 +699,19 @@ private struct TransportBar: View {
     // their fingers. Each press of J or L increases the speed.
     private var jkl: some View {
         ConsoleKeyGroup {
-            Button { engine.shuttleReverse() } label: {
+            Button { model.shuttleReverse() } label: {
                 Image(systemName: "backward.fill")
             }
             .buttonStyle(ConsoleKeyStyle(isOn: engine.direction != .paused && engine.rate < 0, width: keyWidth))
             .help("Shuttle reverse (J)")
 
-            Button { engine.togglePlayPause() } label: {
+            Button { model.togglePlayPause() } label: {
                 Image(systemName: engine.direction == .paused ? "play.fill" : "pause.fill")
             }
             .buttonStyle(ConsoleKeyStyle(isOn: engine.direction != .paused, width: keyWidth + 4))
             .help("Play / pause (K or space)")
 
-            Button { engine.shuttleForward() } label: {
+            Button { model.shuttleForward() } label: {
                 Image(systemName: "forward.fill")
             }
             .buttonStyle(ConsoleKeyStyle(isOn: engine.direction != .paused && engine.rate > 1.01, width: keyWidth))
@@ -672,13 +721,13 @@ private struct TransportBar: View {
 
     private var frameStep: some View {
         ConsoleKeyGroup {
-            Button { engine.stepBackward() } label: {
+            Button { model.stepBackward() } label: {
                 Image(systemName: "arrowtriangle.left.fill")
             }
             .buttonStyle(ConsoleKeyStyle(width: keyWidth))
             .help("Previous frame (←)")
 
-            Button { engine.stepForward() } label: {
+            Button { model.stepForward() } label: {
                 Image(systemName: "arrowtriangle.right.fill")
             }
             .buttonStyle(ConsoleKeyStyle(width: keyWidth))
@@ -743,6 +792,32 @@ private struct TransportBar: View {
                 }
                 .help("Reel-local timecode")
             }
+
+            // A composition with no sound of its own plays on a silent
+            // transport: said here, quietly and for as long as it is open —
+            // not as a warning, it is not a fault.
+            if engine.isVideoLoaded, let silence = model.silentTransport {
+                Group {
+                    if compact {
+                        Image(systemName: "speaker.slash")
+                            .font(.system(size: 11))
+                            .foregroundStyle(Theme.text3)
+                    } else {
+                        ConsoleReadout(label: "Sound",
+                                       value: silence == .noSoundTrack
+                                           ? String(localized: "No track")
+                                           : String(localized: "Not in this package"),
+                                       valueColor: Theme.text3)
+                    }
+                }
+                .help(silence == .noSoundTrack
+                      ? String(localized: "This composition has no sound track. It plays in silence.")
+                      : String(localized: "This composition's sound track is referenced but not in this package, as in a Version File, whose sound is in its Original Version. It plays in silence. Open the package that holds it, or place that package beside this one."))
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(silence == .noSoundTrack
+                                    ? Text("No sound in this composition")
+                                    : Text("Sound not in this package"))
+            }
         }
     }
 
@@ -784,8 +859,8 @@ private struct TransportBar: View {
         engine.rate < 0 ? DCPPalette.marker : DCPPalette.sound
     }
 
-    @AppStorage("dcp.showVideoScopes") private var showVideoScopes = false
-    @AppStorage("dcp.showAudioMeters") private var showAudioMeters = false
+    @AppStorage(PanelVisibilityKey.videoScopes) private var showVideoScopes = false
+    @AppStorage(PanelVisibilityKey.audioMeters) private var showAudioMeters = false
 
     /// A thin rule between groups of switches; none in the narrow row,
     /// where the menu does the grouping and every point counts.
@@ -809,17 +884,7 @@ private struct TransportBar: View {
                                   : String(localized: "Show the video scopes"))
             .accessibilityLabel(Text("Video Scopes"))
             .accessibilityValue(Text(showVideoScopes ? "On" : "Off"))
-            Button {
-                withAnimation(.easeOut(duration: 0.15)) { showAudioMeters.toggle() }
-            } label: {
-                Label("Audio Meters", systemImage: "chart.bar.fill")
-                    .labelStyle(.iconOnly)
-                    .foregroundStyle(showAudioMeters ? accent.color : .secondary)
-            }
-            .help(showAudioMeters ? String(localized: "Hide the audio meters")
-                                  : String(localized: "Show the audio meters"))
-            .accessibilityLabel(Text("Audio Meters"))
-            .accessibilityValue(Text(showAudioMeters ? "On" : "Off"))
+            AudioMetersToggle(solo: model.monitorSolo, isOn: $showAudioMeters, accent: accent.color)
         }
     }
 
@@ -853,6 +918,48 @@ private struct TransportBar: View {
         PlayerWindowButtons(windows: windows)
     }
 
+}
+
+/// The meters' switch. Its own view, observing the solo alone: the transport
+/// bar must not redraw for it. While a solo is on the glyph is lit in the
+/// solo's amber whether the meters are shown or not — a solo left on behind
+/// closed meters is exactly the one nobody finds (#27).
+private struct AudioMetersToggle: View {
+    @ObservedObject var solo: MonitorSolo
+    @Binding var isOn: Bool
+    let accent: Color
+
+    var body: some View {
+        Button {
+            withAnimation(.easeOut(duration: 0.15)) { isOn.toggle() }
+        } label: {
+            // #28: a meter's glyph, not one that reads as statistics or a
+            // phone's signal bars.
+            Label("Audio Meters", systemImage: "chart.bar.xaxis")
+                .labelStyle(.iconOnly)
+                .foregroundStyle(colour)
+        }
+        .help(help)
+        .accessibilityLabel(Text("Audio Meters"))
+        .accessibilityValue(Text(isOn ? "On" : "Off"))
+    }
+
+    /// The solo's amber while it is heard; the bright text colour while one
+    /// is set but not applied (shuttle, reverse, no routed output) — the
+    /// panel's own two colours for the same two states.
+    private var colour: Color {
+        guard solo.isActive else { return isOn ? accent : .secondary }
+        return solo.listening.isApplied ? Theme.warning : Theme.text1
+    }
+
+    private var help: String {
+        if solo.isActive {
+            return solo.listening.isApplied
+                ? String(localized: "A solo is on — only the soloed channels are heard. Clear it from the meters.")
+                : String(localized: "A solo is set but not applied now — the full mix is heard. Clear it from the meters.")
+        }
+        return isOn ? String(localized: "Hide the audio meters") : String(localized: "Show the audio meters")
+    }
 }
 
 /// The transport row's fill (`.k-tp`): a dark two-stop gradient between
@@ -895,5 +1002,36 @@ private struct PlayerWindowButtons: View {
                 .foregroundStyle(.secondary)
         }
         .help(windows.isMainFullscreen ? "Exit full screen" : "Enter full screen (⌘F)")
+    }
+}
+
+// MARK: - Scope settings, kept between launches
+
+/// Where the scope settings are kept: one preference, written straight to
+/// UserDefaults.
+///
+/// It was an `@AppStorage` on `PlayerArea`, and a view re-renders when its
+/// `@AppStorage` changes. Every step of a brightness or graticule slider
+/// rewrote it, so every step re-ran the whole player — picture, transport
+/// bars measured three times over by their `ViewThatFits` — the cost that
+/// holding the meters and the scopes unobserved was there to avoid
+/// (2026-11-13). A drag re-ran it dozens of times a second, the main thread
+/// fell behind, and the scopes, which observe their monitor and redraw from
+/// it, were not redrawn until the slider was let go (#23). The player only
+/// owns the monitor; it must not observe what the monitor publishes, and a
+/// preference bound to the view is a way of observing it.
+enum ScopeSettingsStorage {
+    static let key = "dcp.scopeConfiguration"
+
+    static func load(from defaults: UserDefaults = .standard) -> ScopeMonitor.Configuration? {
+        defaults.string(forKey: key).flatMap(ScopeMonitor.Configuration.init(encoded:))
+    }
+
+    static func save(_ configuration: ScopeMonitor.Configuration, to defaults: UserDefaults = .standard) {
+        // Compared as values: the encoding's key order is not fixed (JSON
+        // without sorted keys), so one configuration can encode two ways and
+        // a string comparison wrote it again.
+        guard load(from: defaults) != configuration else { return }
+        defaults.set(configuration.encoded, forKey: key)
     }
 }

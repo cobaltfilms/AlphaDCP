@@ -48,7 +48,7 @@ final class ExportScratchTests: XCTestCase {
         let keeper = destination.appendingPathComponent("Film_FTR.dcp")
         try fill(keeper)
         // No release: the app was killed.
-        let freed = ExportScratch.sweepOrphans(temporary: try dir("tmp"), previewCache: nil, defaults: defaults)
+        let freed = ExportScratch.sweepOrphans(temporary: try dir("tmp"), previewCaches: [], defaults: defaults)
         XCTAssertGreaterThan(freed, 0)
         XCTAssertFalse(FileManager.default.fileExists(atPath: scratch.path))
         XCTAssertTrue(FileManager.default.fileExists(atPath: keeper.path), "the package is not scratch")
@@ -58,7 +58,7 @@ final class ExportScratchTests: XCTestCase {
     func testAFolderOnAnUnmountedDriveWaits() throws {
         let gone = root.appendingPathComponent("Volumes/Shuttle", isDirectory: true)
         let scratch = ExportScratch.make(in: gone, defaults: defaults)
-        ExportScratch.sweepOrphans(temporary: try dir("tmp"), previewCache: nil, defaults: defaults)
+        ExportScratch.sweepOrphans(temporary: try dir("tmp"), previewCaches: [], defaults: defaults)
         XCTAssertEqual(defaults.stringArray(forKey: ExportScratch.defaultsKey), [scratch.path])
     }
 
@@ -76,7 +76,8 @@ final class ExportScratchTests: XCTestCase {
         let finished = cache.appendingPathComponent("abc.mxf")
         try Data(count: 10).write(to: finished)
 
-        ExportScratch.sweepOrphans(temporary: tmp, previewCache: cache, defaults: defaults)
+        ExportScratch.sweepOrphans(temporary: tmp, previewCaches: [cache], defaultPreviewCache: cache,
+                                   defaults: defaults)
 
         let fm = FileManager.default
         XCTAssertFalse(fm.fileExists(atPath: ours.path))
@@ -100,8 +101,8 @@ final class ExportScratchTests: XCTestCase {
                                                   ofItemAtPath: url.path)
             return url
         }
-        let stale = try preview("aaaa-1111.mxf", ageDays: 30)
-        let played = try preview("bbbb-2222.mxf", ageDays: 1)
+        let stale = try preview(Self.previewName(), ageDays: 30)
+        let played = try preview(Self.previewName(), ageDays: 1)
         let partial = try preview("cccc.partial", ageDays: 30)
         DCPSourcePreview.sweep(cache: cache, now: now)
         XCTAssertFalse(fm.fileExists(atPath: stale.path))
@@ -123,13 +124,13 @@ final class ExportScratchTests: XCTestCase {
                                                   ofItemAtPath: url.path)
             return url
         }
-        let preview = try file(previews.appendingPathComponent("aaaa-1111.mxf"), ageSeconds: 3_600)
+        let preview = try file(previews.appendingPathComponent(Self.previewName()), ageSeconds: 3_600)
         let partial = try file(previews.appendingPathComponent("bbbb.partial"), ageSeconds: 3_600)
         let wav = try file(media.appendingPathComponent("c1/audio-stereo-abc.wav"), ageSeconds: 3_600)
         let extracting = try file(media.appendingPathComponent("c2/audio-stereo.raw"), ageSeconds: 10)
-        XCTAssertGreaterThan(ExportScratch.cacheSize(previewCache: previews, mediaCache: media), 0)
+        XCTAssertGreaterThan(ExportScratch.cacheSize(previewCaches: [previews], mediaCache: media), 0)
 
-        let freed = ExportScratch.clearCaches(temporary: temp, previewCache: previews, mediaCache: media, now: now)
+        let freed = ExportScratch.clearCaches(temporary: temp, previewCaches: [previews], mediaCache: media, now: now)
         XCTAssertGreaterThan(freed, 0)
         XCTAssertFalse(fm.fileExists(atPath: preview.path))
         XCTAssertFalse(fm.fileExists(atPath: wav.path))
@@ -138,4 +139,9 @@ final class ExportScratchTests: XCTestCase {
     }
 
     private var fm: FileManager { .default }
+
+    /// A name `DCPSourcePreview` gives a preview: source id and digest.
+    static func previewName() -> String {
+        "\(UUID().uuidString.lowercased())-0123456789abcdef.mxf"
+    }
 }

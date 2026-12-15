@@ -464,12 +464,13 @@ final class CompositionMetadataTests: XCTestCase {
 
         let fresh = loaded.newProjectMetadata()
         XCTAssertEqual(fresh.facility, "Cobalt")
-        XCTAssertEqual(fresh.mainSoundSampleRateHz, 48000)
+        XCTAssertNil(fresh.mainSoundSampleRateHz, "unstated, the rate follows the sound track file (#14)")
         XCTAssertEqual(fresh.contentKind, "feature")
 
         var existing = DCPCPLMetadata(facility: "Someone Else")
         existing = loaded.fillingEmptyFields(of: existing)
         XCTAssertEqual(existing.facility, "Someone Else", "a field that says something is never replaced")
         XCTAssertEqual(existing.luminanceFootLamberts, 11.5)
+        XCTAssertNil(existing.mainSoundSampleRateHz, "filling defaults never pins the sample rate")
     }
 }

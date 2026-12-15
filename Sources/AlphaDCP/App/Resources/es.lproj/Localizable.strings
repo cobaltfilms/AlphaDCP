@@ -58,6 +58,14 @@ Si no existe otra copia de estas claves, el DCP al que pertenecen no podrá desb
 	<string>%@ y sus certificados salen de la libreta. Las KDM ya emitidas no se ven afectadas y el historial conserva su registro.</string>
 	<key>%@ audio channels in %@ tracks (%@)</key>
 	<string>%@ canales de audio en %@ pistas (%@)</string>
+	<key>%@ can't be written into this name: it has no place for it.</key>
+	<string>%@ no se puede escribir en este nombre: no tiene sitio para ello.</string>
+	<key>%@ can't be written into this name: its place there can't be told with certainty.</key>
+	<string>%@ no se puede escribir en este nombre: su lugar en él no se puede determinar con certeza.</string>
+	<key>%@ can't be written into this name: written there, the name would no longer read as meant.</key>
+	<string>%@ no se puede escribir en este nombre: escrito ahí, el nombre ya no se leería como se pretende.</string>
+	<key>%@ can't be written into this name: “%@” reads as a resolution or a sound configuration (2K, 4K, 8K, MOS, or a code starting 10, 20, 51 or 71), so the name would read as having no studio.</key>
+	<string>%1$@ no se puede escribir en este nombre: «%2$@» se lee como una resolución o una configuración de sonido (2K, 4K, 8K, MOS, o un código que empieza por 10, 20, 51 o 71), así que el nombre se leería sin estudio.</string>
 	<key>%@ certificate(s) added.</key>
 	<string>%@ certificado(s) añadido(s).</string>
 	<key>%@ certificate(s) moved to %@.</key>
@@ -96,8 +104,8 @@ Si no existe otra copia de estas claves, el DCP al que pertenecen no podrá desb
 	<string>%1$@ no contiene las claves de este DCP: ninguno de sus KeyId coincide.</string>
 	<key>%@ embeds no font, so a player has nothing to draw its subtitles with.</key>
 	<string>%1$@ no incrusta ninguna fuente, así que un reproductor no tiene con qué dibujar sus subtítulos.</string>
-	<key>%@ failed</key>
-	<string>%1$@ fallidas</string>
+	<key>%@ errors</key>
+	<string>%1$@ errores</string>
 	<key>%@ failed (exit %@).
 
 %@</key>
@@ -128,6 +136,12 @@ Si no existe otra copia de estas claves, el DCP al que pertenecen no podrá desb
 	<string>%1$@ está en su propia ventana</string>
 	<key>%@ is neither a certificate nor an archive of certificates.</key>
 	<string>%@ no es ni un certificado ni un archivo comprimido de certificados.</string>
+	<key>%@ is not a naming presets file this version can read.</key>
+	<string>%@ no es un archivo de ajustes de nomenclatura que esta versión pueda leer.</string>
+	<key>%@ is not in this routing: while soloed it is heard on outputs 1–2. Click to take the solo off.</key>
+	<string>%1$@ no está en este enrutamiento: en solo se oye en las salidas 1–2. Haz clic para quitar el solo.</string>
+	<key>%@ is not sent to SDI: its solo is silent on the card. Open Audio Routing to send it there.</key>
+	<string>%1$@ no se envía a SDI: su solo está en silencio en la tarjeta. Abre el enrutamiento de audio para enviarlo allí.</string>
 	<key>%@ key files found</key>
 	<string>%1$@ archivos de claves encontrados</string>
 	<key>%@ key(s)</key>
@@ -154,6 +168,8 @@ Si no existe otra copia de estas claves, el DCP al que pertenecen no podrá desb
 	<string>%1$@ de %2$@ salas</string>
 	<key>%@ of %@ shown</key>
 	<string>%1$@ de %2$@ mostrados</string>
+	<key>%@ of %@ subtitles could not be compared with the file's own positions: their text, style or position is not what the file had. Nothing is said about them here.</key>
+	<string>%1$@ de %2$@ subtítulos no se han podido comparar con las posiciones del propio archivo: su texto, su estilo o su posición ya no es lo que tenía el archivo. Aquí no se dice nada de ellos.</string>
 	<key>%@ of %@ → %@ in %@</key>
 	<string>%@ de %@ → %@ en %@</string>
 	<key>%@ of these tracks cannot be reformatted and are left as they are.</key>
@@ -166,6 +182,8 @@ Si no existe otra copia de estas claves, el DCP al que pertenecen no podrá desb
 	<string>%1$@ proyectores recibirán una KDM.</string>
 	<key>%@ quit unexpectedly twice in a row while using beta updates. Would you like to switch back to stable updates?</key>
 	<string>%1$@ se cerró inesperadamente dos veces seguidas usando las actualizaciones beta. ¿Quieres volver a las actualizaciones estables?</string>
+	<key>%@ reaches no output in this routing, so its solo is silence. Open Audio Routing to send it somewhere.</key>
+	<string>%1$@ no llega a ninguna salida en este enrutamiento, así que su solo es silencio. Abre el enrutamiento de audio para enviarlo a algún sitio.</string>
 	<key>%@ recipients will receive a key set.</key>
 	<string>%@ destinatarios recibirán un juego de claves.</string>
 	<key>%@ record(s) restored.</key>
@@ -210,8 +228,10 @@ Si no existe otra copia de estas claves, el DCP al que pertenecen no podrá desb
 	<string>%1$@ marcados, %2$@ de ellos no mostrados</string>
 	<key>%@ version(s) edited at the same time as another station's were kept aside. The newer version is in use; a site keeps the screens of both.</key>
 	<string>%@ versión(es) editada(s) al mismo tiempo que la de otro puesto se han guardado aparte. Se usa la versión más reciente; un sitio conserva las salas de ambas.</string>
-	<key>%@ with warnings</key>
-	<string>%1$@ con advertencias</string>
+	<key>%@ warnings</key>
+	<string>%1$@ advertencias</string>
+	<key>%@ was not read with this routing, so it cannot be soloed. Read All Channels reads every channel.</key>
+	<string>%1$@ no se leyó con este enrutamiento, así que no puede ponerse en solo. Leer todos los canales lee cada canal.</string>
 	<key>%@ · %@ WAV · written at export</key>
 	<string>%@ · %@ WAV · se escribe al exportar</string>
 	<key>%@ · %@ composition(s)</key>
@@ -230,12 +250,8 @@ Si no existe otra copia de estas claves, el DCP al que pertenecen no podrá desb
 	<string>%1$@ · %2$lld bobina(s) · %3$lld fps</string>
 	<key>%@ · 1 cue</key>
 	<string>%@ · 1 subtítulo</string>
-	<key>%@ · encoded at export</key>
-	<string>%@ · se codifica al exportar</string>
 	<key>%@ · from “%@” · written at export</key>
 	<string>%@ · desde «%@» · se escribe al exportar</string>
-	<key>%@ · written at export</key>
-	<string>%@ · se escribe al exportar</string>
 	<key>%@ — %@</key>
 	<string>%1$@ — %2$@</string>
 	<key>%@ — %@ ch</key>
@@ -256,6 +272,8 @@ Si no existe otra copia de estas claves, el DCP al que pertenecen no podrá desb
 	<string>%@ — sustituido el %@</string>
 	<key>%@ → %@</key>
 	<string>%1$@ → %2$@</string>
+	<key>%@. Undoing its content-key files was incomplete: %@.</key>
+	<string>%1$@. No se han podido deshacer del todo sus archivos de claves de contenido: %2$@.</string>
 	<key>%@: %@</key>
 	<string>%1$@: %2$@</string>
 	<key>%@: %@ cues move to %@</key>
@@ -272,6 +290,12 @@ Si no existe otra copia de estas claves, el DCP al que pertenecen no podrá desb
 	<string>%1$@: 1 subtítulo pasa al %2$@ %%</string>
 	<key>%@: no subtitles found</key>
 	<string>%1$@: no se han encontrado subtítulos</string>
+	<key>%@: not in this routing, heard on outputs 1–2.</key>
+	<string>%1$@: no está en este enrutamiento, se oye en las salidas 1–2.</string>
+	<key>%@: not read with this routing.</key>
+	<string>%1$@: no leído con este enrutamiento.</string>
+	<key>%@: not sent to SDI, silent on the card.</key>
+	<string>%1$@: no se envía a SDI, en silencio en la tarjeta.</string>
 	<key>%@: several values → %@</key>
 	<string>%1$@: varios valores → %2$@</string>
 	<key>%@: stated as %@</key>
@@ -282,8 +306,16 @@ Si no existe otra copia de estas claves, el DCP al que pertenecen no podrá desb
 	<string>%1$@: la fuente incrustada no tiene glifo para %2$@ — necesario en %3$@ lugar(es).%4$@</string>
 	<key>%@: the font it carries has no glyph for %@ — a projector draws nothing in their place.</key>
 	<string>%1$@: la fuente incluida no tiene glifo para %2$@ — un proyector no dibuja nada en su lugar.</string>
+	<key>%@: the name says %@, the Metadata tab says %@. Both are written as they are.</key>
+	<string>%1$@: el nombre dice %2$@, la pestaña Metadatos dice %3$@. Ambos se escriben tal como están.</string>
+	<key>%@: the name says %@, the files say %@. The name is written as it is.</key>
+	<string>%1$@: el nombre dice %2$@, los archivos dicen %3$@. El nombre se escribe tal como está.</string>
+	<key>%@: this could not be read from the name with certainty, so the name is not corrected.</key>
+	<string>%@: no se ha podido leer con certeza en el nombre, así que el nombre no se corrige.</string>
 	<key>%@: unrecognised subtitle format</key>
 	<string>%1$@: formato de subtítulos no reconocido</string>
+	<key>%lld GB</key>
+	<string>%1$lld GB</string>
 	<key>%lld KDMs</key>
 	<string>%lld KDM</string>
 	<key>%lld KDMs written (one per CPL).</key>
@@ -302,6 +334,8 @@ Si no existe otra copia de estas claves, el DCP al que pertenecen no podrá desb
 	<string>%1$lld subtítulo(s) se extienden más allá del final del DCP y se recortarán.</string>
 	<key>%lld cue(s) start after the DCP ends (%@) and would be dropped. First: “%@”.</key>
 	<string>%1$lld subtítulo(s) empiezan después del final del DCP (%2$@) y se descartarían. Primero: «%3$@».</string>
+	<key>%lld days</key>
+	<string>%1$lld días</string>
 	<key>%lld errors</key>
 	<string>%1$lld errores</string>
 	<key>%lld file(s) could not be read.</key>
@@ -376,6 +410,8 @@ Si no existe otra copia de estas claves, el DCP al que pertenecen no podrá desb
 	<string>1 día</string>
 	<key>1 day %@</key>
 	<string>1 día %1$@</string>
+	<key>1 did not apply</key>
+	<string>1 no aplicable</string>
 	<key>1 error</key>
 	<string>1 error</string>
 	<key>1 key file found</key>
@@ -384,6 +420,8 @@ Si no existe otra copia de estas claves, el DCP al que pertenecen no podrá desb
 	<string>1 mes</string>
 	<key>1 of these tracks cannot be reformatted and is left as it is.</key>
 	<string>1 de estas pistas no se puede reformatear y se deja como está.</string>
+	<key>1 passed</key>
+	<string>1 superada</string>
 	<key>1 projector will receive a KDM.</key>
 	<string>1 proyector recibirá una KDM.</string>
 	<key>1 recipient will receive a key set.</key>
@@ -426,6 +464,8 @@ Si no existe otra copia de estas claves, el DCP al que pertenecen no podrá desb
 	<string>23,976 fps (película NTSC)</string>
 	<key>24 fps (film)</key>
 	<string>24 fps (película)</string>
+	<key>24 fps — not written, the convention's default</key>
+	<string>24 fps — no se escribe, valor por defecto de la convención</string>
 	<key>25 fps (PAL)</key>
 	<string>25 fps (PAL)</string>
 	<key>29.97 fps DF (NTSC)</key>
@@ -488,14 +528,20 @@ Si no existe otra copia de estas claves, el DCP al que pertenecen no podrá desb
 	<string>Un paquete DCI es de 12 bits; este indica %1$lld.</string>
 	<key>A DKDM addressed to AlphaDCP's own signer certificate. Kept with the film's archive, it is the keys in a form that File ▸ Import KDM… opens again, long after the key file beside the package is gone.</key>
 	<string>Una DKDM dirigida al propio certificado de firma de AlphaDCP. Guardada con el archivo de la película, conserva las claves en una forma que Archivo ▸ Importar KDM… vuelve a abrir, mucho después de que el archivo de claves junto al paquete haya desaparecido.</string>
+	<key>A KDM is needed to play it. The content keys are written to a .dcpdig key file — required to issue KDMs. Keep it safe and out of the DCP.</key>
+	<string>Hace falta una KDM para reproducirlo. Las claves de contenido se escriben en un archivo de claves .dcpdig, necesario para emitir KDM. Guárdalo en lugar seguro y fuera del DCP.</string>
 	<key>A KDM unlocks the film on one projector for a run. A DKDM carries the same keys to a facility — a lab or distributor — that issues the cinema KDMs itself, usually for months or years.</key>
 	<string>Una KDM desbloquea la película en un proyector durante una explotación. Una DKDM lleva las mismas claves a un proveedor — laboratorio o distribuidor — que emite él mismo las KDM de los cines, normalmente durante meses o años.</string>
 	<key>A QC is already running, so the new package was not checked. Check it from the Quality Control window when that one ends.</key>
 	<string>Ya hay un control de calidad en curso, así que el nuevo paquete no se ha comprobado. Compruébalo desde la ventana Control de calidad cuando termine.</string>
+	<key>A SMPTE project created on this Mac starts marked to be encrypted. Imported packages and projects made before are not marked: they ask once, at their first export on this Mac.</key>
+	<string>Un proyecto SMPTE creado en este Mac empieza marcado para cifrarse. Los paquetes importados y los proyectos anteriores no se marcan: preguntan una vez, en su primera exportación en este Mac.</string>
 	<key>A VF package references one source composition; every CPL will reference the media of “%@”.</key>
 	<string>Un paquete VF hace referencia a una sola composición de origen; cada CPL remitirá a los medios de «%1$@».</string>
 	<key>A Version File references an existing DCP's picture and sound. This project's come from linked media, so it can only be an Original Version.</key>
 	<string>Un Version File hace referencia a la imagen y el sonido de un DCP existente. Los de este proyecto vienen de medios vinculados, así que solo puede ser una Original Version.</string>
+	<key>A WAV gets its channel layout when it becomes a sound asset.</key>
+	<string>Un WAV recibe su disposición de canales cuando se convierte en un recurso de sonido.</string>
 	<key>A WAV is a routing source, not reel essence — use Import Audio… to route its channels into the package's sound track.</key>
 	<string>Un WAV es una fuente de enrutamiento, no esencia de rollo — usa Importar audio… para enrutar sus canales a la pista de sonido del paquete.</string>
 	<key>A backup is a zip of this station's library: the address book, the DKDMs and the history. It never holds a private key. Restoring merges a backup into the library — what it holds comes back, and nothing is removed.</key>
@@ -504,6 +550,8 @@ Si no existe otra copia de estas claves, el DCP al que pertenecen no podrá desb
 	<string>Un certificado de aquí caduca en menos de 30 días.</string>
 	<key>A certificate here has expired.</key>
 	<string>Un certificado de aquí ha caducado.</string>
+	<key>A chosen key destination cannot take the content keys.</key>
+	<string>Un destino de claves elegido no puede recibir las claves de contenido.</string>
 	<key>A cinema master graded on a DCI projector: P3 primaries at DCI white, gamma 2.6.</key>
 	<string>Un máster de cine etalonado en un proyector DCI: primarios P3 en blanco DCI, gamma 2,6.</string>
 	<key>A content key in this KDM could not be decrypted (%@).</key>
@@ -524,6 +572,10 @@ Si no existe otra copia de estas claves, el DCP al que pertenecen no podrá desb
 	<string>Se crea un proyecto nuevo y los archivos soltados se añaden a sus Assets, listos para colocar en bobinas. Primero eliges el perfil DCP, el título y la cadencia.</string>
 	<key>A new project's Metadata tab starts with these values. A field left empty here is left out of the CPL, as SMPTE RDD 52 asks for a value that is not known. An imported DCP keeps what its own CPL declares, and a project already open only takes them when you choose “Fill Empty Fields from Defaults” in its Metadata tab.</key>
 	<string>La pestaña Metadatos de un proyecto nuevo empieza con estos valores. Un campo que se deja vacío aquí se omite de la CPL, como pide SMPTE RDD 52 para un valor desconocido. Un DCP importado conserva lo que declara su propia CPL, y un proyecto ya abierto solo los toma cuando eliges «Rellenar los campos vacíos con los valores por defecto» en su pestaña Metadatos.</string>
+	<key>A package of one CPL is named after it, as the export writes the CPL's name, and follows it when the CPL is renamed.</key>
+	<string>Un paquete de una sola CPL lleva el nombre de esta, tal como lo escribe la exportación, y lo sigue cuando la CPL se renombra.</string>
+	<key>A package of several CPLs needs a name of its own. Until one is typed here, the naming helper's name is used.</key>
+	<string>Un paquete de varias CPL necesita un nombre propio. Mientras no se escriba uno aquí, se usa el nombre del asistente de nomenclatura.</string>
 	<key>A private temporary folder for the signer could not be written: %@</key>
 	<string>No se pudo escribir la carpeta temporal privada del firmante: %@</string>
 	<key>A project opens. For a DCP or media you choose: open it, or start a new project with it as assets.</key>
@@ -536,6 +588,14 @@ Si no existe otra copia de estas claves, el DCP al que pertenecen no podrá desb
 	<string>Una sola etiqueta &lt;Language&gt; de DCP no puede contener dos idiomas. «mul» marca el archivo como multilingüe (RFC 5646). Indica ambos idiomas en el nombre del DCP y en la CPL de tu herramienta de masterización.</string>
 	<key>A site of the other category goes to the top of its own.</key>
 	<string>Un sitio de la otra categoría va a la raíz de la suya.</string>
+	<key>A solo is on — only the soloed channels are heard. Clear it from the meters.</key>
+	<string>Hay un solo activo: solo se oyen los canales en solo. Quítalo desde los medidores.</string>
+	<key>A solo is on: only the soloed channels are heard. Click to clear every solo. Monitoring only — nothing is written into the package.</key>
+	<string>Hay un solo activo: solo se oyen los canales en solo. Haz clic para quitar todos los solos. Solo para la escucha: no se escribe nada en el paquete.</string>
+	<key>A solo is set but not applied now — the full mix is heard. Clear it from the meters.</key>
+	<string>Hay un solo puesto, pero ahora no se aplica: se oye la mezcla completa. Quítalo desde los medidores.</string>
+	<key>A solo is set but not heard now: the full mix is. Click to clear every solo.</key>
+	<string>Hay un solo puesto, pero ahora no se oye: se oye la mezcla completa. Haz clic para quitar todos los solos.</string>
 	<key>A subtitle can only go in a subtitle slot.</key>
 	<string>Un subtítulo solo puede ir en una ranura de subtítulos.</string>
 	<key>AES-128 encryption</key>
@@ -586,6 +646,8 @@ Si no existe otra copia de estas claves, el DCP al que pertenecen no podrá desb
 	<string>Añadir bobina desde MXF…</string>
 	<key>Add Track</key>
 	<string>Añadir pista</string>
+	<key>Add a preset</key>
+	<string>Añadir un ajuste</string>
 	<key>Add at least one projector certificate.</key>
 	<string>Añade al menos un certificado de proyector.</string>
 	<key>Add silent audio track</key>
@@ -626,6 +688,8 @@ Si no existe otra copia de estas claves, el DCP al que pertenecen no podrá desb
 	<string>Advanced SubStation Alpha (.ass)</string>
 	<key>Advertisement</key>
 	<string>Publicidad</string>
+	<key>After Export</key>
+	<string>Después de exportar</string>
 	<key>Agency</key>
 	<string>Organismo</string>
 	<key>Alignment</key>
@@ -644,6 +708,8 @@ Si no existe otra copia de estas claves, el DCP al que pertenecen no podrá desb
 	<string>AlphaDCP</string>
 	<key>AlphaDCP User Guide</key>
 	<string>Guía de usuario de AlphaDCP</string>
+	<key>AlphaDCP can't keep its previews in “%@”. Choose another folder.</key>
+	<string>AlphaDCP no puede guardar sus previsualizaciones en «%1$@». Elige otra carpeta.</string>
 	<key>AlphaDCP can't open %@.</key>
 	<string>AlphaDCP no puede abrir %1$@.</string>
 	<key>AlphaDCP can't send picture to the DeckLink card while another program is using its output. Quit that program (DaVinci Resolve, Media Express, Desktop Video…) or release its video output, then turn the SDI output on again.</key>
@@ -652,6 +718,8 @@ Si no existe otra copia de estas claves, el DCP al que pertenecen no podrá desb
 	<string>AlphaDCP no escribe en una carpeta de paquete existente, y nada de su contenido cambiará. El DCP puede exportarse junto a ella con un nombre nuevo:</string>
 	<key>AlphaDCP keeps a copy of the content keys of every DCP it has encrypted or unlocked on this Mac, so a lost key file never makes a package unopenable. It is why a package still opens here after its .dcpdig has been moved away — on any other machine it would not.</key>
 	<string>AlphaDCP guarda una copia de las claves de contenido de cada DCP que ha cifrado o desbloqueado en este Mac, para que un archivo de claves perdido nunca deje un paquete inutilizable. Por eso un paquete sigue abriéndose aquí después de mover su .dcpdig; en cualquier otra máquina no lo haría.</string>
+	<key>AlphaDCP keeps its previews in a folder named AlphaDCP inside the folder you choose.</key>
+	<string>AlphaDCP guarda sus previsualizaciones en una carpeta llamada AlphaDCP dentro de la carpeta que elijas.</string>
 	<key>AlphaDCP will write %@ of these subtitles again from their cues instead of carrying their files as they are.</key>
 	<string>AlphaDCP volverá a escribir %@ de estas pistas a partir de sus subtítulos en lugar de llevar sus archivos tal cual.</string>
 	<key>AlphaDCP will write “%@” again from its cues instead of carrying its file as it is.</key>
@@ -692,12 +760,18 @@ Si no existe otra copia de estas claves, el DCP al que pertenecen no podrá desb
 	<string>Amazon DFXP / TTML</string>
 	<key>An audio track of “%@” is too long for a WAV — split the video's sound into shorter or fewer-channel tracks.</key>
 	<string>Una pista de audio de «%@» es demasiado larga para un WAV: divide el sonido del vídeo en pistas más cortas o con menos canales.</string>
+	<key>An encrypted DCP is always signed.</key>
+	<string>Un DCP cifrado siempre se firma.</string>
+	<key>An encrypted DCP must be signed, and this Mac's signer could not be used: %@ Fix it in Manage Signer…, or turn encryption off.</key>
+	<string>Un DCP cifrado debe firmarse, y no se pudo usar el firmante de este Mac: %1$@ Corrígelo en Gestionar el firmante… o desactiva el cifrado.</string>
 	<key>An encrypted DCP must rewrap its media: copied or referenced MXFs stay bit-identical to the source and cannot be encrypted. Choose Original Version with Rewrap MXF.</key>
 	<string>Un DCP cifrado debe reenvolver sus medios: los MXF copiados o referenciados permanecen idénticos bit a bit al original y no se pueden cifrar. Elige Versión original con Reenvolver MXF.</string>
 	<key>An export in the queue is already writing “%@” in “%@”.</key>
 	<string>Una exportación de la cola ya está escribiendo «%1$@» en «%2$@».</string>
 	<key>Analysing sound… %@</key>
 	<string>Analizando el sonido… %1$@</string>
+	<key>Analysis</key>
+	<string>Análisis</string>
 	<key>Annotation</key>
 	<string>Anotación</string>
 	<key>Annotation (optional)</key>
@@ -740,6 +814,8 @@ Si no existe otra copia de estas claves, el DCP al que pertenecen no podrá desb
 	<string>Relación de aspecto</string>
 	<key>Aspect ratio</key>
 	<string>Relación de aspecto</string>
+	<key>Aspect ratio presets</key>
+	<string>Ajustes de relación de aspecto</string>
 	<key>AspectAdjust scales the glyphs horizontally. 1.00 leaves the font as designed.</key>
 	<string>AspectAdjust escala los glifos horizontalmente. 1,00 deja la fuente tal como se diseñó.</string>
 	<key>Assemble Reels from MXFs…</key>
@@ -770,12 +846,16 @@ Si no existe otra copia de estas claves, el DCP al que pertenecen no podrá desb
 	<string>Formato de canales de audio</string>
 	<key>Audio Meters</key>
 	<string>Medidores de audio</string>
+	<key>Audio Meters Position</key>
+	<string>Posición de los medidores de audio</string>
 	<key>Audio Offset</key>
 	<string>Desfase de audio</string>
 	<key>Audio Routing</key>
 	<string>Enrutamiento de audio</string>
 	<key>Audio Routing…</key>
 	<string>Enrutamiento de audio…</string>
+	<key>Audio Routing… — which channel is heard on which output</key>
+	<string>Enrutamiento de audio… — qué canal se oye en qué salida</string>
 	<key>Audio config</key>
 	<string>Configuración de audio</string>
 	<key>Audio only</key>
@@ -816,18 +896,12 @@ Si no existe otra copia de estas claves, el DCP al que pertenecen no podrá desb
 	<string>Carpeta de copias</string>
 	<key>Backups</key>
 	<string>Copias de seguridad</string>
-	<key>Become a Beta Tester</key>
-	<string>Conviértete en beta tester</string>
-	<key>Become a Beta Tester ↗</key>
-	<string>Conviértete en beta tester ↗</string>
-	<key>Become a Beta Tester…</key>
-	<string>Conviértete en beta tester…</string>
 	<key>Becomes</key>
 	<string>Se convierte en</string>
+	<key>Beside the Viewer</key>
+	<string>Junto al visor</string>
 	<key>Beta</key>
 	<string>Beta</string>
-	<key>Beta testers</key>
-	<string>Beta testers</string>
 	<key>Beta updates crashed</key>
 	<string>Fallos con las actualizaciones beta</string>
 	<key>Bible drift</key>
@@ -852,6 +926,8 @@ Si no existe otra copia de estas claves, el DCP al que pertenecen no podrá desb
 	<string>Abajo</string>
 	<key>Bottom margin</key>
 	<string>Margen inferior</string>
+	<key>Bottom of the Inspector</key>
+	<string>Abajo del inspector</string>
 	<key>Break the line earlier or shorten the wording so each line is ≤ %lld characters.</key>
 	<string>Corte la línea antes o acorte el texto para que cada línea tenga ≤ %1$lld caracteres.</string>
 	<key>Bring It Back</key>
@@ -878,6 +954,8 @@ Si no existe otra copia de estas claves, el DCP al que pertenecen no podrá desb
 	<string>Incrustar</string>
 	<key>Burn timecode window (BITC)</key>
 	<string>Incrustar la ventana de timecode (BITC)</string>
+	<key>Burned-in subtitles</key>
+	<string>Subtítulos incrustados</string>
 	<key>Bv2.1</key>
 	<string>Bv2.1</string>
 	<key>Bv2.1 Conformance</key>
@@ -924,6 +1002,8 @@ Si no existe otra copia de estas claves, el DCP al que pertenecen no podrá desb
 	<string>No se puede abrir el MXF de imagen del DCP.</string>
 	<key>Cannot read “%@” as a PCM WAV file.</key>
 	<string>No se puede leer «%1$@» como archivo WAV PCM.</string>
+	<key>Captions</key>
+	<string>Subtítulos (captions)</string>
 	<key>Captions cannot be encoded at %@.</key>
 	<string>Los subtítulos no se pueden codificar a %1$@.</string>
 	<key>Carried as the subtitle file itself. Reformatting makes AlphaDCP write it again from its cues.</key>
@@ -962,6 +1042,8 @@ Si no existe otra copia de estas claves, el DCP al que pertenecen no podrá desb
 	<string>Cadena</string>
 	<key>Change Folder…</key>
 	<string>Cambiar de carpeta…</string>
+	<key>Change the name: write %@</key>
+	<string>Cambiar el nombre: escribir %@</string>
 	<key>Change the track frame rate to %@ fps to match the video, or confirm this is intentional.</key>
 	<string>Cambie la cadencia de la pista a %1$@ fps para que coincida con el vídeo, o confirme que es intencionado.</string>
 	<key>Change which file feeds each channel, replace a file, or change the layout. Every reel this sound is on keeps it.</key>
@@ -1024,6 +1106,10 @@ Si no existe otra copia de estas claves, el DCP al que pertenecen no podrá desb
 	<string>Buscando actualizaciones…</string>
 	<key>Checking for updates</key>
 	<string>Buscando actualizaciones</string>
+	<key>Checking the key folders…</key>
+	<string>Comprobando las carpetas de claves…</string>
+	<key>Checks</key>
+	<string>Controles</string>
 	<key>Children</key>
 	<string>Niños</string>
 	<key>Choose</key>
@@ -1064,6 +1150,10 @@ Si no existe otra copia de estas claves, el DCP al que pertenecen no podrá desb
 	<string>Elija una carpeta en un recurso compartido de servidor, o una mantenida por un cliente en la nube como Nextcloud, Dropbox o Google Drive. Todos los puestos que elijan la misma carpeta comparten la misma libreta, los mismos DKDM y el mismo historial. Cada puesto conserva su propia copia completa y sigue funcionando cuando no se puede acceder a la carpeta.</string>
 	<key>Choose a folder to write the signer certificate (.pem and .crt)</key>
 	<string>Elige una carpeta donde escribir el certificado del firmante (.pem y .crt)</string>
+	<key>Choose a preset</key>
+	<string>Elegir un ajuste</string>
+	<key>Choose a territory</key>
+	<string>Elegir un territorio</string>
 	<key>Choose an MXF track file to probe with asdcp-info and add as a new reel.</key>
 	<string>Elige un archivo de pista MXF para analizarlo con asdcp-info y añadirlo como nueva bobina.</string>
 	<key>Choose an empty folder to start a shared library, or the folder another station already shares.</key>
@@ -1158,6 +1248,8 @@ Si no existe otra copia de estas claves, el DCP al que pertenecen no podrá desb
 	<string>ClairMeta no encontrado: instálalo con: pip3 install clairmeta</string>
 	<key>ClairMeta ships inside AlphaDCP on this Mac — there is nothing to install.</key>
 	<string>ClairMeta viene dentro de AlphaDCP en este Mac — no hay nada que instalar.</string>
+	<key>ClairMeta validates the package as soon as it is written.</key>
+	<string>ClairMeta valida el paquete en cuanto se escribe.</string>
 	<key>Classified automatically: %@</key>
 	<string>Clasificado automáticamente: %@</string>
 	<key>Classify Automatically</key>
@@ -1178,10 +1270,16 @@ Si no existe otra copia de estas claves, el DCP al que pertenecen no podrá desb
 	<string>Vaciar la lista</string>
 	<key>Clear Menu</key>
 	<string>Borrar menú</string>
+	<key>Clear Old Previews</key>
+	<string>Vaciar las previsualizaciones anteriores</string>
+	<key>Clear Solo</key>
+	<string>Quitar el solo</string>
 	<key>Clear the caches?</key>
 	<string>¿Vaciar las cachés?</string>
 	<key>Clear the filter</key>
 	<string>Borrar el filtro</string>
+	<key>Clear the previews in the old location?</key>
+	<string>¿Vaciar las previsualizaciones de la ubicación anterior?</string>
 	<key>Clear this channel</key>
 	<string>Limpiar este canal</string>
 	<key>Click a crosspoint to route a package channel to an output at 0 dB, again to remove it; right-click for a gain. Changes are heard at once. The routing is kept for each interface.</key>
@@ -1198,6 +1296,10 @@ Si no existe otra copia de estas claves, el DCP al que pertenecen no podrá desb
 	<string>Cerrar</string>
 	<key>Closed captions (CEA-608 track)</key>
 	<string>Subtítulos ocultos (pista CEA-608)</string>
+	<key>Closes the language field: CCAP for closed captions, OCAP or OPNCAP for open captions. None leaves it off.</key>
+	<string>Cierra el campo de idioma: CCAP para subtítulos cerrados, OCAP u OPNCAP para subtítulos abiertos. Ninguno: no se añade nada.</string>
+	<key>Code</key>
+	<string>Código</string>
 	<key>Collapse</key>
 	<string>Contraer</string>
 	<key>Color management</key>
@@ -1268,6 +1370,8 @@ Si no existe otra copia de estas claves, el DCP al que pertenecen no podrá desb
 	<string>ContentVersion/LabelText: una nota legible que nombra esta versión del contenido, como VOSTNL o DIRECTORS_CUT. Si se deja vacío, se escribe el nombre de la CPL.</string>
 	<key>Continue</key>
 	<string>Continuar</string>
+	<key>Continue Export</key>
+	<string>Continuar la exportación</string>
 	<key>Continue from Reel %@</key>
 	<string>Continuar desde el rollo %@</string>
 	<key>Converted to a sound track file for each reel it is on, when the DCP is exported.</key>
@@ -1292,6 +1396,8 @@ Si no existe otra copia de estas claves, el DCP al que pertenecen no podrá desb
 	<string>Copiar huella</string>
 	<key>Copy keeps the source picture/sound MXFs byte-identical (hashes reused) — instant on the same volume.</key>
 	<string>La copia mantiene los MXF de imagen/sonido de origen idénticos byte a byte (se reutilizan los hashes): instantáneo en el mismo volumen.</string>
+	<key>Copy the generated name to the clipboard.</key>
+	<string>Copiar el nombre generado al portapapeles.</string>
 	<key>Copy the generated package name to the clipboard and close.</key>
 	<string>Copia el nombre de paquete generado al portapapeles y cierra.</string>
 	<key>Copy the generated package name to the clipboard.</key>
@@ -1396,6 +1502,8 @@ Si no existe otra copia de estas claves, el DCP al que pertenecen no podrá desb
 	<string>Firmante actual</string>
 	<key>Custom</key>
 	<string>Personalizado</string>
+	<key>Custom modifier presets</key>
+	<string>Ajustes de modificadores personalizados</string>
 	<key>Custom modifiers</key>
 	<string>Modificadores personalizados</string>
 	<key>Custom ratio</key>
@@ -1450,10 +1558,16 @@ Si no existe otra copia de estas claves, el DCP al que pertenecen no podrá desb
 	<string>Gris oscuro</string>
 	<key>Date</key>
 	<string>Fecha</string>
+	<key>Date it today</key>
+	<string>Fechar hoy</string>
+	<key>Dated another day — written as it is unless updated.</key>
+	<string>Fechada otro día — se escribe tal cual salvo que se actualice.</string>
 	<key>Declared frame rate</key>
 	<string>Cadencia declarada</string>
 	<key>Decrypting the sound track failed. %@</key>
 	<string>Ha fallado el descifrado de la pista de sonido. %1$@</string>
+	<key>Deep</key>
+	<string>Profundo</string>
 	<key>Deep analysis (every picture frame, every subtitle track)</key>
 	<string>Análisis profundo (cada fotograma, cada pista de subtítulos)</string>
 	<key>Deep subtitle-content inspection</key>
@@ -1470,8 +1584,6 @@ Si no existe otra copia de estas claves, el DCP al que pertenecen no podrá desb
 	<string>Eliminar después del cabezal</string>
 	<key>Delete Before Playhead</key>
 	<string>Eliminar antes del cabezal</string>
-	<key>Delete Composition</key>
-	<string>Eliminar composición</string>
 	<key>Delete Folder</key>
 	<string>Eliminar carpeta</string>
 	<key>Delete Folders</key>
@@ -1480,6 +1592,8 @@ Si no existe otra copia de estas claves, el DCP al que pertenecen no podrá desb
 	<string>Eliminar carpetas…</string>
 	<key>Delete Folder…</key>
 	<string>Eliminar carpeta…</string>
+	<key>Delete the selected presets</key>
+	<string>Eliminar los ajustes seleccionados</string>
 	<key>Delete these folders?</key>
 	<string>¿Eliminar estas carpetas?</string>
 	<key>Delete this folder?</key>
@@ -1494,6 +1608,8 @@ Si no existe otra copia de estas claves, el DCP al que pertenecen no podrá desb
 	<string>Densidad</string>
 	<key>Depth of the top margin as a percentage of the picture height, measured down from the top edge. Subtitles are expected to sit BELOW this line.</key>
 	<string>Profundidad del margen superior como porcentaje de la altura de imagen, medida desde el borde superior. Los subtítulos deben quedar POR DEBAJO de esta línea.</string>
+	<key>Description</key>
+	<string>Descripción</string>
 	<key>Destination</key>
 	<string>Destino</string>
 	<key>Detach Player</key>
@@ -1518,6 +1634,8 @@ Si no existe otra copia de estas claves, el DCP al que pertenecen no podrá desb
 	<string>Diálogo</string>
 	<key>Dialogue dash</key>
 	<string>Guion de diálogo</string>
+	<key>Did not apply</key>
+	<string>No aplicable</string>
 	<key>Differs between tracks: %@</key>
 	<string>Difiere según la pista: %@</string>
 	<key>Differs from content title — TMS systems display the annotation</key>
@@ -1556,6 +1674,8 @@ Si no existe otra copia de estas claves, el DCP al que pertenecen no podrá desb
 	<string>No se pudo acceder al sitio de certificados de Dolby: %@</string>
 	<key>Don't Save</key>
 	<string>No guardar</string>
+	<key>Don't Write It</key>
+	<string>No escribirlo</string>
 	<key>Done</key>
 	<string>Hecho</string>
 	<key>Double-click to reset</key>
@@ -1594,8 +1714,6 @@ Si no existe otra copia de estas claves, el DCP al que pertenecen no podrá desb
 	<string>Dual Link</string>
 	<key>Duplicate CPL</key>
 	<string>Duplicar CPL</string>
-	<key>Duplicate Composition</key>
-	<string>Duplicar composición</string>
 	<key>Duplicate Reel</key>
 	<string>Duplicar bobina</string>
 	<key>Duplicate These Markers to All CPLs…</key>
@@ -1610,12 +1728,18 @@ Si no existe otra copia de estas claves, el DCP al que pertenecen no podrá desb
 	<string>Duración</string>
 	<key>EBU STL (Tech 3264)</key>
 	<string>EBU STL (Tech 3264)</string>
+	<key>Each CPL is written under its own name, as the main window and the reel editor show it.</key>
+	<string>Cada CPL se escribe con su propio nombre, tal como lo muestran la ventana principal y el editor de rollos.</string>
 	<key>Each composition playlist carries its own metadata (SMPTE ST 429-7 and ST 429-16). Select another CPL in the outline to edit its own.</key>
 	<string>Cada composition playlist lleva sus propios metadatos (SMPTE ST 429-7 y ST 429-16). Selecciona otra CPL en el esquema para editar los suyos.</string>
+	<key>Each name below is shown with a corrected one, which can be edited. Nothing is renamed until the update is confirmed.</key>
+	<string>Cada nombre de abajo se muestra con uno corregido, que se puede editar. Nada cambia de nombre hasta que se confirme la actualización.</string>
 	<key>Each screen gets its own subfolder, named as the cinema named it, holding one KDM per composition — the layout a projectionist already files by.</key>
 	<string>Cada sala recibe su propia subcarpeta, con el nombre que le dio el cine, con una KDM por composición: la clasificación que un proyeccionista ya usa.</string>
 	<key>Edit All Subtitles in AlphaSUB…</key>
 	<string>Editar todos los subtítulos en AlphaSUB…</string>
+	<key>Edit Audio Channels…</key>
+	<string>Editar los canales de audio…</string>
 	<key>Edit Audio Routing…</key>
 	<string>Editar el enrutamiento de audio…</string>
 	<key>Edit Rate</key>
@@ -1626,6 +1750,8 @@ Si no existe otra copia de estas claves, el DCP al que pertenecen no podrá desb
 	<string>Editar en AlphaSUB…</string>
 	<key>Edit rate</key>
 	<string>Edit rate</string>
+	<key>Edit rate set to %@ fps, the rate of “%@”: the first picture of a project with nothing in it yet.</key>
+	<string>Cadencia fijada en %1$@ fps, la de «%2$@»: la primera imagen de un proyecto aún vacío.</string>
 	<key>Edit the reel structure: add reels from loose MXFs, swap or remove assets, split or merge reels.</key>
 	<string>Edita la estructura de bobinas: añade bobinas desde MXF sueltos, sustituye o elimina recursos, divide o fusiona bobinas.</string>
 	<key>Editable project track</key>
@@ -1680,6 +1806,24 @@ Si no existe otra copia de estas claves, el DCP al que pertenecen no podrá desb
 	<string>Codificando el fotograma %1$lld de %2$lld</string>
 	<key>Encrypt (AES-128)</key>
 	<string>Cifrar (AES-128)</string>
+	<key>Encrypt DCP at Export (All Assets)</key>
+	<string>Cifrar el DCP al exportar (todos los recursos)</string>
+	<key>Encrypt This DCP</key>
+	<string>Cifrar este DCP</string>
+	<key>Encrypt is saved in the project. Export Unencrypted is remembered for this project on this Mac.</key>
+	<string>Cifrar se guarda en el proyecto. Exportar sin cifrar se recuerda para este proyecto en este Mac.</string>
+	<key>Encrypt new projects</key>
+	<string>Cifrar los proyectos nuevos</string>
+	<key>Encrypt this DCP?</key>
+	<string>¿Cifrar este DCP?</string>
+	<key>Encrypt: its subtitle track files are encrypted, and a key file is written.</key>
+	<string>Cifrar: sus archivos de pista de subtítulos se cifran, y se escribe un archivo de claves.</string>
+	<key>Encrypt: nothing new is encrypted; the key file for the Original Version's encrypted picture and sound is written for this VF.</key>
+	<string>Cifrar: no se cifra nada nuevo; el archivo de claves de la imagen y el sonido cifrados de la Original Version se escribe para esta VF.</string>
+	<key>Encrypt: picture, sound and subtitles are encrypted, and a key file is written.</key>
+	<string>Cifrar: la imagen, el sonido y los subtítulos se cifran, y se escribe un archivo de claves.</string>
+	<key>Encrypt: the picture and sound are rewrapped into new track files with new identifiers — Version Files made against the unencrypted OV will not reference it — and a key file is written.</key>
+	<string>Cifrar: la imagen y el sonido se reempaquetan en nuevos archivos de pista con nuevos identificadores — las Version Files hechas sobre la OV sin cifrar no lo referenciarán — y se escribe un archivo de claves.</string>
 	<key>Encrypted</key>
 	<string>Cifrado</string>
 	<key>Encrypted DCP</key>
@@ -1688,6 +1832,10 @@ Si no existe otra copia de estas claves, el DCP al que pertenecen no podrá desb
 	<string>No se ha podido reproducir la imagen del DCP cifrado. %1$@ El audio sigue funcionando.</string>
 	<key>Encrypted DCP was not signed — most servers reject unsigned encrypted packages. Enable signing.</key>
 	<string>El DCP cifrado no se ha firmado: la mayoría de los servidores rechazan los paquetes cifrados sin firmar. Activa la firma.</string>
+	<key>Encrypted DCP — a KDM will be needed to play it.</key>
+	<string>DCP cifrado: hará falta una KDM para reproducirlo.</string>
+	<key>Encrypted at export (AES-128). A KDM is needed to play the package; its content keys are written to a .dcpdig key file.</key>
+	<string>Cifrado al exportar (AES-128). Hace falta una KDM para reproducir el paquete; sus claves de contenido se escriben en un archivo de claves .dcpdig.</string>
 	<key>Encrypted — %lld content keys are missing. Drop its .dcpdig or .keys.json here, or use File ▸ Import Content Keys.</key>
 	<string>Cifrado: faltan %1$lld claves de contenido. Suelta aquí su .dcpdig o .keys.json, o usa Archivo ▸ Importar claves de contenido.</string>
 	<key>Encrypted — 1 content key is missing. Drop its .dcpdig or .keys.json here, or use File ▸ Import Content Keys.</key>
@@ -1712,6 +1860,12 @@ Si no existe otra copia de estas claves, el DCP al que pertenecen no podrá desb
 	<string>Cifrado: claves de contenido guardadas en %1$@. Guarda el archivo .keys.json a buen recaudo: es necesario para emitir KDM y no se puede recuperar.</string>
 	<key>Encryption</key>
 	<string>Cifrado</string>
+	<key>Encryption is now chosen per project and saved with it. This Mac encrypts new projects, and this project is not marked to be encrypted.</key>
+	<string>El cifrado se elige ahora por proyecto y se guarda con él. Este Mac cifra los proyectos nuevos, y este proyecto no está marcado para cifrarse.</string>
+	<key>Encryption needs a SMPTE package.</key>
+	<string>El cifrado requiere un paquete SMPTE.</string>
+	<key>Encryption requires a rewrap: Copy MXF would put the source picture and sound in the package as they are, unencrypted.</key>
+	<string>El cifrado requiere reenvolver: Copiar el MXF pondría la imagen y el sonido de origen en el paquete tal cual, sin cifrar.</string>
 	<key>Encrypts ALL essence — picture, sound and subtitles (the media is AES-encrypted during the rewrap pass). A KDM is required to play it back. The content keys are saved as a .dcpdig key file, where you choose below, and in this Mac's key store — keep the key file safe, it is the only way to issue KDMs on another workstation.</key>
 	<string>Cifra TODA la esencia: imagen, sonido y subtítulos (los medios se cifran con AES durante el reenvoltorio). Para reproducirlo hace falta una KDM. Las claves de contenido se guardan en un archivo de claves .dcpdig, donde elijas abajo, y en el almacén de claves de este Mac: conserva el archivo de claves a buen recaudo, es la única forma de emitir KDM desde otro equipo.</string>
 	<key>Encrypts the essence this Version File writes — its subtitle track files. Picture and sound come from the Original Version and keep whatever state they have there. A KDM is required to play it back; the content keys are saved beside the package and are the only way to issue one later.</key>
@@ -1746,6 +1900,8 @@ Si no existe otra copia de estas claves, el DCP al que pertenecen no podrá desb
 	<string>Tipo de esencia</string>
 	<key>Essence, at most</key>
 	<string>Esencia, como máximo</string>
+	<key>Estimated without the package's font: lines are reported only where they would meet even in a narrow font.</key>
+	<string>Estimación sin la fuente del paquete: solo se señalan las líneas que se tocarían incluso con una fuente estrecha.</string>
 	<key>Estimating time left…</key>
 	<string>Calculando el tiempo restante…</string>
 	<key>Event</key>
@@ -1804,6 +1960,16 @@ Si no existe otra copia de estas claves, el DCP al que pertenecen no podrá desb
 	<string>Exportar el certificado de firma…</string>
 	<key>Export Under a New Name</key>
 	<string>Exportar con un nombre nuevo</string>
+	<key>Export Unencrypted</key>
+	<string>Exportar sin cifrar</string>
+	<key>Export Unencrypted: its subtitle track files are written in the clear.</key>
+	<string>Exportar sin cifrar: sus archivos de pista de subtítulos se escriben sin cifrar.</string>
+	<key>Export Unencrypted: no key file is written for this VF.</key>
+	<string>Exportar sin cifrar: no se escribe ningún archivo de claves para esta VF.</string>
+	<key>Export Unencrypted: the package is written in the clear.</key>
+	<string>Exportar sin cifrar: el paquete se escribe sin cifrar.</string>
+	<key>Export Unencrypted: the track files are copied as they are.</key>
+	<string>Exportar sin cifrar: los archivos de pista se copian tal como están.</string>
 	<key>Export Video</key>
 	<string>Exportar el vídeo</string>
 	<key>Export Video…</key>
@@ -1816,6 +1982,8 @@ Si no existe otra copia de estas claves, el DCP al que pertenecen no podrá desb
 	<string>Exportar el certificado (para KDM externas)</string>
 	<key>Export layout set: V %@. Clear it to fall back to each track's own settings.</key>
 	<string>Diseño de exportación definido: V %1$@. Bórralo para volver a los ajustes propios de cada pista.</string>
+	<key>Export with the layout taken from the export settings, which places every subtitle and stacks its lines. A vertical position given to the track does not reach these subtitles: they have a position of their own.</key>
+	<string>Exporte con la disposición tomada de los ajustes de exportación, que coloca todos los subtítulos y apila sus líneas. Una posición vertical dada a la pista no alcanza a estos subtítulos: tienen una posición propia.</string>
 	<key>Exported %@.</key>
 	<string>Exportado: %1$@.</string>
 	<key>Exported %lld content keys for easyDCP.</key>
@@ -1846,6 +2014,10 @@ Si no existe otra copia de estas claves, el DCP al que pertenecen no podrá desb
 	<string>Proveedores</string>
 	<key>Facility</key>
 	<string>Instalación</string>
+	<key>Facility presets</key>
+	<string>Ajustes de instalación</string>
+	<key>Failed</key>
+	<string>No superado</string>
 	<key>Feature</key>
 	<string>Largometraje</string>
 	<key>Feature Request</key>
@@ -1934,6 +2106,10 @@ Si no existe otra copia de estas claves, el DCP al que pertenecen no podrá desb
 	<string>Seguir el sistema</string>
 	<key>Follow the Layouts Again</key>
 	<string>Volver a seguir las configuraciones</string>
+	<key>Follows the CPL's name</key>
+	<string>Sigue el nombre de la CPL</string>
+	<key>Follows the CPL's name — the CPL is not named yet</key>
+	<string>Sigue el nombre de la CPL — la CPL aún no tiene nombre</string>
 	<key>Font</key>
 	<string>Fuente</string>
 	<key>Font Size</key>
@@ -1952,6 +2128,8 @@ Si no existe otra copia de estas claves, el DCP al que pertenecen no podrá desb
 	<string>Forzado</string>
 	<key>Forced narrative — essential foreign-language dialogue that must always display</key>
 	<string>Subtítulo forzado: diálogo en lengua extranjera esencial que siempre debe mostrarse</string>
+	<key>Forgets the rate stated here, so the CPL states the rate the sound track file runs at.</key>
+	<string>Olvida la frecuencia indicada aquí, así la CPL indica la del archivo de sonido.</string>
 	<key>Formality</key>
 	<string>Formalidad</string>
 	<key>Format</key>
@@ -1972,8 +2150,6 @@ Si no existe otra copia de estas claves, el DCP al que pertenecen no podrá desb
 	<string>Encuadre</string>
 	<key>Framing guide</key>
 	<string>Guía de encuadre</string>
-	<key>Free / core feature</key>
-	<string>Función gratuita / del núcleo</string>
 	<key>Free text carried inside the KDM. Some servers show it in their ingest list, which makes a batch easier to identify.</key>
 	<string>Texto libre que lleva la KDM. Algunos servidores lo muestran en su lista de ingesta, lo que facilita identificar un lote.</string>
 	<key>Free-form modifier token(s) appended to the content type, written as typed — AltCut gives FTR-AltCut, ALTCUT gives FTR-ALTCUT.</key>
@@ -1986,6 +2162,12 @@ Si no existe otra copia de estas claves, el DCP al que pertenecen no podrá desb
 	<string>Desde fuentes de sonido</string>
 	<key>From a DKDM: every key issued must fit inside %@.</key>
 	<string>De una DKDM: toda clave emitida debe caber en %@.</string>
+	<key>From the sound track file: %@</key>
+	<string>Del archivo de sonido: %1$@</string>
+	<key>From the subtitle file this CPL references.</key>
+	<string>Del archivo de subtítulos al que remite esta CPL.</string>
+	<key>From the subtitle track “%@”.</key>
+	<string>De la pista de subtítulos «%1$@».</string>
 	<key>Full Screen</key>
 	<string>Pantalla completa</string>
 	<key>Full container (1.90)</key>
@@ -2018,6 +2200,10 @@ Si no existe otra copia de estas claves, el DCP al que pertenecen no podrá desb
 	<string>Obtener AlphaSUB para editar los subtítulos…</string>
 	<key>Get from Dolby…</key>
 	<string>Obtener de Dolby…</string>
+	<key>Give the package folder this name. Undo (⌘Z) puts the previous one back.</key>
+	<string>Dar este nombre a la carpeta del paquete. Deshacer (⌘Z) restaura el anterior.</string>
+	<key>Give the track a vertical position in percent (DCP Subtitle Settings), or export with the layout taken from the export settings, which places every subtitle: both stack the lines.</key>
+	<string>Dé a la pista una posición vertical en porcentaje (ajustes de subtítulos DCP), o exporte con la disposición tomada de los ajustes de exportación, que coloca todos los subtítulos: ambas apilan las líneas.</string>
 	<key>Go to this frame</key>
 	<string>Ir a este fotograma</string>
 	<key>Grammar</key>
@@ -2082,6 +2268,8 @@ Si no existe otra copia de estas claves, el DCP al que pertenecen no podrá desb
 	<string>Cómo está dispuesto el sonido: 10 mono, 20 estéreo, 51 para 5.1, 71 para 7.1. Debe coincidir con los canales que realmente contiene el archivo de sonido.</string>
 	<key>How these subtitles look in the DCP. The settings are written into the DCP subtitle XML when the package is exported.</key>
 	<string>El aspecto de estos subtítulos en el DCP. Los ajustes se escriben en el XML de subtítulos DCP al exportar el paquete.</string>
+	<key>INT, 001, BE…</key>
+	<string>INT, 001, BE…</string>
 	<key>ISDCF 16 channels</key>
 	<string>ISDCF 16 canales</string>
 	<key>Identity</key>
@@ -2172,10 +2360,18 @@ Si no existe otra copia de estas claves, el DCP al que pertenecen no podrá desb
 	<string>Enrutamiento importado</string>
 	<key>Imported signer installed and verified. Future signed exports and KDMs use it.</key>
 	<string>Firmante importado instalado y verificado. Las futuras exportaciones firmadas y las KDM lo usarán.</string>
+	<key>In the CPL: %@</key>
+	<string>En la CPL: %1$@</string>
+	<key>In the name: %@. In the CPL, unless the Metadata tab states another: %@.</key>
+	<string>En el nombre: %1$@. En la CPL, salvo que la pestaña Metadatos indique otro: %2$@.</string>
 	<key>In the picture's colours</key>
 	<string>Con los colores de la imagen</string>
+	<key>Incomplete</key>
+	<string>Incompleto</string>
 	<key>Index Now</key>
 	<string>Indexar ahora</string>
+	<key>Information</key>
+	<string>Información</string>
 	<key>Inspect</key>
 	<string>Inspeccionar</string>
 	<key>Inspector</key>
@@ -2210,6 +2406,8 @@ Si no existe otra copia de estas claves, el DCP al que pertenecen no podrá desb
 	<string>Interfaz</string>
 	<key>Interface language</key>
 	<string>Idioma de la interfaz</string>
+	<key>International</key>
+	<string>Internacional</string>
 	<key>Interpret source as</key>
 	<string>Interpretar la fuente como</string>
 	<key>Issue</key>
@@ -2244,12 +2442,16 @@ Si no existe otra copia de estas claves, el DCP al que pertenecen no podrá desb
 	<string>Declara %1$@, y nada de ello condujo a una fuente legible.</string>
 	<key>It goes into Assets as a sound source beside the picture, and is written as a sound track file for each reel it is on when the DCP is exported.</key>
 	<string>Entra en los recursos como fuente de sonido junto a la imagen y se escribe como archivo de sonido para cada rollo en el que esté, al exportar el DCP.</string>
+	<key>It is also on screen with %@ more subtitles in the same place.</key>
+	<string>También está en pantalla con %@ subtítulos más en el mismo lugar.</string>
 	<key>It replaces the signer installed here, which is kept on this Mac and can be put back with “Restore a Replaced Signer”. DCPs already signed are unaffected, but DKDMs addressed only to the current signer won't open on this station until it is restored.</key>
 	<string>Sustituye al firmante instalado aquí, que se conserva en este Mac y puede volver a ponerse con «Restaurar un firmante sustituido». Los DCP ya firmados no se ven afectados, pero los DKDM dirigidos solo al firmante actual no se abrirán en este puesto hasta que se restaure.</string>
 	<key>Its certificates suggest the other category: %@</key>
 	<string>Sus certificados sugieren la otra categoría: %@</string>
 	<key>Its keys are used only where a package's own essence confirms them.</key>
 	<string>Sus claves solo se usan cuando la esencia de un paquete las confirma.</string>
+	<key>Its picture and sound will be rewrapped into new track files with new UUIDs — a new package identity: Version Files made against the unencrypted OV will not reference it.</key>
+	<string>Su imagen y su sonido se reempaquetarán en nuevos archivos de pista con nuevos UUID — una nueva identidad de paquete: las Version Files hechas sobre la OV sin cifrar no lo referenciarán.</string>
 	<key>JOHN:
 I can't believe it.</key>
 	<string>JUAN:
@@ -2290,8 +2492,12 @@ No me lo puedo creer.</string>
 	<string>Conservar las últimas %@ copias de este puesto</string>
 	<key>Keep the main window playing when the picture is detached</key>
 	<string>Seguir reproduciendo en la ventana principal cuando la imagen está separada</string>
+	<key>Keep them under</key>
+	<string>Mantenerlas por debajo de</string>
 	<key>Keeps the source white as it is: a D65 master stays D65 on screen, a little bluer than DCI white. This is how a P3-D65 grade made for a D65 white is delivered. A projector calibrated to DCI white reaches D65 white only up to about 42 of its 48 cd/m² — its blue runs out first — so the brightest whites of a master that uses full-level white are limited by the projector.</key>
 	<string>Deja el blanco de la fuente como está: un máster D65 sigue siendo D65 en pantalla, algo más azul que el blanco DCI. Así se entrega un etalonaje P3-D65 hecho para un blanco D65. Un proyector calibrado al blanco DCI alcanza el blanco D65 solo hasta unas 42 de sus 48 cd/m² —su azul se agota primero—, así que los blancos más brillantes de un máster que usa el blanco a nivel máximo quedan limitados por el proyector.</string>
+	<key>Kept on this Mac</key>
+	<string>Guardados en este Mac</string>
 	<key>Kept on this station only</key>
 	<string>Guardado solo en este puesto</string>
 	<key>Key Delivery (KDM)</key>
@@ -2316,6 +2522,8 @@ No me lo puedo creer.</string>
 	<string>Origen de claves</string>
 	<key>Key source: %@ — %@ key(s).</key>
 	<string>Origen de claves: %1$@ — %2$@ clave(s).</string>
+	<key>Keys</key>
+	<string>Claves</string>
 	<key>Keys and DKDMs</key>
 	<string>Claves y DKDM</string>
 	<key>Keys on this Mac</key>
@@ -2388,6 +2596,8 @@ No me lo puedo creer.</string>
 	<string>Distribución</string>
 	<key>Layout — %@</key>
 	<string>Disposición — %@</string>
+	<key>Leave Them</key>
+	<string>Dejarlas</string>
 	<key>Leave at least %lld frames between them — run Fix Gaps &amp; Timing to pull them apart.</key>
 	<string>Deje al menos %1$lld fotogramas entre ellos — ejecute Corregir intervalos y timing para separarlos.</string>
 	<key>Leave blank to let the exporter mint one. Set it only to match a LoadFont reference an existing package already uses.</key>
@@ -2416,6 +2626,8 @@ No me lo puedo creer.</string>
 	<string>Línea demasiado larga</string>
 	<key>Line too long (max %lld characters)</key>
 	<string>Línea demasiado larga (máx. %1$lld caracteres)</string>
+	<key>Lines written at the same height</key>
+	<string>Líneas escritas a la misma altura</string>
 	<key>Linked %lld asset(s) from %@ — the Version File is complete.</key>
 	<string>%1$lld recurso(s) enlazados desde %2$@: el Version File está completo.</string>
 	<key>Linked %lld of %lld asset(s) from %@; %lld still missing.</key>
@@ -2438,6 +2650,8 @@ No me lo puedo creer.</string>
 	<string>Cargando las notas de versión…</string>
 	<key>Local / QC</key>
 	<string>Local / control de calidad</string>
+	<key>Location</key>
+	<string>Ubicación</string>
 	<key>Locked in AlphaSUB. Its cues are left as they are.</key>
 	<string>Bloqueada en AlphaSUB. Sus subtítulos se dejan como están.</string>
 	<key>Look Up</key>
@@ -2478,12 +2692,18 @@ No me lo puedo creer.</string>
 	<string>MXF-Interop, sin etiquetas MCA</string>
 	<key>Made at</key>
 	<string>Se hace a</string>
+	<key>Main subtitle language</key>
+	<string>Idioma de subtítulos principal</string>
 	<key>Main subtitle languages</key>
 	<string>Idiomas de subtítulos principales</string>
 	<key>Manage DCP Signer</key>
 	<string>Gestionar el firmante DCP</string>
+	<key>Manage Presets…</key>
+	<string>Gestionar ajustes…</string>
 	<key>Manage Signer…</key>
 	<string>Gestionar el firmante…</string>
+	<key>Marked to be encrypted at export, but an InterOp package cannot be encrypted. Switch the standard to SMPTE, or turn encryption off.</key>
+	<string>Marcado para cifrarse al exportar, pero un paquete InterOp no se puede cifrar. Cambia el estándar a SMPTE o desactiva el cifrado.</string>
 	<key>Marker tracks are available only with SMPTE Bv2.1.</key>
 	<string>Las pistas de marcadores solo están disponibles con SMPTE Bv2.1.</string>
 	<key>Markers</key>
@@ -2564,10 +2784,8 @@ No me lo puedo creer.</string>
 	<string>Espacio de color de monitorización</string>
 	<key>Mono</key>
 	<string>Mono</string>
-	<key>Move CPL left</key>
-	<string>Mover la CPL a la izquierda</string>
-	<key>Move CPL right</key>
-	<string>Mover la CPL a la derecha</string>
+	<key>More than %@ subtitles are on screen at the same time from %@: each was compared with the %@ before it only. Check that passage on the picture.</key>
+	<string>A partir de %2$@ hay más de %1$@ subtítulos en pantalla a la vez: cada uno se ha comparado solo con los %3$@ anteriores. Compruebe ese pasaje en la imagen.</string>
 	<key>Move Down</key>
 	<string>Bajar</string>
 	<key>Move Left</key>
@@ -2576,6 +2794,8 @@ No me lo puedo creer.</string>
 	<string>Mover a la derecha</string>
 	<key>Move Up</key>
 	<string>Subir</string>
+	<key>Move one of them, or retime them so they are not on screen together. Text over text can be deliberate, a forced translation over dialogue for instance: check it on the picture.</key>
+	<string>Mueva uno de los dos o cambie su tiempo para que no estén en pantalla a la vez. Un texto sobre otro puede ser intencionado, por ejemplo una traducción forzada sobre un diálogo: compruébelo en la imagen.</string>
 	<key>Move reel down</key>
 	<string>Bajar la bobina</string>
 	<key>Move reel up</key>
@@ -2618,12 +2838,26 @@ No me lo puedo creer.</string>
 	<string>Mis preajustes</string>
 	<key>Name</key>
 	<string>Nombre</string>
+	<key>Name the package after its CPL again, and follow it when the CPL is renamed.</key>
+	<string>Volver a dar al paquete el nombre de su CPL, y seguirlo cuando la CPL se renombre.</string>
+	<key>Name the package with the naming helper — the name it builds is written here.</key>
+	<string>Nombrar el paquete con el asistente de nomenclatura — el nombre que construye se escribe aquí.</string>
+	<key>Name this CPL with the naming helper — the name it builds is written into this field.</key>
+	<string>Nombrar esta CPL con el asistente de nomenclatura — el nombre que construye se escribe en este campo.</string>
 	<key>Naming</key>
 	<string>Nomenclatura</string>
 	<key>Naming (ISDCF)</key>
 	<string>Nomenclatura (ISDCF)</string>
 	<key>Naming Helper…</key>
 	<string>Asistente de nomenclatura…</string>
+	<key>Naming presets</key>
+	<string>Ajustes de nomenclatura</string>
+	<key>Naming presets folder</key>
+	<string>Carpeta de ajustes de nomenclatura</string>
+	<key>Naming the CPL “%@”</key>
+	<string>Nombre de la CPL «%@»</string>
+	<key>Naming the package folder</key>
+	<string>Nombre de la carpeta del paquete</string>
 	<key>Navigator</key>
 	<string>Navegador</string>
 	<key>Near shot change</key>
@@ -2706,6 +2940,8 @@ No me lo puedo creer.</string>
 	<string>No se han encontrado fotogramas JPEG2000 en el MXF. Si el DCP está cifrado, hay que descifrarlo primero.</string>
 	<key>No Python 3 was found. Install Python 3 (python.org or “brew install python”) and try again.</key>
 	<string>No se encontró Python 3. Instala Python 3 (python.org o “brew install python”) e inténtalo de nuevo.</string>
+	<key>No QC after export.</key>
+	<string>Sin QC después de exportar.</string>
 	<key>No Results</key>
 	<string>Sin resultados</string>
 	<key>No Subtitle Selected</key>
@@ -2760,6 +2996,8 @@ No me lo puedo creer.</string>
 	<string>No hay ninguna cuenta de correo configurada</string>
 	<key>No end credits were found. Widen the window, or place FFEC and FFMC by hand.</key>
 	<string>No se encontraron créditos finales. Amplía la ventana o coloca FFEC y FFMC a mano.</string>
+	<key>No errors</key>
+	<string>Ningún error</string>
 	<key>No facilities in the address book yet. Add a lab or distributor in the Cinemas tab, with its certificate.</key>
 	<string>Aún no hay proveedores en la libreta. Añade un laboratorio o distribuidor, con su certificado, en la pestaña Cines.</string>
 	<key>No facility matches the filter.</key>
@@ -2776,6 +3014,8 @@ No me lo puedo creer.</string>
 	<string>Ningún archivo de claves viajará con este paquete. Las claves siguen guardadas en el almacén de este Mac, así que las KDM pueden emitirse aquí, pero en ningún otro sitio.</string>
 	<key>No labs or distributors yet</key>
 	<string>Aún no hay laboratorios ni distribuidores</string>
+	<key>No limit</key>
+	<string>Sin límite</string>
 	<key>No mail client — the message was copied to the clipboard.</key>
 	<string>Sin cliente de correo: el mensaje se ha copiado al portapapeles.</string>
 	<key>No marker conformance issues.</key>
@@ -2824,16 +3064,26 @@ No me lo puedo creer.</string>
 	<string>Aún no hay firmante instalado: se creará en la primera exportación firmada.</string>
 	<key>No signing certificate: %@</key>
 	<string>Sin certificado de firma: %1$@</string>
+	<key>No sound in this composition</key>
+	<string>Sin sonido en esta composición</string>
+	<key>No sound track file on this CPL. If the Export window adds a silent track, the CPL states that track's layout instead.</key>
+	<string>Esta CPL no tiene archivo de sonido. Si la ventana Exportar añade una pista silenciosa, la CPL indica en su lugar la disposición de esa pista.</string>
 	<key>No source DCP imported — the OV will contain subtitles only. Import the source DCP to include its picture and sound.</key>
 	<string>No se ha importado ningún DCP de origen: la OV contendrá solo subtítulos. Importa el DCP de origen para incluir su imagen y su sonido.</string>
 	<key>No subtitle XML found inside the MXF. If the DCP is encrypted, decrypt it first — encrypted packages are not supported yet.</key>
 	<string>No se ha encontrado ningún XML de subtítulos dentro del MXF. Si el DCP está cifrado, descífralo primero: los paquetes cifrados aún no están admitidos.</string>
+	<key>No subtitle is placed on a reel. An export of tracks ticked in the Export window writes one CPL per track, each listing that track's language first.</key>
+	<string>No hay ningún subtítulo colocado en una bobina. Una exportación de las pistas marcadas en la ventana Exportar escribe una CPL por pista, cada una con el idioma de su pista en primer lugar.</string>
 	<key>No subtitle track to style yet — assign one to a reel first.</key>
 	<string>Todavía no hay pista de subtítulos que estilizar: asigna una a una bobina primero.</string>
 	<key>No subtitle tracks in this project</key>
 	<string>No hay pistas de subtítulos en este proyecto</string>
+	<key>No track</key>
+	<string>Sin pista</string>
 	<key>No video loaded</key>
 	<string>No hay vídeo cargado</string>
+	<key>No warnings</key>
+	<string>Ninguna advertencia</string>
 	<key>No waveform: %@</key>
 	<string>Sin forma de onda: %1$@</string>
 	<key>No — a WAV is a routing source, not reel essence</key>
@@ -2856,6 +3106,8 @@ No me lo puedo creer.</string>
 	<string>Ninguno de los valores de clave encontrados para %1$@ clave(s) de contenido de este DCP lo abre (%2$@). El paquete o sus claves no coinciden: no se ha modificado nada.</string>
 	<key>None of those subtitle sources have cues loaded to edit.</key>
 	<string>Ninguna de esas fuentes de subtítulos tiene subtítulos cargados para editar.</string>
+	<key>None passed</key>
+	<string>Ninguna superada</string>
 	<key>None yet</key>
 	<string>Ninguna todavía</string>
 	<key>None — this layout has no ST 429-2 configuration</key>
@@ -2872,14 +3124,32 @@ No me lo puedo creer.</string>
 	<string>No antes de</string>
 	<key>Not checked</key>
 	<string>Sin comprobar</string>
+	<key>Not compared with the file</key>
+	<string>No comparado con el archivo</string>
 	<key>Not encrypted</key>
 	<string>Sin cifrar</string>
 	<key>Not heard on this output: %@.</key>
 	<string>No se oye en esta salida: %1$@.</string>
+	<key>Not in the name</key>
+	<string>No está en el nombre</string>
+	<key>Not in this package</key>
+	<string>No está en este paquete</string>
+	<key>Not metered</key>
+	<string>Sin medir</string>
+	<key>Not named yet — “CPL n” is the label a new CPL is given, not a name.</key>
+	<string>Aún sin nombre — «CPL n» es la etiqueta de una CPL nueva, no un nombre.</string>
 	<key>Not on any reel yet.</key>
 	<string>Todavía en ninguna bobina.</string>
+	<key>Not read with this routing</key>
+	<string>No leído con este enrutamiento</string>
+	<key>Not refused — these names are written as they are:</key>
+	<string>No rechazado: estos nombres se escriben tal como están:</string>
 	<key>Not required: this composition's ContentKind is not feature.</key>
 	<string>No obligatorios: el ContentKind de esta composición no es feature.</string>
+	<key>Not saved</key>
+	<string>No guardado</string>
+	<key>Not set here: an export from the Export window writes the naming helper's territory into the CPL, %@.</key>
+	<string>No definido aquí: una exportación desde la ventana Exportar escribe en la CPL el territorio del asistente de nombres, %1$@.</string>
 	<key>Not shown in the viewer — check it in the exported package.</key>
 	<string>No se muestra en el visor: compruébalo en el paquete exportado.</string>
 	<key>Not specified</key>
@@ -2890,6 +3160,8 @@ No me lo puedo creer.</string>
 	<string>No indicado: se exporta como %@</string>
 	<key>Not written into an InterOp package.</key>
 	<string>No se escribe en un paquete InterOp.</string>
+	<key>Note</key>
+	<string>Nota</string>
 	<key>Notes</key>
 	<string>Notas</string>
 	<key>Nothing Selected</key>
@@ -2900,16 +3172,26 @@ No me lo puedo creer.</string>
 	<string>Nada en este proyecto está cifrado, por lo que no hay claves que exportar.</string>
 	<key>Nothing is encoded now. Each reel the video is placed on gets a picture track file for its own span when the DCP is exported, in the export's queue.</key>
 	<string>Ahora no se codifica nada. Cada rollo en el que se coloque el vídeo recibe un archivo de imagen para su propio tramo al exportar el DCP, en la cola de exportación.</string>
+	<key>Nothing is routed to an interface: the player's own mix is heard.</key>
+	<string>No hay nada enrutado a una interfaz: se oye la mezcla propia del reproductor.</string>
+	<key>Nothing is routed to an interface: the player's own output is heard, and there is no output to meter.</key>
+	<string>No hay nada enrutado a una interfaz: se oye la salida propia del reproductor y no hay salida que medir.</string>
 	<key>Nothing is ticked yet.</key>
 	<string>Aún no hay nada marcado.</string>
 	<key>Nothing is ticked, so every CPL is exported with the subtitles it has on its reels. Tick a track to write one CPL per ticked track instead.</key>
 	<string>No hay nada marcado, así que cada CPL se exporta con los subtítulos que tiene en sus bobinas. Marca una pista para escribir en su lugar una CPL por pista marcada.</string>
+	<key>Nothing new is encrypted: this VF references the Original Version's encrypted picture and sound. Its key file is written; a KDM for this VF is needed to play it.</key>
+	<string>No se cifra nada nuevo: esta VF referencia la imagen y el sonido cifrados de la Original Version. Se escribe su archivo de claves; hace falta una KDM para esta VF para reproducirla.</string>
 	<key>Nothing of this family was checked in this package.</key>
 	<string>No se ha comprobado nada de esta familia en este paquete.</string>
 	<key>Nothing queued</key>
 	<string>Cola vacía</string>
 	<key>Nothing to Reformat</key>
 	<string>Nada que reformatear</string>
+	<key>Nothing to encrypt in this VF: it writes no subtitle track file, and its picture and sound stay as they are in the Original Version. It is exported unencrypted.</key>
+	<string>Nada que cifrar en esta VF: no escribe ningún archivo de pista de subtítulos, y su imagen y su sonido quedan como están en la Original Version. Se exporta sin cifrar.</string>
+	<key>Nothing to encrypt in this package: it writes no track file. It is exported unencrypted.</key>
+	<string>Nada que cifrar en este paquete: no escribe ningún archivo de pista. Se exporta sin cifrar.</string>
 	<key>Nothing to export: import a DCP or add a composition first.</key>
 	<string>Nada que exportar: importa un DCP o añade una composición primero.</string>
 	<key>Nothing to issue: every recipient was refused.</key>
@@ -2918,6 +3200,10 @@ No me lo puedo creer.</string>
 	<string>Nada que proponer.</string>
 	<key>Nothing to write — the composition has no reels.</key>
 	<string>Nada que escribir: la composición no tiene bobinas.</string>
+	<key>Nothing was moved: previews are made again in the new location when they are needed. Left where they are, the old ones are no longer looked after by AlphaDCP.</key>
+	<string>No se ha movido nada: las previsualizaciones se vuelven a crear en la nueva ubicación cuando se necesitan. Si se dejan donde están, AlphaDCP ya no se ocupa de las antiguas.</string>
+	<key>Nothing was moved: previews are made again in the new location when they are needed. Left where they are, the old ones are still trimmed at every launch.</key>
+	<string>No se ha movido nada: las previsualizaciones se vuelven a crear en la nueva ubicación cuando se necesitan. Si se dejan donde están, las antiguas se siguen recortando en cada arranque.</string>
 	<key>Now %@</key>
 	<string>Ahora: %@</string>
 	<key>Numbers this version file — VF-1, VF-2 — so several VFs cut against one OV can be told apart.</key>
@@ -2928,6 +3214,10 @@ No me lo puedo creer.</string>
 	<string>OK</string>
 	<key>OV</key>
 	<string>OV</string>
+	<key>OV, Original Version: a self-contained package with its picture and sound. VF, Version File: references an existing package's picture and sound.</key>
+	<string>OV, Original Version: un paquete autocontenido, con su imagen y su sonido. VF, Version File: hace referencia a la imagen y el sonido de un paquete existente.</string>
+	<key>OV/VF</key>
+	<string>OV/VF</string>
 	<key>Off</key>
 	<string>Desactivado</string>
 	<key>Off hides the outline and the mask but keeps the guide set.</key>
@@ -2940,6 +3230,8 @@ No me lo puedo creer.</string>
 	<string>Fuera de campo</string>
 	<key>Off-screen dialogue — speaker is not visible in the scene</key>
 	<string>Diálogo fuera de campo: quien habla no aparece en la escena</string>
+	<key>Off: the package is written in the clear. Encryption is saved with the project: File ▸ Encrypt DCP at Export (All Assets), or right-click any asset or CPL in the main window.</key>
+	<string>Desactivado: el paquete se escribe sin cifrar. El cifrado se guarda con el proyecto: Archivo ▸ Cifrar el DCP al exportar (todos los recursos), o clic derecho en cualquier recurso o CPL de la ventana principal.</string>
 	<key>Offset</key>
 	<string>Desplazamiento</string>
 	<key>Offset (frames)</key>
@@ -2952,6 +3244,14 @@ No me lo puedo creer.</string>
 	<string>En disco</string>
 	<key>On this Mac</key>
 	<string>En este Mac</string>
+	<key>On, heard on outputs 1–2</key>
+	<string>Activado, se oye en las salidas 1–2</string>
+	<key>On, not applied</key>
+	<string>Activado, no aplicado</string>
+	<key>On, not sent to SDI</key>
+	<string>Activado, no se envía a SDI</string>
+	<key>On, the subtitle code is written in lower case (EN-fr): by the convention, subtitles burned into the picture rather than carried as a subtitle track.</key>
+	<string>Activado, el código de subtítulos se escribe en minúsculas (EN-fr): según la convención, subtítulos incrustados en la imagen en lugar de llevarse en una pista de subtítulos.</string>
 	<key>On: each selected subtitle track becomes its own Version File (VF-1, VF-2 …), containing only that track. Off: one Version File holds every selected track as separate CPLs.</key>
 	<string>Activado: cada pista de subtítulos seleccionada se convierte en su propio Version File (VF-1, VF-2 …), con solo esa pista. Desactivado: un único Version File contiene todas las pistas seleccionadas como CPL separadas.</string>
 	<key>One mix delivered as mono WAVs named by channel. Drag it onto a sound slot to route it into the package's sound track.</key>
@@ -2966,6 +3266,8 @@ No me lo puedo creer.</string>
 	<string>Solo esta fuente en la salida %1$lld</string>
 	<key>Only the first %lld conformance issues in “%@” are listed.</key>
 	<string>Solo se enumeran los primeros %1$lld problemas de conformidad de «%2$@».</string>
+	<key>Only the name changes. The Metadata tab and the picture are not touched; unticked, the name is written as it is.</key>
+	<string>Solo cambia el nombre. La pestaña Metadatos y la imagen no se tocan; sin marcar, el nombre se escribe tal como está.</string>
 	<key>Only what AlphaDCP reads is written back: text, timing, position, italics, bold, underline and colours — not fades, 3D depth, ruby or the file's own font.</key>
 	<string>Solo se vuelve a escribir lo que AlphaDCP lee: texto, tiempos, posición, cursiva, negrita, subrayado y colores; no los fundidos, la profundidad 3D, el ruby ni la fuente propia del archivo.</string>
 	<key>Only what is filed in this folder of the Cinemas tab, or in a folder inside it.</key>
@@ -3032,8 +3334,6 @@ O empieza un proyecto propio y trae los archivos de imagen, sonido y subtítulos
 	<string>Organización</string>
 	<key>Origin</key>
 	<string>Origen</string>
-	<key>Original Version (OV)</key>
-	<string>Original Version (OV)</string>
 	<key>Orphan word</key>
 	<string>Palabra huérfana</string>
 	<key>Other</key>
@@ -3042,6 +3342,8 @@ O empieza un proyecto propio y trae los archivos de imagen, sonido y subtítulos
 	<string>Otros certificados — archivos o carpetas</string>
 	<key>Other stations</key>
 	<string>Otros puestos</string>
+	<key>Out</key>
+	<string>Sal</string>
 	<key>Out %lld</key>
 	<string>Salida %1$lld</string>
 	<key>Outline</key>
@@ -3058,8 +3360,16 @@ O empieza un proyecto propio y trae los archivos de imagen, sonido y subtítulos
 	<string>Espacio de color de salida</string>
 	<key>Output device</key>
 	<string>Dispositivo de salida</string>
+	<key>Output · %@</key>
+	<string>Salida · %1$@</string>
+	<key>Output · muted</key>
+	<string>Salida · silenciada</string>
+	<key>Outputs 1–2 are muted: the auditioned channels are silent.</key>
+	<string>Las salidas 1–2 están silenciadas: los canales escuchados no suenan.</string>
 	<key>Overlap</key>
 	<string>Solapamiento</string>
+	<key>Overlap on screen</key>
+	<string>Solapamiento en pantalla</string>
 	<key>Overlapping cues</key>
 	<string>Subtítulos solapados</string>
 	<key>P3 primaries and D65 white on the sRGB curve — Apple's Display P3, a computer-display space rather than a mastering one.</key>
@@ -3088,6 +3398,10 @@ O empieza un proyecto propio y trae los archivos de imagen, sonido y subtítulos
 	<string>Tipo de paquete</string>
 	<key>Package channels</key>
 	<string>Canales del paquete</string>
+	<key>Package folder</key>
+	<string>Carpeta del paquete</string>
+	<key>Package name</key>
+	<string>Nombre del paquete</string>
 	<key>Package signing is requested, but planning carries no certificate chain — attach a DCPSigner to the request before writing.</key>
 	<string>Se pide firmar el paquete, pero la planificación no lleva cadena de certificados — adjunte un DCPSigner a la petición antes de escribir.</string>
 	<key>Package version</key>
@@ -3100,6 +3414,10 @@ O empieza un proyecto propio y trae los archivos de imagen, sonido y subtítulos
 	<string>Los paquetes que escribes aparecen aquí.</string>
 	<key>Pan</key>
 	<string>Pan</string>
+	<key>Passed</key>
+	<string>Superado</string>
+	<key>Passed with warnings</key>
+	<string>Superado con advertencias</string>
 	<key>Passphrase</key>
 	<string>Frase de contraseña</string>
 	<key>Passphrase again</key>
@@ -3222,12 +3540,20 @@ O empieza un proyecto propio y trae los archivos de imagen, sonido y subtítulos
 	<string>Anuncio de servicio público</string>
 	<key>Put on the last line of the email. Remembered between runs.</key>
 	<string>Se pone en la última línea del correo. Se recuerda entre ejecuciones.</string>
+	<key>QC found %@ errors.</key>
+	<string>El control ha encontrado %1$@ errores.</string>
 	<key>QC found %lld error(s).</key>
 	<string>El control ha encontrado %1$lld error(es).</string>
+	<key>QC found 1 error.</key>
+	<string>El control ha encontrado 1 error.</string>
 	<key>QC passed</key>
 	<string>Control superado</string>
+	<key>QC passed with %@ warnings.</key>
+	<string>Control superado, con %1$@ advertencias.</string>
 	<key>QC passed with %lld warning(s).</key>
 	<string>Control superado, con %1$lld advertencia(s).</string>
+	<key>QC passed with 1 warning.</key>
+	<string>Control superado, con 1 advertencia.</string>
 	<key>QC passed with notes.</key>
 	<string>Control superado, con observaciones.</string>
 	<key>QC passed — DCP is valid.</key>
@@ -3274,10 +3600,20 @@ O empieza un proyecto propio y trae los archivos de imagen, sonido y subtítulos
 	<string>Vuelva a exportar el recurso con una fuente que cubra este texto.</string>
 	<key>Re-wrap the asset at the composition's rate, or change the composition to match it.</key>
 	<string>Reenvuelve el elemento a la cadencia de la composición, o cambia la composición para que coincida.</string>
+	<key>Read All Channels</key>
+	<string>Leer todos los canales</string>
 	<key>Read Descriptor…</key>
 	<string>Leer descriptor…</string>
 	<key>Read as</key>
 	<string>Leer como</string>
+	<key>Read from the sound track file.</key>
+	<string>Leído del archivo de pista de sonido.</string>
+	<key>Read from the sound track file: only a layout of %@ channels describes it, so only those are offered.</key>
+	<string>Leído del archivo de sonido: solo una disposición de %1$@ canales lo describe, así que solo se ofrecen esas.</string>
+	<key>Read the sound again with every channel of the package, as a routing that uses them would, so any channel can be soloed. Playback keeps its position.</key>
+	<string>Volver a leer el sonido con todos los canales del paquete, como lo haría un enrutamiento que los usa, para poder poner cualquier canal en solo. La reproducción conserva su posición.</string>
+	<key>Reading All Channels…</key>
+	<string>Leyendo todos los canales…</string>
 	<key>Reading speed</key>
 	<string>Velocidad de lectura</string>
 	<key>Reading speed too high (max %@ cps)</key>
@@ -3290,12 +3626,16 @@ O empieza un proyecto propio y trae los archivos de imagen, sonido y subtítulos
 	<string>Ha fallado la lectura del vídeo: %1$@</string>
 	<key>Reading this MXF's header took too long and was stopped. It was not imported, because a partly-read header cannot be trusted to state the right frame rate.</key>
 	<string>La lectura de la cabecera de este MXF tardó demasiado y se detuvo. No se importó, porque una cabecera leída a medias no permite fiarse de la velocidad de fotogramas.</string>
+	<key>Reading this composition's sound. The picture can be played as soon as the sound is ready.</key>
+	<string>Leyendo el sonido de esta composición. La imagen podrá reproducirse en cuanto el sonido esté listo.</string>
 	<key>Reads the picture and, where there is sound, listens for dialogue and music. Nothing is placed until you have checked the proposals in the Markers tab.</key>
 	<string>Lee la imagen y, si hay sonido, escucha diálogos y música. No se coloca nada hasta que hayas comprobado las propuestas en la pestaña Marcadores.</string>
 	<key>Rebase Timecode to 00:00:00:00</key>
 	<string>Reajustar el código de tiempo a 00:00:00:00</string>
 	<key>Rebase to 00:00:00:00</key>
 	<string>Reajustar a 00:00:00:00</string>
+	<key>Rebuild Name</key>
+	<string>Reconstruir el nombre</string>
 	<key>Rec. 709 material graded for a gamma 2.2 display.</key>
 	<string>Material Rec. 709 etalonado para una pantalla con gamma 2,2.</string>
 	<key>Rec.709 / BT.1886 (broadcast, gamma 2.4)</key>
@@ -3456,8 +3796,6 @@ O empieza un proyecto propio y trae los archivos de imagen, sonido y subtítulos
 	<string>Reiniciar</string>
 	<key>Relaunch to apply the new language.</key>
 	<string>Reinicia la app para aplicar el nuevo idioma.</string>
-	<key>Release</key>
-	<string>Versión</string>
 	<key>Release Notes</key>
 	<string>Notas de versión</string>
 	<key>Release Notes…</key>
@@ -3502,6 +3840,8 @@ O empieza un proyecto propio y trae los archivos de imagen, sonido y subtítulos
 	<string>¿Quitar este sitio?</string>
 	<key>Remove this source</key>
 	<string>Quitar esta fuente</string>
+	<key>Remove when unused for</key>
+	<string>Eliminar si no se usan durante</string>
 	<key>Removed.</key>
 	<string>Eliminado.</string>
 	<key>Remove…</key>
@@ -3542,10 +3882,14 @@ O empieza un proyecto propio y trae los archivos de imagen, sonido y subtítulos
 	<string>Sustituir el firmante</string>
 	<key>Replace moves the existing marker(s) to the RDD 52 §8.5 offsets; keeping them only adds whichever of FFOC/LFOC is missing.</key>
 	<string>«Reemplazar» mueve los marcadores existentes a los offsets de RDD 52 §8.5; conservarlos solo añade el que falte de FFOC/LFOC.</string>
+	<key>Replace the date in this name with today's. Unticked, the name keeps the date it has.</key>
+	<string>Sustituye la fecha de este nombre por la de hoy. Sin marcar, el nombre conserva su fecha.</string>
 	<key>Replace them with supported equivalents (e.g. curly quotes → straight quotes, “…” → "...").</key>
 	<string>Sustitúyalos por equivalentes admitidos (p. ej. comillas curvas → comillas rectas, “…” → "...").</string>
 	<key>Replace with Recommended Values</key>
 	<string>Reemplazar con los valores recomendados</string>
+	<key>Report</key>
+	<string>Informe</string>
 	<key>Report a Bug</key>
 	<string>Informar de un error</string>
 	<key>Report a Bug…</key>
@@ -3562,8 +3906,12 @@ O empieza un proyecto propio y trae los archivos de imagen, sonido y subtítulos
 	<string>Obligatorios para un largometraje según RDD 52 §8.5.</string>
 	<key>Resample — hold the running time, repeat or drop frames</key>
 	<string>Remuestrear: mantener la duración, repetir o descartar fotogramas</string>
+	<key>Reset Layout</key>
+	<string>Restablecer la disposición</string>
 	<key>Reset Name to File Name</key>
 	<string>Restablecer al nombre del archivo</string>
+	<key>Reset to Default</key>
+	<string>Restablecer</string>
 	<key>Reset to the generated name</key>
 	<string>Volver al nombre generado</string>
 	<key>Resolution</key>
@@ -3578,6 +3926,8 @@ O empieza un proyecto propio y trae los archivos de imagen, sonido y subtítulos
 	<string>Restaurar desde una copia…</string>
 	<key>Restore “%@” as this station's signer?</key>
 	<string>¿Restaurar «%@» como firmante de este puesto?</string>
+	<key>Result</key>
+	<string>Resultado</string>
 	<key>Retry</key>
 	<string>Reintentar</string>
 	<key>Reveal</key>
@@ -3670,6 +4020,8 @@ O empieza un proyecto propio y trae los archivos de imagen, sonido y subtítulos
 	<string>ST 429-16 MainSoundSampleRate. Un archivo de sonido de DCP es 48000; 96000 existe y es raro.</string>
 	<key>ST 429-16 ReleaseTerritory — the territory this release is for, as an ISDCF territory code (BE, FR, INT).</key>
 	<string>ST 429-16 ReleaseTerritory: el territorio al que va dirigido este estreno, como código de territorio ISDCF (BE, FR, INT).</string>
+	<key>ST 429-16 ReleaseTerritory — the territory this release is for. Type the ISDCF code (INT, BE, FR) or the CPL's region code (001 for international): the CPL receives the region code, the package name the ISDCF code.</key>
+	<string>ST 429-16 ReleaseTerritory — el territorio al que va destinado este lanzamiento. Escribe el código ISDCF (INT, BE, FR) o el código de región de la CPL (001 para internacional): la CPL recibe el código de región y el nombre del paquete el código ISDCF.</string>
 	<key>ST 429-2 plus RDD 52:2020. What most modern delivery specs mean by Bv2.1.</key>
 	<string>ST 429-2 más RDD 52:2020. Lo que la mayoría de las especificaciones de entrega actuales entienden por Bv2.1.</string>
 	<key>Same key source, same recipients, same length of window — starting now.</key>
@@ -3700,6 +4052,8 @@ O empieza un proyecto propio y trae los archivos de imagen, sonido y subtítulos
 	<string>Guardar el enrutamiento como preajuste</string>
 	<key>Saved.</key>
 	<string>Guardado.</string>
+	<key>Says something this export does not: %@.</key>
+	<string>Dice algo que esta exportación no hace: %@.</string>
 	<key>Scale</key>
 	<string>Escala</string>
 	<key>Scope (2.39)</key>
@@ -3728,6 +4082,8 @@ O empieza un proyecto propio y trae los archivos de imagen, sonido y subtítulos
 	<string>Modo seguro</string>
 	<key>Secure Mode is on: all network access is blocked and a hash-chained audit log is kept. Toggle it from the AlphaSUB menu.</key>
 	<string>El modo seguro está activo: todo acceso a la red está bloqueado y se mantiene un registro de auditoría encadenado por hashes. Actívalo o desactívalo desde el menú AlphaSUB.</string>
+	<key>Select a composition</key>
+	<string>Selecciona una composición</string>
 	<key>Select a preset</key>
 	<string>Selecciona un preajuste</string>
 	<key>Select a row in the Assets tab to see everything the project knows about it.</key>
@@ -3782,8 +4138,12 @@ O empieza un proyecto propio y trae los archivos de imagen, sonido y subtítulos
 	<string>Números de serie — 234500, 340400…</string>
 	<key>Server certificates / folders</key>
 	<string>Certificados de servidor / carpetas</string>
+	<key>Set a line height above 0 in the export settings.</key>
+	<string>Ajuste una altura de línea superior a 0 en los ajustes de exportación.</string>
 	<key>Set by the audio routing — edit it in the Import Audio sheet.</key>
 	<string>Definida por el enrutado de audio — edítala en el panel Importar audio.</string>
+	<key>Set here or by the naming helper. Renaming a CPL does not change it.</key>
+	<string>Definido aquí o con el asistente de nomenclatura. Renombrar una CPL no lo cambia.</string>
 	<key>Set in the toolbar — it applies to the whole package, so it is not a per-CPL choice.</key>
 	<string>Se ajusta en la barra de herramientas: se aplica a todo el paquete, así que no es una elección por CPL.</string>
 	<key>Set in the toolbar — it applies to the whole package, so it is not a per-export choice.</key>
@@ -3792,6 +4152,10 @@ O empieza un proyecto propio y trae los archivos de imagen, sonido y subtítulos
 	<string>Ajusta las dos guías de arriba a las posiciones que este archivo usa realmente, para que las guías y la imagen coincidan.</string>
 	<key>Settings…</key>
 	<string>Ajustes…</string>
+	<key>Several CPLs now: no longer the CPL's name, “%@”.</key>
+	<string>Ahora hay varias CPL: ya no es el nombre de la CPL, «%@».</string>
+	<key>Several CPLs — the naming helper's name</key>
+	<string>Varias CPL — el nombre del asistente de nomenclatura</string>
 	<key>Several words narrow further, in any order: a cinema or its town, the folder it is filed in, a screen, or the make and serial on a certificate. Accents and capitals do not matter.</key>
 	<string>Varias palabras afinan más, en cualquier orden: un cine o su ciudad, la carpeta donde está archivado, una sala, o la marca y el número de serie de un certificado. Los acentos y las mayúsculas no importan.</string>
 	<key>Shadow</key>
@@ -3824,6 +4188,10 @@ O empieza un proyecto propio y trae los archivos de imagen, sonido y subtítulos
 	<string>Mostrar los medidores de audio</string>
 	<key>Show Certificate in Finder</key>
 	<string>Mostrar el certificado en el Finder</string>
+	<key>Show Compositions as Tabs</key>
+	<string>Mostrar las composiciones en pestañas</string>
+	<key>Show Compositions as a List</key>
+	<string>Mostrar las composiciones en lista</string>
 	<key>Show Here Too</key>
 	<string>Mostrar también aquí</string>
 	<key>Show Home when AlphaDCP starts</key>
@@ -3848,6 +4216,10 @@ O empieza un proyecto propio y trae los archivos de imagen, sonido y subtítulos
 	<string>Mostrar los scopes de vídeo</string>
 	<key>Show version 1 in the name</key>
 	<string>Mostrar la versión 1 en el nombre</string>
+	<key>Shuttle and reverse are played by the player's own output, which is not metered: the full mix is heard. The outputs are metered again at normal speed.</key>
+	<string>El shuttle y la reproducción inversa pasan por la salida propia del reproductor, que no se mide: se oye la mezcla completa. A velocidad normal las salidas vuelven a medirse.</string>
+	<key>Shuttle and reverse play the full mix; the solo returns at normal speed.</key>
+	<string>El avance rápido y la marcha atrás reproducen la mezcla completa; el solo vuelve a velocidad normal.</string>
 	<key>Sidecar file (%@)</key>
 	<string>Archivo aparte (%1$@)</string>
 	<key>Sign CPL and PKL</key>
@@ -3864,6 +4236,8 @@ O empieza un proyecto propio y trae los archivos de imagen, sonido y subtítulos
 	<string>Firmante «%@» instalado. Las exportaciones firmadas, los KDM y los DKDM de este puesto lo usan ahora.</string>
 	<key>Signer “%@” restored.</key>
 	<string>Firmante «%@» restaurado.</string>
+	<key>Signing &amp; Encryption</key>
+	<string>Firma y cifrado</string>
 	<key>Signing the DCP failed. %@</key>
 	<string>Ha fallado la firma del DCP. %1$@</string>
 	<key>Silence</key>
@@ -3882,6 +4256,22 @@ O empieza un proyecto propio y trae los archivos de imagen, sonido y subtítulos
 	<string>Tamaño</string>
 	<key>Soft tx3g subtitle track — selectable in QuickTime, Apple TV and VLC. Most web platforms ignore it; use sidecars there.</key>
 	<string>Pista de subtítulos tx3g integrada: seleccionable en QuickTime, Apple TV y VLC. La mayoría de plataformas web la ignoran; ahí usa archivos aparte.</string>
+	<key>Solo</key>
+	<string>Solo</string>
+	<key>Solo %@</key>
+	<string>Solo %1$@</string>
+	<key>Solo %@ is set but not heard now: the full mix is.</key>
+	<string>El solo %1$@ está puesto, pero ahora no se oye: se oye la mezcla completa.</string>
+	<key>Solo %@: hear it alone. Option-click to solo only this channel. For listening only — nothing is written into the package.</key>
+	<string>Solo %1$@: oírlo aislado. Opción-clic para dejar en solo solo este canal. Solo para la escucha: no se escribe nada en el paquete.</string>
+	<key>Solo on %@: only the soloed channels are heard, not this whole routing.</key>
+	<string>Solo en %1$@: solo se oyen los canales en solo, no todo este enrutamiento.</string>
+	<key>Solo · not applied</key>
+	<string>Solo · no aplicado</string>
+	<key>Some CPL names say something this package does not.</key>
+	<string>Algunos nombres de CPL dicen algo que este paquete no es.</string>
+	<key>Some names say something this export does not do. Update them below before exporting.</key>
+	<string>Algunos nombres dicen algo que esta exportación no hace. Actualícelos abajo antes de exportar.</string>
 	<key>Some of its cues have no text — image subtitles, most likely. Written again from its cues the file would lose them, so it is left as it is.</key>
 	<string>Algunos de sus subtítulos no tienen texto: subtítulos de imagen, muy probablemente. Si se volviera a escribir a partir de sus subtítulos, el archivo los perdería, así que se deja como está.</string>
 	<key>Song</key>
@@ -3890,8 +4280,10 @@ O empieza un proyecto propio y trae los archivos de imagen, sonido y subtítulos
 	<string>Sonido</string>
 	<key>Sound configuration</key>
 	<string>Configuración de sonido</string>
-	<key>Sound previews of linked sources and the sound read out of DCPs, kept so playback starts at once. AlphaDCP removes what has not been used for two weeks and keeps them under 15 GB. Clearing them costs the next play a wait, never a project.</key>
-	<string>Las previsualizaciones de sonido de las fuentes vinculadas y el sonido leído de los DCP, guardados para que la reproducción empiece al instante. AlphaDCP elimina lo que no se ha usado en dos semanas y los mantiene por debajo de 15 GB. Vaciarlos cuesta una espera en la siguiente reproducción, nunca un proyecto.</string>
+	<key>Sound not in this package</key>
+	<string>Sonido no incluido en este paquete</string>
+	<key>Sound previews of linked sources and the sound read out of DCPs, kept so playback starts at once. Clearing them costs the next play a wait, never a project.</key>
+	<string>Las previsualizaciones de sonido de las fuentes vinculadas y el sonido leído de los DCP, guardados para que la reproducción empiece al instante. Vaciarlos cuesta una espera en la siguiente reproducción, nunca un proyecto.</string>
 	<key>Sound sample rate (Hz)</key>
 	<string>Frecuencia de muestreo del sonido (Hz)</string>
 	<key>Sound source</key>
@@ -3920,6 +4312,8 @@ O empieza un proyecto propio y trae los archivos de imagen, sonido y subtítulos
 	<string>La fuente tiene otra velocidad</string>
 	<key>Source video and audio are copied bit-exact — fast, no quality loss.</key>
 	<string>El vídeo y el audio de origen se copian bit a bit: rápido y sin pérdida de calidad.</string>
+	<key>Source: the package's channels, before routing. Output: what the interface is sent. Click to clear the clip indicators.</key>
+	<string>Origen: los canales del paquete, antes del enrutamiento. Salida: lo que se envía a la interfaz. Haz clic para borrar los indicadores de saturación.</string>
 	<key>Speaker</key>
 	<string>Hablante</string>
 	<key>Speaker identification — identifies who is speaking</key>
@@ -3938,10 +4332,14 @@ O empieza un proyecto propio y trae los archivos de imagen, sonido y subtítulos
 	<string>Divide esta bobina en dos por su punto medio. Los recursos de imagen/sonido/subtítulo se truncan y se añade una segunda bobina con el resto.</string>
 	<key>Square 1:1</key>
 	<string>Cuadrado 1:1</string>
+	<key>Src</key>
+	<string>Ori</string>
 	<key>Stable</key>
 	<string>Estable</string>
 	<key>Stable is the recommended channel. Beta gets new features first, while they are still being tested.</key>
 	<string>El canal estable es el recomendado. El canal beta recibe primero las nuevas funciones, mientras todavía se están probando.</string>
+	<key>Stages</key>
+	<string>Etapas</string>
 	<key>Standard</key>
 	<string>Estándar</string>
 	<key>Start</key>
@@ -3970,6 +4368,10 @@ O empieza un proyecto propio y trae los archivos de imagen, sonido y subtítulos
 	<string>Cartela estéreo</string>
 	<key>Stereo downmix</key>
 	<string>Mezcla estéreo</string>
+	<key>Still checking “%@”: the check started earlier has not answered yet.</key>
+	<string>Aún se está comprobando «%@»: la comprobación iniciada antes todavía no ha respondido.</string>
+	<key>Stop Export</key>
+	<string>Detener la exportación</string>
 	<key>Stop Sharing</key>
 	<string>Dejar de compartir</string>
 	<key>Stop Taking Corrections</key>
@@ -3984,6 +4386,10 @@ O empieza un proyecto propio y trae los archivos de imagen, sonido y subtítulos
 	<string>Estructura</string>
 	<key>Studio</key>
 	<string>Estudio</string>
+	<key>Studio &amp; Facility</key>
+	<string>Estudio e instalación</string>
+	<key>Studio presets</key>
+	<string>Ajustes de estudio</string>
 	<key>Styling not carried</key>
 	<string>Estilo no transmitido</string>
 	<key>SubRip (SRT)</key>
@@ -4018,6 +4424,8 @@ O empieza un proyecto propio y trae los archivos de imagen, sonido y subtítulos
 	<string>OV solo de subtítulos: la CPL no tiene imagen ni sonido. Importa el DCP de origen para crear una OV autónoma (Copiar el MXF) o un Version File.</string>
 	<key>Subtitles</key>
 	<string>Subtítulos</string>
+	<key>Subtitles %@ (%@) and %@ (%@) are on screen together from %@ to %@, with their text in the same place.</key>
+	<string>Los subtítulos %1$@ (%2$@) y %3$@ (%4$@) están en pantalla a la vez de %5$@ a %6$@, con sus textos en el mismo lugar.</string>
 	<key>Subtitles are assigned per reel in the reel editor — one composition (CPL) per CPL tab is exported using those assignments (the track list above is ignored).</key>
 	<string>Los subtítulos se asignan por bobina en el editor de bobinas: se exporta una composición (CPL) por pestaña de CPL según esas asignaciones (se ignora la lista de pistas de arriba).</string>
 	<key>Subtitles are assigned per reel in the reel editor — one composition is exported using those assignments (the track list above is ignored).</key>
@@ -4028,12 +4436,18 @@ O empieza un proyecto propio y trae los archivos de imagen, sonido y subtítulos
 	<string>Los subtítulos se colocan dentro de la guía de encuadre — aquí, en la salida SDI y en las exportaciones incrustadas — y la guía se recuerda para cada vídeo. Nada de esto modifica un archivo de subtítulos.</string>
 	<key>Subtitles are wrapped in SMPTE 429-5 MXF track files. Note: Series-1 projectors cannot render SMPTE subtitles — deliver InterOp for older venues.</key>
 	<string>Los subtítulos se encapsulan en archivos de pista MXF SMPTE 429-5. Nota: los proyectores Series-1 no pueden mostrar subtítulos SMPTE; entrega InterOp para salas antiguas.</string>
+	<key>Subtitles drawn over another one on screen at the same time: %@. First: %@</key>
+	<string>Subtítulos dibujados sobre otro visible al mismo tiempo: %1$@. Primer caso: %2$@</string>
 	<key>Subtitles moved earlier with the picture: %@ tracks.</key>
 	<string>Subtítulos adelantados con la imagen: %@ pistas.</string>
 	<key>Subtitles only: the picture and sound this VF references stay as they are in the Original Version.</key>
 	<string>Solo subtítulos: la imagen y el sonido que referencia este VF permanecen como están en el Original Version.</string>
+	<key>Subtitles overlap on screen</key>
+	<string>Subtítulos superpuestos en pantalla</string>
 	<key>Subtitles that reference (don't ship) the source DCP's picture and sound.</key>
 	<string>Subtítulos que referencian (sin incluirlos) la imagen y el sonido del DCP de origen.</string>
+	<key>Subtitles written with all their lines at the same height, one over the other: %@. First: subtitle %@ (%@).</key>
+	<string>Subtítulos escritos con todas sus líneas a la misma altura, una sobre otra: %1$@. Primero: subtítulo %2$@ (%3$@).</string>
 	<key>Subtitle…</key>
 	<string>Subtítulo…</string>
 	<key>Summary</key>
@@ -4166,6 +4580,10 @@ O empieza un proyecto propio y trae los archivos de imagen, sonido y subtítulos
 	<string>No se ha encontrado el decodificador JPEG2000 Grok (grk_decompress). Viene con AlphaSUB; reinstala la última versión, o instálalo con `brew install grokj2k`.</string>
 	<key>The Grok JPEG2000 encoder (grk_compress) wasn't found. It ships with the app; reinstall the latest release, or install it with `brew install grokj2k`.</key>
 	<string>No se ha encontrado el codificador JPEG2000 de Grok (grk_compress). Se incluye con la aplicación; reinstale la última versión o instálelo con `brew install grokj2k`.</string>
+	<key>The ISDCF registry writes this territory %@ in a CPL.</key>
+	<string>El registro ISDCF escribe este territorio %1$@ en una CPL.</string>
+	<key>The ISDCF registry writes this territory %@ in a name.</key>
+	<string>El registro ISDCF escribe este territorio %1$@ en un nombre.</string>
 	<key>The JPEG2000 decoder produced an unreadable image.</key>
 	<string>El decodificador JPEG2000 ha producido una imagen ilegible.</string>
 	<key>The KDM for “%@” doesn't unlock %@ — its KeyIds don't match this DCP.</key>
@@ -4222,6 +4640,8 @@ O empieza un proyecto propio y trae los archivos de imagen, sonido y subtítulos
 	<string>La calificación para este territorio, tal como la escribe el organismo local: 12, PG-13. Si se deja vacío, el campo desaparece del nombre.</string>
 	<key>The certificates don't say whether this is a cinema or a lab.</key>
 	<string>Los certificados no indican si es un cine o un laboratorio.</string>
+	<key>The check stopped after %@ subtitles drawn over another: there are more. Check the track on the picture.</key>
+	<string>La comprobación se detuvo tras %@ subtítulos dibujados sobre otro: hay más. Compruebe la pista en la imagen.</string>
 	<key>The common cinema mastering space: P3 primaries at D65 white, gamma 2.6 — a P3-D65 DSM or DCDM master.</key>
 	<string>El espacio de masterización de cine habitual: primarios P3 en blanco D65, gamma 2,6 — un máster DSM o DCDM P3-D65.</string>
 	<key>The composition playlist, the packing list and the asset map are rewritten with this project's metadata and markers. Picture, sound and subtitle files are not touched, and the package keeps its identity.
@@ -4236,8 +4656,22 @@ Esto sobrescribe los archivos de esa carpeta y no se puede deshacer.</string>
 	<string>La cadencia de la composición es de %@ fps, que SMPTE ST 429-2 §8.2 no recoge — admite 24, 25, 30, 48, 50 y 60. Algunos servidores rechazarán el paquete.</string>
 	<key>The composition's name has changed. The name is the package's identity, so a renamed CPL belongs in a new package rather than over the old one.</key>
 	<string>El nombre de la composición ha cambiado. El nombre es la identidad del paquete, así que una CPL renombrada pertenece a un paquete nuevo, no encima del antiguo.</string>
+	<key>The content key loaded for reel %@'s %@ is not a valid key (32 hexadecimal digits), so the package's key file could not carry it. Load the Original Version's keys again (or its KDM) and export again. Nothing was written.</key>
+	<string>La clave de contenido cargada para el %2$@ de la bobina %1$@ no es una clave válida (32 dígitos hexadecimales), así que el archivo de claves del paquete no podría contenerla. Vuelve a cargar las claves del Original Version (o su KDM) y exporta de nuevo. No se ha escrito nada.</string>
 	<key>The content keys are written to a .dcpdig key file — required to issue KDMs. Keep it safe and out of the DCP.</key>
 	<string>Las claves de contenido se escriben en un archivo de claves .dcpdig, necesario para emitir KDM. Guárdalo a buen recaudo y fuera del DCP.</string>
+	<key>The content keys could not be saved in any of the chosen key destinations (%@). No key file was written.</key>
+	<string>No se han podido guardar las claves de contenido en ninguno de los destinos de claves elegidos (%1$@). No se ha escrito ningún archivo de claves.</string>
+	<key>The content keys could not be saved in any of the chosen key destinations (%@). Nothing was written: make a key destination writable, or choose another, and export again.</key>
+	<string>No se han podido guardar las claves de contenido en ninguno de los destinos de claves elegidos (%1$@). No se ha escrito nada: haz que un destino de claves admita escritura, o elige otro, y vuelve a exportar.</string>
+	<key>The content keys could not be saved in any of the chosen key destinations (%@). The export stopped before writing the CPL, PKL and ASSETMAP. The package folder “%@” was left with what had been written so far, which can never be unlocked: delete it, make a key destination writable, and export again.</key>
+	<string>No se han podido guardar las claves de contenido en ninguno de los destinos de claves elegidos (%1$@). La exportación se ha detenido antes de escribir la CPL, la PKL y el ASSETMAP. La carpeta del paquete «%2$@» se ha quedado con lo escrito hasta entonces, que nunca podrá desbloquearse: elimínala, haz que un destino de claves admita escritura y vuelve a exportar.</string>
+	<key>The content keys were saved to %@, but not everywhere that was chosen (%@).</key>
+	<string>Las claves de contenido se han guardado en %1$@, pero no en todos los destinos elegidos (%2$@).</string>
+	<key>The content keys will be saved in the other destinations. Continue to export without a copy where it failed, or stop now, make that destination reachable or choose another, and export again.</key>
+	<string>Las claves de contenido se guardarán en los otros destinos. Continúa para exportar sin copia donde ha fallado, o detén ahora, haz accesible ese destino o elige otro, y vuelve a exportar.</string>
+	<key>The content-key file could not be saved %@ (%@). The copies listed above hold the keys.</key>
+	<string>No se ha podido guardar el archivo de claves de contenido %1$@ (%2$@). Las copias indicadas arriba contienen las claves.</string>
 	<key>The credits reach the start of the widest window scanned (two fifths of the composition), so they may begin earlier.</key>
 	<string>Los créditos llegan al inicio de la ventana más amplia analizada (dos quintos de la composición), así que pueden empezar antes.</string>
 	<key>The crop is centred: the bars of a letterboxed or pillarboxed master come off both sides equally. The aspect follows the ratio you crop to; change it below if the delivery asks for another.</key>
@@ -4264,6 +4698,10 @@ Esto sobrescribe los archivos de esa carpeta y no se puede deshacer.</string>
 	<string>La fuente incrustada no tiene glifo para %1$@. %2$@ subtítulo(s) los necesitan.%3$@ Un proyector no dibuja nada en su lugar, y easyDCP rechaza el paquete.</string>
 	<key>The encoder produced no codestream.</key>
 	<string>El codificador no ha producido ningún codestream.</string>
+	<key>The export was cancelled</key>
+	<string>Se ha cancelado la exportación</string>
+	<key>The export was stopped before anything was written.</key>
+	<string>La exportación se detuvo antes de escribir nada.</string>
 	<key>The file has no H.264 video track.</key>
 	<string>El archivo no tiene pista de vídeo H.264.</string>
 	<key>The file is damaged (%@).</key>
@@ -4276,12 +4714,20 @@ Esto sobrescribe los archivos de esa carpeta y no se puede deshacer.</string>
 	<string>El primer subtítulo empieza en %1$@: la pista parece basada en horas mientras que la línea de tiempo del DCP empieza en 00:00:00:00. ¿Desplazar la pista antes de exportar (Timing ▸ Desfase)?</string>
 	<key>The first cue starts at %@ — the track looks 1-hour-based while the DCP timeline starts at 00:00:00:00. Right-click the subtitle in the Assets and choose Rebase Timecode to 00:00:00:00.</key>
 	<string>El primer subtítulo empieza en %@: la pista parece tener base de 1 hora, y la línea de tiempo del DCP empieza en 00:00:00:00. Clic derecho en el subtítulo en los Assets y elige «Reajustar el código de tiempo a 00:00:00:00».</string>
+	<key>The first language of the CPL's ST 429-16 MainSubtitleLanguageList. It is the language of the subtitle this CPL carries, taken from its track, so the CPL and the subtitle file cannot disagree. Change the track's language to change it.</key>
+	<string>El primer idioma de la MainSubtitleLanguageList ST 429-16 de la CPL. Es el idioma del subtítulo que lleva esta CPL, tomado de su pista, así que la CPL y el archivo de subtítulos no pueden contradecirse. Para cambiarlo, cambia el idioma de la pista.</string>
 	<key>The first subtitle is at %@: the file is timed against %@, and a DCP composition starts at 00:00:00:00. Left as it is, the subtitles appear late or not at all.
 
 Rebasing takes the whole hours off every subtitle and changes nothing else. It can be undone, and it stays available from the subtitle's menu in the Assets.</key>
 	<string>El primer subtítulo está en %@: el archivo está sincronizado con una base %@, y una composición DCP empieza en 00:00:00:00. Tal cual, los subtítulos aparecen tarde o no aparecen.
 
 El reajuste quita las horas enteras de cada subtítulo y no cambia nada más. Se puede deshacer y sigue disponible en el menú del subtítulo en los Assets.</string>
+	<key>The folder keeps its name, “%@”. The package name set in the main window, “%@”, is the name Export writes a new package under.</key>
+	<string>La carpeta conserva su nombre, «%1$@». El nombre de paquete definido en la ventana principal, «%2$@», es el nombre con el que Exportar escribe un paquete nuevo.</string>
+	<key>The folder keeps its name, “%@”: Update DCP rewrites the package where it is and never renames it. “%@”, the name the main window shows for the package, is the name Export writes a new package under.</key>
+	<string>La carpeta conserva su nombre, «%1$@»: Actualizar DCP reescribe el paquete donde está y nunca le cambia el nombre. «%2$@», el nombre que la ventana principal muestra para el paquete, es el nombre con el que Exportar escribe un paquete nuevo.</string>
+	<key>The folders chosen for the content keys are checked before the export is queued. Click to stop: nothing is queued.</key>
+	<string>Las carpetas elegidas para las claves de contenido se comprueban antes de poner la exportación en cola. Haga clic para detener: no se pone nada en cola.</string>
 	<key>The font is a subset that does not include these glyphs — almost always a font cut for a different language.</key>
 	<string>La fuente es un subconjunto que no incluye estos glifos — casi siempre una fuente recortada para otro idioma.</string>
 	<key>The frame is %lld bytes but the picture size needs %lld.</key>
@@ -4300,6 +4746,8 @@ El reajuste quita las horas enteras de cada subtítulo y no cambia nada más. Se
 	<string>La pista de audio inmersivo tiene %1$lld fotogramas y la bobina %2$lld.</string>
 	<key>The immersive audio track runs at %lld fps and the composition at %lld fps.</key>
 	<string>La pista de audio inmersivo va a %1$lld fps y la composición a %2$lld fps.</string>
+	<key>The imported CPL says %@; it will be written %@.</key>
+	<string>La CPL importada indica %1$@; se escribirá %2$@.</string>
 	<key>The imported certificate could not sign a test document (key/certificate mismatch?). %@</key>
 	<string>El certificado importado no ha podido firmar un documento de prueba (¿clave y certificado no coinciden?). %1$@</string>
 	<key>The imported file is carried by %@ reels. Reformatting would write one of them again and leave the others on the original file, so it is left as it is.</key>
@@ -4320,6 +4768,10 @@ El reajuste quita las horas enteras de cada subtítulo y no cambia nada más. Se
 	<string>El fotograma más grande tiene %1$lld bytes, por encima del techo DCI de %2$lld bytes.</string>
 	<key>The last CPL cannot be removed.</key>
 	<string>No se puede quitar la última CPL.</string>
+	<key>The limits and the location apply to AlphaDCP's sound previews, kept in a folder named AlphaDCP inside the location; nothing else there is touched. The sound read out of DCPs is shared with AlphaSUB and kept by the shared rule: two weeks unused, 15 GB.</key>
+	<string>Los límites y la ubicación se aplican a las previsualizaciones de sonido de AlphaDCP, guardadas en una carpeta llamada AlphaDCP dentro de la ubicación; no se toca nada más allí. El sonido leído de los DCP se comparte con AlphaSUB y sigue la regla común: dos semanas sin uso, 15 GB.</string>
+	<key>The line height of this export is 0, so the lines of a subtitle are not kept apart.</key>
+	<string>La altura de línea de esta exportación es 0, así que las líneas de un subtítulo no quedan separadas.</string>
 	<key>The marker track's IntrinsicDuration is wrong in the imported package — a defect labs reject. AlphaDCP writes the correct value (the reel duration) on export.</key>
 	<string>La IntrinsicDuration de la pista de marcadores es incorrecta en el paquete importado — un defecto que los laboratorios rechazan. AlphaDCP escribe el valor correcto (la duración de la bobina) al exportar.</string>
 	<key>The media has no video track to analyze.</key>
@@ -4330,6 +4782,12 @@ El reajuste quita las horas enteras de cada subtítulo y no cambia nada más. Se
 	<string>El espacio de color de monitorización es aquel en el que se decodifica el X’Y’Z’ del DCP. Rec.709 conviene a un monitor corriente; elige DCI P3 para un proyector calibrado o una pantalla de referencia — es además la conversión que menos altera la imagen, porque comparte el punto blanco del DCP.</string>
 	<key>The monitoring color space is what the DCP's X'Y'Z' is decoded into. Rec.709 suits an ordinary monitor; choose DCI P3 for a calibrated projector or reference display — that is also the conversion that alters the picture least, since it shares the DCP's white point. Takes effect on the next package opened.</key>
 	<string>El espacio de color de monitorización es aquel al que se decodifica el X'Y'Z' del DCP. Rec.709 sirve para un monitor corriente; elija DCI P3 para un proyector calibrado o una pantalla de referencia — es además la conversión que menos altera la imagen, ya que comparte el blanco del DCP. Se aplica al siguiente paquete abierto.</string>
+	<key>The name says %@</key>
+	<string>El nombre dice %@</string>
+	<key>The name says %@ and the CPL %@: set the same territory in the naming helper, or here.</key>
+	<string>El nombre dice %1$@ y la CPL %2$@: indica el mismo territorio en el asistente de nombres, o aquí.</string>
+	<key>The name says %@ subtitles and this CPL has no subtitle track. Burned-in subtitles are written in lower case.</key>
+	<string>El nombre indica subtítulos %@ y esta CPL no tiene pista de subtítulos. Los subtítulos incrustados se escriben en minúsculas.</string>
 	<key>The name states no image ratio (F-185, S-239, F-137…), so the active area is the stored raster.</key>
 	<string>El nombre no indica ninguna relación de imagen (F-185, S-239, F-137…), así que el área activa es el ráster almacenado.</string>
 	<key>The number of audio channels in this package could not be determined.</key>
@@ -4342,6 +4800,16 @@ El reajuste quita las horas enteras de cada subtítulo y no cambia nada más. Se
 	<string>El modo de salida funciona a %1$@ fps; el material es de %2$@ fps.</string>
 	<key>The package folder can't be written to. Check its permissions, or that the drive isn't mounted read-only.</key>
 	<string>No se puede escribir en la carpeta del paquete. Comprueba sus permisos o que la unidad no esté montada en solo lectura.</string>
+	<key>The package folder's name, as the export writes it. Type to give the package a name of its own.</key>
+	<string>El nombre de la carpeta del paquete, tal como lo escribe la exportación. Escribe para dar al paquete un nombre propio.</string>
+	<key>The package folder's name, from the Package row at the top of the main window's Compositions list.</key>
+	<string>El nombre de la carpeta del paquete, de la fila Paquete en la parte superior de la lista Composiciones de la ventana principal.</string>
+	<key>The package followed its one CPL's name until a second CPL was added. Type a name here to choose the package's own.</key>
+	<string>El paquete seguía el nombre de su única CPL hasta que se añadió una segunda. Escriba aquí un nombre para darle al paquete uno propio.</string>
+	<key>The package name carries the naming helper's territory: %@.</key>
+	<string>El nombre del paquete lleva el territorio del asistente de nombres: %1$@.</string>
+	<key>The package's own name</key>
+	<string>El nombre propio del paquete</string>
 	<key>The panes, lists, inspectors and sheets follow this choice. The player and the timeline stay dark, because the picture and the waveforms are judged on dark.</key>
 	<string>Los paneles, las listas, los inspectores y las hojas siguen esta elección. El reproductor y la línea de tiempo permanecen oscuros, porque la imagen y las formas de onda se juzgan sobre fondo oscuro.</string>
 	<key>The passphrase chosen when the signer was exported.</key>
@@ -4362,6 +4830,10 @@ El reajuste quita las horas enteras de cada subtítulo y no cambia nada más. Se
 	<string>La imagen está cifrada: no se puede crear un proxy de visionado (ffmpeg no puede descifrar la esencia DCP). La reproducción en tiempo real en Apple Silicon la reproduce directamente.</string>
 	<key>The picture will drift against the sound for as long as it plays. Choose a mode at %@ fps.</key>
 	<string>La imagen se irá desfasando del sonido durante toda la reproducción. Elija un modo a %1$@ fps.</string>
+	<key>The presets folder can't be reached — showing the presets last read from it; they can't be changed until it is back.</key>
+	<string>No se puede acceder a la carpeta de ajustes: se muestran los últimos ajustes leídos de ella; no se pueden cambiar hasta que vuelva a estar disponible.</string>
+	<key>The presets folder can't be reached: %@</key>
+	<string>No se puede acceder a la carpeta de ajustes: %@</string>
 	<key>The private key is passphrase-encrypted. Export an unencrypted PEM key (e.g. `openssl rsa -in enc.key -out plain.key`) and import that.</key>
 	<string>La clave privada está cifrada con contraseña. Exporta una clave PEM sin cifrar (p. ej., `openssl rsa -in enc.key -out plain.key`) e importa esa.</string>
 	<key>The probe returned no descriptor text.</key>
@@ -4396,12 +4868,12 @@ El reajuste quita las horas enteras de cada subtítulo y no cambia nada más. Se
 	<string>El enrutado se guarda con el proyecto y se escribe en el paquete: fija el MainSoundConfiguration de la CPL y los canales del archivo de sonido. Las fuentes que no son PCM entero de 48 kHz se convierten al exportar.</string>
 	<key>The routing is saved with the project and written into the package: it sets the channel order of the sound track file. Sources that are not 48 kHz integer PCM are converted at export.</key>
 	<string>El enrutado se guarda con el proyecto y se escribe en el paquete: fija el orden de canales del archivo de sonido. Las fuentes que no son PCM entero de 48 kHz se convierten al exportar.</string>
-	<key>The same choice as the export panel's — they are one value, so setting it here sets what the export writes.</key>
-	<string>La misma elección que en el panel de exportación — es un único valor, así que ajustarlo aquí ajusta lo que escribe la exportación.</string>
 	<key>The same move to DCI white, with an older model of the eye's cone response. It differs from Bradford only slightly, mostly in saturated blues and purples; choose it to match a pipeline that uses it.</key>
 	<string>El mismo paso al blanco DCI, con un modelo más antiguo de la respuesta de los conos del ojo. Difiere de Bradford solo un poco, sobre todo en azules y morados saturados; elígelo para coincidir con una cadena que lo use.</string>
 	<key>The same subtitle track is used in CPL %lld and CPL %lld — both CPLs will carry identical subtitles.</key>
 	<string>La misma pista de subtítulos se usa en la CPL %1$lld y en la CPL %2$lld: ambas CPL llevarán subtítulos idénticos.</string>
+	<key>The sample rate, the picture areas and the luminance are always written: SMPTE ST 429-16 requires them, so they cannot be left out. A value typed here replaces the one read from the essence.</key>
+	<string>La frecuencia de muestreo, las áreas de imagen y la luminancia se escriben siempre: SMPTE ST 429-16 las exige, así que no pueden omitirse. Un valor escrito aquí sustituye al leído de la esencia.</string>
 	<key>The scopes measure the picture as it is displayed, not the package's X′Y′Z′ code values.</key>
 	<string>Los scopes miden la imagen tal como se muestra, no los valores de código X′Y′Z′ del paquete.</string>
 	<key>The serial numbers are sent to dolbycustomer.com, and nothing else.</key>
@@ -4430,6 +4902,8 @@ El reajuste quita las horas enteras de cada subtítulo y no cambia nada más. Se
 	<string>No se pudo escuchar el sonido (%@); la imagen decidió sola.</string>
 	<key>The sound must be pulled the same way, or picture and sound drift apart.</key>
 	<string>El sonido debe estirarse igual, o imagen y sonido se desincronizarán.</string>
+	<key>The sound track file runs at %@ Hz; the CPL will state %@ Hz.</key>
+	<string>El archivo de sonido va a %1$@ Hz; la CPL indicará %2$@ Hz.</string>
 	<key>The sound track is encrypted and its content key is missing.</key>
 	<string>La pista de sonido está cifrada y falta su clave de contenido.</string>
 	<key>The sound track is encrypted but the bundled asdcp-unwrap tool is missing.</key>
@@ -4444,6 +4918,8 @@ El reajuste quita las horas enteras de cada subtítulo y no cambia nada más. Se
 	<string>No se ha podido leer el vídeo de origen. %1$@</string>
 	<key>The source video is no longer available at %@. Reload the video and try again.</key>
 	<string>El vídeo de origen ya no está disponible en %1$@. Vuelve a cargar el vídeo e inténtalo de nuevo.</string>
+	<key>The studio, facility, custom modifier and aspect ratio presets the naming helper offers, one JSON file per list. Choose a folder on a server share, or one kept by a cloud client, for every station that chooses it to share them. When it can't be reached, the presets last read from it are offered and can't be changed until it is back.</key>
+	<string>Los ajustes de estudio, instalación, modificadores personalizados y relación de aspecto que ofrece el asistente de nomenclatura, un archivo JSON por lista. Elige una carpeta en un recurso compartido del servidor, o una que mantenga un cliente en la nube, para que todos los puestos que la elijan los compartan. Si no se puede acceder a ella, se ofrecen los últimos ajustes leídos y no se pueden cambiar hasta que vuelva.</string>
 	<key>The subfolders look like separate places rather than the screens of one cinema.</key>
 	<string>Las subcarpetas parecen lugares distintos, no las salas de un mismo cine.</string>
 	<key>The subfolders look like the screens or equipment of one cinema. Choose “One site per subfolder” if each is a place of its own.</key>
@@ -4452,6 +4928,10 @@ El reajuste quita las horas enteras de cada subtítulo y no cambia nada más. Se
 	<string>El MXF de subtítulos está cifrado y no se ha proporcionado ninguna clave de contenido.</string>
 	<key>The subtitle reels don't match the source DCP's reel count.</key>
 	<string>El número de bobinas de subtítulos no coincide con el del DCP de origen.</string>
+	<key>The subtitle track states no language, so the CPL lists none. Set the track's language in its settings.</key>
+	<string>La pista de subtítulos no indica ningún idioma, así que la CPL no enumera ninguno. Define el idioma de la pista en sus ajustes.</string>
+	<key>The territory this release is for, as an ISDCF code — BE, FR, INT for international. It drives the CPL's ReleaseTerritory too, as its region code: 001 for INT.</key>
+	<string>El territorio al que va destinado este lanzamiento, como código ISDCF — BE, FR, INT para internacional. También determina el ReleaseTerritory de la CPL, como código de región: 001 para INT.</string>
 	<key>The territory this release is for, as an ISDCF code — BE, FR, INT for international. It drives the CPL's ReleaseTerritory too.</key>
 	<string>El territorio al que va dirigido este estreno, como código ISDCF: BE, FR, INT para internacional. También alimenta el ReleaseTerritory de la CPL.</string>
 	<key>The top of each site's category</key>
@@ -4490,20 +4970,34 @@ El reajuste quita las horas enteras de cada subtítulo y no cambia nada más. Se
 	<string>No hay ningún proyecto reciente que reabrir.</string>
 	<key>There is nothing to write back — this project holds no composition from that package.</key>
 	<string>No hay nada que volver a escribir: este proyecto no contiene ninguna composición de ese paquete.</string>
+	<key>These CPL names are rewritten in the package and in this project:</key>
+	<string>Estos nombres de CPL se reescriben en el paquete y en este proyecto:</string>
 	<key>These characters can't be represented in ISO 6937 and will be exported as “?”: %@</key>
 	<string>Estos caracteres no pueden representarse en ISO 6937 y se exportarán como “?”: %1$@</string>
+	<key>These key destinations failed the check made before encoding:</key>
+	<string>Estos destinos de claves no han superado la comprobación hecha antes de la codificación:</string>
 	<key>These screens came from several folders. If each folder is a different place, make one site per folder.</key>
 	<string>Estas salas vienen de varias carpetas. Si cada carpeta es un lugar distinto, cree un sitio por carpeta.</string>
 	<key>These subtitles already have these settings.</key>
 	<string>Estos subtítulos ya tienen estos ajustes.</string>
 	<key>These subtitles came from a format that carries no font or styling. Choose how they look in the DCP — they are converted to DCP subtitle XML with these settings when the package is exported. You can change this later: right-click the subtitle in the Assets and choose Subtitle Formatting…</key>
 	<string>Estos subtítulos proceden de un formato sin fuente ni estilo. Elige su aspecto en el DCP: se convierten a XML de subtítulos DCP con estos ajustes al exportar el paquete. Puedes cambiarlo después: clic derecho en el subtítulo en los Assets y elige Formato de subtítulos…</string>
+	<key>They are at the default bottom position and have %@ lines or more, and this export wrote the lines of each at one height.</key>
+	<string>Están en la posición inferior predeterminada y tienen %@ líneas o más, y esta exportación ha escrito las líneas de cada uno a una sola altura.</string>
+	<key>They are placed by line shift, and this export wrote the lines of each at one height.</key>
+	<string>Están colocados por desplazamiento de línea, y esta exportación ha escrito las líneas de cada uno a una sola altura.</string>
+	<key>They are placed by teletext row, and this export wrote the lines of each at one height.</key>
+	<string>Están colocados por fila de teletexto, y esta exportación ha escrito las líneas de cada uno a una sola altura.</string>
 	<key>Thickness</key>
 	<string>Grosor</string>
 	<key>This Annotation Edit project cannot be read safely (%@).</key>
 	<string>Este proyecto de Annotation Edit no se puede leer de forma segura (%1$@).</string>
 	<key>This Annotation Edit project holds more than %@ cues.</key>
 	<string>Este proyecto de Annotation Edit contiene más de %1$@ subtítulos.</string>
+	<key>This CPL carries no subtitle, so no language list is written.</key>
+	<string>Esta CPL no lleva subtítulos, así que no se escribe ninguna lista de idiomas.</string>
+	<key>This CPL is encrypted and its key is not loaded. File ▸ Import Content Keys… unlocks it.</key>
+	<string>Esta CPL está cifrada y su clave no está cargada. Archivo ▸ Importar claves de contenido… la desbloquea.</string>
 	<key>This DCP has %lld reels — assign a subtitle to each reel in the reel editor (Source DCP ▸ Reels &amp; Assets…). The per-reel assignments drive the export.</key>
 	<string>Este DCP tiene %1$lld bobinas: asigna un subtítulo a cada bobina en el editor de bobinas (DCP de origen ▸ Bobinas y recursos…). Esas asignaciones son las que rigen la exportación.</string>
 	<key>This DCP has no %@ asset on disk.</key>
@@ -4516,6 +5010,12 @@ El reajuste quita las horas enteras de cada subtítulo y no cambia nada más. Se
 	<string>Este DCP está cifrado y no se han encontrado claves de contenido. Carga su archivo de claves (.keys.json o un resumen .dcpdig de EasyDCP) para desbloquearlo.</string>
 	<key>This DCP is encrypted. Choose its key file — the .dcpdig written at export (.keys.json from earlier versions), an easyDCP .dcpdig digest, or a KDM (.xml/.kdm) addressed to this installation.</key>
 	<string>Este DCP está cifrado. Elige su archivo de claves: el .dcpdig escrito al exportar (.keys.json en versiones anteriores), un digest .dcpdig de easyDCP o una KDM (.xml/.kdm) dirigida a esta instalación.</string>
+	<key>This DCP will be encrypted at export.</key>
+	<string>Este DCP se cifrará al exportar.</string>
+	<key>This DCP will be encrypted: its subtitle track files.</key>
+	<string>Este DCP se cifrará: sus archivos de pista de subtítulos.</string>
+	<key>This DCP will be encrypted: picture, sound and subtitles.</key>
+	<string>Este DCP se cifrará: imagen, sonido y subtítulos.</string>
 	<key>This DKDM is addressed to another station's signer, and its keys were never stored on this Mac. Removing it takes it off every station that shares this library, including the one that can open it.</key>
 	<string>Este DKDM está dirigido al firmante de otro puesto, y sus claves nunca se guardaron en este Mac. Quitarlo lo elimina de todos los puestos que comparten esta biblioteca, incluido el que puede abrirlo.</string>
 	<key>This KDM contains no content keys.</key>
@@ -4556,6 +5056,10 @@ El reajuste quita las horas enteras de cada subtítulo y no cambia nada más. Se
 	<string>Esta composición no tiene sonido del que dibujar una forma de onda.</string>
 	<key>This composition has no sound track.</key>
 	<string>Esta composición no tiene pista de sonido.</string>
+	<key>This composition has no sound track. It plays in silence.</key>
+	<string>Esta composición no tiene pista de sonido. Se reproduce en silencio.</string>
+	<key>This composition's sound track is referenced but not in this package, as in a Version File, whose sound is in its Original Version. It plays in silence. Open the package that holds it, or place that package beside this one.</key>
+	<string>La pista de sonido de esta composición está referenciada pero no está en este paquete, como en un Version File, cuyo sonido está en su Original Version. Se reproduce en silencio. Abra el paquete que la contiene o coloque ese paquete junto a este.</string>
 	<key>This cue begins only %lld frames after the previous cue ends; %@ requires at least %lld frames of gap.</key>
 	<string>Este subtítulo empieza solo %1$lld fotogramas después del final del anterior; %2$@ exige un intervalo de al menos %3$lld fotogramas.</string>
 	<key>This cue contains no text.</key>
@@ -4646,6 +5150,10 @@ Tus propios ajustes de apariencia se sustituyen; puedes restaurarlos cuando quie
 	<string>Este proyecto no tiene fuentes de subtítulos que editar.</string>
 	<key>This project has no subtitle sources yet.</key>
 	<string>Este proyecto aún no tiene fuentes de subtítulos.</string>
+	<key>This project is marked to be encrypted at export, but Update DCP does not encrypt: the package keeps its picture, sound and subtitle files exactly as they are. To deliver it encrypted, use Export DCP… instead.</key>
+	<string>Este proyecto está marcado para cifrarse al exportar, pero Actualizar el DCP no cifra: el paquete conserva sus archivos de imagen, sonido y subtítulos tal como están. Para entregarlo cifrado, usa Exportar el DCP… en su lugar.</string>
+	<key>This project is marked to be encrypted at export, but an InterOp package cannot be encrypted. Switch the standard to SMPTE, or turn encryption off.</key>
+	<string>Este proyecto está marcado para cifrarse al exportar, pero un paquete InterOp no se puede cifrar. Cambia el estándar a SMPTE o desactiva el cifrado.</string>
 	<key>This project requires AlphaSUB document version %lld, but this build supports up to version %lld. Please update AlphaSUB to open it.</key>
 	<string>Este proyecto requiere la versión de documento de AlphaSUB %1$lld, pero esta compilación admite hasta la %2$lld. Actualiza AlphaSUB para abrirlo.</string>
 	<key>This project routed WAV files straight into the package sound, and their length could not be read. Re-import them with Import Audio and place the sound on its reels — until then the export writes no sound from them.</key>
@@ -4658,10 +5166,14 @@ Tus propios ajustes de apariencia se sustituyen; puedes restaurarlos cuando quie
 	<string>Este proyecto se guardó con una versión anterior de AlphaDCP y no se ha podido conservar una copia del original a su lado (%@). Guárdelo con otro nombre para conservar el original.</string>
 	<key>This project was saved by an earlier AlphaDCP. It is upgraded when you save; the original is kept as “%@”.</key>
 	<string>Este proyecto se guardó con una versión anterior de AlphaDCP. Se actualiza al guardarlo; el original se conserva como «%@».</string>
+	<key>This project was set to export unencrypted on this Mac.</key>
+	<string>Este proyecto se configuró para exportarse sin cifrar en este Mac.</string>
 	<key>This project's content keys aren't loaded, so there is nothing to export. Import them first.</key>
 	<string>Las claves de contenido de este proyecto no están cargadas, por lo que no hay nada que exportar. Impórtalas primero.</string>
 	<key>This shared library was written by a newer version of AlphaDCP. Update this station before syncing with it.</key>
 	<string>Esta biblioteca compartida fue escrita por una versión más reciente de AlphaDCP. Actualice este puesto antes de sincronizarlo con ella.</string>
+	<key>This sound track file is already wrapped: its channels and their layout are inside it. Unwrap Essence… gives its WAV back, to import again with another layout.</key>
+	<string>Este archivo de pista de sonido ya está encapsulado: sus canales y su disposición están dentro. Extraer la esencia… devuelve su WAV, para importarlo de nuevo con otra disposición.</string>
 	<key>This source is already at DCI white, so the adaptation changes nothing.</key>
 	<string>Esta fuente ya está en blanco DCI, así que la adaptación no cambia nada.</string>
 	<key>This station keeps its library. The shared folder keeps its copy for the other stations.</key>
@@ -4670,6 +5182,8 @@ Tus propios ajustes de apariencia se sustituyen; puedes restaurarlos cuando quie
 	<string>Este puesto firma como</string>
 	<key>This subtitle has no cues in the project, so there is nothing here to change.</key>
 	<string>Esta pista no tiene subtítulos en el proyecto, así que aquí no hay nada que cambiar.</string>
+	<key>This title is not a convention name; Use will replace it with:</key>
+	<string>Este título no es un nombre de la convención; Usar lo sustituirá por:</string>
 	<key>This track</key>
 	<string>Esta pista</string>
 	<key>This track contains no cues.</key>
@@ -4688,6 +5202,8 @@ Tus propios ajustes de apariencia se sustituyen; puedes restaurarlos cuando quie
 	<string>Huella</string>
 	<key>Tick All Shown</key>
 	<string>Marcar todos los mostrados</string>
+	<key>Tick Rebuild Name to write the whole name from the fields instead.</key>
+	<string>Marca Reconstruir el nombre para escribir el nombre completo a partir de los campos.</string>
 	<key>Tick at least one recipient, or add a certificate.</key>
 	<string>Marca al menos un destinatario o añade un certificado.</string>
 	<key>Ticked only</key>
@@ -4728,6 +5244,8 @@ Tus propios ajustes de apariencia se sustituyen; puedes restaurarlos cuando quie
 	<string>Créditos iniciales: los primeros %lld minutos</string>
 	<key>To</key>
 	<string>Para</string>
+	<key>To check the file as it is, import it again and check that track. An export of this track is checked separately, when it is exported.</key>
+	<string>Para comprobar el archivo tal como es, impórtelo de nuevo y compruebe esa pista. Una exportación de esta pista se comprueba aparte, al exportarla.</string>
 	<key>Too long</key>
 	<string>Demasiado largo</string>
 	<key>Too many lines</key>
@@ -4770,6 +5288,8 @@ Tus propios ajustes de apariencia se sustituyen; puedes restaurarlos cuando quie
 	<string>Activar el modo seguro</string>
 	<key>Turn On Secure Mode?</key>
 	<string>¿Activar el modo seguro?</string>
+	<key>Two lines of subtitle %@ (%@) are drawn over each other.</key>
+	<string>Dos líneas del subtítulo %1$@ (%2$@) se dibujan una sobre otra.</string>
 	<key>Two products carry this number. Tick the one the cinema has.</key>
 	<string>Dos productos llevan este número. Marca el que tiene el cine.</string>
 	<key>Type</key>
@@ -4826,8 +5346,12 @@ Tus propios ajustes de apariencia se sustituyen; puedes restaurarlos cuando quie
 	<string>«Actualizar el DCP» deja entonces de ofrecerse.</string>
 	<key>Update DCP will no longer be offered. The package you opened is not changed.</key>
 	<string>«Actualizar el DCP» dejará de ofrecerse. El paquete que abriste no se modifica.</string>
+	<key>Update DCP writes %@. An export from the Export window writes %@: a reel before the one tagged %@ states no language and takes the name's.</key>
+	<string>Actualizar DCP escribe %1$@. Una exportación desde la ventana Exportar escribe %2$@: una bobina anterior a la marcada %3$@ no indica idioma y toma el del nombre.</string>
 	<key>Update DCP…</key>
 	<string>Actualizar el DCP…</string>
+	<key>Update Names</key>
+	<string>Actualizar nombres</string>
 	<key>Update channel:</key>
 	<string>Canal de actualización:</string>
 	<key>Update failed: %@</key>
@@ -4850,6 +5374,10 @@ Tus propios ajustes de apariencia se sustituyen; puedes restaurarlos cuando quie
 	<string>Actualizando pip…</string>
 	<key>Use</key>
 	<string>Usar</string>
+	<key>Use %@ in the CPL</key>
+	<string>Usar %1$@ en la CPL</string>
+	<key>Use %@ in the name</key>
+	<string>Usar %1$@ en el nombre</string>
 	<key>Use Export… to render now or Add to Queue to batch jobs. Drag rows to reorder.</key>
 	<string>Usa Exportar… para renderizar ahora o Añadir a la cola para procesar por lotes. Arrastra las filas para reordenarlas.</string>
 	<key>Use Keys</key>
@@ -4858,10 +5386,26 @@ Tus propios ajustes de apariencia se sustituyen; puedes restaurarlos cuando quie
 	<string>Usar Multi Channel Audio Labeling Framework</string>
 	<key>Use This DCP</key>
 	<string>Usar este DCP</string>
+	<key>Use This Folder</key>
+	<string>Usar esta carpeta</string>
+	<key>Use This Mac's Folder</key>
+	<string>Usar la carpeta de este Mac</string>
+	<key>Use also sets the CPL's Distributor to “%@”.</key>
+	<string>Usar también establece el Distributor de la CPL en «%@».</string>
+	<key>Use also sets the CPL's Facility to “%@”.</key>
+	<string>Usar también establece la Facility de la CPL en «%@».</string>
 	<key>Use as OV</key>
 	<string>Usar como OV</string>
+	<key>Use for the CPL</key>
+	<string>Usar para la CPL</string>
+	<key>Use for the Package</key>
+	<string>Usar para el paquete</string>
+	<key>Use the CPL's name</key>
+	<string>Usar el nombre de la CPL</string>
 	<key>Use the Cue at the Playhead</key>
 	<string>Usar el subtítulo del cabezal</string>
+	<key>Use the File's Rate (%@ Hz)</key>
+	<string>Usar la frecuencia del archivo (%1$@ Hz)</string>
 	<key>Use the name's %@: %@</key>
 	<string>Usar el %@ del nombre: %@</string>
 	<key>Use the same signer on every station that shares a key library: DKDMs are encrypted to one signer, and only stations holding it can open them. The file is protected by a passphrase; whoever has both can sign as your facility.</key>
@@ -4926,8 +5470,6 @@ Tus propios ajustes de apariencia se sustituyen; puedes restaurarlos cuando quie
 	<string>Versión</string>
 	<key>Version %@</key>
 	<string>Versión %@</string>
-	<key>Version File (VF)</key>
-	<string>Version File (VF)</string>
 	<key>Version File — picture and sound loaded from %@.</key>
 	<string>Version File: imagen y sonido cargados desde %1$@.</string>
 	<key>Version number</key>
@@ -4982,8 +5524,6 @@ Tus propios ajustes de apariencia se sustituyen; puedes restaurarlos cuando quie
 	<string>Vimeo recomienda 10–20 Mbps a 1080p. Los subtítulos se suben aparte como WebVTT/SRT.</string>
 	<key>Vimeo recommends 30–60 Mbps for 4K.</key>
 	<string>Vimeo recomienda 30–60 Mbps para 4K.</string>
-	<key>WARNING: could not save the content-key file (%@). Without it the encrypted DCP cannot be unlocked — re-export.</key>
-	<string>ADVERTENCIA: no se ha podido guardar el archivo de claves de contenido (%1$@). Sin él, el DCP cifrado no se puede desbloquear: vuelve a exportar.</string>
 	<key>WAV audio (PCM source)</key>
 	<string>Audio WAV (fuente PCM)</string>
 	<key>WAVE</key>
@@ -5022,6 +5562,8 @@ Tus propios ajustes de apariencia se sustituyen; puedes restaurarlos cuando quie
 	<string>Lo que hay en «%@» sube a donde estaba la carpeta. No se elimina ningún sitio.</string>
 	<key>What is painted around the picture. Grey is the useful one for a film with blanking baked into the image: against black, the film's own bars and the viewer's letterbox are the same colour and cannot be told apart.</key>
 	<string>Lo que se pinta alrededor de la imagen. El gris sirve para películas con el cache incrustado: sobre negro, las barras de la película y el letterbox del reproductor son del mismo color y no se distinguen.</string>
+	<key>What the code stands for. For a studio or facility, it is written into the CPL's Distributor or Facility when a name using the code is accepted.</key>
+	<string>Lo que representa el código. Para un estudio o una instalación, se escribe en el Distributor o la Facility de la CPL cuando se acepta un nombre con ese código.</string>
 	<key>What the package's channels are. Nothing in the PCM says, so a 7.1 SDDS package read as 7.1 DS puts the front pair in the rear surrounds.</key>
 	<string>Qué son los canales del paquete. El PCM no lo dice, así que un paquete 7.1 SDDS leído como 7.1 DS pone el par frontal en los surrounds traseros.</string>
 	<key>What the player paints where the picture does not reach — the letterbox. Grey is the useful one for a film with blanking baked into the image: against black, the film's own bars and the player's letterbox are the same colour and cannot be told apart. Nothing outside the player changes.</key>
@@ -5052,6 +5594,8 @@ Tus propios ajustes de apariencia se sustituyen; puedes restaurarlos cuando quie
 	<string>Dónde se reproduce el audio de monitorización. Elige aquí tu interfaz para mantener la monitorización DCP fuera de los altavoces integrados sin cambiar la salida de todo el sistema.</string>
 	<key>Where the bottom line of a cue sits, as a percentage of the picture height measured UP from the bottom edge. The same number a subtitle document carries as Vposition against Valign="bottom".</key>
 	<string>Dónde se sitúa la línea inferior de un subtítulo, como porcentaje de la altura de imagen medido HACIA ARRIBA desde el borde inferior. El mismo número que un documento de subtítulos lleva como Vposition con Valign=«bottom».</string>
+	<key>Where the meters sit: beside the viewer, vertical, or at the bottom of the inspector, horizontal</key>
+	<string>Dónde van los medidores: junto al visor, en vertical, o abajo del inspector, en horizontal</string>
 	<key>Where to find a serial number</key>
 	<string>Dónde encontrar el número de serie</string>
 	<key>Where to look</key>
@@ -5106,8 +5650,24 @@ Tus propios ajustes de apariencia se sustituyen; puedes restaurarlos cuando quie
 	<string>Encapsulando el fotograma %1$lld de %2$lld</string>
 	<key>Wrapping “%@” into a sound track file… %@</key>
 	<string>Envolviendo «%@» en un archivo de sonido… %@</string>
+	<key>Write %@</key>
+	<string>Escribir %@</string>
+	<key>Write It</key>
+	<string>Escribirlo</string>
 	<key>Write KDMs Here</key>
 	<string>Escribir las KDM aquí</string>
+	<key>Write every corrected name above. A CPL's title changes in one undo step (⌘Z).</key>
+	<string>Escribe cada nombre corregido arriba. Los títulos de las CPL cambian en un solo paso de deshacer (⌘Z).</string>
+	<key>Write the Export window's correction into the name. Only the name changes: the Metadata tab is not touched.</key>
+	<string>Escribir en el nombre la corrección de la ventana Exportar. Solo cambia el nombre: la pestaña Metadatos no se modifica.</string>
+	<key>Write the corrected names above: every name this export refuses, and the changes ticked. CPL titles change in one undo step (⌘Z).</key>
+	<string>Escribe los nombres corregidos arriba: cada nombre que esta exportación rechaza y los cambios marcados. Los títulos de las CPL cambian en un solo paso de deshacer (⌘Z).</string>
+	<key>Write the whole name from these fields — today's date, the title as the convention shortens it, the modifiers in the convention's order — instead of changing only the fields you changed.</key>
+	<string>Escribir el nombre completo a partir de estos campos —la fecha de hoy, el título tal como la convención lo acorta, los modificadores en el orden de la convención— en lugar de cambiar solo los campos que cambiaste.</string>
+	<key>Write this field's value into the name. Until then the name keeps what it says.</key>
+	<string>Escribir el valor de este campo en el nombre. Hasta entonces, el nombre conserva lo que dice.</string>
+	<key>Write this name into the CPL's title. Undo (⌘Z) puts the previous one back.</key>
+	<string>Escribir este nombre en el título de la CPL. Deshacer (⌘Z) restaura el anterior.</string>
 	<key>Write this project's metadata and markers back into the DCP it was opened from. The essence is not touched and the package keeps its identity.</key>
 	<string>Vuelve a escribir los metadatos y marcadores de este proyecto en el DCP del que se abrió. La esencia no se toca y el paquete conserva su identidad.</string>
 	<key>Writes &lt;package&gt;.dcpdig next to the DCP folder — never inside it. This is the copy that travels with the package to whoever must unlock it.</key>
@@ -5124,6 +5684,8 @@ Tus propios ajustes de apariencia se sustituyen; puedes restaurarlos cuando quie
 	<string>Escribe el certificado de hoja de este firmante como .pem y .crt para que un laboratorio o distribuidor pueda emitir una KDM dirigida a AlphaSub. Solo se exporta el certificado, nunca la clave privada.</string>
 	<key>Writing the exported video failed. %@</key>
 	<string>Ha fallado la escritura del vídeo exportado. %1$@</string>
+	<key>Written to the CPL</key>
+	<string>Escrito en la CPL</string>
 	<key>Written to the KDM (UTC)</key>
 	<string>Escrito en el KDM (UTC)</string>
 	<key>XX</key>
@@ -5134,6 +5696,10 @@ Tus propios ajustes de apariencia se sustituyen; puedes restaurarlos cuando quie
 	<string>Sí</string>
 	<key>You can also chat with the community:</key>
 	<string>También puedes chatear con la comunidad:</string>
+	<key>You don't have permission to use the presets folder — showing the presets last read from it; they can't be changed until that is fixed.</key>
+	<string>No tienes permiso para usar la carpeta de ajustes: se muestran los últimos ajustes leídos de ella; no se pueden cambiar hasta que se resuelva.</string>
+	<key>You don't have permission to use the presets folder: %@</key>
+	<string>No tienes permiso para usar la carpeta de ajustes: %@</string>
 	<key>You have %@. Update to %@%@.</key>
 	<string>Tienes la versión %1$@. Actualiza a %2$@%3$@.</string>
 	<key>You're up to date</key>
@@ -5150,8 +5716,6 @@ Tus propios ajustes de apariencia se sustituyen; puedes restaurarlos cuando quie
 	<string>Zoom ×2</string>
 	<key>[NEW SCENE]</key>
 	<string>[NUEVA ESCENA]</string>
-	<key>_</key>
-	<string>_</string>
 	<key>a cipher block names a signer other than the certificate that signed the KDM</key>
 	<string>un bloque cifrado nombra a un firmante distinto del certificado que firmó la KDM</string>
 	<key>a cipher block's CPL id doesn't match the KDM's CompositionPlaylistId</key>
@@ -5160,14 +5724,20 @@ Tus propios ajustes de apariencia se sustituyen; puedes restaurarlos cuando quie
 	<string>una fuente del sistema</string>
 	<key>after</key>
 	<string>después de</string>
+	<key>after shuttle or reverse</key>
+	<string>tras el avance rápido o la marcha atrás</string>
 	<key>already in the address book as %@ — %@</key>
 	<string>ya está en la libreta como %1$@ — %2$@</string>
 	<key>asdcp-info failed: %@</key>
 	<string>Ha fallado asdcp-info: %1$@</string>
+	<key>aspect</key>
+	<string>relación de aspecto</string>
 	<key>before</key>
 	<string>antes de</string>
 	<key>before AlphaDCP %@</key>
 	<string>antes de AlphaDCP %@</string>
+	<key>beside the package</key>
+	<string>junto al paquete</string>
 	<key>burn-in</key>
 	<string>incrustación</string>
 	<key>certificate authority, not a projector</key>
@@ -5176,6 +5746,8 @@ Tus propios ajustes de apariencia se sustituyen; puedes restaurarlos cuando quie
 	<string>el bloque cifrado tiene %1$@ bytes, se esperaban 138</string>
 	<key>composition</key>
 	<string>composición</string>
+	<key>content kind</key>
+	<string>tipo de contenido</string>
 	<key>content-signer certificate (a KDM-issuing system)</key>
 	<string>certificado de firmante de contenido (un sistema emisor de KDM)</string>
 	<key>converting the sound to 48 kHz 24-bit</key>
@@ -5190,6 +5762,8 @@ Tus propios ajustes de apariencia se sustituyen; puedes restaurarlos cuando quie
 	<string>dnQualifier</string>
 	<key>e.g. BE, FR, INT</key>
 	<string>p. ej. BE, FR, INT</string>
+	<key>e.g. BE, FR, INT or 001</key>
+	<string>p. ej. BE, FR, INT o 001</string>
 	<key>e.g. Prisma — September run</key>
 	<string>p. ej. Prisma — explotación de septiembre</string>
 	<key>e.g. VOSTNL — defaults to the CPL name</key>
@@ -5234,8 +5808,14 @@ Tus propios ajustes de apariencia se sustituyen; puedes restaurarlos cuando quie
 	<string>fps</string>
 	<key>frame %@ of %@</key>
 	<string>fotograma %@ de %@</string>
+	<key>frame rate</key>
+	<string>cadencia</string>
 	<key>grk_compress exited with status %lld.</key>
 	<string>grk_compress ha terminado con el estado %1$lld.</string>
+	<key>in the key folder “%@”</key>
+	<string>en la carpeta de claves «%1$@»</string>
+	<key>in this Mac's content key store</key>
+	<string>en el almacén de claves de contenido de este Mac</string>
 	<key>it gives key %@ a second, different value</key>
 	<string>da a la clave %1$@ un segundo valor distinto</string>
 	<key>it has no picture</key>
@@ -5278,12 +5858,16 @@ Tus propios ajustes de apariencia se sustituyen; puedes restaurarlos cuando quie
 	<string>sin comprobar</string>
 	<key>not found</key>
 	<string>no encontrado</string>
+	<key>not named yet</key>
+	<string>aún sin nombre</string>
 	<key>not probed</key>
 	<string>sin analizar</string>
 	<key>not set</key>
 	<string>sin definir</string>
 	<key>not yet valid</key>
 	<string>aún no válido</string>
+	<key>nothing to encrypt</key>
+	<string>nada que cifrar</string>
 	<key>passed</key>
 	<string>superado</string>
 	<key>picture</key>
@@ -5296,6 +5880,8 @@ Tus propios ajustes de apariencia se sustituyen; puedes restaurarlos cuando quie
 	<string>leyendo el sonido del vídeo (pista %@)</string>
 	<key>reel %@</key>
 	<string>bobina %@</string>
+	<key>references encrypted OV · key file</key>
+	<string>referencia una OV cifrada · archivo de claves</string>
 	<key>rewrap</key>
 	<string>reenvoltorio</string>
 	<key>rtl</key>
@@ -5310,8 +5896,18 @@ Tus propios ajustes de apariencia se sustituyen; puedes restaurarlos cuando quie
 	<string>más lento</string>
 	<key>sound</key>
 	<string>sonido</string>
+	<key>standard</key>
+	<string>estándar</string>
+	<key>structural</key>
+	<string>estructura</string>
 	<key>subtitle</key>
 	<string>subtítulo</string>
+	<key>subtitle language</key>
+	<string>idioma de los subtítulos</string>
+	<key>subtitles</key>
+	<string>subtítulos</string>
+	<key>territory</key>
+	<string>territorio</string>
 	<key>the JPEG 2000 decoder is missing</key>
 	<string>falta el decodificador JPEG 2000</string>
 	<key>the chosen font</key>
@@ -5352,6 +5948,8 @@ Tus propios ajustes de apariencia se sustituyen; puedes restaurarlos cuando quie
 	<string>certificado ilegible</string>
 	<key>valid</key>
 	<string>válido</string>
+	<key>version</key>
+	<string>versión</string>
 	<key>warning</key>
 	<string>advertencia</string>
 	<key>watermark</key>
@@ -5386,6 +5984,8 @@ Tus propios ajustes de apariencia se sustituyen; puedes restaurarlos cuando quie
 	<string>«%@» no se ha podido leer como WAV: %@</string>
 	<key>“%@” could not be read: %@</key>
 	<string>No se pudo leer «%@»: %@</string>
+	<key>“%@” could not be written (%@). The key file that was there is now “%@”.</key>
+	<string>No se ha podido escribir «%1$@» (%2$@). El archivo de claves que había allí es ahora «%3$@».</string>
 	<key>“%@” drifts from the Season Bible — “%@” is rendered “%@” in this series.</key>
 	<string>«%1$@» se desvía de la biblia de temporada: «%2$@» se traduce como «%3$@» en esta serie.</string>
 	<key>“%@” ends before frame %@.</key>
@@ -5430,6 +6030,10 @@ Tus propios ajustes de apariencia se sustituyen; puedes restaurarlos cuando quie
 	<string>«%@» no es PCM de 48 kHz y 24 bits y no se ha encontrado ffmpeg para convertirlo. Instala la última versión, o convierte el archivo a PCM de 48 kHz y 24 bits tú mismo.</string>
 	<key>“%@” is not DCP picture essence — expected a JPEG 2000 picture MXF.</key>
 	<string>«%1$@» no es esencia de imagen DCP — se esperaba un MXF de imagen JPEG 2000.</string>
+	<key>“%@” is not available — its disk may not be connected. The previews are kept in the default location until it is back; playback and export carry on.</key>
+	<string>«%1$@» no está disponible: quizá su disco no está conectado. Las previsualizaciones se guardan en la ubicación por omisión hasta que vuelva; la reproducción y la exportación continúan.</string>
+	<key>“%@” is not named yet: a title of the form “CPL n” is the label a new CPL is given, not a name, so it is not written. Name it in the reel editor, or use the name proposed for it below.</key>
+	<string>«%@» aún no tiene nombre: un título de la forma «CPL n» es la etiqueta de una CPL nueva, no un nombre, así que no se escribe. Póngale uno en el editor de rollos o use el nombre propuesto abajo.</string>
 	<key>“%@” is now shorter than reel %@ of “%@” needs — shorten that reel's sound or use a longer file before exporting.</key>
 	<string>«%@» es ahora más corto de lo que necesita la bobina %@ de «%@»: acorta el sonido de esa bobina o usa un archivo más largo antes de exportar.</string>
 	<key>“%@” is offline: %@ can't be reached. Mount its volume, or relink it in Assets.</key>
@@ -5440,6 +6044,8 @@ Tus propios ajustes de apariencia se sustituyen; puedes restaurarlos cuando quie
 	<string>«%@» está enrutado como %@ según los nombres de archivo: %@. Revisa cada fila antes de importar.</string>
 	<key>“%@” is routed as %@: %@. A WAV does not say which channel is which — check this order against the mix before importing.</key>
 	<string>«%@» está enrutado como %@: %@. Un WAV no indica qué canal es cuál: comprueba este orden con la mezcla antes de importar.</string>
+	<key>“%@” now holds another key file and was left alone</key>
+	<string>«%1$@» contiene ahora otro archivo de claves y no se ha tocado</string>
 	<key>“%@” rebased from %@ to 00:00:00:00.</key>
 	<string>«%@» reajustado de %@ a 00:00:00:00.</string>
 	<key>“%@” reel %@ has no subtitle, but other reels do — RDD 52 §8.3.1 expects MainSubtitle on every reel.</key>
@@ -5462,10 +6068,16 @@ Tus propios ajustes de apariencia se sustituyen; puedes restaurarlos cuando quie
 	<string>«%@» reformateado.</string>
 	<key>“%@” starts at %@: it is timed against %@, and the composition starts at 00:00:00:00. Its subtitles run past the end of the film.</key>
 	<string>«%@» empieza en %@: está sincronizado con una base %@, y la composición empieza en 00:00:00:00. Sus subtítulos sobrepasan el final de la película.</string>
+	<key>“%@” still holds this export's content keys</key>
+	<string>«%1$@» aún contiene las claves de contenido de esta exportación</string>
 	<key>“%@” updated, but it is now too short for reel %@ — see the warnings.</key>
 	<string>«%@» actualizado, pero ahora es demasiado corto para la bobina %@: consulta los avisos.</string>
 	<key>“%@” updated. Every reel it is on uses the new routing.</key>
 	<string>«%@» actualizado. Cada bobina que lo lleva usa el nuevo enrutamiento.</string>
+	<key>“%@” was moved aside and could not go back to “%@”</key>
+	<string>«%1$@» se había apartado y no ha podido volver a «%2$@»</string>
+	<key>“%@” was written, but reading it back did not give every content key.</key>
+	<string>«%1$@» se ha escrito, pero al volver a leerlo no se han recuperado todas las claves de contenido.</string>
 	<key>“%@” will be encoded with these settings when the DCP is exported.</key>
 	<string>«%@» se codificará con estos ajustes al exportar el DCP.</string>
 	<key>“%@” — Create Picture from Video takes one file at a time; choose it again once this one is queued.</key>
@@ -5474,6 +6086,8 @@ Tus propios ajustes de apariencia se sustituyen; puedes restaurarlos cuando quie
 	<string>«%@» —imagen y sonido— está en los recursos y en el rollo %@. Ambos se hacen al exportar el DCP.</string>
 	<key>“%@” — picture and sound — is in Assets. Place them on the reels they belong to; both are made when the DCP is exported.</key>
 	<string>«%@» —imagen y sonido— está en los recursos. Colócalos en los rollos que les correspondan; ambos se hacen al exportar el DCP.</string>
+	<key>“%@”, stated earlier, is not written: it does not describe the sound track file.</key>
+	<string>«%1$@», indicado antes, no se escribe: no describe el archivo de pista de sonido.</string>
 	<key>•</key>
 	<string>•</string>
 	<key>…</key>

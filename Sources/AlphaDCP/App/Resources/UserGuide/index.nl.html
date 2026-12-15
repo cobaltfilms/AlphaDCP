@@ -20,6 +20,7 @@
     <a href="#timeline">De tijdlijn</a>
     <a href="#assets">Assets</a>
     <a href="#reels">Akten</a>
+    <a href="#naming">De naamgevingshulp</a>
     <a href="#subtitles">Ondertitels</a>
     <a href="#markers">Markeringen</a>
     <a href="#metadata">CPL-metadata</a>
@@ -27,6 +28,7 @@
     <a href="#export">Exporteren</a>
     <a href="#kdm">Sleutels leveren</a>
     <a href="#conformance">Conformiteit</a>
+    <a href="#qc">Kwaliteitscontrole</a>
     <h2>Help</h2>
     <a href="#preferences">Voorkeuren</a>
     <a href="#limits">Beperkingen</a>
@@ -59,17 +61,19 @@
     bevindingenbalk langs de onderkant:</p>
     <figure>
         <img src="img/01-main-window.webp" alt="Het hoofdvenster van AlphaDCP">
-        <figcaption>Het hoofdvenster: de pakketstructuur links, speler en tijdlijn in het midden, de CPL-metadata-inspector rechts en onderaan de bevindingenbalk.</figcaption>
+        <figcaption>Het hoofdvenster: links de navigator, in het midden de speler en de tijdlijn, rechts de CPL-metadata-inspector en onderaan de bevindingenbalk.</figcaption>
     </figure>
     <ul>
         <li><strong>Links — de navigator.</strong> Twee tabbladen:
-        <strong>Composities</strong> toont de pakketstructuur (elke CPL met zijn
-        akten, en per akt de slots voor beeld, geluid en ondertitel);
-        <strong>Assets</strong> is de bin met alle essence die het project
-        kent.</li>
-        <li><strong>Midden.</strong> De speler staat bovenaan, altijd zichtbaar.
-        Daaronder twee tabbladen: <strong>Timeline</strong> (de akttijdlijn) en
-        <strong>Composition</strong> (de akt-editor).</li>
+        <strong>Assets</strong> is de bin met alle essence die het project kent;
+        <strong>Kwaliteitscontrole</strong> controleert een pakket en toont het
+        resultaat (zie <a href="#qc">Kwaliteitscontrole</a>). De composities
+        staan hier niet: ze zijn te vinden op het tabblad Compositie van het
+        middelste paneel.</li>
+        <li><strong>Midden.</strong> Bovenaan staat de speler, altijd zichtbaar.
+        Eronder twee tabbladen: <strong>Tijdlijn</strong> (de akte-tijdlijn) en
+        <strong>Compositie</strong> (de akte-editor, met de pakketnaam en de CPL’s
+        — zie <a href="#reels">Akten</a>).</li>
         <li><strong>Rechts — de inspector.</strong> Vijf tabbladen:
         <strong>Metadata</strong> (de editor voor CPL-metadata),
         <strong>Ondertitels</strong> (de browser voor ondertitel-items),
@@ -82,22 +86,39 @@
         AlphaDCP de items kon lezen; het tabblad Markers bestaat alleen voor
         SMPTE Bv2.1-projecten.</li>
     </ul>
-    <p>Je wisselt van tabblad met de chiprij boven elk paneel. Is een paneel
-    te smal voor al zijn chips, dan schuift de rij zijwaarts en eindigt op een
-    dubbele pijl, <strong>Alle tabbladen</strong>, een menu met elk tabblad.
-    Een inspectortabblad kan met de loskoppelknop worden losgemaakt naar een
-    eigen venster; het paneel toont dan een plaatshouder met
-    <strong>Terughalen</strong> zolang het tabblad is losgekoppeld.</p>
+    <p>Tussen tabbladen wissel je met de chiprij bovenaan elk paneel. Als een
+    paneel te smal is voor al zijn chips, schuift de rij zijwaarts en eindigt ze in
+    een dubbele chevron, <strong>Alle tabbladen</strong>, een menu met alle
+    tabbladen. De vijf inspectortabbladen, het tabblad
+    <strong>Kwaliteitscontrole</strong> van de navigator, de audiometers en de
+    videoscopen kunnen met de losmaakknop worden losgemaakt; de tabbladen Assets,
+    Tijdlijn en Compositie niet. Een losgemaakt paneel zweeft boven de andere
+    vensters van de app en blijft verborgen zolang een andere app op de voorgrond
+    staat. Een losgemaakt inspectortabblad of tabblad Kwaliteitscontrole laat in
+    zijn paneel een plaatshouder achter, met <strong>Terughalen</strong>.</p>
     <p>De <strong>bevindingenbalk</strong> loopt langs de onderkant van het
     venster en is altijd zichtbaar. Hij toont de actuele conformiteitsstatus van
     het project — een groen zegel met de naam van het profiel als alles slaagt,
     of het aantal fouten en waarschuwingen. Een klik erop opent het
-    bevindingenpaneel. Zie <a href="#conformance">Conformiteit</a>.</p>
-    <p>De knoppenbalk bevat de profielbadge (klik om het DCP-profiel van het
-    project te wijzigen), <strong>Compositie</strong> (toont de akt-editor in
-    het middelste paneel), <strong>Pakketnaam</strong> (de naamgevingshulp), de
-    schakelaar <strong>Ondertitelinspector</strong> — nogmaals ingedrukt opent
-    hij de inspector in een eigen venster — en <strong>DCP exporteren</strong>.</p>
+    bevindingenpaneel. Zie <a href="#conformance">Conformiteit</a>. Ernaast tonen negen kleine lampjes het resultaat van de laatste Kwaliteitscontrole van het pakket van het project, één per familie van controles (zie <a href="#qc">Kwaliteitscontrole</a>).</p>
+    <p>De werkbalk draagt de profielbadge (een klik wisselt het DCP-profiel van
+    het project) en <strong>DCP exporteren</strong>.</p>
+
+    <h3>Inklappen en de indeling onthouden</h3>
+    <p>De navigator, het paneel onder de speler en de inspector kunnen elk worden
+    ingeklapt naar de rand waar ze zitten: de chevron in de tabbladenrij van het
+    paneel verbergt het, en het dunne rail dat overblijft, met de naam van het
+    paneel, haalt het met een klik terug.</p>
+    <p>De indeling wordt onthouden op deze Mac, niet in het projectbestand: de
+    breedte van de navigator en van de inspector en de hoogte van het paneel onder
+    de speler, het tabblad dat elk paneel toont, welke panelen zijn ingeklapt, of het
+    bevindingenpaneel openstaat, of het tabblad Compositie zijn CPL’s als tabbladen
+    of als lijst toont, of de audiometers en de videoscopen zichtbaar zijn en waar
+    de meters staan, en de positie van elk losgemaakt paneel.
+    <strong>Weergave&nbsp;&rsaquo;&nbsp;Indeling herstellen</strong> zet dat allemaal
+    terug: elk paneel uitgeklapt op zijn standaardgrootte, de standaardtabbladen,
+    het bevindingenpaneel gesloten, de CPL’s als tabbladen, meters en scopen
+    verborgen en geen enkel paneel losgemaakt.</p>
 
     <h2 id="home">Start en projecten</h2>
     <p>AlphaDCP opent op <strong>Start</strong>: de ingangen — Nieuw project,
@@ -166,7 +187,7 @@
     essence zit in het pakket. Een <strong>Version File (VF)</strong> bevat
     alleen wat nieuw is — meestal ondertitels — en verwijst naar het beeld en
     geluid van een ander pakket. Bij het importeren van een VF verschijnen de
-    gerefereerde assets wel in de structuur en de bin, maar zonder lokaal
+    gerefereerde assets wel in de bin, maar zonder lokaal
     bestand; AlphaDCP bewaart de originele CPL-gegevens zodat de VF getrouw
     opnieuw kan worden uitgeschreven. Zie <a href="#export">Exporteren</a> voor
     het wegschrijven van beide soorten.</p>
@@ -183,8 +204,7 @@
     <p>Sleutels worden bewaard voor de sessie en in de sleutelopslag van deze
     Mac, nooit in het projectbestand: een <code>.alphadcp</code> geeft u aan
     een collega, en een AES-contentsleutel is precies wat niet mee mag
-    reizen. Het slotje in de navigator Composities toont of een compositie
-    onversleuteld, vergrendeld — en hoeveel sleutels er ontbreken — of
+    reizen. Het slotje op de regel van een compositie in de CPL-lijst (zie <a href="#reels">Akten</a>) toont of ze onversleuteld, vergrendeld — en hoeveel sleutels er ontbreken — of
     ontgrendeld is.</p>
     <ul>
         <li><strong>Archief&nbsp;&rsaquo;&nbsp;KDM importeren…</strong> — wijs
@@ -200,8 +220,7 @@
         <code>.dcpdig</code> die bij het exporteren is geschreven
         (<code>.keys.json</code> bij eerdere versies), of een easyDCP-digest
         <code>.dcpdig</code>. Alleen actief zolang er iets in het project
-        vergrendeld is. Een sleutelbestand op een compositie in de navigator
-        Composities neerzetten past het ook toe.</li>
+        vergrendeld is. Een sleutelbestand op de regel van een compositie in de CPL-lijst neerzetten past het ook toe.</li>
         <li><strong>Archief&nbsp;&rsaquo;&nbsp;Contentsleutels exporteren voor
         easyDCP…</strong> — schrijft de geladen sleutels in de
         Fraunhofer-digestnaamruimte die easyDCP leest, voor een collega die met
@@ -229,7 +248,7 @@
         Bv2.1.</li>
         <li><strong>Titel</strong> — vormt de basis van de
         ISDCF-naamgeving.</li>
-        <li><strong>Edit rate</strong> — 24, 25 of 48 fps.</li>
+        <li><strong>Edit rate</strong> — 24, 25 of 48 fps. Zolang het project geen beeld, geluid of ondertitel bevat en er niets op een akte is geplaatst, stelt het eerste beeld dat je binnenhaalt de edit rate in op de zijne, en zegt dat; <kbd>⌘Z</kbd> maakt het ongedaan.</li>
     </ul>
     <p>Het profiel kan later worden gewijzigd via de badge in de knoppenbalk.
     Bij het overschakelen van Bv2.1 naar een ander profiel worden eventuele
@@ -256,14 +275,126 @@
         de minitijdlijn in een afspeelvenster.</li>
     </ul>
 
+    <h3>Het voorbeeld volgt de CPL in beeld</h3>
+
+    <p>Zodra er iets in de speler is geopend, opent het selecteren van een
+    andere CPL — haar tabblad, of haar regel in de lijst — daar het beeld en het
+    geluid van die CPL, zodat het voorbeeld nooit dat van een andere CPL is
+    onder het tabblad van deze. De nieuwe CPL opent op dezelfde positie en
+    speelt door zodra haar geluid binnen is als de speler speelde; een positie
+    voorbij haar einde wordt op haar laatste beeld gezet, op pauze. Twee CPL’s
+    die hetzelfde beeld en geluid spelen, gaan onaangeroerd door, zonder opnieuw
+    te laden. Alleen selecteren opent niets in een speler waarin niets is
+    geopend, en een pauze die tijdens het wachten is ingedrukt, blijft een
+    pauze. Een bewerking die de CPL in beeld andere media geeft, en het ongedaan
+    maken en opnieuw uitvoeren ervan, worden op dezelfde manier gevolgd.</p>
+
+    <p>Een CPL zonder iets om af te spelen — een nieuwe, lege — leegt de speler,
+    zonder fout: een lege CPL is geen fout. De speler toont dan zijn
+    plaatshouder, <em>Geen beeld in deze compositie</em>, met een tweede regel,
+    <em>Importeer een DCP, of plaats een beeld-MXF op een akt.</em> Afspelen
+    doet daar niets, en ook de shuttle vooruit wordt geweigerd. Een CPL waarvan
+    de sleutels ontbreken, wordt evenmin geladen: de speler wordt geleegd, en de
+    melding <em>Deze CPL is versleuteld en de sleutel ervan is niet geladen.
+    Bestand ▸ Contentsleutels importeren… ontgrendelt hem.</em> verschijnt
+    eenmaal voor die CPL, niet bij elk bezoek aan haar tabblad. Zolang ze in
+    beeld is, zegt de speler <em>Beeld niet geopend</em> en biedt <strong>Deze
+    CPL afspelen</strong> aan; die knop probeert het toch, en meldt dat het
+    versleutelde beeld niet kon worden afgespeeld en dat het geluid nog werkt.
+    Importeer in plaats daarvan de sleutels: zodra ze zijn geïmporteerd, opent
+    de CPL in beeld meteen. Terugkeren naar de CPL die geopend was, of naar een
+    die intussen media heeft gekregen, opent haar opnieuw, op pauze, op de
+    afspeelkop die de speler had toen hij werd geleegd — één afspeelkop voor de
+    speler, niet één per CPL.</p>
+
+    <h3>Het einde van een compositie</h3>
+
+    <p>Een weergave die het einde van de compositie bereikt, stopt daar, op het
+    laatste beeld, en het transport toont weer Afspelen, niet Pauze. De timecode
+    van de compositie en die van de akte tonen allebei dat laatste beeld, niet
+    de duur, één beeld verder. Eén druk op Afspelen, of op de shuttle vooruit,
+    begint dan weer aan het begin (er is geen lus); na een zoekactie, een stap
+    of een shuttle wordt afgespeeld vanaf waar de afspeelkop is gezet — behalve
+    op het laatste beeld zelf, van waaruit Afspelen weer aan het begin begint.
+    Een CPL die onder de afspeelkop wordt ingekort terwijl ze speelt, stopt ook
+    op haar laatste beeld, in plaats van naar het begin te springen.</p>
+
     <h3>Audiometers</h3>
-    <p><strong>Weergave ▸ Audiometers tonen</strong> (<kbd>⌥⌘M</kbd>) voegt
-    aan de speler een niveaumeter per kanaal toe voor het geluid dat wordt
-    afgespeeld, met piekgeheugen en een clipindicator per kanaal — klik op de
-    meters om de indicatoren te wissen. De kanalen zijn de uitgangen van de
-    ruimte na de <a href="#preferences">kanaaltoewijzing</a>, dus wat de
-    meters tonen is wat de Mac verlaat, niet wat het pakket zegt te
-    bevatten. De meters kunnen in een eigen venster worden losgemaakt.</p>
+    <p><strong>Weergave ▸ Audiometers tonen</strong> (<kbd>⌥⌘M</kbd>) voegt aan
+    de speler een niveaumeter toe, met piekhold en een clipindicator per kanaal —
+    klik op de meters om de indicatoren te wissen. Hun kop heeft
+    <strong>Audiorouting…</strong> (zie hieronder), een menu dat ze plaatst
+    <strong>Naast de viewer</strong>, als verticale balken, of <strong>Onder in de
+    inspector</strong>, als horizontale (een ingeklapte inspector klapt daarvoor
+    uit), en een losmaakknop voor een eigen venster. De keuze wordt onthouden op
+    deze Mac.</p>
+
+    <p>Er zijn twee banken. <strong>Bron</strong> toont de eigen kanalen van het
+    pakket zoals ze worden gedecodeerd, vóór elke routing, in D-Cinema-volgorde
+    en genoemd zoals het venster Audiorouting ze noemt (L, R, C, LFE, Ls, Rs,
+    HI, VI-N, daarna nummers). <strong>Uitvoer</strong>, met de naam van de
+    interface als kop (bij SDI, waar de eigen uitvoer van deze Mac is gedempt,
+    staat er <em>Uitvoer · gedempt</em>), toont wat de routing na de matrix, een
+    eventuele solo en het monitorniveau aan de interface geeft, onder de eigen
+    uitgangsnummers van de interface; alleen de uitgangen die de routing voedt,
+    verschijnen. Als er niets naar een interface is gerouteerd, toont de bank
+    Uitvoer een streepje, en is de eigen mix van de speler te horen.</p>
+
+    <p><strong>Solo.</strong> De toets <strong>S</strong> onder een kanaal van Bron
+    voegt dat kanaal aan de solo toe of haalt het eruit; een klik met
+    <kbd>⌥</kbd> beluistert dat kanaal alleen. Een kanaal in solo is verlicht, en
+    de metersknop van de transportbalk ook zolang er een solo actief is; de pil
+    <strong>Solo</strong> haalt ze allemaal weg. Een solo is alleen om mee te
+    luisteren: hij wordt niet in het project bewaard, bereikt nooit een export of
+    een QC, en wordt opgeheven als een andere compositie, video of een ander
+    project wordt geopend.</p>
+
+    <p>De solo loopt via de routing, en de meters zeggen in woorden waar dat
+    niet gebeurt. Een kanaal in solo dat de routing nergens heen stuurt — HI,
+    VI-N of de LFE bij een stereorouting — wordt beluisterd op uitgang 1 en 2,
+    gemarkeerd met een oor, of is stil als die uitgangen gedempt zijn; op de
+    SDI-kaart wordt de routing nooit zo omgebogen, en zo’n kanaal is daar dus
+    stil. Een kanaal dat de decodering voor de huidige routing niet heeft
+    gelezen, heeft een grijze toets (<em>niet gelezen met deze routing</em>) tot
+    <strong>Alle kanalen lezen</strong> het geluid opnieuw leest met alle
+    kanalen, met behoud van de afspeelpositie. Bij shuttle en achteruit afspelen
+    zegt de bank Uitvoer <strong>Niet gemeten</strong> en keert terug op normale
+    snelheid. De pil zegt <em>Solo · niet toegepast</em> telkens wanneer de solo
+    niet is wat je hoort: bij shuttle en achteruit afspelen op deze Mac, waar
+    intussen de volledige mix van de speler te horen is, en telkens wanneer
+    niets naar deze Mac is gerouteerd, waar de eigen uitvoer van de speler te
+    horen is, die geen solo bereikt. Bij SDI blijft de solo toegepast en zegt de
+    pil <em>Solo</em>.</p>
+
+    <h3>Audiorouting</h3>
+    <p><strong>Venster&nbsp;&rsaquo;&nbsp;Audiorouting</strong> — ook de knop
+    <strong>Audiorouting…</strong> van de meters en van het menu Video-uitvoer —
+    opent de routingmatrix: de kanalen van het pakket langs de zijkant, de
+    uitgangen bovenaan. Een klik op een kruispunt routeert dat kanaal naar die
+    uitgang op 0&nbsp;dB, een tweede klik haalt het weg, en een rechtsklik biedt
+    een versterking (0, −3, −6, −10, −20&nbsp;dB of Uit) of <strong>Alleen deze
+    bron op uitgang n</strong>. Elke uitgang heeft een dempknop. De bediening
+    bovenaan kiest wat er wordt gerouteerd: <strong>Deze Mac</strong>, met zijn
+    uitvoerapparaat, of <strong>SDI</strong>, de Blackmagic-kaart, op 2, 8 of 16
+    kanalen — het venster waarschuwt als <strong>Audio insluiten</strong> in het
+    menu Video-uitvoer uit staat, want dan draagt de kaart geen geluid.
+    Wijzigingen zijn direct te horen, en de routing wordt per interface
+    onthouden. Vers geopend, via welke weg je ook komt, begint het venster op
+    <strong>Deze Mac</strong>: kies bovenaan <strong>SDI</strong> om de kaart te
+    routeren. Een venster dat al openstaat, blijft zoals het was.</p>
+    <p>Het menu <strong>Voorinstelling</strong> begint bij een ingebouwde routing of
+    bij een van jezelf. Zodra de matrix is bewerkt, zegt het venster
+    <em>Gewijzigd</em> en biedt het <strong>Herstellen</strong>, en
+    <strong>Bewaren als voorinstelling…</strong> bewaart het resultaat onder een
+    naam; het menu ernaast werkt een voorinstelling van jou bij, hernoemt of
+    verwijdert die, en exporteert of importeert voorinstellingsbestanden, om de
+    opstelling van een zaal naar een andere Mac mee te nemen. Onderaan zegt
+    <strong>Kanalen van het pakket</strong> hoe de kanalen van het pakket zijn
+    ingedeeld — <em>Automatisch</em>, of een met de hand gekozen indeling —,
+    verhoogt of verlaagt <strong>Monitorniveau</strong> de uitgang van deze Mac, en
+    noemt een regel de programmakanalen die geen enkele uitgang bereiken. Zolang er
+    een solo actief is, zegt een banner dat en biedt hij <strong>Solo
+    opheffen</strong>.</p>
 
     <h3>Videoscopen</h3>
     <p><strong>Weergave ▸ Videoscopen tonen</strong> (<kbd>⌥⌘V</kbd>) opent
@@ -343,13 +474,12 @@
         eigen geluid van de Mac zodat het het SDI-beeld haalt. De laatste optie,
         <strong>Aangepast…</strong>, neemt elke waarde tot op de milliseconde,
         tot één seconde.</li>
-        <li><strong>Discrete kanaaluitvoer</strong> sluit de eigen kanalen van
-        het pakket in plaats van een stereovouwing in.
-        <strong>Pakketkanalen</strong> en <strong>Zaalkanalen</strong> zeggen
-        wat die kanalen zijn, <strong>Center en LFE wisselen</strong> past bij
-        een keten die LFE in slot 3 verwacht, en
-        <strong>Kanaaltoewijzing…</strong> patcht elke uitgang met de
-        hand.</li>
+        <li><strong>Audiorouting…</strong> bepaalt welk kanaal van het pakket
+        naar welke uitgang van de kaart gaat, en op hoeveel kanalen (2, 8 of
+        16): zie <em>Audiorouting</em> hierboven; tenzij het al openstaat, opent
+        het venster op <strong>Deze Mac</strong>, kies dus bovenaan
+        <strong>SDI</strong>. Het vervangt de onderdelen voor discrete uitvoer
+        en kanaaltoewijzing van eerdere versies.</li>
     </ul>
     <p><strong>Afspeelstatistieken</strong>, in hetzelfde menu, toont de
     beeldsnelheid, de snelheid en de weggevallen frames over de speler — en,
@@ -365,7 +495,7 @@
     <p>Het tabblad Tijdlijn toont de compositie als gestapelde banen: een
     timecode-liniaal, AKTEN, BEELD, GELUID, ONDERTITEL en — voor
     Bv2.1-projecten — MARKERS. De liniaal telt compositietijd; elke akt wordt in
-    zijn identiteitskleur getekend.</p>
+    zijn identiteitskleur getekend. Clips dragen de naam die de bin Assets aan hun essence geeft, dus hernoemen daar hernoemt ze hier; een lange naam wordt ingekort zodat hij in de clip past, met behoud van beide uiteinden, en de id verschijnt zolang er geen naam bekend is.</p>
     <figure>
         <img src="img/04-timeline.webp" alt="De akt-tijdlijn">
         <figcaption>De tijdlijn: één baan per tracksoort, gekleurd per soort, met daarboven de aktbaan.</figcaption>
@@ -388,6 +518,16 @@
         vouwt de baan uit tot één waveform per kanaal, gelabeld volgens de
         indeling van het pakket. Twee manieren om dezelfde instelling te
         schrijven, zodat het menu en de kop het nooit oneens zijn.</li>
+    <li><strong>Clips en de bin</strong> — met de aanwijzer over een clip zie
+        je zijn naam en licht zijn rij in de bin Assets op. Een klik op een clip
+        verplaatst de afspeelkop zoals eerst en selecteert ook zijn rij in de bin, die
+        alleen scrolt als de rij buiten beeld is; de inspector wisselt niet van
+        tabblad en klapt niet uit. Terwijl op het tabblad Inspecteren een naam wordt
+        getypt, of als het doel van het tabblad Opnieuw opmaken zou veranderen, licht
+        de rij alleen op en blijft de selectie staan. <strong>Inspecteren</strong>, in
+        het contextuele menu van een clip, opent het tabblad Inspecteren op dat
+        bestand en klapt zo nodig de inspector uit, onder dezelfde twee
+        voorwaarden.</li>
     </ul>
 
     <h3>Het snijmes en het knippen van akten</h3>
@@ -437,7 +577,7 @@
         degradeert zijn aktlokale ondertitelkoppelingen naar
         compositietijd.</li>
         <li><strong>Achteraan toevoegen</strong> — een asset voorbij de laatste
-        akt neerzetten voegt automatisch een nieuwe akt toe.</li>
+        akt neerzetten voegt automatisch een nieuwe akt toe. Op een compositie zonder lengte gaat de drop naar haar laatste akte, of maakt hij de eerste akte als er geen is.</li>
     </ul>
     <p>Elke structurele bewerking is ongedaan te maken met <kbd>⌘Z</kbd> /
     <kbd>⇧⌘Z</kbd>.</p>
@@ -448,7 +588,7 @@
     sectie <strong>Ondertitelbronnen</strong> voor de bewerkbare ondertiteltracks
     (zie <a href="#subtitles">Ondertitels</a>). Elke rij toont het geanalyseerde
     essencelabel (zoals “JPEG 2000 pictures” of “PCM audio”), de duur en de
-    snelheid; versleutelde assets dragen een slotje en hun sleutel-ID.</p>
+    snelheid; versleutelde assets dragen een slotje en hun sleutel-ID. Een rij die de volgende export zal versleutelen, draagt een <strong>AES</strong>-chip (zie <a href="#export">Exporteren</a>).</p>
     <figure>
         <img src="img/05-assets-bin.webp" alt="De Assets-bin">
         <figcaption>De bin bevat alle essence die het project kent. De kleur van het pictogram geeft de soort aan.</figcaption>
@@ -473,7 +613,14 @@
     ingepakt — breng MXF-essence mee, maak een video van de sequentie, of laat
     <a href="#open">DCP importeren…</a> ze uit een bestaand pakket
     leveren.</p>
-    <p>Een neergezet bestand komt terecht waar zijn soort thuishoort: MXF, WAV en DCP-ondertitel-XML in de bin, een video in het venster voor video-import, en een ondertitel in een tekstformaat (SRT, WebVTT, STL…) bij de ondertitelbronnen. Een geluid dat met Audio importeren is gemaakt, kun je achteraf wijzigen: klik met rechts en kies <strong>Audiorouting bewerken…</strong> om een kanaal te verplaatsen, een bestand te vervangen of de indeling te wijzigen. Elke reel waarop het geluid staat, behoudt het.</p>
+    <p>Een neergezet bestand komt terecht waar zijn soort thuishoort: MXF, WAV en DCP-ondertitel-XML in de bin, een video in het venster voor video-import, en een ondertitel in een tekstformaat (SRT, WebVTT, STL…) bij de ondertitelbronnen. Een geluid dat met Audio importeren is gemaakt, kun je achteraf wijzigen: klik met rechts en kies <strong>Audiokanalen bewerken…</strong> om een kanaal te verplaatsen, een bestand te vervangen of de indeling te wijzigen. Elke reel waarop het geluid staat, behoudt het. Een geluidstrackbestand dat al in een MXF is verpakt, toont het onderdeel grijs, omdat zijn kanalen en hun indeling erin zitten: <strong>Essentie uitpakken…</strong> geeft de WAV terug, om opnieuw te importeren met een andere indeling.</p>
+
+    <p>Een asset kan worden hernoemd waar hij staat: dubbelklik op zijn rij, of
+    kies <strong>Hernoemen…</strong> in zijn menu, typ, en druk dan op
+    <kbd>↵</kbd> of klik elders om de naam te houden, of op <kbd>Esc</kbd> om hem te
+    laten vallen. De naam wordt in het project bewaard; het pakket houdt de
+    bestandsnamen die het heeft. Het menu van een hernoemde asset biedt <strong>Naam
+    terugzetten op bestandsnaam</strong>.</p>
 
     <h3>Een video importeren</h3>
     <p><strong>Video importeren…</strong> — vanuit het <strong>+</strong>-menu
@@ -574,6 +721,250 @@
     dat óf elke akt óf geen enkele akt ondertitels draagt — een gemengde
     compositie levert een <a href="#conformance">bevinding</a> op.</p>
 
+    <h3>De pakketnaam</h3>
+    <p>Een band <strong>Pakket</strong> bovenaan het tabblad Compositie, zichtbaar
+    zodra het project een CPL heeft, noemt de map die de export schrijft. Zolang
+    zijn veld leeg is, toont hij in grijs de naam die zou worden gebruikt, en een
+    regel eronder zegt waar die naam vandaan komt:</p>
+    <ul>
+        <li><strong>Volgt de naam van de CPL</strong> — het pakket heeft geen eigen
+        naam en bevat één CPL, en heet dus naar haar en volgt haar als ze wordt
+        hernoemd (de regel zegt dat als de CPL nog geen naam heeft).</li>
+        <li><strong>De eigen naam van het pakket</strong> — in het veld is een naam
+        getypt, en die wordt gebruikt zoals hij is getypt. <strong>Naam van de CPL
+        gebruiken</strong> geeft de naam terug aan de CPL als het pakket er één
+        heeft.</li>
+        <li><strong>Meerdere CPL's — de naam van de naamgevingshulp</strong> —
+        bij meerdere CPL’s en zonder eigen naam komt de naam van de
+        naamgevingshulp. Hij wordt gelezen uit de titel van de eerste CPL en
+        gedateerd op vandaag; een studio, faciliteit, resolutie of geluidscode
+        die de titel niet heeft, valt weg samen met zijn onderstrepingsteken.
+        Het territorium is het eigen token van de titel, anders dat van het
+        tabblad Metadata van de eerste CPL, anders geen.</li>
+    </ul>
+    <p>Als er een tweede CPL wordt toegevoegd aan een pakket dat de naam van de
+    eerste volgde, zegt de band in oranje dat het pakket niet langer de naam van de
+    CPL neemt, en toont hij de naam die het had. Tekens die een mapnaam niet kan
+    dragen, worden vervangen door een koppelteken (<code>/ \ : ? * " &lt; &gt;
+    |</code>), en stuurtekens, een beginpunt en een eindpunt of -spatie worden
+    verwijderd. Typen in het veld is één stap ongedaan maken.</p>
+
+    <p>Naast het veld stelt een schakelaar <strong>OV | VF</strong> het type van
+    het pakket in: dezelfde instelling als <strong>Pakket</strong> in het
+    exportvenster en in de naamgevingshulp. Hij is grijs, met een tooltip die
+    zegt waarom, wanneer geen enkel beeld of geluid van het project afkomstig is
+    uit de trackbestanden van een bestaand pakket, omdat een Version File
+    verwijst naar het beeld en geluid van een bestaand pakket. De labelknop
+    naast de naam opent de naamgevingshulp voor het pakket, en dezelfde knop
+    staat naast de titel van een CPL;
+    <strong>Venster&nbsp;&rsaquo;&nbsp;Naamgevingshulp…</strong>
+    (<kbd>⇧⌘N</kbd>) geeft het veld een naam waarin de cursor staat, anders de
+    geselecteerde CPL, anders het pakket. Zie <a href="#naming">De
+    naamgevingshulp</a>.</p>
+
+    <h3>CPL’s als tabbladen of als lijst</h3>
+    <p>Elke CPL van het project is een tabblad langs de bovenkant van het
+    tabblad Compositie. Een tabblad draagt het nummer van de CPL en de talen die
+    uit haar naam zijn gelezen — of uit haar geluid en ondertitels als de naam
+    er geen geeft — en wat haar van de andere onderscheidt: 5.1 of 7.1, 2D of
+    3D, het beeldformaat, het gebied, OV of VF. De tooltip geeft de hele titel.
+    Sleep een tabblad om de CPL’s te herordenen (één stap ongedaan maken). Het
+    geselecteerde tabblad, en dat onder de aanwijzer, heeft een
+    <strong>×</strong> die de CPL verwijdert als er meer dan één is. Het
+    contextuele menu biedt <strong>CPL dupliceren</strong>, <strong>Naar links
+    verplaatsen</strong>, <strong>Naar rechts verplaatsen</strong> en
+    <strong>CPL verwijderen</strong>; <strong>+</strong> dupliceert de
+    geselecteerde CPL, en zijn menu biedt <strong>Deze CPL dupliceren</strong>
+    en <strong>Nieuwe lege CPL</strong> aan.</p>
+    <p>De lijstknop rechts van de tabbladenrij toont de CPL’s in plaats daarvan
+    als lijst, wat past bij een pakket met er veel en ook werkt als er geen is.
+    Een punt markeert de CPL die wordt bewerkt, daarna komen haar korte label,
+    haar titel (<em>Naamloze CPL</em> als ze er geen heeft, <em>nog geen
+    naam</em> als de titel alleen een plaatshouder is zoals <code>CPL 2</code>)
+    en haar slot- en AES-badges. Een klik selecteert een CPL; een dubbelklik, of
+    <kbd>↵</kbd>, hernoemt haar ter plekke — <kbd>↵</kbd> houdt de naam en
+    <kbd>Esc</kbd> laat hem vallen. Het contextuele menu biedt CPL dupliceren,
+    Omhoog, Omlaag, CPL verwijderen, Hernoemen…, <strong>Ondertitels bewerken in
+    AlphaSUB…</strong> en <strong>Naar AlphaSUB sturen (alleen-lezen)…</strong>
+    als er een pakket is om te openen (zie
+    <a href="#subtitles">Ondertitels</a>), en <strong>DCP versleutelen bij
+    export (alle assets)</strong>; een sleutelbestand dat op een regel wordt
+    neergezet, ontgrendelt die CPL. Het menu eindigt met <strong>Deze CPL
+    dupliceren</strong> en <strong>Nieuwe lege CPL</strong>, dezelfde twee als
+    de <strong>+</strong>; ook de kop van de lijst heeft die <strong>+</strong>,
+    en zonder CPL maakt hij een nieuwe, lege. De keuze tussen tabbladen en lijst
+    wordt onthouden.</p>
+    <p>Op de pagina van de geselecteerde CPL toont haar titelveld in grijs een
+    voorgestelde naam zolang de CPL er geen heeft: hij wordt getoond, nooit
+    geschreven. Een kopie van een CPL stelt de naam voor van degene waarvan ze is
+    gekopieerd, met haar eigen ondertiteltaal en de datum van vandaag.</p>
+    <p>Duren op de aktekaarten, en van de assets erin, worden in beelden getoond.
+    Klik op een ervan om alle duren als timecode op de edit rate van de compositie
+    te tonen, en klik nogmaals om terug te gaan; de keuze wordt onthouden op deze
+    Mac.</p>
+
+    <h2 id="naming">De naamgevingshulp</h2>
+
+    <p>De naamgevingshulp bouwt uit velden een naam volgens de ISDCF-conventie —
+    de naam met onderstrepingstekens die bioscopen en laboratoria lezen, zoals
+    <code>AQuietSea_FTR_F_EN-XX_INT_51_2K_ABC_20261215_XYZ_SMPTE_OV</code> — en
+    schrijft hem als titel van een CPL of als naam van de pakketmap. Er zijn
+    drie wegen naartoe: de labelknop naast de pakketnaam in het tabblad
+    Compositie (zie <a href="#reels">Akten</a>), dezelfde knop naast de titel
+    van een CPL, en <strong>Venster&nbsp;&rsaquo;&nbsp;Naamgevingshulp…</strong>
+    (<kbd>⇧⌘N</kbd>), die het veld een naam geeft waarin de cursor staat, anders
+    de geselecteerde CPL, anders het pakket. Het menu-item is grijs zolang het
+    project geen CPL heeft en zolang een andere dialoog, zoals het
+    exportvenster, openstaat. Het exportvenster heeft zijn eigen knop
+    <strong>Naamgevingshulp…</strong> (zie <a href="#export">Exporteren</a>):
+    vanaf daar schrijft de hulp geen titel en heeft ze geen Annuleren; wat je
+    erin wijzigt blijft, want het geeft een naam aan de CPL’s die de export uit
+    ondertiteltracks bouwt, aan die zonder ondertitels (<code>XX</code>) en aan
+    een pakket van meerdere CPL’s. Ze biedt <strong>Kopiëren en sluiten</strong>
+    aan, dat de gebouwde naam kopieert.</p>
+
+    <h3>De velden</h3>
+
+    <p>De naam wordt groot getoond, het deel van elk veld in zijn eigen kleur,
+    met het aantal tekens. Eronder staan de velden, in groepen:
+    <strong>Inhoud</strong> (titel, type, versie, dimensie, aangepaste
+    modifiers, beeldverhouding), <strong>Taal (audio-ondertitels)</strong> (de
+    twee talen, <strong>Ingebrande ondertitels</strong> en
+    <strong>Captions</strong>), <strong>Territorium &amp; kijkwijzer</strong>,
+    <strong>Audio</strong> (de audioconfiguratie), <strong>Resolutie</strong>,
+    <strong>Studio en faciliteit</strong>, <strong>Standaard</strong> en
+    <strong>Pakket</strong>. De dialoog schikt ze in drie, twee of één kolom
+    naargelang zijn breedte, en zijn grootte wordt onthouden. Twee velden worden
+    gelezen, niet getypt: de <strong>Beeldsnelheid</strong> is die van de
+    compositie (24&nbsp;fps wordt niet geschreven, zoals de conventie het wil)
+    en de <strong>Standaard</strong> is die van het project. Een ondertitelcode
+    in kleine letters, zoals in <code>EN-fr</code>, betekent ondertitels die in
+    het beeld zijn ingebrand. Een territorium wordt getypt zoals de naam het
+    schrijft (<code>INT</code>, <code>BE</code>), en de dialoog zegt wat de CPL
+    zal dragen, tenzij het tabblad Metadata een ander noemt. In
+    <strong>Pakket</strong> is de schakelaar OV | VF dezelfde instelling als die
+    van het exportvenster, en een VF heeft daarnaast zijn pakketversie.</p>
+
+    <h3>Wat Gebruiken schrijft</h3>
+
+    <p>Op een CPL die nog geen naam heeft, of waarvan de titel niet de vorm van
+    de conventie heeft, schrijft <strong>Gebruiken voor de CPL</strong> de hele
+    naam die uit de velden is gebouwd; bij een titel die geen conventienaam is,
+    zegt de dialoog dat boven de naam — <em>Deze titel is geen naam volgens de
+    conventie; Gebruiken vervangt hem door:</em>. Bij een titel die al een
+    conventienaam is, wijzigt Gebruiken <strong>alleen de velden die je hebt
+    gewijzigd</strong>, elk waar het staat: een nieuwe faciliteit vervangt het
+    token van de faciliteit en niets anders, een leeggemaakte studio wordt met
+    zijn scheidingsteken weggehaald, een veld dat de naam weglaat wordt
+    ingevoegd op de plaats die de conventie ervoor geeft. Al het overige blijft
+    zoals het geschreven was — de datum, de titel zoals hij was afgekort, het
+    territorium dat de naam noemt (een kijkwijzer die je toevoegt komt ernaast),
+    een deel waarvoor de hulp geen veld heeft — en als er niets is gewijzigd,
+    wordt de titel zoals hij is geschreven. <strong>Gebruiken voor het
+    pakket</strong> doet hetzelfde, token voor token, voor een pakket dat een
+    eigen naam heeft.</p>
+
+    <p>Bij een conventienaam staan twee vakjes eronder telkens uitgevinkt als de
+    dialoog opent. <strong>Dateren op vandaag</strong>, getoond wanneer de datum
+    van de naam niet die van vandaag is, vervangt de datum. <strong>Naam opnieuw
+    opbouwen</strong> schrijft in plaats daarvan de hele naam uit de velden: de
+    datum van vandaag, de titel zoals de conventie hem afkort, de modifiers in
+    de volgorde van de conventie, een leeg veld weggelaten met zijn
+    onderstrepingsteken.</p>
+
+    <p>Wanneer een wijziging niet in de naam te schrijven is, is Gebruiken grijs
+    en noemt een oranje regel het veld en zegt waarom: de naam heeft er geen
+    plaats voor (een studio in een naam zonder datum); zijn plaats in de naam is
+    niet met zekerheid te bepalen; daar geschreven zou de naam niet meer lezen
+    zoals bedoeld; of wat je typte zou als een ander veld worden gelezen —
+    <code>2K</code>, <code>4K</code>, <code>8K</code>, <code>MOS</code> of een
+    code die met 10, 20, 51 of 71 begint, als studio. De regel eindigt met de
+    uitweg, <strong>Naam opnieuw opbouwen</strong> aanvinken: de hulp bouwt
+    nooit een naam opnieuw op zonder dat erom wordt gevraagd.</p>
+
+    <h3>Wanneer een veld afwijkt</h3>
+
+    <p>De dialoog opent met wat de titel zegt en met wat de CPL draagt. Onder
+    een veld dat je niet hebt bewerkt en waarvan de waarde niet is wat de titel
+    zegt, zegt een rij <em>De naam zegt …</em> — of <em>Niet in de naam</em>
+    wanneer de titel het veld weglaat — met een knop <strong>Schrijven</strong>,
+    die <strong>Niet schrijven</strong> wordt. Zolang hij niet is ingedrukt,
+    houdt de naam wat hij zegt. Sommige rijen zijn de meldingen van het
+    exportvenster: de ondertiteltaal tegenover de ondertiteltrack van de CPL, de
+    versie en het territorium tegenover het tabblad Metadata, OV of VF tegenover
+    de schakelaar OV | VF, die op OV wordt gedwongen wanneer het project alleen
+    een OV kan zijn. Hun knop zegt <em>… schrijven</em> met de verbetering die
+    hij aanbrengt, dezelfde die het exportvenster aanbiedt — voor ondertitels op
+    een CPL zonder ondertiteltrack de ingebrande vorm (<code>EN-fr</code>),
+    nooit <code>XX</code> — en alleen de naam verandert: het tabblad Metadata
+    wordt niet aangeraakt. De rijen volgen het tabblad Metadata zolang de
+    dialoog openstaat, en zijn verborgen zolang <strong>Naam opnieuw
+    opbouwen</strong> is aangevinkt. Een melding waarvan de verbetering niet
+    zeker is, heeft geen knop.</p>
+
+    <h3>Voorinstellingen</h3>
+
+    <p><strong>Studio</strong>, <strong>Faciliteit</strong>, <strong>Aangepaste
+    modifiers</strong> en <strong>Beeldverhouding</strong> bieden in hun menu
+    voorinstellingen aan: een code, zoals de naam hem schrijft, en wat hij
+    betekent (<em>ABC — Example Distribution</em>). <strong>Bewaren als
+    voorinstelling…</strong> bewaart de code van het veld met een beschrijving
+    die je geeft; <strong>Voorinstellingen beheren…</strong> opent de lijst, om
+    haar voorinstellingen toe te voegen, te bewerken, te verwijderen en te
+    herordenen, en <strong>Bewaren</strong> schrijft haar weg. Een
+    voorinstelling van studio of faciliteit vult ook de CPL in: wanneer je de
+    studio of de faciliteit wijzigt in de code van een voorinstelling die een
+    beschrijving heeft, zegt de dialoog, vóór Gebruiken, <em>Gebruiken zet ook
+    de Distributor van de CPL op “…”</em> (of <em>… de Facility van de CPL op
+    “…”</em>), en Gebruiken doet het in dezelfde stap van ongedaan maken. Een
+    code die van geen enkele voorinstelling is, of een voorinstelling zonder
+    beschrijving, vult niets in.</p>
+
+    <p>De voorinstellingen worden op deze Mac bewaard, een klein bestand per
+    lijst. Het paneel Metadata van <strong>Voorkeuren</strong> heeft een
+    <strong>Map met naamvoorinstellingen</strong>: <strong>Kiezen…</strong> een
+    map op een servershare, of een die een synchronisatieclient bijhoudt, en elk
+    station dat hem kiest gebruikt dezelfde voorinstellingen; <strong>Map van
+    deze Mac gebruiken</strong> keert terug naar de lokale. Een station dat een
+    lijst bewaart die een ander intussen heeft gewijzigd, behoudt wat het andere
+    heeft toegevoegd, gewijzigd of verwijderd, tenzij het dezelfde
+    voorinstelling heeft gewijzigd. Een voorinstelling die het ene station heeft
+    verwijderd en een ander intussen heeft gewijzigd, blijft behouden. Wanneer
+    de map niet bereikbaar is, of niet beschreven mag worden, worden de laatst
+    eruit gelezen voorinstellingen aangeboden, zegt de dialoog het in oranje, en
+    kunnen ze niet worden gewijzigd tot hij terug is.</p>
+
+    <h3>Elke CPL houdt zijn titel</h3>
+
+    <p>Een CPL wordt geschreven onder de titel die voor haar is getypt, en de
+    hulp schrijft altijd alleen die titel. <strong>Gebruiken voor de
+    CPL</strong> wijzigt de titel van deze CPL in één stap van ongedaan maken
+    (<kbd>⌘Z</kbd> zet de vorige terug) en die van geen andere. Wat de naam
+    noemt en een CPL elders bijhoudt — haar soort, haar versie, haar territorium
+    — wordt alleen daar met haar bewaard waar je het hebt gewijzigd: een waarde
+    die is gelaten zoals ze bij het openen was, wordt nooit over het tabblad
+    Metadata heen geschreven, en de versie is het eigen versienummer van de CPL.
+    <strong>Gebruiken voor het pakket</strong> geeft in plaats daarvan de
+    pakketmap die naam. <strong>Annuleren</strong> laat beide zoals ze
+    waren.</p>
+
+    <h3>Wat de export van een naam vraagt</h3>
+
+    <p>Alleen een titel in de vorm van de conventie wordt vergeleken met wat de
+    export doet (zie <a href="#export">Exporteren</a>). Vier dingen laten de
+    export wachten, elk met een verbetering met één klik die <strong>Namen
+    bijwerken</strong> schrijft: de ondertiteltaal van een ondertiteltrack die
+    bestaat, OV of VF zoals gekozen voor de export, de standaard zoals gekozen
+    voor de export, en een titel die alleen het label <code>CPL n</code> is. Al
+    het overige wat het exportvenster vindt — het raster tegenover de
+    formaatletter, het aantal kanalen tegenover de geluidscode, de edit rate,
+    het territorium en de versie tegenover het tabblad Metadata, een naam die
+    ondertitels noemt zonder ondertiteltrack — is een melding: ze stopt nooit
+    een export, en haar verbetering is een vakje dat je aanvinkt. Een datum die
+    niet die van vandaag is, is geen melding: hij heeft een eigen vakje,
+    <strong>Dateren op vandaag</strong>, uitgevinkt, en wordt nooit ongevraagd
+    gewijzigd.</p>
+
     <h2 id="subtitles">Ondertitels</h2>
     <p>Het inspectortabblad Ondertitels is een alleen-lezen browser voor
     ondertitel-items. Standaard volgt hij de afspeelkop — het menu
@@ -585,7 +976,7 @@
         <figcaption>De ondertitelbrowser met de ondertitels van de geselecteerde compositie.</figcaption>
     </figure>
 
-    <p>Het tabblad bestaat alleen zolang een compositie ondertitels heeft: een project zonder ondertitels toont geen tabblad Ondertitels, en de knop in de werkbalk zegt waarom. Een klik op een rij zet de afspeelkop op het eerste frame waarop die ondertitel in beeld is.</p>
+    <p>Het tabblad bestaat alleen zolang een compositie ondertitels heeft: een project zonder ondertitels toont geen tabblad Ondertitels. Een klik op een rij zet de afspeelkop op het eerste frame waarop die ondertitel in beeld is.</p>
 
     <h3>Ondertitels importeren</h3>
     <p><strong>Archief&nbsp;&rsaquo;&nbsp;Ondertitels importeren…</strong>
@@ -611,8 +1002,7 @@
     terug in dit project. <strong>Archief&nbsp;&rsaquo;&nbsp;Alle ondertitels
     bewerken in AlphaSUB…</strong> doet hetzelfde voor het hele pakket in één
     AlphaSUB-document, één track per ondertitelbron.</p>
-    <p>Het contextuele menu van een compositie in de navigator Composities
-    biedt hetzelfde per CPL: <strong>Ondertitels bewerken in AlphaSUB…</strong>
+    <p>Het contextuele menu van de regel van een compositie in de CPL-lijst (zie <a href="#reels">Akten</a>) biedt hetzelfde per CPL: <strong>Ondertitels bewerken in AlphaSUB…</strong>
     opent de ondertitelbronnen van die compositie, met dezelfde heen-en-terugweg.
     <strong>Naar AlphaSUB sturen (alleen-lezen)…</strong> is anders: het opent
     de DCP-map in AlphaSUB als een nieuw, naamloos project, en niets wat daar
@@ -625,8 +1015,7 @@
     <p>Het inspectortabblad <strong>Opnieuw opmaken</strong> legt alle items
     van een ondertitel die al in het project staat één opmaak op — een
     afgewerkt bestand waarvan de groottes, kleuren of posities niet zijn wat
-    de levering vraagt. Het werkt op de ondertitel die in de Assets of in de
-    pakketstructuur is geselecteerd, en anders op de track die het tabblad
+    de levering vraagt. Het werkt op de ondertitel die in de bin Assets is geselecteerd, en anders op de track die het tabblad
     Ondertitels toont. Als de CPL nog andere ondertiteltracks in dezelfde taal
     bevat — één per akt, in een pakket met meerdere akten — kies je met
     <strong>Toepassen op</strong> tussen <strong>Deze track</strong> en
@@ -843,12 +1232,21 @@
         releasegebied en de kijkwijzerlijst (paren van instantie en
         keuring).</li>
         <li><strong>Technisch</strong> — geluidsconfiguratie en
-        samplefrequentie, opgeslagen en actief beeldgebied, luminantie, en de hoofd- en aanvullende
-        ondertiteltalen. <strong>Kanaaltoewijzing</strong> is wat de
+        samplefrequentie, opgeslagen en actief beeldgebied, en luminantie. <strong>Kanaaltoewijzing</strong> is wat de
         geluidstrackbestanden declareren: onder SMPTE 429 standaard Wild Track
         Format, of Automatic (de eigen configuratie van de indeling); onder
         Bv2.1 vast op Wild Track, zoals RDD 52 vereist; onder InterOp
         <strong>Geen (InterOp)</strong>, tenzij u Wild Track Format kiest.</li>
+        <li><strong>Talen</strong> — de hoofdtaal van de ondertitels wordt niet
+        getypt: het is de taal van de ondertitel die de CPL draagt, gelezen uit haar
+        projecttrack, of uit het ondertitelbestand zelf als de CPL er een
+        aanwijst, zodat de CPL en haar ondertitel elkaar niet kunnen
+        tegenspreken. Om haar te wijzigen, wijzig je de taal van de track. Een regel
+        eronder zegt waar ze vandaan komt, en waarschuwt als de track geen taal
+        vermeldt, in welk geval de CPL er geen noemt. <strong>Extra
+        ondertiteltalen</strong> voeg je zelf toe, en <strong>In de CPL
+        geschreven</strong> toont de lijst die de CPL zal dragen. Een CPL zonder
+        ondertitel schrijft geen talenlijst, en het tabblad zegt dat.</li>
     </ul>
     <p>Een leeg veld betekent dat het element uit de CPL wordt
     <em>weggelaten</em>, volgens RDD 52 §8.6.1 — een veld wissen schrijft nooit
@@ -864,8 +1262,34 @@
     XML van een pakket ter plaatse te wijzigen, gebruikt u
     <strong>DCP bijwerken…</strong> (zie <a href="#export">Exporteren</a>).</p>
 
-    <p>Elke composition playlist heeft zijn eigen metadata — ST 429-7 en ST 429-16 leggen ze per CPL vast, niet per pakket. In een project met meerdere CPL's bewerkt het tabblad daarom de CPL die in het overzicht is geselecteerd, en noemt die bovenaan. Een geïmporteerd pakket behoudt wat elk van zijn CPL's aangaf.</p>
-    <p>De samplefrequentie van het geluid, het opgeslagen en het actieve beeldgebied en de luminantie worden altijd geschreven en zijn dus altijd aangevinkt. Het actieve gebied volgt het aspectveld in de naam van de CPL: <code>F-137</code> in een raster van 1998×1080 is 1480×1080, en <code>S-239</code> is het hele raster 2048×858. Eigen getallen blijven staan; <strong>… uit de naam gebruiken</strong> geeft het gebied terug aan de naam.</p>
+    <p>Elke composition playlist heeft zijn eigen metadata — ST 429-7 en ST 429-16 leggen ze per CPL vast, niet per pakket. In een project met meerdere CPL's bewerkt het tabblad daarom de CPL die op het tabblad Compositie is geselecteerd, en noemt die bovenaan. Een geïmporteerd pakket behoudt wat elk van zijn CPL's aangaf.</p>
+    <p>De samplefrequentie van het geluid, het opgeslagen en het actieve beeldgebied en de luminantie worden altijd geschreven, omdat SMPTE ST 429-16 ze vereist; ze kunnen dus niet worden weggelaten, en een hier getypte waarde vervangt die uit de essence. Het actieve gebied volgt het aspectveld in de naam van de CPL: <code>F-137</code> in een raster van 1998×1080 is 1480×1080, en <code>S-239</code> is het hele raster 2048×858. Eigen getallen blijven staan; <strong>… uit de naam gebruiken</strong> geeft het gebied terug aan de naam.</p>
+
+    <p>Het veld <strong>Releasegebied</strong> accepteert beide schrijfwijzen:
+    de ISDCF-code die in namen wordt gebruikt (<code>INT</code>, <code>UK</code>,
+    <code>BE</code>) of de regiocode die een CPL draagt (<code>001</code>,
+    <code>GB</code>), en de chevron ernaast toont de gebruikelijke gebieden. Wat
+    wordt opgeslagen en geschreven is de code van de CPL, dus <code>INT</code> typen
+    slaat <code>001</code> op. Onder het veld zegt het tabblad wat de CPL zal
+    vermelden, met de naam van het land. Als een geïmporteerde CPL een gebied
+    vermeldt dat niet zo wordt geschreven — <em>De geïmporteerde CPL vermeldt UK;
+    er wordt GB geschreven</em> — zegt het tabblad dat als informatie, niet als
+    fout; een code die het register anders schrijft, zoals een kleine letter
+    <code>be</code>, wordt gemarkeerd met een verbetering met één klik
+    (<strong>BE gebruiken in de CPL</strong>). Bij een leeg veld schrijft een
+    export vanuit het exportvenster het gebied van de naamgevingshulp in de CPL, en
+    het tabblad zegt dat. Het toont ook het gebied dat de pakketnaam draagt, en
+    waarschuwt als de naam en de CPL verschillende gebieden noemen.</p>
+    <p>De samplefrequentie van het geluid wordt gelezen uit het geluidstrackbestand
+    van de CPL, en het tabblad zegt dat; als eerder een andere frequentie was
+    opgegeven, zegt het wat de CPL zal vermelden, en <strong>Frequentie van het
+    bestand gebruiken</strong> gaat terug naar die van het bestand. De keuze van de
+    geluidsconfiguratie biedt alleen de indelingen die een bestand met dat aantal
+    kanalen beschrijven, waarbij <em>Uit het geluidsbestand</em> de eigen indeling
+    van het bestand is; een eerder opgegeven indeling die het bestand niet
+    beschrijft, wordt niet geschreven, en het tabblad zegt dat. Een CPL zonder
+    geluidstrackbestand zegt dat, als het exportvenster een stille track toevoegt,
+    de CPL in plaats daarvan de indeling van die track zal vermelden.</p>
     <p><strong>Lege velden vullen met standaardwaarden</strong> vult wat nog leeg is met de waarden uit Voorkeuren&nbsp;&rsaquo;&nbsp;Metadata, en vervangt nooit een veld dat al iets bevat.</p>
     <p>De <strong>Issuer</strong> die in de CPL, de PKL en de ASSETMAP wordt geschreven, is de organisatie van het ondertekeningscertificaat — de <strong>Organisatie</strong> die in <strong>Ondertekenaar beheren…</strong> is ingesteld, of die van een geïmporteerde keten. Een compositie die uit een pakket is geïmporteerd, behoudt de Issuer waarmee ze binnenkwam.</p>
 
@@ -910,10 +1334,11 @@
     <p>Een InterOp-pakket wordt ondertekend met RSA-SHA1 (een SMPTE-pakket met
     RSA-SHA256), bewaart elke ondertitel-XML en zijn lettertype in een eigen
     map, en schrijft de <code>ScreenAspectRatio</code> van de CPL als een
-    decimaal getal zoals 2.39. Zijn geluid draagt geen kanaaltoewijzing,
-    tenzij u Wild Track Format kiest (zie
-    <a href="#metadata">CPL-metadata</a>). Versleuteling wordt alleen voor de
-    SMPTE-profielen aangeboden.</p>
+    decimaal getal zoals 2.39. Zijn geluid draagt geen kanaaltoewijzing, tenzij
+    u Wild Track Format kiest (zie <a href="#metadata">CPL-metadata</a>). Bij
+    een InterOp-pakket is de schakelaar <strong>Versleutelen (AES-128)</strong>
+    grijs, niet verborgen — maar alleen zolang hij uit staat: eenmaal aan blijft
+    hij bruikbaar, zodat hij weer uit kan.</p>
 
     <h3>Ondertekening en versleuteling</h3>
     <p><strong>CPL en PKL ondertekenen</strong> (standaard aan) ondertekent het
@@ -933,13 +1358,19 @@
     meer, en partners hebben het nieuwe certificaat nodig voordat ze er meer
     kunnen uitgeven. Al ondertekende pakketten blijven ongemoeid.</div>
     <p><strong>Versleutelen (AES-128)</strong> schrijft een versleuteld pakket
-    (SMPTE ST 429-6). In een OV wordt alle essence — beeld, geluid en
-    ondertitels — tijdens de rewrap-stap versleuteld; een VF versleutelt alleen
-    de ondertiteltrackbestanden die hij schrijft, omdat zijn beeld en geluid
-    blijven zoals ze in de OV zijn. De contentsleutels worden opgeslagen als
-    een sleutelbestand <code>&lt;package&gt;.dcpdig</code>. Waar dat komt,
-    kiest u onder de schakelaar, en het wordt onthouden voor de volgende
-    export:</p>
+    (SMPTE ST 429-6). In een OV wordt alle essence — beeld, geluid en ondertitels —
+    tijdens de rewrap-stap versleuteld; een VF versleutelt alleen de
+    ondertiteltrackbestanden die hij schrijft, omdat zijn beeld en geluid blijven
+    zoals ze in de OV zijn. Versleuteling is een keuze van het project, ermee
+    bewaard, en één instelling met meerdere ingangen: deze schakelaar,
+    <strong>Archief&nbsp;&rsaquo;&nbsp;DCP versleutelen bij export (alle
+    assets)</strong>, en hetzelfde onderdeel in het menu van elke asset, bron of CPL
+    in het hoofdvenster. Alles wat de export zal versleutelen, draagt daar een
+    <strong>AES</strong>-chip, die een waarschuwing wordt als versleuteling wordt
+    gevraagd voor een InterOp-pakket, want dat kan niet worden versleuteld. De
+    contentsleutels worden bewaard als een sleutelbestand
+    <code>&lt;pakket&gt;.dcpdig</code>. Waar dat komt, kies je onder de schakelaar,
+    en het wordt onthouden voor de volgende export:</p>
     <ul>
         <li><strong>Sleutelbestand naast het pakket</strong> — standaard aan;
         naast de DCP-map, nooit erin.</li>
@@ -954,18 +1385,96 @@
     DCP: de sleutels zijn niet uit het pakket te herstellen, en zonder het
     sleutelbestand — of de sleutelopslag van deze Mac — kan er geen KDM voor
     worden uitgegeven.</p>
+
+    <p>Als deze Mac nieuwe projecten versleutelt
+    (Voorkeuren&nbsp;&rsaquo;&nbsp;Metadata), is een geïmporteerd pakket of een
+    eerder project niet gemarkeerd, en vraagt zijn eerste export op deze Mac
+    <strong>Deze DCP versleutelen?</strong> De melding zegt wat versleutelen zou
+    doen — de uit het pakket gekopieerde essence opnieuw verpakken, alles
+    versleutelen, alleen de ondertitels van een VF versleutelen, of alleen een
+    sleutelbestand schrijven — en biedt <strong>Deze DCP versleutelen</strong>,
+    <strong>Onversleuteld exporteren</strong> of <strong>Annuleren</strong>.
+    Versleutelen wordt in het project bewaard. Onversleuteld exporteren wordt voor
+    dit project op deze Mac onthouden, en het exportvenster zegt dat tot de
+    versleuteling weer wordt ingeschakeld. Versleuteling inschakelen voor een OV
+    waarvan de essence al in trackbestanden staat, waarschuwt dat de rewrap het
+    pakket een nieuwe identiteit geeft: zijn trackbestanden krijgen nieuwe UUID’s,
+    zodat Version Files die tegen de onversleutelde OV zijn gemaakt er niet naar
+    verwijzen.</p>
+    <p>Een versleutelde DCP wordt altijd ondertekend: zonder bruikbare ondertekenaar
+    wordt de export geweigerd. Voordat een versleutelde export in de wachtrij komt,
+    schrijft AlphaDCP in elke aangevinkte sleutelbestemming een klein bestand en
+    leest het terug (<strong>Sleutelmappen controleren…</strong>; klik nogmaals op de
+    knop om te stoppen, en er komt niets in de wachtrij). Als geen enkele de
+    sleutels kan ontvangen, geeft een melding de reden en komt er niets in de
+    wachtrij. Als er maar een paar niet kunnen, somt de melding <em>Een gekozen
+    sleutelbestemming kan de inhoudssleutels niet ontvangen</em> ze op met de reden
+    en biedt <strong>Export voortzetten</strong>, dat de sleutels alleen in de
+    andere bewaart, of <strong>Export stoppen</strong>. Als er helemaal geen
+    leveringskopie zou worden geschreven, waarschuwt het exportvenster dat er geen
+    sleutelbestand met het pakket meereist: de sleutels blijven in de sleutelopslag
+    van deze Mac, zodat KDM’s hier en nergens anders kunnen worden
+    uitgegeven.</p>
     <p><strong>KDM uitgeven…</strong>, in het onderdeel <strong>Sleutellevering
     (KDM)</strong>, opent <strong>Sleutelbeheer</strong>, waar KDM's en DKDM's
     vanaf elke werkplek worden uitgegeven. Dat komt aan bod onder
     <a href="#kdm">Sleutels leveren</a>.</p>
 
     <h3>Naamgeving</h3>
-    <p>Elke CPL krijgt een gegenereerde ISDCF-contenttitel, vooringevuld vanuit
-    het geïmporteerde pakket als dat er is. Bewerk de velden rechtstreeks, of
-    open de <strong>Naamgevingshulp…</strong> voor het gestructureerde formulier
-    — contenttype, beeldverhouding, resolutie, talen, territorium en kijkwijzer,
-    audioconfiguratie, faciliteit, aangepaste modifiers — met een live
-    gesegmenteerd voorbeeld.</p>
+    <p>Elke CPL wordt geschreven onder haar eigen titel, precies zoals die in
+    het hoofdvenster of de akte-editor is getypt; de export bouwt geen naam meer
+    uit andere velden. Een titel die alleen een plaatshouder is — <code>CPL
+    2</code>, het label dat een nieuwe CPL krijgt — is geen naam en wordt niet
+    geschreven: het exportvenster toont <em>nog geen naam</em> tot de CPL een
+    naam heeft. De pakketmap neemt de naam van de band <strong>Pakket</strong>
+    (zie <a href="#reels">Akten</a>). De knop <strong>Naamgevingshulp…</strong>
+    opent de hulp, die gestructureerde namen bouwt (zie <a href="#naming">De
+    naamgevingshulp</a>). Vanaf hier schrijft ze geen titel en heeft ze geen
+    Annuleren; wat je erin wijzigt blijft, want het geeft een naam aan de CPL’s
+    die de export uit ondertiteltracks bouwt, aan die zonder ondertitels
+    (<code>XX</code>) en aan een pakket van meerdere CPL’s. Ze biedt
+    <strong>Kopiëren en sluiten</strong> aan, dat de gebouwde naam kopieert.</p>
+
+    <p><strong>Namen controleren vóór de export.</strong> Een pakket dat is
+    geïmporteerd en ongewijzigd opnieuw geëxporteerd, wordt nooit geweigerd: alleen
+    titels in ISDCF-vorm worden vergeleken met wat de export doet, en een titel in
+    vrije tekst wordt geschreven zoals hij is getypt. Sommige verschillen laten de
+    export wachten, met de reden in oranje boven de knop; andere worden alleen
+    genoteerd.</p>
+    <p>Deze laten hem wachten, en het venster biedt voor elk een verbetering
+    aan: de ondertiteltaal van een ondertiteltrack die bestaat, OV of VF zoals
+    gekozen voor deze export, de standaard zoals gekozen voor deze export, en
+    een titel van de vorm <code>CPL n</code> — het label dat een nieuwe CPL
+    krijgt, dat geen naam is, zodat het venster er een voorstelt. Het venster
+    somt deze namen op, elk als de huidige naam doorgestreept, een pijl en de
+    verbeterde naam, die je kunt bewerken; <strong>Namen bijwerken</strong>
+    schrijft ze allemaal, de CPL-titels in één stap ongedaan maken. Een
+    verbetering wijzigt alleen de woorden in kwestie: ze bouwt nooit een naam
+    opnieuw op en wijzigt nooit zijn datum. Andere dingen laten de export
+    wachten zonder dat er een naam te verbeteren is: twee CPL’s die onder
+    dezelfde naam zouden worden geschreven, geen enkele aangevinkte CPL,
+    timecodefouten en versleuteling die voor een InterOp-pakket is gevraagd.</p>
+    <p>Deze zijn meldingen en stoppen nooit een export, een taak in de wachtrij
+    of DCP bijwerken: het raster van het beeld tegenover de formaatletter (F, S
+    of C), het aantal kanalen van het geluidsbestand tegenover de geluidscode
+    (10, 20, 51 of 71), de edit rate tegenover een in de naam genoemde
+    beeldsnelheid, het territorium en de versie in de naam tegenover het tabblad
+    Metadata (beide worden geschreven zoals ze zijn), een naam die ondertitels
+    noemt op een CPL zonder ondertiteltrack, en delen van de naam die niet met
+    zekerheid zijn te lezen. De meeste komen met een vakje, uitgevinkt, <em>De
+    naam wijzigen: … schrijven</em>: vink het aan en Namen bijwerken schrijft
+    die verbetering, alleen in de naam — het tabblad Metadata en het beeld
+    worden niet aangeraakt; uitgevinkt wordt de naam geschreven zoals hij is.
+    Een naam die ondertitels noemt zonder ondertiteltrack biedt de ingebrande
+    vorm aan, in kleine letters, zoals in <code>EN-fr</code>; een deel van de
+    naam dat niet met zekerheid is te lezen heeft geen vakje en wordt nooit
+    verbeterd. Een naam die op een andere dag is gedateerd, wordt genoteerd, met
+    <strong>Dateren op vandaag</strong>, een vakje dat eveneens uitgevinkt is:
+    een datum wordt nooit ongevraagd gewijzigd. Namen bijwerken schrijft de
+    geweigerde namen, en een melding of een datum pas als zijn vakje is
+    aangevinkt. DCP bijwerken weigert alleen een verschil in ondertiteltaal: het
+    wijzigt geen beeld of geluid en houdt het type en de standaard van het
+    pakket.</p>
 
     <h3>DCP-ondertitelinstellingen</h3>
     <p><strong>DCP-ondertitelinstellingen…</strong> is een van de drie plekken
@@ -1001,8 +1510,7 @@
     geannuleerd (een lopende taak stopt bij het volgende voortgangspunt), en
     <strong>Wissen</strong> verwijdert afgeronde taken. Als een taak slaagt,
     wordt het pakket in de Finder getoond en draait de QC — ClairMeta en de
-    eigen controles van AlphaDCP — als je die aan hebt laten staan (zie
-    <a href="#conformance">Conformiteit</a>).</p>
+    eigen controles van AlphaDCP — als je die aan hebt laten staan (zie <a href="#qc">Kwaliteitscontrole</a>); loopt er nog een andere QC, dan wordt het nieuwe pakket niet gecontroleerd en zegt de melding dat.</p>
 
     <p>Alleen ondertitels die in een compositie zitten — op een reel geplaatst, of onderdeel van het geïmporteerde pakket — worden voor export aangeboden; een ondertitel die alleen in de Assets staat niet, en het venster zegt hoeveel er zijn weggelaten. Een lopende taak annuleren toont meteen <strong>Annuleren…</strong> en stopt het schrijven aan het einde van de huidige stap. Een pakketmap die deze export heeft aangemaakt, wordt verwijderd; een map die er al was, blijft ongemoeid.</p>
 
@@ -1155,6 +1663,24 @@
         (RDD 52 §7.2.5); regels langer dan 52 tekens (RDD 52 §7.2.7, een
         aanbeveling). Dit zijn waarschuwingen, en elk noemt zijn items; ze
         oplossen is het werk van AlphaSUB.</li>
+        <li><strong>Ondertitels overlappen elkaar in beeld</strong> — twee
+        ondertitels in beeld op hetzelfde moment met hun tekst op dezelfde plek,
+        zodat het beeld geen van beide toont. Een waarschuwing, nooit een fout
+        en nooit een blokkade: tekst over tekst kan bedoeld zijn, een
+        geforceerde vertaling over dialoog bijvoorbeeld, controleer het dus in
+        het beeld. Elke bevinding noemt de ondertitels en de tijd die ze delen,
+        en het beeld waarop ze worden beoordeeld is het opgeslagen raster van de
+        CPL, Flat wanneer er geen is opgegeven. De beoordeling gebeurt track per
+        track: een track die nog precies is zoals hij uit een pakket is
+        geïmporteerd, wordt beoordeeld waar het bestand zelf elke regel zet, en
+        een track waarin één enkele ondertitel is bewerkt, wordt in zijn geheel
+        beoordeeld, zoals de export hem zal schrijven. In die export wordt een
+        ondertitel van drie regels of meer op de standaard onderste positie
+        geschreven met zijn regels gestapeld, de ene boven de andere; een
+        ondertitel die per teletekstrij of regelverschuiving is geplaatst, wordt
+        toch met zijn regels op één hoogte geschreven en gemeld als <em>Regels
+        op dezelfde hoogte geschreven</em>. De controle schat het lettertype van
+        het pakket zonder het te lezen, en zwijgt waar ze niet zeker is.</li>
         <li><strong>Timecode-validatie</strong> bij de export — een track
         waarvan de beeldsnelheid afwijkt van de edit rate van de compositie is
         een fout; ondertitel-items die beginnen nadat het pakket eindigt (vallen
@@ -1184,9 +1710,7 @@
     handtekening- en naamgevingscontroles. Het rapport geeft één uitkomst, beschrijft het pakket en elke compositie, en
     ordent de controles per categorie — pakketstructuur, PKL, compositie,
     naamgeving, beeld, geluid, ondertitels, handtekeningen — elk met zijn
-    resultaat; wat er is gevonden, staat voluit bovenaan. <strong>Rapport
-    exporteren…</strong> schrijft het als zelfstandig HTML-document, in het
-    Engels, voor de klant of het lab.</p>
+    resultaat; wat er is gevonden, staat voluit bovenaan. Het rapport is een zelfstandig HTML-document, in het Engels, voor de klant of het lab; het wordt naast het pakket bewaard (zie <a href="#qc">Kwaliteitscontrole</a>).</p>
 
     <h3>De eigen controles van AlphaDCP</h3>
     <p>Elke QC-run — na een export, of via <strong>Een DCP
@@ -1213,7 +1737,93 @@
     heeft; zonder die sleutels zegt het rapport dat de asset niet is
     gecontroleerd — nooit dat hij is geslaagd. Na een export wordt het
     HTML-rapport naast het pakket bewaard als
-    <code>&lt;package&gt;_QC.html</code>, tenzij ClairMeta niet kon draaien.</p>
+    <code>&lt;package&gt;_QC.html</code>, tenzij ClairMeta niet kon draaien. Als het daar niet kan worden bewaard, bewaart <strong>Rapport bewaren…</strong> in de weergave Kwaliteitscontrole het waar je kiest.</p>
+
+    <h2 id="qc">Kwaliteitscontrole</h2>
+    <p>Kwaliteitscontrole controleert een Digital Cinema Package — dat wat in
+    AlphaDCP is geopend, een zojuist geëxporteerd pakket of een willekeurige
+    pakketmap — en toont wat ze vond, familie voor familie. De weergave is dezelfde
+    in het tabblad <strong>Kwaliteitscontrole</strong> van de navigator en in een
+    eigen venster (<strong>Venster&nbsp;&rsaquo;&nbsp;Kwaliteitscontrole</strong>,
+    of <strong>Venster Kwaliteitscontrole openen</strong> in het exportvenster), en
+    de eigen sectie <strong>Kwaliteitscontrole</strong> van het exportvenster toont
+    er een compacte versie van. De controles zijn die van ClairMeta en de eigen
+    controles van AlphaDCP (zie <a href="#conformance">Conformiteit</a>). Het
+    tabblad kan met zijn losmaakknop worden losgemaakt; het zegt dan
+    <em>Kwaliteitscontrole staat in een eigen venster</em>, en
+    <strong>Terughalen</strong> brengt het terug.</p>
+
+    <h3>Een controle starten</h3>
+    <p>Als er niets loopt, biedt de weergave een vlak om een DCP-map op neer te
+    zetten en twee knoppen: <strong>“<em>naam</em>” controleren</strong> voor de DCP
+    die in AlphaDCP is geopend, en <strong>Ander DCP kiezen…</strong> (<strong>DCP
+    kiezen…</strong> als er geen is geopend). <strong>Diepgaande analyse (elk beeld,
+    elk ondertitelspoor)</strong> leest elk beeld in plaats van een steekproef; ze
+    staat standaard aan en is dezelfde instelling als <strong>Diepgaande inspectie
+    van de ondertitelinhoud</strong> in het exportvenster. Een versleuteld pakket
+    wordt gelezen met de sleutels die het project heeft; als er geen wordt
+    gevonden, wordt je om zijn <code>.dcpdig</code> gevraagd. Het rapport wordt naast
+    het pakket geschreven.</p>
+    <p>Terwijl ze loopt, toont de weergave het pakket, hoe ver de controle is, de
+    verstreken tijd en een schatting van de resterende tijd, en de stappen om
+    beurten: <em>Contentsleutels</em>, <em>ClairMeta (structuur, hashes,
+    naamgeving)</em>, <em>JPEG 2000-beelden</em>, <em>Ondertitellettertypen</em>,
+    <em>Handtekeningen</em> en <em>Rapport naast het pakket</em>. <strong>Controle
+    annuleren</strong> (<kbd>Esc</kbd>) stopt de run, en er wordt geen rapport
+    geschreven. Een tool die faalt, geeft een onvolledig rapport, geen geannuleerde
+    run.</p>
+
+    <h3>Het resultaat</h3>
+    <p>Het oordeel staat boven het resultaat: <strong>Geslaagd</strong>,
+    <strong>Geslaagd met waarschuwingen</strong>, <strong>Niet geslaagd</strong> of
+    <strong>Onvolledig</strong>. Eronder komen het pakket, zijn standaard, het aantal
+    controles dat faalde, waarschuwde en slaagde, of de analyse diepgaand of
+    standaard was, de sleutels als die ertoe doen, en het rapport: zijn bestandsnaam
+    met <strong>Openen</strong> en <strong>Toon in Finder</strong>, of <em>Niet
+    opgeslagen</em> met <strong>Rapport bewaren…</strong> als het niet naast het
+    pakket kon worden geschreven. <strong>Opnieuw controleren</strong> en
+    <strong>Ander DCP controleren…</strong> staan onderaan.</p>
+    <p>De controles worden per familie opgesomd, in deze volgorde: Structuur,
+    Hashes en bestandsintegriteit, Compositie, Beeld, Geluid, Ondertitels,
+    Handtekeningen, Markers en Naamgeving (STRUCT, HASH, COMP, PIC, SND, SUB,
+    SIGN, MARK, NAME). De rij van een familie geeft haar code, haar naam en haar
+    resultaat — <em>2 fouten</em>, <em>16 geslaagd</em>, <em>niet
+    gecontroleerd</em> — en gaat open en dicht met een klik; families met fouten
+    of waarschuwingen beginnen open, de andere ingeklapt. Een geslaagde controle
+    neemt één regel in beslag, met haar titel en de clausule waar ze vandaan
+    komt. De woorden van het resultaat van een familie, en de clausule van een
+    geslaagde controle, worden getoond vanaf 330 punten breedte; in een smaller
+    paneel, zoals het tabblad van de navigator, is het resultaat alleen het
+    getal (een streepje als niets is gecontroleerd) met de woorden in zijn
+    tooltip, en staat ook de clausule in de tooltip. Een die faalde, waarschuwde
+    of iets noteerde, toont de clausule en haar bron onder de titel, daarna elk
+    bericht. De tellingen zijn tellingen van controles: één controle die op vijf
+    bestanden faalt, is één fout. Een familie die niet werd gecontroleerd, zegt
+    dat er niets van haar in dit pakket is gecontroleerd, in plaats van dat ze
+    is geslaagd.</p>
+
+    <h3>De lampjes in de statusbalk</h3>
+    <p>Naast de aantallen bevindingen staan negen lampjes voor de negen families,
+    met een totaal aan het eind: een groene cirkel voor geslaagd, een amberkleurige
+    ruit voor waarschuwingen, een rode ruit voor fouten en een holle ring voor niet
+    gecontroleerd. Het totaal zegt <em>Niet gecontroleerd</em>, een percentage
+    terwijl de QC loopt, het aantal fouten of waarschuwingen, of <em>QC
+    geslaagd</em>. De lampjes tonen de laatste controle van het eigen pakket van dit
+    project — het geïmporteerde, of het in deze sessie geëxporteerde — en niets
+    anders. Een klik op een lampje opent het tabblad Kwaliteitscontrole van de
+    navigator alleen op die familie, met <strong>Alle families tonen</strong> om het
+    te verbreden; een klik op het totaal toont elke familie (bij een losgemaakt
+    tabblad brengt de klik zijn venster naar voren). Een controle die uit zichzelf
+    begint of eindigt, wijzigt nooit het tabblad van de navigator: alleen een klik
+    doet dat.</p>
+
+    <h3>Na een export</h3>
+    <p>Met <strong>Na het exporteren valideren met ClairMeta</strong> aan, in de
+    sectie Na de export van het exportvenster, loopt de controle vanzelf als een
+    export slaagt, en wordt het rapport naast het pakket bewaard als
+    <code>&lt;pakket&gt;_QC.html</code>. Als er al een QC loopt, wordt het nieuwe
+    pakket niet gecontroleerd, en zegt de melding het te controleren vanuit het
+    venster Kwaliteitscontrole.</p>
 
     <h2 id="preferences">Voorkeuren</h2>
     <p>Voorkeuren (<kbd>⌘,</kbd>) bevat de taal van de interface en de
@@ -1228,7 +1838,7 @@
     </figure>
     <figure>
         <img src="img/13-preferences-03.webp" alt="Audiomonitoring">
-        <figcaption>Het tabblad Audio: welk kanaal van het pakket op welke uitgang te horen is, het monitorniveau en het uitvoerapparaat.</figcaption>
+        <figcaption>Wat je hoort is een expliciete keuze: een routing voor deze Mac en een voor SDI, elk een voorinstelling die kan worden bewerkt en bewaard.</figcaption>
     </figure>
 
     <h3>Algemeen</h3>
@@ -1237,8 +1847,30 @@
     hier worden gewist; Project zoeken (<kbd>⌘⇧K</kbd>) en Laatste project
     heropenen (<kbd>⌘⌥⇧K</kbd>) lezen dezelfde lijst.</p>
 
+    <p><strong>Weergave</strong> — <em>Systeem volgen</em>, <em>Donker</em> of
+    <em>Licht</em> — bepaalt het uiterlijk van de panelen, lijsten, inspectors en
+    bladen. De speler en de tijdlijn blijven donker, omdat beeld en golfvormen op
+    donker worden beoordeeld.</p>
+    <p>De rij <strong>Caches</strong> geeft de grootte van de geluidsvoorbeelden die
+    AlphaDCP bewaart zodat het afspelen meteen begint — die van gekoppelde bronnen
+    en het geluid dat uit DCP’s is gelezen — en <strong>Caches legen…</strong> leegt
+    ze; ze worden opnieuw gemaakt wanneer nodig, en het volgende afspelen van elk
+    project wacht terwijl zijn geluid wordt voorbereid. <strong>Verwijderen als
+    ongebruikt sinds</strong> (3 dagen tot 3 maanden, of nooit; standaard 2 weken)
+    en <strong>Onder deze grootte houden</strong> (5 tot 100&nbsp;GB, of geen
+    limiet; standaard 15&nbsp;GB) gelden meteen. <strong>Locatie</strong> kiest een
+    andere map voor de voorbeelden, bijvoorbeeld een grotere schijf, en
+    <strong>Standaard herstellen</strong> gaat terug; de voorbeelden staan in een map
+    met de naam AlphaDCP daarin, en niets anders daar wordt aangeraakt. De locatie
+    wijzigen verplaatst niets: voorbeelden worden op de nieuwe plek opnieuw gemaakt,
+    en AlphaDCP biedt aan de oude te legen. Als de gekozen schijf niet is
+    aangesloten, gaan de voorbeelden naar de standaardlocatie tot hij terug is. De
+    limieten en de locatie gelden voor de eigen voorbeelden van AlphaDCP; het uit
+    DCP’s gelezen geluid wordt gedeeld met AlphaSUB en volgens de gemeenschappelijke
+    regel bewaard, twee weken ongebruikt en 15&nbsp;GB.</p>
+
     <h3>Metadata</h3>
-    <p>De waarden waarmee het tabblad Metadata van een nieuw project begint: inhoudssoort, facility, distributeur, keten, releasegebied en luminantie. Een veld dat hier leeg blijft, wordt uit de CPL weggelaten. Een geïmporteerde DCP behoudt zijn eigen waarden, en een project dat al open is neemt ze alleen over via <strong>Lege velden vullen met standaardwaarden</strong> in het tabblad Metadata.</p>
+    <p>De waarden waarmee het tabblad Metadata van een nieuw project begint: inhoudssoort, facility, distributeur, keten, releasegebied en luminantie. Een veld dat hier leeg blijft, wordt uit de CPL weggelaten. Een geïmporteerde DCP behoudt zijn eigen waarden, en een project dat al open is neemt ze alleen over via <strong>Lege velden vullen met standaardwaarden</strong> in het tabblad Metadata. <strong>Nieuwe projecten versleutelen</strong>, onder Versleuteling, markeert elk nieuw SMPTE-project om bij export te worden versleuteld; geïmporteerde pakketten en eerdere projecten zijn niet gemarkeerd en vragen het één keer, bij hun eerste export op deze Mac (zie <a href="#export">Exporteren</a>). Het begint bij de schakelaar per Mac die het exportvenster vroeger had. <strong>Map met naamvoorinstellingen</strong>, in hetzelfde paneel, kiest waar de voorinstellingen van de naamgevingshulp worden bewaard: op deze Mac, of in een map die meerdere stations delen (zie <a href="#naming">De naamgevingshulp</a>).</p>
 
     <h3>Taal</h3>
     <p><strong>Taal van de interface</strong> schakelt de hele interface om,
@@ -1297,24 +1929,34 @@
 
     <h3>Audio</h3>
     <p>Een DCP draagt 5.1-, 7.1- of 16-kanaals MCA-geluid. Een Mac heeft meestal
-    twee luidsprekers, dus íéts moet bepalen wat je hoort.
-    <strong>Beluisteren</strong> maakt daar een expliciete keuze van in plaats
-    van een vaste downmix:</p>
+    twee luidsprekers, dus iets moet bepalen wat je hoort. De sectie
+    <strong>Routing</strong> noemt de routing die in gebruik is voor <strong>Deze
+    Mac</strong> en voor <strong>SDI</strong> — de gekozen voorinstelling, gevolgd
+    door “(gewijzigd)” als ze is bewerkt — en <strong>Audiorouting openen…</strong>
+    opent het venster waar ze wordt ingesteld (zie <a href="#player">De
+    speler</a>). De routing vervangt de vaste keuze <em>Beluisteren</em> van eerdere
+    versies: die keuze en de SDI-kanaaltoewijzing worden de eerste keer
+    overgenomen. De voorinstellingen die met de app meekomen, zijn:</p>
     <ul>
-        <li><strong>Stereo-downmix</strong> — elk kanaal teruggevouwen naar
-        twee. Wat een bioscoop zonder surrounds zou horen. Dit is de
-        standaard.</li>
-        <li><strong>Alleen L / R (geen downmix)</strong> — kanalen 1 en 2
-        discreet genomen, zonder dat C, LFE of de surrounds worden
-        meegemengd.</li>
-        <li><strong>Center — dialoog</strong> — kanaal 3 alleen, naar beide
-        oren gestuurd. Dit is de gebruikelijke manier om een ondertitel te
-        toetsen aan de zin die werkelijk wordt gesproken: een downmix begraaft
-        dialoog onder muziek en effecten, en het centerkanaal is waar het
-        dialoog zit.</li>
-        <li><strong>Eén kanaal…</strong> — elk gewenst kanaal, op nummer.
-        Handig om te bevestigen dat een surround- of toegankelijkheidskanaal
-        draagt wat het moet dragen.</li>
+        <li><strong>Stereo-downmix</strong> — alles wat programma is, gevouwen
+        naar uitgang 1 en 2: L en R op nul dB, center en surrounds op
+        −3&nbsp;dB, een center surround (Cs) op −6&nbsp;dB, de LFE weggelaten.
+        Wat een bioscoop zonder surrounds zou horen. Dit is de standaard.</li>
+        <li><strong>Alleen L / R</strong> — L en R alleen, zonder iets erbij te
+        vouwen.</li>
+        <li><strong>Center — dialoog</strong> — het centerkanaal op uitgang 1 en 2.
+        Dit is de gebruikelijke manier om een ondertitel te controleren aan de
+        regel die echt wordt uitgesproken: een downmix begraaft dialoog onder muziek
+        en effecten, en in het centerkanaal leeft de dialoog.</li>
+        <li><strong>Discreet (L R C LFE Ls Rs …)</strong> — elke uitgang neemt het
+        kanaal met dezelfde rol, voor een zaal die in die volgorde is
+        bekabeld.</li>
+        <li><strong>Discreet, HDMI-volgorde (LFE op 3, C op 4)</strong> — hetzelfde
+        met center en LFE verwisseld, zoals HDMI en de meeste AV-receivers ze
+        voeren.</li>
+        <li><strong>Direct — kanaal n naar uitgang n</strong> — bron n op uitgang n,
+        wat het ook is, voor een recorder of een tafel die zijn eigen routing
+        doet.</li>
     </ul>
     <p>De kanalen zijn genummerd in D-Cinema-volgorde: 1&nbsp;L, 2&nbsp;R,
     3&nbsp;C, 4&nbsp;LFE, 5&nbsp;Ls, 6&nbsp;Rs, daarna 7&nbsp;HI en
@@ -1328,11 +1970,12 @@
     <p><strong>Uitvoerapparaat</strong> stuurt de monitoringaudio naar een
     gekozen interface zonder de uitvoer van het hele systeem te wijzigen, zodat
     DCP-monitoring van de ingebouwde luidsprekers af kan blijven. Alleen
-    apparaten die daadwerkelijk uitvoerkanalen hebben, worden weergegeven.</p>
-    <div class="note">Het wijzigen van de monitoring haalt het geluid opnieuw op
-    zodra een compositie weer wordt geopend, omdat de decodering anders is. Elke
-    instelling wordt apart in de cache bewaard, dus terugschakelen gaat
-    direct.</div>
+    apparaten die daadwerkelijk uitvoerkanalen hebben, worden weergegeven. <strong>Apparaten vernieuwen</strong> toont ze opnieuw nadat een interface is aangesloten.</p>
+    <div class="note">Het geluid wordt gedecodeerd voor de routing die in gebruik
+    is, dus een kanaal dat geen enkele uitgang neemt, wordt mogelijk helemaal niet
+    gelezen: zijn solotoets is dan grijs tot <strong>Alle kanalen lezen</strong> het
+    geluid opnieuw leest met alle kanalen (zie <a href="#player">De
+    speler</a>).</div>
 
     <h3>Updates</h3>
     <p>Het <strong>updatekanaal</strong> — <em>Stabiel</em> voor uitgebrachte
@@ -1357,8 +2000,7 @@
             achteruit afspelen raakt zonder beelden en toont niets. Ga in plaats
             daarvan beeld voor beeld terug.</td></tr>
         <tr><td>Een InterOp-pakket versleutelen</td><td>Niet aangeboden</td>
-            <td><strong>Versleutelen (AES-128)</strong> verschijnt alleen voor de
-            SMPTE-profielen. Maak een versleutelde levering als SMPTE 429 of
+            <td><strong>Versleutelen (AES-128)</strong> is grijs bij een InterOp-pakket. Maak een versleutelde levering als SMPTE 429 of
             Bv2.1.</td></tr>
         <tr><td>Handtekening of uitgevende keten van een KDM controleren</td><td>Bewuste keuze</td>
             <td>AlphaDCP vertrouwt het bestand dat je aanwijst. Een vervalste KDM
@@ -1378,8 +2020,7 @@
         noemt de melding de reden: verkeerde ontvanger, of buiten het
         geldigheidsvenster.</li>
         <li><strong>De timecode loopt maar het beeld blijft zwart.</strong> De
-        akt heeft geen beeld toegewezen, of het beeldbestand ontbreekt. De
-        structuur toont een lege plek; de bevindingenbalk noemt de akt.</li>
+        akt heeft geen beeld toegewezen, of het beeldbestand ontbreekt. Het tabblad Compositie toont een lege plek; de bevindingenbalk noemt de akt.</li>
         <li><strong>Er verschijnt niets bij achteruit shuttelen.</strong> In deze
         build verwacht — zie <a href="#limits">Wat AlphaDCP nog niet kan</a>.</li>
         <li><strong>De export waarschuwt dat een geluidsbron “niet wordt
@@ -1454,8 +2095,10 @@
         <tr><td>Geselecteerde akten samenvoegen</td><td><kbd>⌘⌫</kbd></td></tr>
         <tr><td>Verwijderen vóór / na de afspeelkop</td><td><kbd>⌥[</kbd> · <kbd>⌥]</kbd></td></tr>
         <tr><td>Markering bij de afspeelkop toevoegen (Bv2.1)</td><td><kbd>M</kbd></td></tr>
+        <tr><td>Audiometers tonen / Geluidskanalen uitklappen</td><td><kbd>⌥⌘M</kbd> · <kbd>⌥⌘E</kbd></td></tr>
+        <tr><td>Videoscopen tonen</td><td><kbd>⌥⌘V</kbd></td></tr>
         <tr><td>Project zoeken / Laatste project heropenen</td><td><kbd>⌘⇧K</kbd> · <kbd>⌘⌥⇧K</kbd></td></tr>
-        <tr><td>Pakketnaam… / CPL dupliceren</td><td><kbd>⌘⇧N</kbd> · <kbd>⌘D</kbd></td></tr>
+        <tr><td>Naamgevingshulp… / CPL dupliceren</td><td><kbd>⌘⇧N</kbd> · <kbd>⌘D</kbd></td></tr>
         <tr><td>Video exporteren</td><td><kbd>⇧⌘E</kbd></td></tr>
         <tr><td>Sleutelbeheer</td><td><kbd>⌥⌘K</kbd></td></tr>
     </table>

@@ -160,10 +160,18 @@ struct BinView: View {
     /// so this is cleared when the drag's preview is released — see the
     /// comment at the call site.
     @State private var draggingAssetID: UUID?
-    /// The asset whose name is being edited in place, and the text so far.
-    @State private var renamingAssetID: UUID?
-    @State private var renameDraft = ""
+    /// The asset whose name is being edited in place, and the text so far —
+    /// a pending edit until it is written (see `AssetRenameDraft`).
+    @StateObject private var rename = AssetRenameDraft()
     @FocusState private var renameFieldFocused: Bool
+    /// The timeline's and the Composition pane's pointer into this list
+    /// (#30). NOT observed here: each row's ground listens for its own row
+    /// (`BinRowGround`), so a hover redraws one or two grounds and never
+    /// this list's body.
+    private let link: AssetLink
+    /// The rows on screen, kept by their grounds as they appear and go —
+    /// a plain box, so keeping it current redraws nothing.
+    @State private var visibleRows = BinVisibleRows()
 
     init(store: DCPProjectStore,
          model: AlphaDCPModel,
@@ -175,6 +183,7 @@ struct BinView: View {
          onImportFolder: (() -> Void)? = nil) {
         self.store = store
         self.model = model
+        self.link = model.assetLink
         self.onPlaceAsset = onPlaceAsset
         self.onImportVideo = onImportVideo
         self.onImportAudio = onImportAudio
@@ -194,7 +203,9 @@ struct BinView: View {
                 && (store.project.pictureSources ?? []).isEmpty {
                 emptyState
             } else {
-                assetList
+                // Worked out once per redraw and handed to every row: each row
+                // asking for it walked every reel of every CPL again.
+                assetList(encrypted: model.exportEncryptedItems)
             }
         }
         // The whole pane is the drop target — dropping on a row, a section
@@ -247,7 +258,11 @@ struct BinView: View {
 
     // MARK: Asset list
 
-    private var assetList: some View {
+    /// - Parameter encrypted: what the export will encrypt — the project's
+    ///   "Encrypt DCP at Export" applied to what sits on the reels (GitHub
+    ///   issue cobaltfilms/AlphaDCP#9).
+    private func assetList(encrypted: DCPExportEncryption.EncryptedItems) -> some View {
+        ScrollViewReader { proxy in
         List {
             ForEach(DCPPoolAssetSection.allCases) { section in
                 let sectionAssets = assets.filter { $0.kind == section.kind }
@@ -264,16 +279,16 @@ struct BinView: View {
                     let loose = sectionAssets.filter { !grouped.contains($0.id) }
                     Section {
                         ForEach(pictureSources) { source in
-                            pictureSourceRow(source)
+                            pictureSourceRow(source, encrypted: encrypted)
                         }
                         ForEach(soundSources) { source in
-                            soundSourceRow(source)
+                            soundSourceRow(source, encrypted: encrypted)
                         }
                         ForEach(loose) { asset in
-                            row(for: asset)
+                            row(for: asset, encrypted: encrypted)
                         }
                         ForEach(groups) { group in
-                            stemGroupRow(group)
+                            stemGroupRow(group, encrypted: encrypted)
                         }
                     } header: {
                         HStack {
@@ -288,9 +303,47 @@ struct BinView: View {
                 }
             }
 
-            subtitleSourcesSection
+            subtitleSourcesSection(encrypted: encrypted)
         }
         .listStyle(.sidebar)
+        // A sidebar list paints the window's vibrant material behind its rows,
+        // so the pane let whatever was behind the window show through — the
+        // only panel that did (#1). Hidden, the navigator's own panel surface
+        // shows.
+        .scrollContentBackground(.hidden)
+        .background(Theme.panel)
+        // A clip clicked on the timeline or in the Composition pane brings
+        // its row into view — only when it is not in view already, and by as
+        // little as it takes (no anchor), so clicking clip after clip does
+        // not re-centre the list each time.
+        .onReceive(link.$revealSerial.dropFirst()) { _ in
+            guard let id = link.revealID, visibleRows.needsScroll(to: id) else { return }
+            withAnimation(.easeOut(duration: 0.15)) { proxy.scrollTo(id) }
+        }
+        // The Bin is not there while the navigator shows another tab: a clip
+        // clicked then selected (or pointed at) a row nobody could see.
+        // Coming back to Assets shows it.
+        .onAppear {
+            guard let id = BinVisibleRows.rowToShow(revealed: link.revealedID, selected: selectedAssetID)
+            else { return }
+            // Once the list has laid its first rows out.
+            DispatchQueue.main.async {
+                if visibleRows.needsScroll(to: id) { proxy.scrollTo(id) }
+            }
+        }
+        // Leaving the Bin with a name half typed writes it, as clicking
+        // elsewhere does.
+        .onDisappear {
+            if rename.isEditing { rename.commit() }
+        }
+        }
+    }
+
+    /// A row's ground: the selection — accent fill and outline — or, when the
+    /// row's essence is under the pointer on the timeline or in the
+    /// Composition pane, a lighter accent fill and a thinner outline (#30).
+    private func rowBackground(for id: UUID) -> some View {
+        BinRowGround(id: id, selected: selectedAssetID == id, link: link, visibleRows: visibleRows)
     }
 
     /// Authored subtitle sources.
@@ -300,7 +353,7 @@ struct BinView: View {
     /// Reels outline, because from the user's side both answer "what do I have
     /// to place on a reel?". The outline is for package structure.
     @ViewBuilder
-    private var subtitleSourcesSection: some View {
+    private func subtitleSourcesSection(encrypted: DCPExportEncryption.EncryptedItems) -> some View {
         let sources = store.project.subtitleSources
         if !sources.isEmpty {
             Section {
@@ -321,20 +374,13 @@ struct BinView: View {
                                 .foregroundStyle(.secondary)
                         }
                         Spacer()
+                        if encrypted.contains(sourceID: source.id) {
+                            ExportEncryptionBadge()
+                        }
                     }
                     .padding(.vertical, 2)
                     .padding(.horizontal, 6)
-                    .background {
-                        RoundedRectangle(cornerRadius: 6)
-                            .fill(selectedAssetID == source.id
-                                  ? AnyShapeStyle(Color.accentColor.opacity(0.22))
-                                  : AnyShapeStyle(Color.clear))
-                            .overlay {
-                                RoundedRectangle(cornerRadius: 6)
-                                    .strokeBorder(Color.accentColor,
-                                                  lineWidth: selectedAssetID == source.id ? 1 : 0)
-                            }
-                    }
+                    .background { rowBackground(for: source.id) }
                     .scaleEffect(draggingAssetID == source.id ? 1.02 : 1)
                     .shadow(color: .black.opacity(draggingAssetID == source.id ? 0.45 : 0),
                             radius: draggingAssetID == source.id ? 8 : 0, y: 3)
@@ -411,6 +457,8 @@ struct BinView: View {
                             }
                         }
                         Divider()
+                        EncryptAtExportMenuItem(model: model)
+                        Divider()
                         Button("Remove from Project", role: .destructive) {
                             onRemoveSource(source.id)
                         }
@@ -455,21 +503,22 @@ struct BinView: View {
         return parts.joined(separator: " · ")
     }
 
-    private func row(for asset: DCPPoolAsset) -> some View {
+    private func row(for asset: DCPPoolAsset,
+                     encrypted: DCPExportEncryption.EncryptedItems) -> some View {
         HStack(spacing: 8) {
             Image(systemName: DCPPoolAssetSection.symbol(for: asset.kind))
                 .foregroundStyle(DCPPoolAssetSection.colour(for: asset.kind))
                 .frame(width: 16)
             VStack(alignment: .leading, spacing: 1) {
-                if renamingAssetID == asset.id {
-                    TextField("", text: $renameDraft)
+                if rename.assetID == asset.id {
+                    TextField("", text: $rename.text)
                         .textFieldStyle(.roundedBorder)
                         .font(.body)
                         .focused($renameFieldFocused)
-                        .onSubmit { commitRename(asset) }
-                        .onExitCommand { renamingAssetID = nil }
+                        .onSubmit { rename.commit() }
+                        .onExitCommand { rename.cancel() }
                         .onChange(of: renameFieldFocused) { _, focused in
-                            if !focused && renamingAssetID == asset.id { commitRename(asset) }
+                            if !focused && rename.assetID == asset.id { rename.commit() }
                         }
                 } else {
                     Text(asset.name)
@@ -516,20 +565,13 @@ struct BinView: View {
                 .foregroundStyle(.secondary)
                 .help(Text("Encrypted — content key ID \(asset.keyID?.uuidString ?? "unknown")"))
             }
+            if encrypted.contains(path: asset.path) {
+                ExportEncryptionBadge()
+            }
         }
         .padding(.vertical, 2)
         .padding(.horizontal, 6)
-        .background {
-            RoundedRectangle(cornerRadius: 6)
-                .fill(selectedAssetID == asset.id
-                      ? AnyShapeStyle(Color.accentColor.opacity(0.22))
-                      : AnyShapeStyle(Color.clear))
-                .overlay {
-                    RoundedRectangle(cornerRadius: 6)
-                        .strokeBorder(Color.accentColor,
-                                      lineWidth: selectedAssetID == asset.id ? 1 : 0)
-                }
-        }
+        .background { rowBackground(for: asset.id) }
         // The row lifts and casts a shadow while it is being dragged, so the
         // thing under the cursor is visibly the thing you picked up. Without
         // it the list looks inert and a drag reads as a failed click.
@@ -540,7 +582,16 @@ struct BinView: View {
         .animation(.easeOut(duration: 0.12), value: draggingAssetID)
         .animation(.easeOut(duration: 0.12), value: selectedAssetID)
         .contentShape(Rectangle())
-        .onTapGesture { selectedAssetID = asset.id }
+        // A click selects; the second click of a double-click renames, as
+        // Rename… does (#16). Read off the event rather than with a
+        // count-2 gesture, which would hold every single click back until
+        // the double-click interval had passed.
+        .onTapGesture {
+            selectedAssetID = asset.id
+            if BinRowClick.action(clickCount: BinRowClick.clickCount(of: NSApp.currentEvent)) == .rename {
+                beginRename(asset)
+            }
+        }
         .onDrag {
             // Dragging implies selecting: you cannot drag something you have
             // not picked, and doing both makes the source obvious once the
@@ -562,13 +613,14 @@ struct BinView: View {
     /// Dragging the group drags its first stem, and a stem dropped on a sound
     /// slot brings its whole set into Import Audio for that reel.
     @ViewBuilder
-    private func stemGroupRow(_ group: DCPStemGroup) -> some View {
+    private func stemGroupRow(_ group: DCPStemGroup,
+                              encrypted: DCPExportEncryption.EncryptedItems) -> some View {
         let lead = group.assets[0]
         let layout = group.layout.displayName
         let stemsText = "\(group.assets.count)"
         DisclosureGroup {
             ForEach(group.assets) { asset in
-                row(for: asset)
+                row(for: asset, encrypted: encrypted)
             }
         } label: {
             HStack(spacing: 8) {
@@ -626,7 +678,8 @@ struct BinView: View {
     /// A linked video: what it becomes, and that it is encoded at export.
     /// Settings… re-opens Import Video on it — nothing was encoded, so a
     /// colour or crop changed now costs nothing.
-    private func pictureSourceRow(_ source: DCPPictureSource) -> some View {
+    private func pictureSourceRow(_ source: DCPPictureSource,
+                                  encrypted: DCPExportEncryption.EncryptedItems) -> some View {
         let size = source.aspect.size(in: source.container)
         let shape = "\(source.container.namingTag) \(source.aspect.namingTag) \(size.width)×\(size.height)"
         return HStack(spacing: 8) {
@@ -645,20 +698,13 @@ struct BinView: View {
             Spacer(minLength: 4)
             Text(verbatim: Self.clock(source.durationSeconds))
                 .font(.caption.monospacedDigit())
+            if encrypted.contains(sourceID: source.id) {
+                ExportEncryptionBadge()
+            }
         }
         .padding(.vertical, 2)
         .padding(.horizontal, 6)
-        .background {
-            RoundedRectangle(cornerRadius: 6)
-                .fill(selectedAssetID == source.id
-                      ? AnyShapeStyle(Color.accentColor.opacity(0.22))
-                      : AnyShapeStyle(Color.clear))
-                .overlay {
-                    RoundedRectangle(cornerRadius: 6)
-                        .strokeBorder(Color.accentColor,
-                                      lineWidth: selectedAssetID == source.id ? 1 : 0)
-                }
-        }
+        .background { rowBackground(for: source.id) }
         .contentShape(Rectangle())
         .onTapGesture { selectedAssetID = source.id }
         .onDrag {
@@ -668,6 +714,8 @@ struct BinView: View {
         .contextMenu {
             placeOnReelMenu(sourceID: source.id)
             Button("Settings…") { model.editPictureSource(source.id) }
+            Divider()
+            EncryptAtExportMenuItem(model: model)
             Divider()
             Button("Reveal in Finder") {
                 NSWorkspace.shared.activateFileViewerSelecting([URL(fileURLWithPath: source.path)])
@@ -681,7 +729,8 @@ struct BinView: View {
         }
     }
 
-    private func soundSourceRow(_ source: DCPSoundSource) -> some View {
+    private func soundSourceRow(_ source: DCPSoundSource,
+                                encrypted: DCPExportEncryption.EncryptedItems) -> some View {
         let files = source.routing.sourceFiles()
         let filesText = "\(files.count)"
         let layout = source.layout.displayName
@@ -705,20 +754,13 @@ struct BinView: View {
             Spacer(minLength: 4)
             Text(verbatim: Self.clock(source.durationSeconds))
                 .font(.caption.monospacedDigit())
+            if encrypted.contains(sourceID: source.id) {
+                ExportEncryptionBadge()
+            }
         }
         .padding(.vertical, 2)
         .padding(.horizontal, 6)
-        .background {
-            RoundedRectangle(cornerRadius: 6)
-                .fill(selectedAssetID == source.id
-                      ? AnyShapeStyle(Color.accentColor.opacity(0.22))
-                      : AnyShapeStyle(Color.clear))
-                .overlay {
-                    RoundedRectangle(cornerRadius: 6)
-                        .strokeBorder(Color.accentColor,
-                                      lineWidth: selectedAssetID == source.id ? 1 : 0)
-                }
-        }
+        .background { rowBackground(for: source.id) }
         .contentShape(Rectangle())
         .onTapGesture { selectedAssetID = source.id }
         .onDrag {
@@ -727,9 +769,14 @@ struct BinView: View {
         }
         .contextMenu {
             placeOnReelMenu(sourceID: source.id)
-            // The routing, the files and the layout — the same word the
-            // picture sources use for the same thing.
-            Button("Edit Audio Routing…") { model.editSoundSource(source.id) }
+            // Which file feeds each channel, and the layout: Import Audio,
+            // reopened on this sound (#18). Not "routing": that word is the
+            // monitoring matrix of the Audio Routing window, which changes
+            // what is heard and nothing in the package.
+            Button("Edit Audio Channels…") { model.editChannels(of: source.id) }
+                .help(String(localized: "Change which file feeds each channel, replace a file, or change the layout. Every reel this sound is on keeps it."))
+            Divider()
+            EncryptAtExportMenuItem(model: model)
             Divider()
             Button("Reveal in Finder") {
                 NSWorkspace.shared.activateFileViewerSelecting(source.routing.sourceFiles())
@@ -896,8 +943,16 @@ struct BinView: View {
             // A WAV becomes a sound asset through Import Audio, then goes on
             // the reels the operator puts it on. This item used to be greyed
             // out, pointing at a menu somewhere else.
-            Button("Import as Sound Asset…") { model.importSound(of: asset) }
+            Button("Import as Sound Asset…") { model.editChannels(of: asset.id) }
                 .help(String(localized: "Open Import Audio with this file: its channels are wrapped into one sound track file and added to Assets, ready to place on a reel."))
+        }
+        // A sound track file's channels are inside it (#18): said here, where
+        // the question is asked, rather than by a missing entry.
+        let channels = SoundChannelEditing.forBinItem(asset.id, in: store)
+        if channels == .wrappedTrackFile {
+            Button("Edit Audio Channels…") { model.editChannels(of: asset.id) }
+                .disabled(!channels.isEnabled)
+                .help(String(localized: "This sound track file is already wrapped: its channels and their layout are inside it. Unwrap Essence… gives its WAV back, to import again with another layout."))
         }
 
         Divider()
@@ -908,8 +963,15 @@ struct BinView: View {
         // stays in the project — the package keeps the file names it has.
         Button("Rename\u{2026}") { beginRename(asset) }
         if asset.isRenamed {
-            Button("Reset Name to File Name") { applyRename(asset, to: "") }
+            Button("Reset Name to File Name") { applyRename(asset.id, to: "") }
         }
+
+        Divider()
+
+        // Package-wide, and the item says so: the writer encrypts every track
+        // file a package writes and has no per-asset choice. Offered on the
+        // asset because that is where an easyDCP user looks for it.
+        EncryptAtExportMenuItem(model: model)
 
         Divider()
 
@@ -934,24 +996,31 @@ struct BinView: View {
 
     // MARK: Renaming
 
+    /// Rename… and a double-click on the row: one path. The draft is a
+    /// pending edit from the moment the field opens, so a save, an export or
+    /// quitting with the field still open writes what was typed.
     private func beginRename(_ asset: DCPPoolAsset) {
-        renameDraft = asset.name
-        renamingAssetID = asset.id
+        let store = store
+        let model = model
+        rename.begin(assetID: asset.id, name: asset.name, registry: model.pendingEdits) { id, name in
+            BinView.applyRename(id, to: name, store: store, model: model)
+        }
         // The field has to exist before it can take focus.
         DispatchQueue.main.async { renameFieldFocused = true }
     }
 
-    private func commitRename(_ asset: DCPPoolAsset) {
-        applyRename(asset, to: renameDraft)
+    private func applyRename(_ id: UUID, to newName: String) {
+        Self.applyRename(id, to: newName, store: store, model: model)
     }
 
     /// An empty name resets to the file name — `DCPAssetPool.rename` decides
-    /// that, so the menu's "Reset" and an emptied field agree.
-    private func applyRename(_ asset: DCPPoolAsset, to newName: String) {
-        renamingAssetID = nil
-        guard newName.trimmingCharacters(in: .whitespacesAndNewlines) != asset.name else { return }
+    /// that, so the menu's "Reset" and an emptied field agree. An unchanged
+    /// name is not an edit: no undo step, no dirty document.
+    static func applyRename(_ id: UUID, to newName: String, store: DCPProjectStore, model: AlphaDCPModel) {
+        guard let asset = store.project.assetPool.assets.first(where: { $0.id == id }),
+              newName.trimmingCharacters(in: .whitespacesAndNewlines) != asset.name else { return }
         store.snapshotForUndo()
-        store.renamePoolAsset(asset.id, to: newName)
+        store.renamePoolAsset(id, to: newName)
         model.markDirty()
     }
 
@@ -1028,6 +1097,87 @@ struct BinView: View {
 
     private func importFiles(_ dropped: [URL]) {
         model.importFiles(dropped)
+    }
+}
+
+// MARK: - Clicks on a row
+
+/// What a click on a Bin row does. Before #16 a double-click did nothing a
+/// single click did not: it selected the row (and showed it in Inspect) twice.
+/// Selecting stays on every click; the second click of a double-click also
+/// opens the name for editing.
+enum BinRowClick: Equatable {
+    case select
+    case rename
+
+    static func action(clickCount: Int) -> BinRowClick {
+        clickCount == 2 ? .rename : .select
+    }
+
+    /// The click count of `event` when it is a mouse click, 1 otherwise.
+    /// A row is also activated from the keyboard or by VoiceOver, and
+    /// `clickCount` raises on any event that is not a mouse event.
+    static func clickCount(of event: NSEvent?) -> Int {
+        guard let event else { return 1 }
+        switch event.type {
+        case .leftMouseDown, .leftMouseUp, .rightMouseDown, .rightMouseUp, .otherMouseDown, .otherMouseUp:
+            return event.clickCount
+        default:
+            return 1
+        }
+    }
+}
+
+// MARK: - Rows lit from elsewhere (#30)
+
+/// The rows of the Bin on screen. A box rather than state: the rows report
+/// as they appear and go, and that must not redraw the list.
+final class BinVisibleRows {
+    private(set) var ids: Set<UUID> = []
+
+    func appeared(_ id: UUID) { ids.insert(id) }
+    func disappeared(_ id: UUID) { ids.remove(id) }
+
+    /// Whether bringing `id` into view needs a scroll.
+    func needsScroll(to id: UUID) -> Bool { !ids.contains(id) }
+
+    /// The row to bring into view when the Bin comes back: the one a click
+    /// on a clip pointed at, else the selection.
+    static func rowToShow(revealed: UUID?, selected: UUID?) -> UUID? {
+        revealed ?? selected
+    }
+}
+
+/// A Bin row's ground: the selection — accent fill and outline — or, when
+/// the row's essence is under the pointer on the timeline or in the
+/// Composition pane, or a click there pointed at it, a lighter fill and a
+/// thinner outline.
+///
+/// It listens to `AssetLink` for its own row only and keeps the answer in
+/// its own state: a hover crossing clips redraws the two grounds concerned,
+/// not the list.
+private struct BinRowGround: View {
+    let id: UUID
+    let selected: Bool
+    let link: AssetLink
+    let visibleRows: BinVisibleRows
+    @State private var lit = false
+
+    var body: some View {
+        let linked = lit && !selected
+        RoundedRectangle(cornerRadius: 6)
+            .fill(selected ? AnyShapeStyle(Color.accentColor.opacity(0.22))
+                  : linked ? AnyShapeStyle(Color.accentColor.opacity(0.12))
+                  : AnyShapeStyle(Color.clear))
+            .overlay {
+                RoundedRectangle(cornerRadius: 6)
+                    .strokeBorder(Color.accentColor.opacity(selected ? 1 : 0.55),
+                                  lineWidth: selected || linked ? 1 : 0)
+            }
+            .animation(.easeOut(duration: 0.1), value: linked)
+            .onReceive(link.isLit(id)) { lit = $0 }
+            .onAppear { visibleRows.appeared(id) }
+            .onDisappear { visibleRows.disappeared(id) }
     }
 }
 

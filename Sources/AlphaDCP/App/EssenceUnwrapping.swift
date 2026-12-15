@@ -48,7 +48,7 @@ extension AlphaDCPModel {
                     }
                 } catch {
                     await MainActor.run {
-                        self.show(error.localizedDescription, duration: 10)
+                        self.warnUntilDismissed(error.localizedDescription)
                     }
                 }
             }

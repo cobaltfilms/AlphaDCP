@@ -100,35 +100,107 @@ private struct GeneralPreferences: View {
     }
 }
 
-/// The sound previews of linked sources and the sound read out of DCPs, with
-/// their size and a way to empty them (`ExportScratch.clearCaches`). They are
-/// also trimmed on their own at launch; this is for a disk that is full now.
+/// The sound previews of linked sources and the sound read out of DCPs: their
+/// size and a way to empty them (`ExportScratch.clearCaches`), and — for
+/// AlphaDCP's own previews only — how long they are kept, how large they may
+/// grow and where they go (`CacheSettings`, GitHub issue
+/// cobaltfilms/AlphaDCP#32). Nothing here touches the disk on the main
+/// thread: the chosen folder may be on a share that hangs.
 private struct CachesSection: View {
     @State private var bytes: Int64?
     @State private var clearing = false
     @State private var confirming = false
     @State private var freed: Int64?
+    /// 0 is "never" / "no limit", as `CacheSettings` stores them.
+    @AppStorage(CacheSettings.Key.maxAgeDays) private var maxAgeDays = CacheSettings.defaultMaxAgeDays
+    @AppStorage(CacheSettings.Key.maxGigabytes) private var maxGigabytes = CacheSettings.defaultMaxGigabytes
+    @State private var folder = CacheSettings.load().folder
+    /// The last resolution, never waited for (`CacheLocationMonitor`).
+    @State private var resolved = CacheLocationMonitor.shared.current
+    /// The previews a change of location left behind, offered for clearing.
+    @State private var leftBehind: LeftBehind?
+    @State private var unusable: String?
+
+    struct LeftBehind: Identifiable {
+        let id = UUID()
+        let previewCache: URL
+        /// The default location is swept at every launch whatever is chosen;
+        /// another folder no longer is.
+        let isDefault: Bool
+    }
 
     var body: some View {
         Section {
-            LabeledContent("Caches") {
-                HStack {
-                    if let bytes {
-                        Text(verbatim: Self.format(bytes))
-                            .foregroundStyle(.secondary)
-                            .monospacedDigit()
+            sizeRow
+                // Attached to one row, not to the Section: a Form applies a
+                // Section's modifiers to each of its rows, and every change
+                // would have swept once per row.
+                .task { await refreshLocation(); await measure() }
+                // A choice of limits applies now, not at the next launch.
+                .onChange(of: maxAgeDays) { _, _ in Task { await sweepPreviews() } }
+                .onChange(of: maxGigabytes) { _, _ in Task { await sweepPreviews() } }
+                // The chosen disk connected or ejected while Settings is open.
+                .onReceive(NSWorkspace.shared.notificationCenter.publisher(for: NSWorkspace.didMountNotification)) { _ in
+                    Task { await refreshLocation() }
+                }
+                .onReceive(NSWorkspace.shared.notificationCenter.publisher(for: NSWorkspace.didUnmountNotification)) { _ in
+                    Task { await refreshLocation() }
+                }
+                .confirmationDialog("Clear the caches?", isPresented: $confirming) {
+                    Button("Clear Caches", role: .destructive) { Task { await clear() } }
+                } message: {
+                    Text("Everything is made again when it is next needed: the next play of each project waits while its sound is prepared.")
+                }
+                .confirmationDialog("Clear the previews in the old location?", isPresented: offeringOld, presenting: leftBehind) { old in
+                    Button("Clear Old Previews", role: .destructive) { Task { await clearOld(old) } }
+                    Button("Leave Them", role: .cancel) { leftBehind = nil }
+                } message: { old in
+                    if old.isDefault {
+                        Text("Nothing was moved: previews are made again in the new location when they are needed. Left where they are, the old ones are still trimmed at every launch.")
                     } else {
-                        Text("Measuring…")
-                            .foregroundStyle(.secondary)
+                        Text("Nothing was moved: previews are made again in the new location when they are needed. Left where they are, the old ones are no longer looked after by AlphaDCP.")
                     }
-                    if clearing {
-                        ProgressView().controlSize(.small)
-                    }
-                    Button("Clear Caches…") { confirming = true }
-                        .disabled(clearing || bytes == 0)
+                }
+            Picker("Remove when unused for", selection: $maxAgeDays) {
+                ForEach(Self.choices(CacheSettings.maxAgeChoices, current: maxAgeDays), id: \.self) { days in
+                    Self.ageLabel(days).tag(days)
                 }
             }
-            Text("Sound previews of linked sources and the sound read out of DCPs, kept so playback starts at once. AlphaDCP removes what has not been used for two weeks and keeps them under 15 GB. Clearing them costs the next play a wait, never a project.")
+            Picker("Keep them under", selection: $maxGigabytes) {
+                ForEach(Self.choices(CacheSettings.maxGigabyteChoices, current: maxGigabytes), id: \.self) { size in
+                    Self.sizeLabel(size).tag(size)
+                }
+            }
+            LabeledContent("Location") {
+                HStack {
+                    Text(verbatim: Self.displayPath(folder?.url ?? CacheLocation.systemCaches))
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                        .truncationMode(.middle)
+                        .help(Text(verbatim: (folder?.url ?? CacheLocation.systemCaches).path))
+                    Button("Choose…") { choose() }
+                    Button("Reset to Default") { setFolder(nil) }
+                        .disabled(folder == nil)
+                }
+            }
+            if resolved.isFallback, let folder {
+                Label {
+                    Text("“\(folder.url.lastPathComponent)” is not available — its disk may not be connected. The previews are kept in the default location until it is back; playback and export carry on.")
+                } icon: {
+                    Image(systemName: "exclamationmark.triangle.fill")
+                        .foregroundStyle(.yellow)
+                }
+                .font(.caption)
+            }
+            if let unusable {
+                Text("AlphaDCP can't keep its previews in “\(unusable)”. Choose another folder.")
+                    .font(.caption)
+                    .foregroundStyle(.orange)
+            }
+            Text("Sound previews of linked sources and the sound read out of DCPs, kept so playback starts at once. Clearing them costs the next play a wait, never a project.")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+            Text("The limits and the location apply to AlphaDCP's sound previews, kept in a folder named AlphaDCP inside the location; nothing else there is touched. The sound read out of DCPs is shared with AlphaSUB and kept by the shared rule: two weeks unused, 15 GB.")
                 .font(.caption)
                 .foregroundStyle(.secondary)
             if let freed {
@@ -136,16 +208,121 @@ private struct CachesSection: View {
                     .font(.caption)
             }
         }
-        .task { await measure() }
-        .confirmationDialog("Clear the caches?", isPresented: $confirming) {
-            Button("Clear Caches", role: .destructive) { Task { await clear() } }
-        } message: {
-            Text("Everything is made again when it is next needed: the next play of each project waits while its sound is prepared.")
+    }
+
+    private var sizeRow: some View {
+        LabeledContent("Caches") {
+            HStack {
+                if let bytes {
+                    Text(verbatim: Self.format(bytes))
+                        .foregroundStyle(.secondary)
+                        .monospacedDigit()
+                } else {
+                    Text("Measuring…")
+                        .foregroundStyle(.secondary)
+                }
+                if clearing {
+                    ProgressView().controlSize(.small)
+                }
+                Button("Clear Caches…") { confirming = true }
+                    .disabled(clearing || bytes == 0)
+            }
         }
     }
 
+    private var offeringOld: Binding<Bool> {
+        Binding(get: { leftBehind != nil }, set: { if !$0 { leftBehind = nil } })
+    }
+
+    // MARK: Limits
+
+    /// The offered choices as stored values (0 for nil), plus the stored one
+    /// if it is none of them, so the picker never shows a blank.
+    private static func choices(_ offered: [Int?], current: Int) -> [Int] {
+        let values = offered.map { $0 ?? 0 }
+        return values.contains(current) ? values : values + [current]
+    }
+
+    private static func ageLabel(_ days: Int) -> Text {
+        switch days {
+        case 0: return Text("Never")
+        case 7: return Text("1 week")
+        case 14: return Text("2 weeks")
+        case 30: return Text("1 month")
+        case 90: return Text("3 months")
+        default: return Text("\(days) days")
+        }
+    }
+
+    private static func sizeLabel(_ gigabytes: Int) -> Text {
+        gigabytes == 0 ? Text("No limit") : Text("\(gigabytes) GB")
+    }
+
+    // MARK: Location
+
+    private func choose() {
+        let panel = NSOpenPanel()
+        panel.canChooseDirectories = true
+        panel.canChooseFiles = false
+        panel.canCreateDirectories = true
+        panel.allowsMultipleSelection = false
+        panel.prompt = String(localized: "Use This Folder")
+        panel.message = String(localized: "AlphaDCP keeps its previews in a folder named AlphaDCP inside the folder you choose.")
+        panel.directoryURL = folder?.url
+        guard panel.runModal() == .OK, let url = panel.url?.standardizedFileURL else { return }
+        Task {
+            // Its volume, or a marker written there: off the main thread.
+            let chosen = await Task.detached(priority: .userInitiated) { CacheLocation.choose(url) }.value
+            guard let chosen else {
+                unusable = url.lastPathComponent
+                return
+            }
+            unusable = nil
+            setFolder(chosen)
+        }
+    }
+
+    /// Nothing is moved: a feature's previews are gigabytes, and they are made
+    /// again where they are next needed. What is left in the folder that was
+    /// in use is offered for clearing, off the main thread.
+    private func setFolder(_ new: CacheSettings.Folder?) {
+        if new == nil { unusable = nil }
+        let before = resolved.previewCache
+        CacheSettings.setFolder(new)
+        folder = new
+        Task {
+            await refreshLocation()
+            guard before.standardizedFileURL != resolved.previewCache.standardizedFileURL else { return }
+            let isDefault = before.standardizedFileURL == DCPSourcePreview.defaultCache.standardizedFileURL
+            let left = await Task.detached(priority: .utility) { ExportScratch.previewSize(at: before) }.value
+            if left > 0 { leftBehind = LeftBehind(previewCache: before, isDefault: isDefault) }
+            await measure()
+        }
+    }
+
+    /// Resolved on the monitor's queue, never here.
+    private func refreshLocation() async {
+        folder = CacheSettings.load().folder
+        resolved = await withCheckedContinuation { continuation in
+            CacheLocationMonitor.shared.refresh { continuation.resume(returning: $0) }
+        }
+    }
+
+    // MARK: Work, off the main thread
+
+    /// One measure at a time, however often Settings is shown.
+    private static let measuring = SingleFlight<Int64>(label: "AlphaDCP.CachesSection.measure")
+
     private func measure() async {
-        bytes = await Task.detached(priority: .utility) { ExportScratch.cacheSize() }.value
+        bytes = await withCheckedContinuation { continuation in
+            Self.measuring.run({ ExportScratch.cacheSize() }) { continuation.resume(returning: $0) }
+        }
+    }
+
+    /// The previews only: the sound read out of DCPs keeps the shared rule.
+    private func sweepPreviews() async {
+        _ = await Task.detached(priority: .utility) { ExportScratch.sweepPreviews() }.value
+        await measure()
     }
 
     private func clear() async {
@@ -155,8 +332,23 @@ private struct CachesSection: View {
         await measure()
     }
 
+    private func clearOld(_ old: LeftBehind) async {
+        leftBehind = nil
+        clearing = true
+        freed = await Task.detached(priority: .userInitiated) {
+            ExportScratch.clearPreviewCache(at: old.previewCache)
+        }.value
+        clearing = false
+        await measure()
+    }
+
     private static func format(_ bytes: Int64) -> String {
         ByteCountFormatter.string(fromByteCount: bytes, countStyle: .file)
+    }
+
+    /// The home folder as ~, as the Finder's Go to Folder writes it.
+    private static func displayPath(_ url: URL) -> String {
+        (url.path as NSString).abbreviatingWithTildeInPath
     }
 }
 
@@ -193,7 +385,7 @@ private struct MetadataDefaultsPreferences: View {
                 TextField("Facility", text: $facility, prompt: Text("Not specified"))
                 TextField("Distributor", text: $distributor, prompt: Text("Not specified"))
                 TextField("Chain", text: $chain, prompt: Text("Not specified"))
-                TextField("Release territory", text: $territory, prompt: Text("e.g. BE, FR, INT"))
+                TextField("Release territory", text: $territory, prompt: Text("e.g. BE, FR, INT or 001"))
                 TextField("Luminance (foot-lamberts)", text: $luminance, prompt: Text(verbatim: "14"))
             } header: {
                 Text("New project metadata")
@@ -202,8 +394,33 @@ private struct MetadataDefaultsPreferences: View {
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
+            NewProjectEncryptionSection()
+            NamingPresetsFolderSection()
         }
         .formStyle(.grouped)
+    }
+}
+
+/// This Mac's "encrypt new projects" (`EncryptionDefaults`), which started
+/// from the export window's old per-Mac switch. The project's own choice is
+/// in File ▸ Encrypt DCP at Export.
+struct NewProjectEncryptionSection: View {
+    @State private var encrypt = false
+
+    var body: some View {
+        Section {
+            Toggle("Encrypt new projects", isOn: $encrypt)
+                .onChange(of: encrypt) { _, value in
+                    EncryptionDefaults.current.encryptNewProjects = value
+                }
+        } header: {
+            Text("Encryption")
+        } footer: {
+            Text("A SMPTE project created on this Mac starts marked to be encrypted. Imported packages and projects made before are not marked: they ask once, at their first export on this Mac.")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+        }
+        .onAppear { encrypt = EncryptionDefaults.current.encryptNewProjects }
     }
 }
 

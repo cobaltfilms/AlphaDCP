@@ -80,7 +80,7 @@ final class SubtitleReformatModelTests: XCTestCase {
         XCTAssertTrue(model.importDCP(at: package))
         XCTAssertFalse(model.isDirty, "an import is not an edit")
         // Whatever the import had to say is not what these tests read.
-        model.message = nil
+        model.dismissMessage()
         return model
     }
 
@@ -487,7 +487,7 @@ final class SubtitleReformatModelTests: XCTestCase {
         XCTAssertNil(model.reformatSubtitles(restyle, sourceIDs: ids, confirmed: two))
         XCTAssertEqual(model.message, changedMeanwhile)
 
-        model.message = nil
+        model.dismissMessage()
         let three = try question(model, restyle, ids)
         XCTAssertEqual(three.changing.count, 3)
         store.setHandoffLink(sourceID: ids[2], archive: archive)
@@ -509,7 +509,7 @@ final class SubtitleReformatModelTests: XCTestCase {
         XCTAssertNotNil(model.reformatSubtitles(restyle, sourceIDs: [ids[1]]), "reel 2 already has the look")
         store.setHandoffLink(sourceID: ids[1],
                              archive: URL(fileURLWithPath: "/tmp/reformat-survey.alphasub"))
-        model.message = nil
+        model.dismissMessage()
 
         let asked = try question(model, restyle, ids)
         XCTAssertEqual(asked.changing.map(\.sourceID), [ids[0], ids[2]])
@@ -585,7 +585,7 @@ final class SubtitleReformatModelTests: XCTestCase {
         XCTAssertEqual(model.reformatOtherCompositionTitles(for: targets()), [original.title])
 
         // The question was put before the copy existed and said nothing of it.
-        model.message = nil
+        model.dismissMessage()
         XCTAssertNil(model.reformatSubtitles(restyle, sourceIDs: ids, confirmed: asked))
         XCTAssertEqual(model.message, changedMeanwhile)
 

@@ -54,6 +54,9 @@ final class DetachedPanelController: ObservableObject {
     /// Tear a panel off into its own window, or bring it forward if it is
     /// already out.
     ///
+    /// - Parameter onClose: Called once when the window closes, however it
+    ///   is closed — for what must not outlive it (a meter's display timer),
+    ///   rather than trusting the view's `onDisappear`.
     /// - Parameter invalidation: Fires when the context the content was built
     ///   against has been replaced — typically the project's store. On each
     ///   fire the panel's view tree is rebuilt from `content`, so `content`
@@ -64,6 +67,7 @@ final class DetachedPanelController: ObservableObject {
                                title: String,
                                defaultSize: CGSize = CGSize(width: 720, height: 520),
                                invalidation: AnyPublisher<Void, Never>? = nil,
+                               onClose: (() -> Void)? = nil,
                                @ViewBuilder content: @escaping () -> Content) {
         if let existing = windows[id] {
             existing.makeKeyAndOrderFront(nil)
@@ -74,16 +78,7 @@ final class DetachedPanelController: ObservableObject {
         let hostingController = NSHostingController(
             rootView: PanelRootView(coordinator: coordinator, builder: content))
 
-        // A normal title bar, deliberately: with `.fullSizeContentView` the
-        // content rect covers the title-bar area and the panel's own header
-        // slides under the traffic-light buttons.
-        let window = NSWindow(
-            contentRect: NSRect(origin: .zero, size: defaultSize),
-            styleMask: [.titled, .closable, .miniaturizable, .resizable],
-            backing: .buffered,
-            defer: false)
-        window.title = title
-        window.isReleasedWhenClosed = false      // we hold it; AppKit must not free it
+        let window = Self.makePanelWindow(title: title, size: defaultSize)
         window.contentViewController = hostingController
         // The hosting controller may propose its own fitting size when it is
         // installed; `defaultSize` is what the caller asked for, so restate
@@ -103,13 +98,42 @@ final class DetachedPanelController: ObservableObject {
         // this the tab would stay hidden with no way to bring it back.
         observers[id] = NotificationCenter.default.addObserver(
             forName: NSWindow.willCloseNotification, object: window, queue: .main) { [weak self] _ in
-                MainActor.assumeIsolated { self?.forget(id) }
+                MainActor.assumeIsolated {
+                    onClose?()
+                    self?.forget(id)
+                }
             }
 
         windows[id] = window
         coordinators[id] = coordinator
         detached.insert(id)
         window.makeKeyAndOrderFront(nil)
+    }
+
+    /// The window a panel is torn off into.
+    ///
+    /// A floating panel, not a document window: an ordinary window went behind
+    /// the main one at the first click there, and a panel lost behind a
+    /// full-screen-sized window is a panel nobody finds again (#25). Floating
+    /// keeps it above every window of this app; hiding on deactivation keeps it
+    /// from floating over other applications as well.
+    ///
+    /// A normal title bar, deliberately: with `.fullSizeContentView` the
+    /// content rect covers the title-bar area and the panel's own header
+    /// slides under the traffic-light buttons.
+    static func makePanelWindow(title: String, size: CGSize) -> NSPanel {
+        let panel = NSPanel(
+            contentRect: NSRect(origin: .zero, size: size),
+            styleMask: [.titled, .closable, .miniaturizable, .resizable],
+            backing: .buffered,
+            defer: false)
+        panel.title = title
+        panel.isReleasedWhenClosed = false      // we hold it; AppKit must not free it
+        panel.isFloatingPanel = true
+        panel.hidesOnDeactivate = true
+        // Its text fields and tables take the keyboard like any window's.
+        panel.becomesKeyOnlyIfNeeded = false
+        return panel
     }
 
     /// Bring a panel back into the main window.
@@ -130,6 +154,14 @@ final class DetachedPanelController: ObservableObject {
     }
 
     func isDetached(_ id: String) -> Bool { detached.contains(id) }
+
+    /// Bring a torn-off panel's window forward, out of the Dock if it was
+    /// minimised; nothing if it is docked.
+    func bringForward(id: String) {
+        guard let window = windows[id] else { return }
+        if window.isMiniaturized { window.deminiaturize(nil) }
+        window.makeKeyAndOrderFront(nil)
+    }
 
     private func forget(_ id: String) {
         if let observer = observers.removeValue(forKey: id) {
@@ -185,6 +217,10 @@ private struct PanelRootView<Content: View>: View {
 /// screen this is the affordance that makes the app usable at all.
 struct DetachButton: View {
     let isDetached: Bool
+    /// When set, the button answers in a square this wide around its glyph,
+    /// not on the glyph alone — beside the scope strip's settings button,
+    /// which answers in its 20 pt box.
+    var hitSide: CGFloat? = nil
     let action: () -> Void
 
     var body: some View {
@@ -193,11 +229,19 @@ struct DetachButton: View {
             // so the gesture reads the same across both apps; in is its
             // mirror. A different icon for the same action in two apps of one
             // suite is a small thing that makes them feel unrelated.
-            Image(systemName: isDetached
-                  ? "rectangle.on.rectangle"
-                  : "macwindow.on.rectangle")
+            if let hitSide {
+                glyph
+                    .frame(width: hitSide, height: hitSide)
+                    .contentShape(Rectangle())
+            } else {
+                glyph
+            }
         }
         .buttonStyle(.borderless)
         .help(isDetached ? "Bring back into the main window" : "Open in a separate window")
+    }
+
+    private var glyph: some View {
+        Image(systemName: isDetached ? "rectangle.on.rectangle" : "macwindow.on.rectangle")
     }
 }

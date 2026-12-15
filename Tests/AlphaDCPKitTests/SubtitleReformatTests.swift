@@ -825,9 +825,11 @@ final class SubtitleReformatTests: XCTestCase {
     /// its own: the exporters write it at the track base, which is the track
     /// default. Were the default to move for the cues on the band, a cue that
     /// was not addressed would be dragged along — and no stored value puts it
-    /// back: as a percentage, a three-line cue written 12/12/12 comes out
-    /// 26/19/12, and a two-line line shift changes in SMPTE alone. So the
+    /// back: a three-line cue's stack rests on the base (26/19/12, its last
+    /// line at 12), and a two-line line shift changes in SMPTE alone. So the
     /// default stays, and the cues that move carry the new height themselves.
+    /// (The three-line cue was written 12/12/12, every line on the base, until
+    /// AlphaShared's line-stacking fix; that was the fault.)
     func testACueWrittenAtTheTrackBaseKeepsTheBaseWhereItWas() throws {
         var before = track(Array(repeating: hung(vertical: .percentage(8), custom: true), count: 4)
                            + [hung(vertical: .safeArea(.bottom), custom: true),
@@ -835,7 +837,7 @@ final class SubtitleReformatTests: XCTestCase {
                               hung(lines: 2, vertical: .lineShift(1), custom: true)])
         before.defaultVerticalPosition = .percentage(12)
         XCTAssertEqual(try smpte(before)[4...].map { $0.map(\.vposition) },
-                       [["12.0"], ["12.0", "12.0", "12.0"], ["12.0", "12.0"]])
+                       [["12.0"], ["26.0", "19.0", "12.0"], ["12.0", "12.0"]])
         XCTAssertEqual(try interop(before)[6].map(\.vposition), ["19.0", "12.0"],
                        "the two dialects do not stack a line shift alike")
 
@@ -913,19 +915,25 @@ final class SubtitleReformatTests: XCTestCase {
         XCTAssertEqual(reformat.impact(on: [before]).cuesMovedVertically, 5)
     }
 
-    /// A teletext row (every cue of an EBU STL import) is written by SMPTE as
-    /// its row number and by InterOp at the track base. In an InterOp package
-    /// a vertical reformat therefore moved every row cue with the default —
-    /// unaddressed — while the dry run, which read the SMPTE rule, said no
-    /// cue moved. A row cue is not on the band in either dialect, so it must
-    /// stay where each of them writes it.
+    /// A teletext row (every cue of an EBU STL import) is written by both
+    /// dialects on the preview's row grid, hung from the row's top; a block
+    /// with no room under its row is moved up to end on the track's bottom
+    /// margin — the base. (Before AlphaShared's row fix SMPTE wrote the row
+    /// number and InterOp the base, and a vertical reformat moved every row
+    /// cue of an InterOp package with the default while the dry run said no
+    /// cue moved.) A row cue is not on the band, so it must stay where each
+    /// dialect writes it — and as a block on the margin reads the base, the
+    /// base stays too.
     func testARowCueStaysWhereEachDialectWritesIt() throws {
         var before = track([hung(), hung(lines: 2), hung(),
                             hung(vertical: .row(20), custom: true),
                             hung(lines: 2, vertical: .row(20), custom: true)])
         before.defaultVerticalPosition = .percentage(8)
-        XCTAssertEqual(try smpte(before)[3...].map { $0.map(\.vposition) }, [["20"], ["20", "20"]])
-        XCTAssertEqual(try interop(before)[3...].map { $0.map(\.vposition) }, [["8.0"], ["15.0", "8.0"]])
+        // Row 20: one line fits under it; two do not, and end on the 8 % margin.
+        for (dialect, cues) in try bothDialects(before) {
+            XCTAssertEqual(cues[3...].map { $0.map(\.valign) }, [["top"], ["top", "top"]], dialect)
+            XCTAssertEqual(cues[3...].map { $0.map(\.vposition) }, [["79.2"], ["78.0", "85.0"]], dialect)
+        }
 
         let survey = SubtitleReformat.survey(of: [before])
         XCTAssertEqual(survey.cuesOnBand, 3)
@@ -936,11 +944,12 @@ final class SubtitleReformatTests: XCTestCase {
         let after = apply(reformat, to: before)
 
         try assertWrittenAsBefore(after, before, cues: [3, 4])
-        XCTAssertEqual(try interop(after)[3...].map { $0.map(\.vposition) }, [["8.0"], ["15.0", "8.0"]])
+        XCTAssertEqual(try interop(after)[3...].map { $0.map(\.vposition) }, [["79.2"], ["78.0", "85.0"]])
         for (dialect, cues) in try bothDialects(after) {
             XCTAssertEqual(cues[..<3].map { $0.map(\.vposition) }, [["12.0"], ["19.0", "12.0"], ["12.0"]], dialect)
         }
-        XCTAssertEqual(after.defaultVerticalPosition, .percentage(8), "InterOp writes the row cues at the base")
+        XCTAssertEqual(after.defaultVerticalPosition, .percentage(8),
+                       "the two-line row block ends on the base: moving it would move the block")
         XCTAssertEqual(Array(after.subtitles[3...]), Array(before.subtitles[3...]))
         XCTAssertEqual(reformat.impact(on: [before]).cuesMovedVertically, 3)
 
@@ -980,16 +989,22 @@ final class SubtitleReformatTests: XCTestCase {
         XCTAssertEqual(try interop(raised).map { $0.map(\.vposition) }, [["1.0"], ["1.0"]])
         XCTAssertEqual(reformat.impact(on: [low]).cuesMovedVertically, 2)
 
-        // The other way round: row cues InterOp already writes at 8 %, asked
-        // to go to 8 %, stay put there — but SMPTE had them on row 20.
-        var stl = track([hung(vertical: .row(20), custom: true), hung(vertical: .row(20), custom: true)])
-        stl.defaultVerticalPosition = .percentage(8)
+        // The other way round: two-line cues at a line shift, which InterOp
+        // already writes stacked on the 8 % base and SMPTE writes with both
+        // lines at the base. Asked to go to 8 %, they stay put in InterOp and
+        // are stacked in SMPTE. (Rows were this case until both dialects
+        // wrote them on the row grid.)
+        var shifted = track([hung(lines: 2, vertical: .lineShift(1), custom: true),
+                             hung(lines: 2, vertical: .lineShift(1), custom: true)])
+        shifted.defaultVerticalPosition = .percentage(8)
+        XCTAssertEqual(try interop(shifted).map { $0.map(\.vposition) }, [["15.0", "8.0"], ["15.0", "8.0"]])
+        XCTAssertEqual(try smpte(shifted).map { $0.map(\.vposition) }, [["8.0", "8.0"], ["8.0", "8.0"]])
         reformat.verticalPosition = 8
         reformat.movesCuesPlacedElsewhereVertically = true
-        let after = apply(reformat, to: stl)
-        XCTAssertEqual(try interop(after), try interop(stl))
-        XCTAssertNotEqual(try smpte(after), try smpte(stl))
-        XCTAssertEqual(reformat.impact(on: [stl]).cuesMovedVertically, 2)
+        let after = apply(reformat, to: shifted)
+        XCTAssertEqual(try interop(after), try interop(shifted))
+        XCTAssertNotEqual(try smpte(after), try smpte(shifted))
+        XCTAssertEqual(reformat.impact(on: [shifted]).cuesMovedVertically, 2)
     }
 
     // MARK: - Vertical: nothing exported changes
@@ -1135,21 +1150,21 @@ final class SubtitleReformatTests: XCTestCase {
         return track(cues)
     }
 
-    private func texts(_ lines: [[SubtitleReformat.ExportedLine]]) -> [[WrittenLine]] {
-        lines.map { $0.map { WrittenLine(valign: $0.valign, vposition: $0.vpositionText,
-                                         halign: $0.halign, hposition: $0.hpositionText) } }
+    private func texts(_ lines: [[DCPWrittenPlacement.Line]]) -> [[WrittenLine]] {
+        lines.map { $0.map { WrittenLine(valign: $0.valign, vposition: $0.vposition,
+                                         halign: $0.halign, hposition: $0.hposition) } }
     }
 
-    private func predicted(_ track: Track, dialect: SubtitleReformat.Dialect = .smpte) -> [[WrittenLine]] {
-        texts(track.subtitles.map { SubtitleReformat.exportedLines(of: $0, in: track, dialect: dialect) })
+    private func predicted(_ track: Track, dialect: DCPWrittenPlacement.Dialect = .smpte) -> [[WrittenLine]] {
+        texts(track.subtitles.map { DCPWrittenPlacement.lines(of: $0, in: track, dialect: dialect) })
     }
 
-    /// The dry run counts moved cues from a Kit port of the exporters' private
-    /// placement rules. A port that drifts would make the tab promise a number
-    /// of moves the package does not show, so it is held against each real
-    /// exporter for every cue shape, with and without a track default — and
-    /// against InterOp as much as SMPTE: with only the SMPTE rules ported, a
-    /// row cue that InterOp moved was reported as staying put.
+    /// The dry run counts moved cues from AlphaShared's `DCPWrittenPlacement`,
+    /// the function both exporters call (it replaced a Kit copy of their
+    /// rules, which drifted when the writer began stacking three-line cues).
+    /// Still held against each real exporter's XML for every cue shape, with
+    /// and without a track default, in both dialects: what the tab promises
+    /// is what the package shows.
     func testThePredictedLinesAreTheLinesEachExporterWrites() throws {
         var withDefault = zoo()
         withDefault.defaultVerticalPosition = .percentage(11)
@@ -1229,12 +1244,14 @@ final class SubtitleReformatTests: XCTestCase {
                 XCTAssertEqual(cues[i].last?.vposition, "10.0", "\(dialect): cue \(i) is on the band")
             }
         }
-        // Cue 7 hangs from the top, cue 9 is a teletext row, cue 13 has a
-        // top line and a "safe area, bottom" line: each is written at the
-        // base by at least one exporter.
+        // Cue 7 hangs from the top and cue 13 has a top line and a "safe
+        // area, bottom" line: each is written at the base. Cue 9 is a
+        // teletext row, written on the row grid in both dialects — compared
+        // with the export of the track before the reformat, not a literal.
         XCTAssertEqual(try smpte(after)[13], [WrittenLine(valign: "top", vposition: "8.0", halign: "center", hposition: "0.0"),
                                               WrittenLine(valign: "bottom", vposition: "8.0", halign: "center", hposition: "0.0")])
-        XCTAssertEqual(try interop(after)[9].map(\.vposition), ["8.0"])
+        XCTAssertEqual(try interop(after)[9], try interop(before)[9])
+        XCTAssertEqual(try smpte(after)[9], try smpte(before)[9])
         XCTAssertEqual(after.metadata, before.metadata, "the base is not moved, and no default is added")
         for i in [7, 9, 13] {
             XCTAssertEqual(after.subtitles[i], before.subtitles[i], "cue \(i) is not rewritten")

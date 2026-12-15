@@ -2,6 +2,7 @@ import SwiftUI
 import AlphaSubCore
 import AlphaSubDCPRead
 import AlphaSubDCPNaming
+import AlphaSubUI
 import AlphaSubVideo
 import AlphaDCPKit
 
@@ -36,16 +37,32 @@ struct AlphaDCPContentView: View {
         self.model = model
         self.engine = model.playbackEngine
         _playerWindows = StateObject(wrappedValue: DCPPlayerWindows(model: model))
+        // The tabs the operator left each pane on (see `WindowLayoutStore`).
+        let layout = WindowLayoutStore.shared
+        // A tab this build no longer has (the navigator's Compositions)
+        // lands on one it has: see `NavigatorTab.restored`.
+        _navigatorTab = State(initialValue: NavigatorTab.restored(stored: layout.layout.tabs[.navigator]))
+        _centreTab = State(initialValue: CentreTab.restored(stored: layout.layout.tabs[.centre]))
+        _inspectorTab = State(initialValue: layout.tab(.inspector, default: InspectorPane.InspectorTab.metadata))
+        _compositionListShown = State(initialValue: layout.compositionListShown)
     }
+
+    /// Sizes, tabs and the findings drawer, per Mac (GitHub issue
+    /// cobaltfilms/AlphaDCP#26). The folds above keep their own keys.
+    private var layout: WindowLayoutStore { .shared }
 
     @State private var selection: OutlineSelection?
 
     /// Navigator tab. The Bin is reference material you glance at, so it lives
-    /// beside the outline rather than taking workspace away from the timeline.
-    @State private var navigatorTab: NavigatorTab = .compositions
+    /// at the side rather than taking workspace away from the timeline.
+    @State private var navigatorTab: NavigatorTab = .default
     /// Which centre pane is showing. The timeline is the default because
     /// reel editing on a timeline is the thing this app has and easyDCP doesn't.
     @State private var centreTab: CentreTab = .timeline
+    /// The Composition tab shows the project's CPLs as a list — the tab's
+    /// label and the CPL's whole name on a line each — rather than one CPL
+    /// behind its tabs. Remembered with the layout.
+    @State private var compositionListShown = false
 
     // Timeline view state. Reel selection is separate from the outline's
     // because a merge selects a *range*, which the outline can't express.
@@ -78,21 +95,45 @@ struct AlphaDCPContentView: View {
     /// The centre pane folds downward, which hands the whole column to the
     /// picture — the "watch it" half of watch → scrub → cut → check.
     @AppStorage(PaneFoldKey.centre) private var centreCollapsed = false
+    /// Read only to unfold the inspector when the meters are asked for
+    /// there, and fold it back after (`InspectorMeterFold`).
+    @AppStorage(PanelVisibilityKey.audioMeters) private var showAudioMeters = false
+    @AppStorage(PanelVisibilityKey.audioMetersPlacement) private var meterPlacement: AudioMeterPlacement = .default
+    @State private var meterFold = InspectorMeterFold()
 
     @State private var reelSelection: Set<Int> = []
     @State private var visibleStart: Double = 0
     @State private var visibleDuration: Double = 0   // 0 = fit all
 
-    enum NavigatorTab: String, CaseIterable { case compositions = "Compositions", assets = "Assets" }
+    /// The navigator's tabs. Its Compositions tab is gone (operators,
+    /// 2026-12): it repeated the Composition pane under the viewer, whose
+    /// list now shows the CPLs' whole names, and being the default it hid
+    /// the Assets. The raw values are the stored ones: never renamed.
+    ///
+    /// Quality Control is here, beside the Assets, rather than under the
+    /// viewer (operators, 2026-12): it is a tool of its own, not tied to the
+    /// picture on screen.
+    enum NavigatorTab: String, CaseIterable {
+        case assets = "Assets", qualityControl = "Quality Control"
+    }
     /// "Composition", not "Reels". The pane edits a CPL — its title, its
     /// language, its reels and what each reel carries — and calling it after
     /// one of the things inside it sent people looking for composition
     /// settings somewhere else.
+    /// Its Quality Control tab moved to the navigator; a stored one restores
+    /// as Composition (`CentreTab.restored`).
     enum CentreTab: String, CaseIterable {
-        case timeline = "Timeline", reels = "Composition", qc = "Quality Control"
+        case timeline = "Timeline", reels = "Composition"
     }
-    /// The Quality Control tab's tear-off id.
+    /// The Quality Control tab's tear-off id. Still the id it had under the
+    /// viewer: its torn-off window keeps the frame AppKit saved under it.
     static let qcPanelID = "centre.qc"
+    /// The centre column's minimum width, which the side panes never take.
+    static let centreMinimumWidth: CGFloat = 420
+    /// What fitting a remembered timeline height leaves the player at least.
+    /// The player's own minimum (it depends on the meters and scopes) is
+    /// enforced by the split view on top of this.
+    static let playerMinimumHeight: CGFloat = 200
 
     var body: some View {
         Group {
@@ -115,7 +156,32 @@ struct AlphaDCPContentView: View {
         .background(TitlebarBadgeInstaller(title: model.isLoaded ? model.windowTitle : "",
                                            isEdited: model.isLoaded && model.isDirty)
                         .frame(width: 0, height: 0))
-        .toolbar { toolbar }
+        // No shared glass capsule behind the items (macOS 26+).
+        .modifier(ToolbarWithoutSharedBackground { toolbar })
+        .onChange(of: navigatorTab) { _, tab in
+            layout.setTab(.navigator, tab, default: NavigatorTab.default)
+        }
+        .onChange(of: centreTab) { _, tab in
+            layout.setTab(.centre, tab, default: CentreTab.timeline)
+        }
+        .onChange(of: compositionListShown) { _, shown in layout.setCompositionListShown(shown) }
+        .onChange(of: showAudioMeters) { _, _ in foldForMeters() }
+        .onChange(of: meterPlacement) { _, _ in foldForMeters() }
+        .onChange(of: inspectorCollapsed) { _, folded in meterFold.inspectorFoldChanged(to: folded) }
+        // View ▸ Reset Layout. Torn-off panels come back first, so no panel
+        // window saves its frame after the frames were cleared.
+        .onReceive(NotificationCenter.default.publisher(for: WindowLayoutStore.willReset)) { _ in
+            for id in Array(panels.detached) { panels.reattach(id: id) }
+            // The layout goes back to its defaults: an unfold made for the
+            // meters is no longer one to undo.
+            meterFold = InspectorMeterFold()
+        }
+        .onReceive(NotificationCenter.default.publisher(for: WindowLayoutStore.didReset)) { _ in
+            navigatorTab = .default
+            centreTab = .timeline
+            inspectorTab = .metadata
+            compositionListShown = false
+        }
         // Same treatment as AlphaSub's: a banner at the bottom of the window,
         // self-clearing, tap to dismiss. It was a pill in the toolbar, where it
         // competed with the controls, truncated, and stayed until something
@@ -123,8 +189,10 @@ struct AlphaDCPContentView: View {
         .overlay(alignment: .bottom) {
             if let message = model.message {
                 HStack(alignment: .top, spacing: 8) {
-                    Image(systemName: "exclamationmark.triangle.fill")
-                        .foregroundStyle(.yellow)
+                    // Information is not a warning: one sign per kind.
+                    Image(systemName: model.messageKind.symbolName)
+                        .foregroundStyle(model.messageKind == .warning
+                                         ? AnyShapeStyle(Color.yellow) : AnyShapeStyle(.secondary))
                     Text(message)
                         .font(.callout)
                         .foregroundStyle(.primary)
@@ -142,7 +210,7 @@ struct AlphaDCPContentView: View {
                 .padding(.horizontal, 24)
                 .frame(maxWidth: 520, alignment: .center)
                 .transition(.move(edge: .bottom).combined(with: .opacity))
-                .onTapGesture { model.message = nil }
+                .onTapGesture { model.dismissMessage() }
                 .accessibilityIdentifier("transientMessage")
             }
         }
@@ -170,6 +238,79 @@ struct AlphaDCPContentView: View {
         }
     }
 
+    /// The meters were turned on or off, or moved: the inspector unfolds
+    /// for them, and folds back as it was found when they go.
+    private func foldForMeters() {
+        if let folded = meterFold.metersChanged(shown: showAudioMeters, placement: meterPlacement,
+                                                inspectorFolded: inspectorCollapsed) {
+            inspectorCollapsed = folded
+        }
+    }
+
+    /// Show the navigator's Quality Control tab, unfolding the navigator —
+    /// when the operator asked (`QualityControlReveal`). A check that
+    /// merely finishes leaves the navigator where it is.
+    private func revealQualityControl(_ trigger: QualityControlReveal.Trigger) {
+        let now = NavigatorPaneState(tab: navigatorTab, isCollapsed: navigatorCollapsed)
+        let outcome = QualityControlReveal.apply(trigger, to: now,
+                                                 tornOff: panels.isDetached(Self.qcPanelID))
+        if outcome.bringsWindowForward { panels.bringForward(id: Self.qcPanelID) }
+        let next = outcome.navigator
+        if next.isCollapsed != navigatorCollapsed { navigatorCollapsed = next.isCollapsed }
+        if next.tab != navigatorTab { navigatorTab = next.tab }
+    }
+
+    /// Open the Inspect tab and unfold the inspector: a folded one would
+    /// swallow the answer silently, and the click would read as "nothing
+    /// happened". Not when the tab is torn off into its own window: it is
+    /// already on screen there. Given the row selected, it stays on Reformat
+    /// when that is a subtitle: there the click chooses what to reformat
+    /// next, and being sent to Inspect on every change of target made the tab
+    /// unusable. Nothing ever switches TO Reformat.
+    private func showInspect(unlessReformatting id: UUID? = nil) {
+        guard !panels.isDetached(InspectorPane.InspectorTab.inspect.rawValue) else { return }
+        let staysOnReformat = id.map {
+            AlphaDCPModel.inspectorStaysOnReformat(
+                showingReformat: inspectorTab == .reformat, selecting: $0, in: model.store,
+                preferredCompositionID: model.selectedComposition?.uuid)
+        } ?? false
+        if !staysOnReformat {
+            inspectorTab = .inspect
+            layout.setTab(.inspector, InspectorPane.InspectorTab.inspect,
+                          default: InspectorPane.InspectorTab.metadata)
+        }
+        inspectorCollapsed = false
+    }
+
+    /// "Inspect" on a timeline clip: what the file is, in one gesture,
+    /// whichever tab the navigator shows. It stands for the click on a reel's
+    /// slot in the navigator's outline of CPLs, which selected the Bin row and
+    /// opened Inspect; a plain click on a clip only points at the row (#30).
+    /// Selected as a click on the clip selects (`AssetLink.inspect`): a name
+    /// being typed in Inspect holds the selection, and then the row is only
+    /// pointed at.
+    private func inspectEssence(_ id: UUID) {
+        if model.assetLink.inspect(id, in: model) { showInspect() }
+    }
+
+    /// A new CPL with one reel (`AlphaDCPModel.addComposition`, as New
+    /// Project makes one), and the selection that shows it.
+    @discardableResult
+    static func addComposition(_ model: AlphaDCPModel) -> OutlineSelection? {
+        model.addComposition().map { .composition($0) }
+    }
+
+    private func toggleQualityControlWindow() {
+        if panels.isDetached(Self.qcPanelID) {
+            panels.reattach(id: Self.qcPanelID)
+        } else {
+            panels.detach(id: Self.qcPanelID, title: String(localized: "Quality Control"),
+                          defaultSize: CGSize(width: 640, height: 460)) {
+                QCWindowView(session: .shared, model: model)
+            }
+        }
+    }
+
     // MARK: Loaded document
 
     @ViewBuilder
@@ -180,7 +321,8 @@ struct AlphaDCPContentView: View {
                                 titleText: "Navigator",
                                 isCollapsed: $navigatorCollapsed) {
                     navigator(store)
-                        .frame(minWidth: 220, idealWidth: 260)
+                        .frame(minWidth: LayoutExtent.navigatorWidth.minimum,
+                               idealWidth: LayoutExtent.navigatorWidth.ideal)
                 }
 
                 // Centre: watch on top, assemble underneath. The player is
@@ -204,12 +346,25 @@ struct AlphaDCPContentView: View {
                                     titleText: "Timeline",
                                     isCollapsed: $centreCollapsed) {
                         centre(store)
-                            .frame(minHeight: 180, idealHeight: 260)
+                            .frame(minHeight: LayoutExtent.timelineHeight.minimum,
+                                   idealHeight: LayoutExtent.timelineHeight.ideal)
                             .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
                             .clipped()
                     }
+                    // The timeline's height, remembered per Mac.
+                    .background(SplitLayoutAnchor(panes: [
+                        .flexible(minimum: Self.playerMinimumHeight),
+                        .remembered(.timelineHeight, collapsed: centreCollapsed),
+                    ]).frame(width: 0, height: 0))
                 }
-                .frame(minWidth: 420)
+                .frame(minWidth: Self.centreMinimumWidth)
+                // The side panes' widths, remembered per Mac. On the centre
+                // column because it is the one pane that never folds.
+                .background(SplitLayoutAnchor(panes: [
+                    .remembered(.navigatorWidth, collapsed: navigatorCollapsed),
+                    .flexible(minimum: Self.centreMinimumWidth),
+                    .remembered(.inspectorWidth, collapsed: inspectorCollapsed),
+                ]).frame(width: 0, height: 0))
 
                 CollapsiblePane(edge: .trailing, title: "Inspector",
                                 titleText: "Inspector",
@@ -217,6 +372,12 @@ struct AlphaDCPContentView: View {
                     InspectorPane(
                         model: model, panels: panels, selection: selection,
                         tab: $inspectorTab,
+                        rememberedTab: {
+                            WindowLayoutStore.shared.tab(.inspector, default: InspectorPane.InspectorTab.metadata)
+                        },
+                        onChooseTab: { tab in
+                            layout.setTab(.inspector, tab, default: InspectorPane.InspectorTab.metadata)
+                        },
                         onCollapse: { inspectorCollapsed = true },
                         subtitleSources: store.project.subtitleSources,
                         cuesForSource: { store.track(for: $0)?.subtitles ?? [] },
@@ -275,7 +436,7 @@ struct AlphaDCPContentView: View {
                         },
                         onSelectMarker: { markerID in
                             guard let seconds = markerTime(markerID, store) else { return }
-                            model.playbackEngine.seek(to: seconds)
+                            model.seek(to: seconds)
                         },
                         compositionCount: store.project.compositions.count,
                         onAutoPlaceAllMarkers: { replaceExisting in
@@ -311,17 +472,19 @@ struct AlphaDCPContentView: View {
                                 return nil
                             }
                         })
-                        .frame(minWidth: 280, idealWidth: 320)
+                        .frame(minWidth: LayoutExtent.inspectorWidth.minimum,
+                               idealWidth: LayoutExtent.inspectorWidth.ideal)
                 }
             }
             Hairline()
-            FindingsHost(store: store, onNavigate: navigate, accessory: AnyView(
+            FindingsHost(store: store, packageName: model.packageName?.name,
+                         onNavigate: navigate, accessory: AnyView(
                 // The QC matrix of this project's DCP, every family by name;
-                // a click shows the Quality Control tab.
+                // a click shows the navigator's Quality Control tab.
                 DCPQCMatrixView(session: .shared, model: model, jobs: model.jobs, height: 22) {
-                    centreCollapsed = false
-                    centreTab = .qc
-                }))
+                    revealQualityControl(.operatorAction)
+                }),
+                exportsVersionFile: model.naming.packageType == "VF")
         }
         .background(Theme.base)
         // Adopt the composition's frame rate as soon as one is selected, not
@@ -350,37 +513,28 @@ struct AlphaDCPContentView: View {
         .onChange(of: selectedCompositionID) { _, id in
             model.selectedCompositionID = id
             model.adoptTimebase(of: selectedComposition)
-        }
-        // Clicking an essence slot in the CPL tree asks the same question the
-        // Bin's rows do — "what IS this file?" — so it answers it in the same
-        // place, instead of making the operator find the row again under
-        // Assets. The slot knows a path; `pooledID` turns that into the Bin's
-        // asset, which is the id the Inspect tab already speaks.
-        .onChange(of: selection) { _, new in
-            guard case .asset(_, let id) = new else { return }
-            model.selectedBinItemID = id
+            // The picture and sound follow the CPL in view (#46). A CPL opened
+            // with its selection ("Play this CPL", an import) is already the
+            // one playing by the time this runs, and is left alone.
+            model.followSelectedComposition()
         }
         // Clicking a row in the Assets bin is the gesture that asks "what is
         // this?" — so it opens the answer, rather than leaving the user to
         // find a tab on the far side of the window. Not when the tab has been
         // torn off into its own window: it is already on screen there.
+        // A clip click that only pointed at a Bin row (while Reformat is
+        // using the selection) needs to know whether Reformat is on screen.
+        .onChange(of: reformatShown, initial: true) { _, shown in
+            model.assetLink.reformatShown = shown
+        }
         .onChange(of: model.selectedBinItemID) { _, id in
-            guard id != nil, navigatorTab == .assets || selection.isAsset,
-                  !panels.isDetached(InspectorPane.InspectorTab.inspect.rawValue)
-            else { return }
-            // Except from Reformat, when the row is a subtitle: there the
-            // click chooses what to reformat next, and being sent to Inspect
-            // on every change of target made the tab unusable. Nothing ever
-            // switches TO Reformat.
-            if !AlphaDCPModel.inspectorStaysOnReformat(
-                showingReformat: inspectorTab == .reformat, selecting: id, in: model.store,
-                preferredCompositionID: model.selectedComposition?.uuid) {
-                inspectorTab = .inspect
-            }
-            // A folded inspector would swallow the answer silently, and the
-            // click would read as "nothing happened". Asking to see something
-            // is reason enough to unfold the pane it appears in.
-            inspectorCollapsed = false
+            model.assetLink.selectionChanged()
+            // A clip clicked on the timeline or in the Composition pane selects
+            // its row too, but it was a click on the clip: whatever the
+            // inspector is showing stays (#30).
+            guard !model.assetLink.takeSelectionFromLink() else { return }
+            guard let id, navigatorTab == .assets else { return }
+            showInspect(unlessReformatting: id)
         }
         // Something created or duplicated a CPL and wants it shown. Selection
         // only — no playback — because a CPL that was just created has nothing
@@ -440,11 +594,24 @@ struct AlphaDCPContentView: View {
                 onImport: { _, routing in model.importRoutedSound(routing) },
                 onCancel: { model.cancelAudioImport() })
         }
-        .sheet(isPresented: $model.showingNamingHelper) {
+        // Opened from the name it fills, and writes back to it (#8).
+        .sheet(item: $model.namingRequest) { request in
+            let project = store.project
+            let named: DCPComposition? = {
+                if case .composition(let id) = request.target { return project.composition(id) }
+                return nil
+            }()
             ISDCFNamingSheet(naming: model.naming,
-                             standard: store.project.standard,
-                             fallbackTitle: selectedComposition?.title ?? "Untitled",
-                             allowsVersionFile: store.project.canBeVersionFile)
+                             standard: ExportNaming.standard(of: project) ?? project.standard,
+                             fallbackTitle: (named ?? project.compositions.first)?.title ?? "Untitled",
+                             allowsVersionFile: project.canBeVersionFile,
+                             purpose: named.map { .composition(title: $0.title) } ?? .package,
+                             original: request.titleOpened,
+                             openedFields: request.fieldsOpened,
+                             nameFacts: model.nameFacts(for: request),
+                             storedMetadata: named.map { project.cplMetadata(for: $0.uuid) },
+                             onUse: { model.useNamingResult($0, for: request) },
+                             onCancel: { model.cancelNaming(request) })
         }
         .sheet(item: $model.subtitleFormattingRequest) { request in
             DCPSubtitleExportPanel(
@@ -499,31 +666,28 @@ struct AlphaDCPContentView: View {
                 PaneCollapseButton(edge: .leading, isCollapsed: false,
                                    title: "Navigator", titleText: "Navigator") {
                     navigatorCollapsed = true
-                })) { EmptyView() }
+                })) {
+                // Quality Control can float in its own window, as the
+                // inspector's tabs can (owner, 2026-11-17).
+                if navigatorTab == .qualityControl {
+                    DetachButton(isDetached: panels.isDetached(Self.qcPanelID)) {
+                        toggleQualityControlWindow()
+                    }
+                }
+            }
 
             switch navigatorTab {
-            case .compositions:
-                PackageOutline(model: model, store: store, selection: $selection,
-                               onAddComposition: { addComposition(store) },
-                               onMoveComposition: { from, to in
-                                   store.snapshotForUndo()
-                                   store.moveComposition(from: from, to: to)
-                                   model.markDirty()
-                               },
-                               onRemoveComposition: { id in
-                                   store.snapshotForUndo()
-                                   store.removeComposition(id)
-                                   model.markDirty()
-                                   if selectedCompositionID == id {
-                                       selection = store.project.compositions.first
-                                           .map { .composition($0.uuid) }
-                                   }
-                               },
-                               onDuplicateComposition: { model.duplicateComposition($0) },
-                               onEditSubtitles: { model.editCompositionSubtitlesInAlphaSub(compositionUUID: $0) },
-                               onOpenPackageInAlphaSub: model.hasPackageToOpenInAlphaSub
-                                   ? { model.openPackageInAlphaSub() } : nil)
-                    .scrollContentBackground(.hidden)
+            case .qualityControl:
+                // Any DCP, not only the selected composition's.
+                if panels.isDetached(Self.qcPanelID) {
+                    ContentUnavailableView {
+                        Label("Quality Control is in its own window", systemImage: "macwindow.on.rectangle")
+                    } actions: {
+                        Button("Bring It Back") { panels.reattach(id: Self.qcPanelID) }
+                    }
+                } else {
+                    QCWindowView(session: .shared, model: model, isWindow: false)
+                }
             case .assets:
                 BinView(store: store, model: model,
                         onPlaceAsset: place,
@@ -565,20 +729,9 @@ struct AlphaDCPContentView: View {
             // shove them off centre by half its own size.
             .overlay(alignment: .trailing) {
                 HStack(spacing: 6) {
-                    // Quality Control can float in its own window, as the
-                    // inspector's tabs can (owner, 2026-11-17).
-                    if centreTab == .qc {
-                        DetachButton(isDetached: panels.isDetached(Self.qcPanelID)) {
-                            if panels.isDetached(Self.qcPanelID) {
-                                panels.reattach(id: Self.qcPanelID)
-                            } else {
-                                panels.detach(id: Self.qcPanelID, title: String(localized: "Quality Control"),
-                                              defaultSize: CGSize(width: 640, height: 460)) {
-                                    QCWindowView(session: .shared, model: model)
-                                }
-                            }
-                        }
-                        .help(String(localized: "Open in its own window"))
+                    // The CPLs as tabs, or as a list of their whole names.
+                    if centreTab == .reels {
+                        CompositionListToggle(isOn: $compositionListShown)
                     }
                     PaneCollapseButton(edge: .bottom, isCollapsed: false,
                                        title: "Timeline", titleText: "Timeline") {
@@ -591,21 +744,25 @@ struct AlphaDCPContentView: View {
             // centred tabs.
             .background { ConsoleHeaderBackground() }
 
+            // The package, then its CPLs: the folder's name above the tabs
+            // and above the list alike, whatever the number of CPLs.
+            if centreTab == .reels, PackageNameHeader.shows(store.project) {
+                Hairline()
+                PackageNameHeader(model: model, naming: model.naming, project: store.project)
+                Hairline()
+            }
+
             Group {
-                if centreTab == .qc {
-                    // Any DCP, not only the selected composition's.
-                    if panels.isDetached(Self.qcPanelID) {
-                        ContentUnavailableView {
-                            Label("Quality Control is in its own window", systemImage: "macwindow.on.rectangle")
-                        } actions: {
-                            Button("Bring It Back") { panels.reattach(id: Self.qcPanelID) }
-                        }
-                    } else {
-                        QCWindowView(session: .shared, model: model, isWindow: false)
-                    }
+                if centreTab == .reels, compositionListShown, let document = model.document {
+                    // The list with no CPL at all as well: its "+" is how
+                    // the first one is made.
+                    CPLListPane(document: document, model: model,
+                                selectedCompositionID: selectedComposition?.uuid)
+                        // One per document, for the reason below.
+                        .id(ObjectIdentifier(document))
                 } else if let composition = selectedComposition {
                     switch centreTab {
-                    case .timeline, .qc:
+                    case .timeline:
                         timeline(store, composition)
                     case .reels:
                         // The one reel/CPL editor. There used to be a second,
@@ -626,9 +783,19 @@ struct AlphaDCPContentView: View {
                         }
                     }
                 } else {
-                    ContentUnavailableView("Select a composition",
-                                           systemImage: "film.stack",
-                                           description: Text("Choose a CPL to lay out its reels."))
+                    // Only a project with no CPL at all gets here (with none
+                    // selected the first is shown). A project saved after its
+                    // last CPL was deleted opens like this, and the navigator's
+                    // "+" that used to make one is gone: the way is here.
+                    ContentUnavailableView {
+                        Label("Select a composition", systemImage: "film.stack")
+                    } description: {
+                        Text("Choose a CPL to lay out its reels.")
+                    } actions: {
+                        Button("New Composition") {
+                            if let made = Self.addComposition(model) { selection = made }
+                        }
+                    }
                 }
             }
             // The content takes what is left and no more. Taller than the pane
@@ -639,6 +806,12 @@ struct AlphaDCPContentView: View {
             .clipped()
         }
         .background(Theme.panel)
+    }
+
+    /// The Reformat tab is showing, in the inspector or in its own window.
+    private var reformatShown: Bool {
+        inspectorTab == .reformat
+            || panels.isDetached(InspectorPane.InspectorTab.reformat.rawValue)
     }
 
     /// The timeline, wired to the store. Every handler is the same shape:
@@ -684,7 +857,7 @@ struct AlphaDCPContentView: View {
             // that timer is to bypass SwiftUI's diffing.
             timeProvider: { engine.playerView?.currentTime().seconds ?? engine.currentTime },
             directionProvider: { engine.direction.rawValue },
-            onSeek: { engine.seek(to: $0) },
+            onSeek: { model.seek(to: $0) },
             onCut: { seconds in
                 edit(store) { $0.cutReel(atCompositionOffset: Int((seconds * rate).rounded()), of: id) }
             },
@@ -711,10 +884,10 @@ struct AlphaDCPContentView: View {
             onSelectReel: { index in
                 selection = index.map { .reel(composition: id, index: $0) } ?? .composition(id)
             },
-            onPlayPause: engine.togglePlayPause,
-            onShuttleReverse: engine.shuttleReverse,
-            onPause: engine.pause,
-            onShuttleForward: engine.shuttleForward,
+            onPlayPause: model.togglePlayPause,
+            onShuttleReverse: model.shuttleReverse,
+            onPause: model.pause,
+            onShuttleForward: model.shuttleForward,
             onAddMarker: { seconds in
                 guard let (reel, local) = reelAndLocalFrame(composition, at: seconds) else { return }
                 edit(store) { store in
@@ -759,7 +932,13 @@ struct AlphaDCPContentView: View {
             },
             onAddReel: {
                 edit(store) { $0.addReel(to: id) }
-            })
+            },
+            // What each slot is, under the name the Bin gives it: the clips
+            // carry it, and a hover or a click finds the Bin row (#30).
+            reelEssences: composition.reels.map { store.project.essences(of: $0) },
+            onHoverEssence: { [link = model.assetLink] in link.hover($0) },
+            onSelectEssence: { [model] in model.assetLink.select($0, in: model) },
+            onInspectEssence: { inspectEssence($0) })
         // Waveforms and reels are judged on dark, in every appearance: the
         // timeline's own bar included, on the dark panel grey.
         .background(Theme.panel)
@@ -824,7 +1003,7 @@ struct AlphaDCPContentView: View {
             model.openComposition(owning.uuid, seekingTo: target)
             return
         }
-        model.playbackEngine.seek(to: target)
+        model.seek(to: target)
     }
 
     private func subtitleLayers(_ store: DCPProjectStore) -> [SubtitleTimebase.Layer] {
@@ -947,25 +1126,18 @@ struct AlphaDCPContentView: View {
         if report.passthroughUntouched > 0 {
             parts.append(String(localized: "\(mxfs) subtitle MXFs can't be re-timed and were left as they are."))
         }
-        model.message = parts.joined(separator: " ")
+        model.show(parts.joined(separator: " "), duration: 8)
     }
 
     private func edit(_ store: DCPProjectStore,
                       _ change: (DCPProjectStore) -> DCPReelEditing.EditError?) {
         store.snapshotForUndo()
         if let error = change(store) {
-            model.message = error.localizedDescription
+            model.warn(error.localizedDescription)
             return
         }
         model.markDirty()
         model.syncPlaybackTimebase(boundaries: model.document?.dcpReelBoundaries ?? [])
-    }
-
-    /// The model owns the recipe (New Project uses it too); the outline only
-    /// moves its own selection to the result.
-    private func addComposition(_ store: DCPProjectStore) {
-        guard let id = model.addComposition() else { return }
-        selection = .composition(id)
     }
 
     private func place(assetID: UUID, reelIndex: Int, compositionID: UUID) {
@@ -986,7 +1158,7 @@ struct AlphaDCPContentView: View {
         // in the timeline appends.
         let reelCount = store.project.composition(compositionID)?.reels.count ?? 0
         if reelIndex == reelCount, let error = store.addReel(to: compositionID) {
-            model.message = error.localizedDescription
+            model.warn(error.localizedDescription)
             return
         }
         // A pool asset or a subtitle source — the Bin drags both and both carry
@@ -997,7 +1169,7 @@ struct AlphaDCPContentView: View {
             // so the transport's reel map is stale until it is recomputed.
             model.syncPlaybackTimebase(boundaries: model.document?.dcpReelBoundaries ?? [])
         } else {
-            model.message = String(localized: "That asset can't go on this reel.")
+            model.warn(String(localized: "That asset can't go on this reel."))
         }
     }
 
@@ -1073,26 +1245,8 @@ struct AlphaDCPContentView: View {
             // A source that is bound to a reel implies which CPL is in view.
             return model.store?.project.subtitleSource(id)?.binding.compositionID
                 ?? model.store?.project.compositions.first?.uuid
-        case .asset(let id, _):        return id
         case nil:
             return model.store?.project.compositions.first?.uuid
-        }
-    }
-
-    /// Recomputed on every redraw. The rules are pure and operate on a handful
-    /// of integers, so this is cheap — and being cheap is what allows it to be
-    /// always-on rather than a button.
-    private func findings(for store: DCPProjectStore) -> [Bv21MarkerRules.Finding] {
-        store.project.compositions.flatMap { composition -> [Bv21MarkerRules.Finding] in
-            var markerSets: [Int: [DCPMarker]] = [:]
-            for set in store.project.markers where set.compositionID == composition.uuid {
-                markerSets[set.reelIndex, default: []].append(contentsOf: set.markers)
-            }
-            return Bv21MarkerRules.validate(.init(
-                compositionID: composition.uuid,
-                contentKind: store.project.cplMetadata(for: composition.uuid).contentKind,
-                reelDurations: composition.reels.map(\.durationEditUnits),
-                markerSets: markerSets))
         }
     }
 
@@ -1102,18 +1256,10 @@ struct AlphaDCPContentView: View {
             if model.isLoaded {
                 profileBadge
 
-                Button {
-                    model.naming.seed(from: selectedComposition?.title)
-                    model.showingNamingHelper = true
-                } label: {
-                    // `tag`, not `textformat.abc`: every other glyph up here is a
-                    // geometric outline, and abc renders as literal letters —
-                    // the one item in the row that reads as text rather than
-                    // as an icon. A tag is also what this does: it names the
-                    // package.
-                    Label("Package Name", systemImage: "tag")
-                }
-                .help("Build the package's DCNC name")
+                // No Package Name button: the naming helper opens from the
+                // name it fills — the tag beside a CPL's title and beside the
+                // package's name in the outline (cobaltfilms/AlphaSub#16). ⇧⌘N stays in the
+                // Window menu.
 
                 // No Subtitle Inspector button: its tab appears in the
                 // inspector when there are subtitles, and that is enough.
@@ -1136,345 +1282,15 @@ struct AlphaDCPContentView: View {
     }
 }
 
-// MARK: - Outline
+// MARK: - The window's selection
 
+/// What the window has selected: a CPL (its tab, its line in the list), a
+/// reel (the timeline), a subtitle source (a finding). Named after the
+/// navigator's outline of CPLs, which is gone.
 enum OutlineSelection: Hashable {
     case composition(UUID)
     case reel(composition: UUID, index: Int)
     case source(UUID)
-    /// A reel slot's essence, identified by the pool asset (or subtitle
-    /// source) it stands for. Carries the composition because a slot is only
-    /// ever reached through one, and the centre pane must not jump to another
-    /// CPL because you clicked a file on this one.
-    case asset(composition: UUID, id: UUID)
-}
-
-extension Optional where Wrapped == OutlineSelection {
-    /// True when the selection is an essence slot in the CPL tree.
-    var isAsset: Bool {
-        if case .asset = self { return true }
-        return false
-    }
-}
-
-private struct PackageOutline: View {
-    @ObservedObject var model: AlphaDCPModel
-    let store: DCPProjectStore
-    @Binding var selection: OutlineSelection?
-
-    var onAddComposition: () -> Void = {}
-    /// (from, to) in the compositions array.
-    var onMoveComposition: (Int, Int) -> Void = { _, _ in }
-    var onRemoveComposition: (UUID) -> Void = { _ in }
-    var onDuplicateComposition: (UUID) -> Void = { _ in }
-    /// Hand this CPL's subtitle sources to AlphaSUB for correction.
-    var onEditSubtitles: (UUID) -> Void = { _ in }
-    /// Open the whole source package in AlphaSUB, picture and sound included.
-    var onOpenPackageInAlphaSub: (() -> Void)?
-
-    var body: some View {
-        List(selection: $selection) {
-            Section {
-                if store.project.compositions.isEmpty {
-                    Text("No CPLs").foregroundStyle(.secondary).font(.callout)
-                }
-                ForEach(store.project.compositions, id: \.uuid) { composition in
-                    DisclosureGroup {
-                        // Keyed by the reel's own id, not its position: two
-                        // CPLs' reel rows otherwise shared an identity, and
-                        // SwiftUI reused the first CPL's rows for every other
-                        // one — which is why only the first CPL ever looked
-                        // like it had picture, sound and subtitles on it.
-                        ForEach(Array(composition.reels.enumerated()), id: \.element.uuid) { index, reel in
-                            // Each reel lists what is actually on it: the
-                            // question it answers is "what does this package
-                            // contain", which the reel editor and the timeline
-                            // are too busy to answer at a glance. Clicking a
-                            // slot asks the follow-up — "what IS that file?" —
-                            // and selects the pool asset so the Inspect tab
-                            // answers it, rather than sending the operator to
-                            // the Assets bin to find the same row again.
-                            DisclosureGroup {
-                                assetRow("Picture", reel.picture, DCPPalette.picture, "film",
-                                         in: composition.uuid)
-                                assetRow("Sound", reel.sound, DCPPalette.sound, "waveform",
-                                         in: composition.uuid)
-                                subtitleAssetRow(reel, store: store, in: composition.uuid)
-                            } label: {
-                                Label {
-                                    HStack {
-                                        Text("Reel \(index + 1)")
-                                        Spacer()
-                                        Text(reelTimecodeLabel(reel, rate: composition.editRate))
-                                            .font(.caption.monospacedDigit())
-                                            .foregroundStyle(.secondary)
-                                    }
-                                } icon: {
-                                    Image(systemName: "film")
-                                        .foregroundStyle(DCPPalette.reel(index))
-                                }
-                                .tag(OutlineSelection.reel(composition: composition.uuid, index: index))
-                            }
-                        }
-                    } label: {
-                        Label {
-                            HStack(spacing: 6) {
-                                // Same reason as above: the fallback must be its
-                                // own Text to be localizable.
-                                if composition.title.isEmpty {
-                                    Text("Untitled CPL")
-                                } else {
-                                    Text(composition.title)
-                                }
-                                Spacer(minLength: 0)
-                                encryptionBadge(model.encryptionState(of: composition))
-                            }
-                        } icon: {
-                            Image(systemName: "doc.text.fill")
-                                .foregroundStyle(DCPPalette.subtitle)
-                        }
-                            .tag(OutlineSelection.composition(composition.uuid))
-                    }
-                    // Drop a .keys.json / .dcpdig straight onto the CPL that
-                    // needs it. The menu command does the same thing, but the
-                    // key file and the locked CPL are usually both already on
-                    // screen — the Finder beside the navigator — and dragging
-                    // one onto the other is the shorter sentence.
-                    //
-                    // The whole project is unlocked by the drop, not just this
-                    // CPL: a package's key file covers every composition in it,
-                    // and refusing keys because they were dropped on the wrong
-                    // row would be pedantry.
-                    .dropDestination(for: URL.self) { urls, _ in
-                        guard let url = urls.first(where: Self.looksLikeKeyFile) else { return false }
-                        return model.applyContentKeyFile(at: url)
-                    }
-                    .contextMenu {
-                        let index = store.project.compositions.firstIndex { $0.uuid == composition.uuid } ?? 0
-                        Button("Move Up") { onMoveComposition(index, index - 1) }
-                            .disabled(index == 0)
-                        Button("Move Down") { onMoveComposition(index, index + 1) }
-                            .disabled(index >= store.project.compositions.count - 1)
-                        Divider()
-                        Button("Edit Subtitles in AlphaSUB…") {
-                            onEditSubtitles(composition.uuid)
-                        }
-                        if let onOpenPackageInAlphaSub {
-                            // Deliberately NOT called "edit". This opens the
-                            // DCP folder in AlphaSUB, which reads it into an
-                            // untitled AlphaSUB project — nothing saved there
-                            // finds its way back. The item above it is the one
-                            // that round trips, and naming this one "edit" made
-                            // the two indistinguishable.
-                            Button("Send to AlphaSUB (Read only)…", action: onOpenPackageInAlphaSub)
-                        }
-                        Divider()
-                        Button("New Composition", action: onAddComposition)
-                        // Duplicating is the multi-version workflow — the same
-                        // picture and sound with another language's subtitles —
-                        // so it belongs on the CPL itself, not only on the tab
-                        // strip inside the Reels pane.
-                        Button("Duplicate Composition") {
-                            onDuplicateComposition(composition.uuid)
-                        }
-                        Button("Delete Composition", role: .destructive) {
-                            onRemoveComposition(composition.uuid)
-                        }
-                    }
-                }
-            } header: {
-                HStack {
-                    Text("Compositions")
-                    Spacer()
-                    Button(action: onAddComposition) {
-                        Image(systemName: "plus")
-                    }
-                    .buttonStyle(.borderless)
-                    .help("New composition (CPL)")
-                }
-            }
-
-
-        }
-        .listStyle(.sidebar)
-    }
-
-    /// "DCP SMPTE · EN · 48 cues". The row's title is the file name, so the
-    /// detail line carries what the title used to waste itself on: which
-    /// format the source came from.
-    /// Whether a dropped file is plausibly a content-key file.
-    ///
-    /// Checked before accepting, so dragging a subtitle, an MXF or a folder
-    /// onto a CPL is declined and can be handled by whatever else wants it,
-    /// rather than being swallowed here and reported as "no keys matched".
-    static func looksLikeKeyFile(_ url: URL) -> Bool {
-        let name = url.lastPathComponent.lowercased()
-        return name.hasSuffix(".keys.json") || name.hasSuffix(".dcpdig") || name.hasSuffix(".xml")
-    }
-
-    /// The lock beside a CPL's name.
-    ///
-    /// Three states, and the third one is the point: an encrypted package that
-    /// we hold the keys for looks different from one we do not. Before this,
-    /// both looked identical to a clear package, so "why is the picture black"
-    /// and "why does it say the sound is encrypted" had no answer visible
-    /// anywhere in the app.
-    ///
-    /// Nothing at all for a clear package — a green open padlock on every
-    /// unencrypted CPL would be noise on the majority case.
-    @ViewBuilder
-    private func encryptionBadge(_ state: DCPEncryptionState) -> some View {
-        switch state {
-        case .clear:
-            EmptyView()
-        case .locked(let missing):
-            Image(systemName: "lock.fill")
-                .foregroundStyle(DCPPalette.marker)
-                .help(missing == 1
-                      ? Text("Encrypted — 1 content key is missing. Drop its .dcpdig or .keys.json here, or use File ▸ Import Content Keys.")
-                      : Text("Encrypted — \(missing) content keys are missing. Drop its .dcpdig or .keys.json here, or use File ▸ Import Content Keys."))
-        case .unlocked:
-            Image(systemName: "lock.open.fill")
-                .foregroundStyle(DCPPalette.conformant)
-                // Names the SOURCE, not just the state. "Unlocked" alone reads
-                // as a property of the package; it is a property of this Mac,
-                // and the difference is the whole answer to "I moved the key
-                // file to the Desktop and it still opens".
-                .help(model.contentKeysSource.map {
-                    Text("Encrypted, and \($0.description). The package itself is still encrypted for anyone else.")
-                } ?? Text("Encrypted, and unlocked — every content key for this CPL is loaded."))
-        }
-    }
-
-    /// One asset line under a reel. Absent slots are shown rather than hidden:
-    /// "this reel has no sound" is exactly the thing you open an outline to
-    /// find out, and a missing row would read as a rendering gap.
-    ///
-    /// Tagged only when the slot resolves to something the Inspect tab can
-    /// actually describe. An empty slot, or one referenced out of an OV with
-    /// no file on this side, stays untagged and therefore unselectable —
-    /// better than a row that highlights and then shows an empty inspector.
-    @ViewBuilder
-    private func assetRow(_ title: LocalizedStringKey,
-                          _ asset: DCPAssetRef?,
-                          _ colour: Color,
-                          _ symbol: String,
-                          in composition: UUID) -> some View {
-        let row = Label {
-            HStack {
-                Text(title)
-                Spacer()
-                if let asset {
-                    Text(assetSummary(asset))
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                        .lineLimit(1)
-                        .truncationMode(.middle)
-                } else {
-                    Text("—").foregroundStyle(.tertiary)
-                }
-            }
-            .font(.callout)
-        } icon: {
-            Image(systemName: symbol)
-                .foregroundStyle(asset == nil ? AnyShapeStyle(.tertiary) : AnyShapeStyle(colour))
-        }
-        if let id = pooledID(of: asset) {
-            row.tag(OutlineSelection.asset(composition: composition, id: id))
-        } else {
-            row
-        }
-    }
-
-    /// The pool entry a reel slot stands for. A slot records a path, the Bin
-    /// records the asset, and this is the join between them.
-    private func pooledID(of asset: DCPAssetRef?) -> UUID? {
-        guard let path = asset?.filePath else { return nil }
-        return store.project.assetPool.asset(atPath: path)?.id
-    }
-
-    /// The subtitle line distinguishes the three states the reel editor does:
-    /// authored from a project source, carried through from the imported
-    /// package, or empty. They export differently, so they must not look alike.
-    @ViewBuilder
-    private func subtitleAssetRow(_ reel: DCPReel, store: DCPProjectStore,
-                                  in composition: UUID) -> some View {
-        let row = Label {
-            HStack {
-                Text("Subtitle")
-                Spacer()
-                if let id = reel.subtitle?.sourceTrackID,
-                   let source = store.project.subtitleSource(id) {
-                    Text(source.name)
-                        .font(.caption).foregroundStyle(.secondary)
-                        .lineLimit(1).truncationMode(.middle)
-                } else if let path = reel.subtitle?.filePath {
-                    Text(store.displayName(forAssetPath: path))
-                        .font(.caption).foregroundStyle(DCPPalette.passthrough)
-                        .lineLimit(1).truncationMode(.middle)
-                } else {
-                    Text("—").foregroundStyle(.tertiary)
-                }
-            }
-            .font(.callout)
-        } icon: {
-            Image(systemName: "captions.bubble")
-                .foregroundStyle(reel.subtitle == nil
-                                 ? AnyShapeStyle(.tertiary) : AnyShapeStyle(DCPPalette.subtitle))
-        }
-        // Two things can be behind this row and the inspector describes both:
-        // a project subtitle source, or a passthrough file in the pool. The
-        // project source wins, because that is what the slot is bound to when
-        // it has one — the file path is only its eventual output.
-        if let trackID = reel.subtitle?.sourceTrackID,
-           store.project.subtitleSource(trackID) != nil {
-            row.tag(OutlineSelection.asset(composition: composition, id: trackID))
-        } else if let id = pooledID(of: reel.subtitle) {
-            row.tag(OutlineSelection.asset(composition: composition, id: id))
-        } else {
-            row
-        }
-    }
-
-    /// The asset's project name — the file name until the operator renames it
-    /// in the Bin — plus whatever the CPL states about it.
-    private func assetSummary(_ asset: DCPAssetRef) -> String {
-        // A linked sound source has no file yet: say which source, and when
-        // it becomes one.
-        if asset.kind == .picture, let id = asset.sourceTrackID {
-            let name = store.pictureSource(id)?.name ?? String(localized: "Linked video (missing)")
-            return String(localized: "\(name) · encoded at export")
-        }
-        if asset.kind == .sound, let id = asset.sourceTrackID {
-            let name = store.soundSource(id)?.name ?? String(localized: "Sound source (missing)")
-            return String(localized: "\(name) · written at export")
-        }
-        var parts: [String] = []
-        if let path = asset.filePath { parts.append(store.displayName(forAssetPath: path)) }
-        if let aspect = asset.aspectRaw { parts.append(aspect) }
-        if let rate = asset.frameRateRaw { parts.append(rate) }
-        if asset.keyID != nil { parts.append("encrypted") }
-        return parts.joined(separator: " · ")
-    }
-
-    private func reelTimecodeLabel(_ reel: DCPReel, rate: Double) -> String {
-        guard rate > 0 else { return "" }
-        return Timecode.fromSeconds(Double(reel.durationEditUnits) / rate,
-                                    frameRate: FrameRate.closest(to: rate)).smpteString
-    }
-
-    private func subtitleDetail(_ source: DCPSubtitleSource) -> String {
-        var parts: [String] = []
-        if let format = source.formatLabel { parts.append(format) }
-        if !source.language.isEmpty { parts.append(source.language.uppercased()) }
-        let cueCount = "\(source.cachedCueCount)"
-        parts.append(String(localized: "\(cueCount) cues"))
-        if let reel = source.binding.reelIndex {
-            let number = "\(reel + 1)"
-            parts.append(String(localized: "reel \(number)"))
-        }
-        return parts.joined(separator: " · ")
-    }
 }
 
 // MARK: - Inspector
@@ -1484,6 +1300,14 @@ private struct InspectorPane: View {
     @ObservedObject var panels: DetachedPanelController
     let selection: OutlineSelection?
     @Binding var tab: InspectorTab
+    /// The tab the operator last chose. Shown when a project is opened, if
+    /// that project has it — not later, when it appears while the operator
+    /// works in another tab.
+    var rememberedTab: () -> InspectorTab = { .metadata }
+    /// A tab chosen by the operator, to remember. Not called for a stand-in:
+    /// a tab that is not there (no subtitles in this project, not Bv2.1) is
+    /// stood in for, and the choice is kept for the next project opened.
+    var onChooseTab: (InspectorTab) -> Void = { _ in }
     /// Folds the pane to the window's trailing edge. Owned by the host, which
     /// is the only thing that knows this pane sits in a split view at all — a
     /// torn-off copy in its own window passes a no-op.
@@ -1530,6 +1354,15 @@ private struct InspectorPane: View {
     /// that rebuild produce the *previous* project's store — the panel would
     /// keep showing, and editing, a document the app no longer has open.
     private var store: DCPProjectStore? { model.store }
+
+    /// The audio meters, when the operator has put them at the bottom of
+    /// this pane (#24). The pane holds them; only the meter panel observes
+    /// them.
+    @AppStorage(PanelVisibilityKey.audioMeters) private var showAudioMeters = false
+    @AppStorage(PanelVisibilityKey.audioMetersPlacement) private var meterPlacement: AudioMeterPlacement = .default
+    @Environment(\.openWindow) private var openWindow
+    /// The pane's height, so the meters never take more than 45 % of it.
+    @State private var paneHeight: CGFloat = 0
 
     enum InspectorTab: String, CaseIterable, Identifiable {
         case metadata = "Metadata"
@@ -1599,19 +1432,48 @@ private struct InspectorPane: View {
                 case .markers:   markersTab
                 }
             }
+            if showAudioMeters, meterPlacement == .inspector,
+               !panels.isDetached(PlayerArea.metersPanelID) {
+                Hairline()
+                AudioMeterPanel(bridge: model.audioMeters, solo: model.monitorSolo, axis: .horizontal,
+                                openRouting: openRouting,
+                                onDetach: AudioMeterPanel.detachAction(panels: panels, model: model,
+                                                                       openRouting: openRouting),
+                                maxHeight: paneHeight > 0
+                                    ? AudioMeterPanel.horizontalLimit(paneHeight: paneHeight) : .infinity,
+                                readAllChannels: { model.readAllChannels() })
+                    .padding(8)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
         }
         .background(Theme.panel)
+        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { paneHeight = $0 }
         // Never leave the pane showing a tab that has gone away — switching
         // off Bv2.1 removes Markers, and tearing a tab off leaves it disabled.
-        .onChange(of: availableTabs) { _, tabs in
-            if !tabs.contains(tab) { tab = tabs.first ?? .metadata }
+        .onChange(of: availableTabs) { _, _ in reconcileTab() }
+        // Whoever set the tab, the pane never shows one this project lacks.
+        .onChange(of: tab) { _, _ in reconcileTab() }
+        .onChange(of: model.store.map(ObjectIdentifier.init)) { _, opened in
+            guard opened != nil else { return }
+            tab = LayoutTab.restored(rememberedTab(), available: availableTabs, fallback: .metadata)
         }
+        .onAppear { reconcileTab() }
         .onChange(of: panels.detached) { _, _ in
             if panels.isDetached(tab.rawValue),
                let next = availableTabs.first(where: { !panels.isDetached($0.rawValue) }) {
                 tab = next
             }
         }
+    }
+
+    private func openRouting() {
+        AudioMeterCommands.openRouting { openWindow(id: $0) }
+    }
+
+    /// A stand-in for a tab that has gone. Never a jump back to a remembered
+    /// tab: that happens only when a project is opened (the host).
+    private func reconcileTab() {
+        tab = LayoutTab.standIn(for: tab, available: availableTabs, fallback: .metadata)
     }
 
     // MARK: Tabs
@@ -1679,7 +1541,7 @@ private struct InspectorPane: View {
                      onSetDetectedMarkers: onSetDetectedMarkers,
                      onUnsetDetectedMarkers: onUnsetDetectedMarkers,
                      onSeekToFrame: { frame in
-                         model.playbackEngine.seek(to: reelTimelineSeconds(ofFrame: frame, editRate: editRate))
+                         model.seek(to: reelTimelineSeconds(ofFrame: frame, editRate: editRate))
                      })
             // Proposals describe one composition cut one way; another CPL, or
             // a re-timed reel, makes them wrong.
@@ -1692,8 +1554,7 @@ private struct InspectorPane: View {
     @ViewBuilder
     private var inspectTab: some View {
         if let store {
-            AssetInspector(store: store, model: model,
-                           selectedID: model.selectedBinItemID)
+            AssetInspector(store: store, model: model)
         }
     }
 
@@ -1732,6 +1593,7 @@ private struct InspectorPane: View {
                        isDisabled: isOut,
                        help: isOut ? "Open in its own window" : candidate.rawValue) {
             tab = candidate
+            onChooseTab(candidate)
         }
     }
 

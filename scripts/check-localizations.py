@@ -140,6 +140,9 @@ INT_BARE = {
     # Durations in frames (EditUnitDurationLabel) and the subtitle MXFs whose
     # cues an asset import read: both Ints.
     "editUnits", "cueTracks",
+    # Settings ▸ Caches: the retention in days and the size limit in GB, Ints
+    # from @AppStorage.
+    "days", "gigabytes",
 }
 
 # Member-access suffixes verified to be Int.

@@ -236,7 +236,7 @@ extension AlphaDCPModel {
         do {
             bundle = try DCPKeyBundle.loadAny(from: url)
         } catch {
-            show(error.localizedDescription, duration: 8)
+            warn(error.localizedDescription, duration: 8)
             return false
         }
         let result = DCPContentKeys.merging([bundle], into: contentKeys, needing: needed,
@@ -247,13 +247,13 @@ extension AlphaDCPModel {
                 // The KeyIds match but the values do not decrypt this
                 // package: a key file for another master of the same title,
                 // or a damaged one. Nothing is loaded or kept.
-                show(String(localized: "\(url.lastPathComponent) names this DCP's keys, but they don't decrypt its essence. Nothing was loaded."),
+                warn(String(localized: "\(url.lastPathComponent) names this DCP's keys, but they don't decrypt its essence. Nothing was loaded."),
                      duration: 10)
                 return false
             }
             // Naming the file matters: an operator with several packages open
             // in the Finder has usually grabbed the neighbouring film's keys.
-            show(String(localized: "\(url.lastPathComponent) doesn't contain this DCP's keys — none of its KeyIds match."),
+            warn(String(localized: "\(url.lastPathComponent) doesn't contain this DCP's keys — none of its KeyIds match."),
                  duration: 8)
             return false
         }
@@ -290,7 +290,7 @@ extension AlphaDCPModel {
         }
         let available = needed.filter { contentKeys[$0] != nil }
         guard !available.isEmpty else {
-            show(String(localized: "This project's content keys aren't loaded, so there is nothing to export. Import them first."), duration: 8)
+            warn(String(localized: "This project's content keys aren't loaded, so there is nothing to export. Import them first."), duration: 8)
             return
         }
 
@@ -320,12 +320,12 @@ extension AlphaDCPModel {
             // Says how many, because a partial export — some keys loaded, some
             // not — is silent otherwise and the file looks complete.
             if available.count < needed.count {
-                show(String(localized: "Exported \(available.count) of \(needed.count) content keys — the rest aren't loaded."), duration: 8)
+                warn(String(localized: "Exported \(available.count) of \(needed.count) content keys — the rest aren't loaded."), duration: 8)
             } else {
                 show(String(localized: "Exported \(available.count) content keys for easyDCP."), duration: 5)
             }
         } catch {
-            show(error.localizedDescription, duration: 8)
+            warn(error.localizedDescription, duration: 8)
         }
     }
 
@@ -410,7 +410,7 @@ extension AlphaDCPModel {
         let unsettled = fromSiblings.conflicts.union(fromStore.conflicts).union(fromLibrary.conflicts)
             .filter { contentKeys[$0] == nil }
         if !unsettled.isEmpty {
-            show(String(localized: "Key files on this Mac give different values for \(unsettled.count) of this DCP's keys, and its essence can't settle which is right. Those keys were not loaded: open the package's own key file."),
+            warn(String(localized: "Key files on this Mac give different values for \(unsettled.count) of this DCP's keys, and its essence can't settle which is right. Those keys were not loaded: open the package's own key file."),
                  duration: 12)
         }
 
@@ -446,7 +446,14 @@ extension AlphaDCPModel {
     /// a package that is already mounted therefore changes nothing on screen
     /// until it is re-opened — and "I loaded the keys and it still says the
     /// sound is encrypted" is the same dead end by another route.
-    private func reloadPlaybackAfterUnlock() {
+    func reloadPlaybackAfterUnlock() {
+        // Emptied for a locked CPL in view (`followSelectedComposition`): the
+        // keys may be its own — it is followed again, and may be said again.
+        if playingCompositionID == nil, emptiedByFollow != nil {
+            if let selected = selectedCompositionID { lockedCompositionsNoted.remove(selected) }
+            followSelectedComposition()
+            return
+        }
         guard let id = playingCompositionID,
               let composition = store?.project.compositions.first(where: { $0.uuid == id })
         else { return }

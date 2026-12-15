@@ -37,6 +37,8 @@ extension AlphaDCPModel {
         var project = DCPProject(title: title.isEmpty ? "Untitled" : title,
                                  profile: profile)
         project.naming.filmTitle = title
+        // The naming helper's title, as the convention writes one (#7).
+        let filmTitle = DCPPackageName.filmTitle(fromProjectName: title)
         // The house's own facility, distributor, territory and luminance, set
         // once in Settings ▸ Metadata instead of typed into every project.
         project.cplMetadata = DCPMetadataDefaults.load().newProjectMetadata()
@@ -45,7 +47,10 @@ extension AlphaDCPModel {
         // project and appear nowhere at all.
         let typed = title.trimmingCharacters(in: .whitespaces)
         naming.reset()
-        naming.title = typed
+        naming.title = filmTitle
+        // The house territory (Settings ▸ Metadata) is the project's from
+        // the start, so it is the helper's too.
+        naming.start(from: project.cplMetadata)
         // And the transport goes back to the start: the readout showed the
         // previous project's position over a composition with no picture.
         playbackEngine.seek(to: 0)
@@ -59,10 +64,11 @@ extension AlphaDCPModel {
         // rather than an empty window whose first move is always the same
         // two clicks. Not undoable: there is nothing before it to go back to.
         addComposition(undoable: false)
+        applyNewProjectEncryptionDefault()
         fileURL = nil
-        isDirty = false
+        markClean()
         migrationWarnings = []
-        message = nil
+        dismissMessage()
         showingNewProject = false
         // What was dropped on the welcome screen "as assets" lands in the
         // project it was dropped to make.
@@ -165,8 +171,10 @@ extension AlphaDCPModel {
         guard let store else { return nil }
         if undoable { store.snapshotForUndo() }
         let existing = store.project.compositions.first
+        // "CPL n" is a label, not a name — the title field shows it empty,
+        // with an ISDCF name proposed (`DCPPackageName.isUnnamedCPLTitle`).
         let id = store.addComposition(
-            title: "CPL \(store.project.compositions.count + 1)",
+            title: DCPPackageName.unnamedCPLTitle(store.project.compositions.count + 1),
             editRateNum: existing?.editRateNum ?? defaultEditRate,
             editRateDen: existing?.editRateDen ?? 1)
         _ = store.addReel(to: id)
@@ -200,7 +208,7 @@ extension AlphaDCPModel {
             // AES keys, which is both useless and the last thing to leave lying
             // on a screen.
             guard store != nil else {
-                show(String(localized: "Open the encrypted DCP first, then this key file will unlock it."), duration: 8)
+                warn(String(localized: "Open the encrypted DCP first, then this key file will unlock it."), duration: 8)
                 return
             }
             applyContentKeyFile(at: url)
@@ -213,7 +221,7 @@ extension AlphaDCPModel {
                 guard confirmReplacingProject() else { return }
                 importDCP(at: url)
             } else {
-                show(String(localized: "AlphaDCP can't open \(url.lastPathComponent)."))
+                warn(String(localized: "AlphaDCP can't open \(url.lastPathComponent)."))
             }
         }
     }
@@ -225,6 +233,8 @@ extension AlphaDCPModel {
     /// question anywhere — "— Edited" in the title bar was the only warning
     /// that opening another project, or quitting, threw the edits away.
     func confirmReplacingProject() -> Bool {
+        // A title still being typed is an unsaved change too.
+        commitPendingEdits()
         guard isDirty, let project else { return true }
         let name = project.title.isEmpty ? String(localized: "Untitled") : project.title
         let alert = NSAlert()
@@ -256,7 +266,7 @@ extension AlphaDCPModel {
     func openRecent(_ url: URL) {
         guard FileManager.default.fileExists(atPath: url.path) else {
             let name = url.lastPathComponent
-            show(String(localized: "“\(name)” is no longer where it was saved."), duration: 8)
+            warn(String(localized: "“\(name)” is no longer where it was saved."), duration: 8)
             return
         }
         guard confirmReplacingProject() else { return }
@@ -275,11 +285,13 @@ extension AlphaDCPModel {
     // MARK: Saving
 
     func save() {
+        commitPendingEdits()
         guard let url = fileURL else { return saveAs() }
         write(to: url)
     }
 
     func saveAs() {
+        commitPendingEdits()
         guard let project else { return }
         let panel = NSSavePanel()
         panel.allowedContentTypes = [.alphaDCPProject]
@@ -305,10 +317,10 @@ extension AlphaDCPModel {
             store.fileManifest = manifest
             fileURL = url
             RecentProjects.shared.note(url)
-            isDirty = false
+            markClean()
             show(String(localized: "Saved."))
         } catch {
-            show(error.localizedDescription)
+            warn(error.localizedDescription)
         }
     }
 
@@ -317,6 +329,13 @@ extension AlphaDCPModel {
     /// Nonisolated: it only reads the bundle, and views use it as a default value.
     nonisolated static var appVersion: String {
         Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "?"
+    }
+
+    /// The project in memory is what is on disk (saved, opened, or a package
+    /// just read): nothing to save, and the reference for what is edited.
+    func markClean() {
+        isDirty = false
+        cleanBaseline = store?.project
     }
 
     /// Call after any mutation so the title bar and Save state stay honest.

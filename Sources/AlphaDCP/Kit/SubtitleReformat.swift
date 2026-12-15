@@ -290,7 +290,7 @@ public struct SubtitleReformat: Equatable, Sendable {
         var placements: [(placement: HorizontalPlacement, count: Int)] = []
 
         for track in tracks {
-            let base = exportBase(of: track)
+            let base = DCPWrittenPlacement.Settings(track: track).baseVPosition
             let trackColour = trackColour(of: track)
             survey.cueCount += track.subtitles.count
             for cue in track.subtitles {
@@ -426,7 +426,7 @@ public struct SubtitleReformat: Equatable, Sendable {
     // MARK: Position
 
     private func applyPosition(to track: inout Track, was original: Track, reference: Survey) {
-        let oldBase = Self.exportBase(of: original)
+        let oldBase = DCPWrittenPlacement.Settings(track: original).baseVPosition
 
         // Which cues each characteristic addresses — decided for the whole
         // track before anything is written, because two decisions below
@@ -479,7 +479,7 @@ public struct SubtitleReformat: Equatable, Sendable {
             !addressed && Self.readsBase(cue, in: original)
         }
         let defaultFollowsVertically = targetVertical.map { $0 == oldBase || !baseIsRead } ?? false
-        let lineSpacing = reference.lineSpacing ?? Self.exporterLineHeight
+        let lineSpacing = reference.lineSpacing ?? DCPWrittenPlacement.Settings(track: original).lineHeight
 
         for i in original.subtitles.indices {
             let cue = original.subtitles[i]
@@ -613,11 +613,12 @@ public struct SubtitleReformat: Equatable, Sendable {
                                                       horizontal: original.defaultHorizontalPosition,
                                                       alignment: original.defaultAlignment)
         guard defaults == originalDefaults else { return }
+        let was = Placed(original), now = Placed(track)
         for i in track.subtitles.indices {
             let before = original.subtitles[i]
             let after = track.subtitles[i]
             guard after != before else { continue }
-            let moved = Self.moved(from: before, in: original, to: after, in: track)
+            let moved = Self.moved(from: before, in: was, to: after, in: now)
             if !moved.vertically, !moved.horizontally {
                 track.subtitles[i] = Self.withPlacement(of: before, on: after)
             }
@@ -718,9 +719,10 @@ public struct SubtitleReformat: Equatable, Sendable {
             }
 
             let trackColour = Self.trackColour(of: track)
+            let was = Placed(track), will = Placed(after)
             for (before, now) in zip(track.subtitles, after.subtitles) {
                 if asksForPosition {
-                    let moved = Self.moved(from: before, in: track, to: now, in: after)
+                    let moved = Self.moved(from: before, in: was, to: now, in: will)
                     if moved.vertically { impact.cuesMovedVertically += 1 }
                     if moved.horizontally { impact.cuesMovedHorizontally += 1 }
                 }
@@ -762,8 +764,9 @@ public struct SubtitleReformat: Equatable, Sendable {
         return tracks.reduce(0) { total, track in
             let asked = applying(to: track, reference: reference)
             let plain = bandOnly.applying(to: track, reference: reference)
+            let placedPlain = Placed(plain), placedAsked = Placed(asked)
             return total + zip(plain.subtitles, asked.subtitles).filter { without, with in
-                let moved = Self.moved(from: without, in: plain, to: with, in: asked)
+                let moved = Self.moved(from: without, in: placedPlain, to: with, in: placedAsked)
                 return moved.vertically || moved.horizontally
             }.count
         }
@@ -779,7 +782,7 @@ public struct SubtitleReformat: Equatable, Sendable {
     public static func placement(of cue: Subtitle, in track: Track)
         -> (vertical: Double?, horizontal: HorizontalPlacement?) {
         var vertical: Double?
-        if case .bottom(let percent) = verticalClass(of: cue, in: track, base: exportBase(of: track)) {
+        if case .bottom(let percent) = verticalClass(of: cue, in: track, base: DCPWrittenPlacement.Settings(track: track).baseVPosition) {
             vertical = round1(percent)
         }
         return (vertical, uniformPlacement(of: cue, in: track))
@@ -963,9 +966,9 @@ extension SubtitleReformat {
             case .safeArea(.top), .safeArea(.center):
                 return .topOrCentre
             case .row:
-                // SMPTE writes the row number, InterOp writes the cue at the
-                // track base: two different places, so not one a band can
-                // be read from.
+                // Hung from its row's top on the row grid (and moved up to
+                // end on the base when it does not fit): not a height a
+                // band can be read from.
                 return .other
             }
         case .perLine:
@@ -1012,20 +1015,6 @@ extension SubtitleReformat {
         }
         return shared
     }
-
-    /// The exporters' base V position for a track with no export option
-    /// overriding it: the track default when it is a percentage, else 8.
-    static func exportBase(of track: Track) -> Double {
-        if case .percentage(let percent) = track.defaultVerticalPosition {
-            return max(0, min(100, percent))
-        }
-        return 8.0
-    }
-
-    /// The exporters' line height when the Export window's dialog has not
-    /// been confirmed. No style key feeds it (`dcp_line_height` is read by no
-    /// exporter).
-    static let exporterLineHeight = 7.0
 
     /// Whether an exporter writes a line of this cue at the track base
     /// rather than at a number the line or the cue states — so that moving
@@ -1075,82 +1064,23 @@ extension SubtitleReformat {
 
 extension SubtitleReformat {
 
-    /// The two subtitle documents a DCP can carry. Their exporters share the
-    /// horizontal rules and most of the vertical ones.
-    enum Dialect: CaseIterable { case smpte, interop }
-
-    /// One `<Text>` as an exporter places it.
-    struct ExportedLine: Equatable {
-        var valign: String
-        var vposition: Double
-        /// A teletext row is written by SMPTE as a whole number, not `%.1f`.
-        var vpositionIsRow = false
-        var halign: String
-        var hposition: Double
-
-        var vpositionText: String {
-            vpositionIsRow ? String(Int(vposition)) : String(format: "%.1f", vposition)
+    /// A track with the placement settings its export is written with — no
+    /// export option set — made once and asked for each of its cues.
+    struct Placed {
+        let track: Track
+        let settings: DCPWrittenPlacement.Settings
+        init(_ track: Track) {
+            self.track = track
+            settings = DCPWrittenPlacement.Settings(track: track)
         }
-        var hpositionText: String { String(format: "%.1f", hposition) }
-    }
 
-    /// The lines of a cue as `DCPSMPTEFormat` or `DCPInterOpFormat` writes
-    /// them with "as authored" placement and no export option set.
-    ///
-    /// A port: the exporters' `formatDCPVPosition`, `formatInteropVPosition`
-    /// and their `VAlign` twins are private, and AlphaShared's public
-    /// `DCPVertical.attributes` neither stacks nor writes a row the way either
-    /// exporter does. It exists so the dry run can say how many cues would
-    /// move without writing XML, and `SubtitleReformatTests` holds it against
-    /// each real exporter's output.
-    static func exportedLines(of cue: Subtitle, in track: Track, dialect: Dialect = .smpte) -> [ExportedLine] {
-        let effective = track.effectivePosition(for: cue)
-        let base = exportBase(of: track)
-        let count = cue.textBlocks.count
-        return cue.textBlocks.enumerated().map { index, block in
-            // A line with its own vertical is written as a stack of one.
-            let vertical = block.verticalPosition ?? effective.vertical
-            let owns = block.verticalPosition != nil
-            let (vposition, isRow) = exportedVPosition(vertical, index: owns ? 0 : index,
-                                                       of: owns ? 1 : count, base: base, dialect: dialect)
-            let horizontal = DCPHorizontal.attributes(horizontal: block.horizontalPosition ?? effective.horizontal,
-                                                      alignment: effective.alignment)
-            let valign: String
-            switch vertical {
-            case .safeArea(.top):    valign = "top"
-            case .safeArea(.center): valign = "center"
-            default:                 valign = "bottom"
-            }
-            return ExportedLine(valign: valign, vposition: vposition, vpositionIsRow: isRow,
-                                halign: horizontal.halign, hposition: horizontal.hposition)
-        }
-    }
-
-    private static func exportedVPosition(_ vertical: VerticalPosition, index: Int, of count: Int,
-                                          base: Double, dialect: Dialect) -> (Double, isRow: Bool) {
-        let lineHeight = exporterLineHeight
-        // What both write for "safe area, bottom", and InterOp for everything
-        // it has no rule for: only a two-line cue is stacked; three lines or
-        // more are all written at the base, one on top of the other.
-        let atBase = count == 2 && index == 0 ? base + lineHeight : base
-        switch (vertical, dialect) {
-        case (.percentage(let percent), _):
-            // SMPTE refuses a `Vposition` under 1; InterOp goes down to 0.
-            let floor = dialect == .smpte ? 1.0 : 0.0
-            return (max(floor, min(100.0, percent + Double(count - 1 - index) * lineHeight)), false)
-        case (.safeArea(.center), _):
-            return ((Double(index) - Double(count - 1) / 2) * lineHeight, false)
-        case (.safeArea(.top), _):
-            return (base + Double(index) * lineHeight, false)
-        case (.safeArea(.bottom), _):
-            return (atBase, false)
-        case (.row(let row), .smpte):
-            return (Double(row), true)
-        case (.lineShift, .smpte):
-            // Never stacked: every line of the cue at the base.
-            return (base, false)
-        case (.row, .interop), (.lineShift, .interop):
-            return (atBase, false)
+        /// The lines of `cue` as the exporter of `dialect` writes them: the
+        /// function both exporters call (AlphaShared `DCPWrittenPlacement`),
+        /// not a copy of its arithmetic — a copy here said three-line cues
+        /// were written at one height after the writer had begun stacking
+        /// them.
+        func lines(of cue: Subtitle, dialect: DCPWrittenPlacement.Dialect) -> [DCPWrittenPlacement.Line] {
+            DCPWrittenPlacement.lines(of: cue, in: track, settings: settings, dialect: dialect)
         }
     }
 
@@ -1161,31 +1091,27 @@ extension SubtitleReformat {
     /// stored fields: a cue can keep every stored value and still move (it
     /// follows the track base), or have them all rewritten and stay exactly
     /// where it was.
-    private static func moved(from before: Subtitle, in was: Track, to now: Subtitle, in will: Track)
+    private static func moved(from before: Subtitle, in was: Placed, to now: Subtitle, in will: Placed)
         -> (vertically: Bool, horizontally: Bool) {
-        let old = exportedLines(of: before, in: was)
-        let new = exportedLines(of: now, in: will)
+        let old = was.lines(of: before, dialect: .smpte)
+        let new = will.lines(of: now, dialect: .smpte)
         // The second dialect is only asked when the first sees no move: they
         // differ on a few rare shapes, and this runs for every cue each time
         // the form is drawn.
         let vertically = !sameVertical(old, new)
-            || !sameVertical(exportedLines(of: before, in: was, dialect: .interop),
-                             exportedLines(of: now, in: will, dialect: .interop))
+            || !sameVertical(was.lines(of: before, dialect: .interop),
+                             will.lines(of: now, dialect: .interop))
         // `Halign`/`Hposition` come from the same shared function in both
         // dialects, so one answer is both.
         return (vertically, !sameHorizontal(old, new))
     }
 
-    private static func sameVertical(_ a: [ExportedLine], _ b: [ExportedLine]) -> Bool {
-        a.count == b.count && zip(a, b).allSatisfy {
-            $0.valign == $1.valign && $0.vpositionIsRow == $1.vpositionIsRow
-                && tenths($0.vposition) == tenths($1.vposition)
-        }
+    /// Compared as the file's strings: the same text is the same place.
+    private static func sameVertical(_ a: [DCPWrittenPlacement.Line], _ b: [DCPWrittenPlacement.Line]) -> Bool {
+        a.count == b.count && zip(a, b).allSatisfy { $0.valign == $1.valign && $0.vposition == $1.vposition }
     }
 
-    private static func sameHorizontal(_ a: [ExportedLine], _ b: [ExportedLine]) -> Bool {
-        a.count == b.count && zip(a, b).allSatisfy {
-            $0.halign == $1.halign && tenths($0.hposition) == tenths($1.hposition)
-        }
+    private static func sameHorizontal(_ a: [DCPWrittenPlacement.Line], _ b: [DCPWrittenPlacement.Line]) -> Bool {
+        a.count == b.count && zip(a, b).allSatisfy { $0.halign == $1.halign && $0.hposition == $1.hposition }
     }
 }

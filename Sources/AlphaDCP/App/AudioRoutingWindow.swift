@@ -99,6 +99,10 @@ struct AudioRoutingWindow: View {
             .pickerStyle(.segmented)
             .labelsHidden()
 
+            RoutingSoloBanner(solo: model.monitorSolo,
+                              labels: AudioMeterBridge.sourceLabels(channelCount: sourceChannels,
+                                                                    layout: inputLayout))
+
             destinationRow
             presetRow
             Divider()
@@ -434,5 +438,44 @@ struct AudioRoutingGrid: View {
                 onChange(edited)
             }
         }
+    }
+}
+
+/// One line while a solo is on, with the meters' own clear control: an
+/// operator editing crosspoints while soloed would otherwise misjudge what
+/// the routing does by what they hear (#27). Observes the solo alone.
+private struct RoutingSoloBanner: View {
+    @ObservedObject var solo: MonitorSolo
+    let labels: [String]
+
+    var body: some View {
+        if solo.isActive {
+            let applied = solo.listening.isApplied
+            HStack(spacing: 8) {
+                Image(systemName: "s.square.fill")
+                    .foregroundStyle(applied ? Theme.warning : Theme.text2)
+                Text(verbatim: applied
+                     ? String(localized: "Solo on \(names): only the soloed channels are heard, not this whole routing.")
+                     : String(localized: "Solo · not applied"))
+                    .font(.callout)
+                    .foregroundStyle(Theme.text1)
+                    .fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: 8)
+                Button("Clear Solo") { solo.clear() }
+                    .controlSize(.small)
+            }
+            .padding(.horizontal, 10)
+            .padding(.vertical, 6)
+            .background(RoundedRectangle(cornerRadius: 6)
+                .fill((applied ? Theme.warning : Theme.text2).opacity(0.12)))
+            .overlay(RoundedRectangle(cornerRadius: 6)
+                .strokeBorder(applied ? Theme.warning : Theme.text2, lineWidth: 1))
+        }
+    }
+
+    private var names: String {
+        solo.channels.sorted()
+            .map { $0 < labels.count ? labels[$0] : "\($0 + 1)" }
+            .joined(separator: ", ")
     }
 }

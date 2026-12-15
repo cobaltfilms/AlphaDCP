@@ -117,17 +117,17 @@ final class MainWindowRenderTests: XCTestCase {
         progress.module = "check_assets"
         progress.moduleIndex = 6
         progress.moduleCount = 14
-        progress.hashed = ["j2c_2c7f8d71.mxf": 119_692_768, "j2c_58e90f49.mxf": 96_000_000]
-        progress.hashingFile = "j2c_58e90f49-45bc-4fe9-8383-266a786226d1.mxf"
+        progress.hashed = ["j2c_11111111.mxf": 120_000_000, "j2c_00000000.mxf": 96_000_000]
+        progress.hashingFile = "j2c_00000000-1111-4222-8333-444444444444.mxf"
         progress.hashingFileDone = 96_000_000
-        progress.hashingFileSize = 172_980_177
+        progress.hashingFileSize = 180_000_000
         progress.pictureIndex = 1
         progress.pictureCount = 5
         progress.pictureFrame = 412
         progress.pictureFrames = 913
         var estimate = QCTimeEstimate()
         estimate.update(elapsed: 10, fraction: 0.2, bytes: 100_000_000)
-        estimate.update(elapsed: 14, fraction: 0.27, bytes: 215_692_768)
+        estimate.update(elapsed: 14, fraction: 0.27, bytes: 216_000_000)
 
         var report = DCPValidator.Report(packageName: package.lastPathComponent, deepAnalysisRan: true)
         report.checks = [
@@ -147,6 +147,14 @@ final class MainWindowRenderTests: XCTestCase {
             ("idle", { session.showForRender(phase: .idle, packageURL: nil) }),
             ("running", { session.showForRender(phase: .running, packageURL: package, progress: progress,
                                                 estimate: estimate, startedAt: Date().addingTimeInterval(-74)) }),
+            // A track file whose name is longer than the line: one line,
+            // truncated in the middle, as before the narrow layouts.
+            ("running-long", {
+                var long = progress
+                long.hashingFile = "j2c_00000000-1111-4222-8333-444444444444_a_much_longer_track_file_name_for_the_render.mxf"
+                session.showForRender(phase: .running, packageURL: package, progress: long,
+                                      estimate: estimate, startedAt: Date().addingTimeInterval(-74))
+            }),
             ("finished", { session.showForRender(phase: .finished, packageURL: package, report: report,
                                                  savedReportURL: package.deletingLastPathComponent()
                                                      .appendingPathComponent("\(package.lastPathComponent)_QC.html")) }),
@@ -171,9 +179,111 @@ final class MainWindowRenderTests: XCTestCase {
                 window.contentView = nil
             }
         }
+        // The navigator's Quality Control tab, at the navigator's least
+        // width: rows wrap or truncate, nothing runs off the right edge.
+        let narrow = CGSize(width: LayoutExtent.navigatorWidth.minimum, height: 720)
+        for (name, set) in states {
+            set()
+            let window = NSWindow(contentRect: NSRect(origin: .zero, size: narrow), styleMask: [.borderless],
+                                  backing: .buffered, defer: false)
+            window.isReleasedWhenClosed = false
+            window.colorSpace = .sRGB
+            window.appearance = NSAppearance(named: .darkAqua)
+            let hosting = NSHostingView(rootView: QCWindowView(session: session, model: model, isWindow: false)
+                .frame(width: narrow.width, height: narrow.height))
+            hosting.frame = NSRect(origin: .zero, size: narrow)
+            window.contentView = hosting
+            RunLoop.main.run(until: Date().addingTimeInterval(0.3))
+            hosting.layoutSubtreeIfNeeded()
+            try write(hosting, size: narrow, to: folder.appendingPathComponent("qc-navigator-\(name).png").path)
+            window.contentView = nil
+        }
+    }
+
+    /// The Composition pane's list of CPLs: the tabs' labels and the whole
+    /// names in a column, the current CPL marked, at the timeline pane's
+    /// least height and a narrow centre column.
+    func testRenderTheCompositionList() throws {
+        guard let dir = ProcessInfo.processInfo.environment["ALPHADCP_PANES_RENDER_DIR"] else {
+            throw XCTSkip("set ALPHADCP_PANES_RENDER_DIR")
+        }
+        let model = AlphaDCPModel()
+        model.createProject(title: "Render", profile: .smpteBv21, fps: 24)
+        let document = try XCTUnwrap(model.document)
+        document.dcpCompositions = [
+            "Feature_FTR-1_F_EN-FR_FR-15_51_2K_ST_20261201_FAC_SMPTE_OV",
+            "Feature_FTR-1_F_EN-NL_BE-12_51_2K_ST_20261201_FAC_SMPTE_VF",
+            "Feature_FTR-1_F_EN-XX_US-PG13_71-ATMOS_2K_ST_20261201_FAC_SMPTE_VF",
+            "",
+        ].map { DCPComposition(standard: .smpte, title: $0) }
+        let current = document.dcpCompositions[1].uuid
+        for (name, size) in [("wide", CGSize(width: 900, height: 200)), ("narrow", CGSize(width: 420, height: 200))] {
+            let window = NSWindow(contentRect: NSRect(origin: .zero, size: size), styleMask: [.borderless],
+                                  backing: .buffered, defer: false)
+            window.isReleasedWhenClosed = false
+            window.colorSpace = .sRGB
+            window.appearance = NSAppearance(named: .darkAqua)
+            let hosting = NSHostingView(rootView: CPLListPane(document: document, model: model,
+                                                              selectedCompositionID: current)
+                .consoleAccent(.dcp)
+                .background(Theme.panel)
+                .frame(width: size.width, height: size.height))
+            hosting.frame = NSRect(origin: .zero, size: size)
+            window.contentView = hosting
+            RunLoop.main.run(until: Date().addingTimeInterval(0.3))
+            hosting.layoutSubtreeIfNeeded()
+            try write(hosting, size: size,
+                      to: URL(fileURLWithPath: dir).appendingPathComponent("cpl-list-\(name).png").path)
+            window.contentView = nil
+        }
+    }
+
+    /// The Package row at the top of the Composition pane, with one CPL and
+    /// with several, at the centre column's least width and a wide one.
+    func testRenderThePackageHeader() throws {
+        guard let dir = ProcessInfo.processInfo.environment["ALPHADCP_PANES_RENDER_DIR"] else {
+            throw XCTSkip("set ALPHADCP_PANES_RENDER_DIR")
+        }
+        for count in [1, 3] {
+            let model = AlphaDCPModel()
+            model.createProject(title: "Render", profile: .smpteBv21, fps: 24)
+            let document = try XCTUnwrap(model.document)
+            document.dcpCompositions = (0..<count).map {
+                DCPComposition(standard: .smpte,
+                               title: "Feature_FTR-\($0 + 1)_F_EN-FR_FR-15_51_2K_ST_20261201_FAC_SMPTE_OV")
+            }
+            for width in [AlphaDCPContentView.centreMinimumWidth, 900] {
+                let size = CGSize(width: width, height: 90)
+                let window = NSWindow(contentRect: NSRect(origin: .zero, size: size), styleMask: [.borderless],
+                                      backing: .buffered, defer: false)
+                window.isReleasedWhenClosed = false
+                window.colorSpace = .sRGB
+                window.appearance = NSAppearance(named: .darkAqua)
+                let project = try XCTUnwrap(model.store?.project)
+                let hosting = NSHostingView(rootView: VStack(spacing: 0) {
+                    PackageNameHeader(model: model, naming: model.naming, project: project)
+                    Spacer(minLength: 0)
+                }
+                .consoleAccent(.dcp)
+                .background(Theme.panel)
+                .frame(width: size.width, height: size.height))
+                hosting.frame = NSRect(origin: .zero, size: size)
+                window.contentView = hosting
+                RunLoop.main.run(until: Date().addingTimeInterval(0.3))
+                hosting.layoutSubtreeIfNeeded()
+                try write(hosting, size: size, to: URL(fileURLWithPath: dir)
+                    .appendingPathComponent("package-header-\(count)-\(Int(width)).png").path)
+                window.contentView = nil
+            }
+        }
     }
 
     private func write(_ view: NSView, size: CGSize, to path: String) throws {
+        try Self.writePNG(view, size: size, to: path)
+    }
+
+    /// `view` as a PNG at 2×.
+    static func writePNG(_ view: NSView, size: CGSize, to path: String) throws {
         let scale: CGFloat = 2
         let rep = try XCTUnwrap(NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: Int(size.width * scale),
                                                  pixelsHigh: Int(size.height * scale), bitsPerSample: 8,

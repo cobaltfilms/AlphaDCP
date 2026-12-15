@@ -22,8 +22,14 @@ import AlphaDCPKit
 struct AssetInspector: View {
     let store: DCPProjectStore
     @ObservedObject var model: AlphaDCPModel
+
     /// The bin row to describe. Nil shows the empty state.
-    let selectedID: UUID?
+    ///
+    /// Read from the model on every redraw, never handed in. A torn-off
+    /// Inspect window is built once, and a `let` given to it then stayed the
+    /// row selected at that moment: the window went on describing one asset
+    /// whatever was clicked afterwards (#25).
+    private var selectedID: UUID? { model.selectedBinItemID }
 
     /// The raw `asdcp-info` dump, loaded on demand: probing is a subprocess
     /// per file, so it does not run just because a row was clicked.
@@ -32,6 +38,8 @@ struct AssetInspector: View {
     @State private var isProbing = false
     /// In-flight rename, scoped to the asset it was typed for so switching
     /// rows can never write one asset's draft onto another.
+    /// The key the Name field holds the selection under (`AssetLink`).
+    static let nameHold = "inspect.name"
     @State private var nameDraftID: UUID?
     @State private var nameDraft = ""
 
@@ -142,6 +150,14 @@ struct AssetInspector: View {
 
     // MARK: Pool asset
 
+    /// "2048 858" as "2048 × 858", "24 1" as "24/1": a stored pair of
+    /// numbers with its separator. Anything else is shown as it is.
+    static func pair(_ raw: String, joinedBy separator: String) -> String {
+        let parts = raw.split(whereSeparator: \.isWhitespace)
+        guard parts.count == 2, parts.allSatisfy({ Int($0) != nil }) else { return raw }
+        return "\(parts[0])\(separator)\(parts[1])"
+    }
+
     @ViewBuilder
     private func assetFields(_ asset: DCPPoolAsset) -> some View {
         FieldGroup(title: String(localized: "Essence")) {
@@ -164,11 +180,13 @@ struct AssetInspector: View {
             if let channels = asset.channelCount {
                 Field(String(localized: "Channels"), "\(channels)")
             }
+            // Both are stored as the MXF and the CPL write them, two numbers
+            // and a space ("2048 858", "24 1"), which read as two values.
             if let aspect = asset.aspectRaw {
-                Field(String(localized: "Screen aspect"), aspect)
+                Field(String(localized: "Screen aspect"), Self.pair(aspect, joinedBy: " × "))
             }
             if let rate = asset.frameRateRaw {
-                Field(String(localized: "Declared frame rate"), rate)
+                Field(String(localized: "Declared frame rate"), Self.pair(rate, joinedBy: "/"))
             }
         }
 
@@ -214,6 +232,12 @@ struct AssetInspector: View {
                 .textFieldStyle(.roundedBorder)
                 .onSubmit { commitName(asset) }
                 .onChange(of: selectedID) { _, _ in nameDraftID = nil }
+                // While a name is typed here, a click on a clip elsewhere
+                // only points at its row: selecting it would drop the name.
+                .onChange(of: nameDraftID, initial: true) { _, id in
+                    model.assetLink.setHold(Self.nameHold, id != nil)
+                }
+                .onDisappear { model.assetLink.setHold(Self.nameHold, false) }
             }
             Field(String(localized: "File name"), asset.fileName, monospaced: true, wraps: true)
             Field(String(localized: "Path"), asset.path, monospaced: true, wraps: true)
@@ -225,6 +249,36 @@ struct AssetInspector: View {
                 Field(String(localized: "Placeable"),
                       String(localized: "No — a WAV is a routing source, not reel essence"))
             }
+        }
+        soundChannelFields(asset)
+    }
+
+    // MARK: Sound channels (#18)
+
+    /// Where a sound asset's channels are edited, from its own Inspect panel:
+    /// the same Import Audio sheet as the Bin's right-click.
+    @ViewBuilder
+    private func soundChannelFields(_ asset: DCPPoolAsset) -> some View {
+        switch SoundChannelEditing.forBinItem(asset.id, in: store) {
+        case .importWAV:
+            FieldGroup(title: String(localized: "Channels")) {
+                Text("A WAV gets its channel layout when it becomes a sound asset.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                Button("Import as Sound Asset…") { model.editChannels(of: asset.id) }
+                    .controlSize(.small)
+                    .help(String(localized: "Open Import Audio with this file: its channels are wrapped into one sound track file and added to Assets, ready to place on a reel."))
+            }
+        case .wrappedTrackFile:
+            FieldGroup(title: String(localized: "Channels")) {
+                Text("This sound track file is already wrapped: its channels and their layout are inside it. Unwrap Essence… gives its WAV back, to import again with another layout.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        case .editSource, .notSound:
+            EmptyView()
         }
     }
 
@@ -266,7 +320,7 @@ struct AssetInspector: View {
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
-            Button("Edit Audio Routing…") { model.editSoundSource(source.id) }
+            Button("Edit Audio Channels…") { model.editChannels(of: source.id) }
                 .help(String(localized: "Change which file feeds each channel, replace a file, or change the layout. Every reel this sound is on keeps it."))
         }
     }

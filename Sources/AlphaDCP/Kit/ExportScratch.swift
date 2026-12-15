@@ -36,15 +36,22 @@ public enum ExportScratch {
     }
 
     /// Delete every recorded scratch folder still on disk, and the strays in
-    /// `temporary` and `previewCache`. Call once at launch, before any export
+    /// `temporary` and `previewCaches`. Call once at launch, before any export
     /// or preview can start. Returns the bytes freed.
     ///
     /// A recorded folder on a drive that is not mounted stays recorded, to be
     /// swept the next time the drive is there.
+    ///
+    /// Preview scratch in `defaultPreviewCache` goes whatever its age, as it
+    /// always did: that folder is this account's alone. In a chosen location
+    /// — possibly a scratch volume other Macs write to — only scratch
+    /// untouched for a day is taken.
     @discardableResult
     public static func sweepOrphans(temporary: URL = FileManager.default.temporaryDirectory,
-                                    previewCache: URL? = DCPSourcePreview.defaultCache,
-                                    defaults: UserDefaults = .standard) -> Int64 {
+                                    previewCaches: [URL] = DCPSourcePreview.knownCaches,
+                                    defaultPreviewCache: URL = DCPSourcePreview.defaultCache,
+                                    defaults: UserDefaults = .standard,
+                                    now: Date = Date()) -> Int64 {
         let fm = FileManager.default
         var freed: Int64 = 0
         var kept: [String] = []
@@ -74,27 +81,62 @@ public enum ExportScratch {
         }
 
         // A sound preview interrupted half-way.
-        if let previewCache {
-            for url in contents(of: previewCache) {
-                let name = url.lastPathComponent
-                guard name.hasPrefix("prep-") || name.hasSuffix(".partial") else { continue }
-                freed += size(of: url)
-                try? fm.removeItem(at: url)
-            }
+        for previewCache in previewCaches {
+            freed += sweepPreviewScratch(
+                in: previewCache,
+                isDefault: previewCache.standardizedFileURL == defaultPreviewCache.standardizedFileURL, now: now)
         }
         return freed
+    }
+
+    private static func sweepPreviewScratch(in previewCache: URL, isDefault: Bool, now: Date) -> Int64 {
+        var freed: Int64 = 0
+        for file in DCPSourcePreview.ownFiles(in: previewCache, matching: DCPSourcePreview.isScratchName)
+        where isDefault || now.timeIntervalSince(file.used) > 86_400 {
+            freed += bytes(of: file)
+            try? FileManager.default.removeItem(at: file.url)
+        }
+        return freed
+    }
+
+    /// A chosen location, at launch, once `CacheLocationMonitor` has found
+    /// it: its interrupted preview scratch a day old, and its previews to
+    /// `settings`. Run on its own, after the default location's sweep, so a
+    /// share that hangs holds up nothing but this.
+    @discardableResult
+    public static func sweepChosenLocation(_ previewCache: URL, settings: CacheSettings = .load(),
+                                           now: Date = Date()) -> Int64 {
+        sweepPreviewScratch(in: previewCache, isDefault: false, now: now)
+            + DCPSourcePreview.sweep(cache: previewCache, policy: settings.policy, now: now).freedBytes
     }
 
     /// The caches that are not scratch but were never bounded either: sound
     /// previews of linked sources, the sound extracted from packages (shared
     /// with AlphaSUB), and what the shared package leaves in the temp folder.
     /// Each is rebuilt on demand. Call at launch, off the main thread.
+    ///
+    /// The previews follow `settings`, in the active folder and the default
+    /// one. The extracted sound keeps AlphaShared's own rule whatever the
+    /// settings say: the sister app may be playing it.
     @discardableResult
     public static func sweepCaches(temporary: URL = FileManager.default.temporaryDirectory,
-                                   previewCache: URL = DCPSourcePreview.defaultCache) -> Int64 {
-        DCPSourcePreview.sweep(cache: previewCache).freedBytes
-            + DCPMediaExtractor.sweepCache().freedBytes
-            + DiskCacheJanitor.sweepTemporaryLeftovers(in: temporary).freedBytes
+                                   previewCaches: [URL] = DCPSourcePreview.knownCaches,
+                                   mediaCache: URL = DCPMediaExtractor.cacheRoot,
+                                   settings: CacheSettings = .load(),
+                                   now: Date = Date()) -> Int64 {
+        sweepPreviews(previewCaches: previewCaches, settings: settings, now: now)
+            + DCPMediaExtractor.sweepCache(now: now, root: mediaCache).freedBytes
+            + DiskCacheJanitor.sweepTemporaryLeftovers(in: temporary, now: now).freedBytes
+    }
+
+    /// The previews alone, to `settings`: what a change in Settings applies
+    /// at once. The extracted sound is not touched.
+    @discardableResult
+    public static func sweepPreviews(previewCaches: [URL] = DCPSourcePreview.knownCaches,
+                                     settings: CacheSettings = .load(), now: Date = Date()) -> Int64 {
+        previewCaches.reduce(Int64(0)) {
+            $0 + DCPSourcePreview.sweep(cache: $1, policy: settings.policy, now: now).freedBytes
+        }
     }
 
     /// Settings ▸ General ▸ Clear Caches: the same caches as `sweepCaches`,
@@ -104,19 +146,56 @@ public enum ExportScratch {
     /// Returns the bytes freed. Off the main thread: it walks the folders.
     @discardableResult
     public static func clearCaches(temporary: URL = FileManager.default.temporaryDirectory,
-                                   previewCache: URL = DCPSourcePreview.defaultCache,
+                                   previewCaches: [URL] = DCPSourcePreview.knownCaches,
                                    mediaCache: URL = DCPMediaExtractor.cacheRoot,
                                    now: Date = Date()) -> Int64 {
-        let everything = DiskCacheJanitor.Policy(maxAge: 120, maxBytes: 0, recentGrace: 120)
-        return DCPSourcePreview.sweep(cache: previewCache, policy: everything, now: now).freedBytes
+        previewCaches.reduce(Int64(0)) {
+            $0 + DCPSourcePreview.sweep(cache: $1, policy: everything, now: now).freedBytes
+        }
             + DCPMediaExtractor.sweepCache(policy: everything, now: now, root: mediaCache).freedBytes
             + DiskCacheJanitor.sweepTemporaryLeftovers(in: temporary, now: now).freedBytes
     }
 
+    /// Settings ▸ Caches ▸ a new location, "Clear Old Caches": the previews
+    /// in the folder that was in use, emptied as `clearCaches` empties them,
+    /// with what a preview interrupted there left behind. `previewCache` is
+    /// the `<root>/AlphaDCP/SourcePreview` folder, never the chosen root: the
+    /// two folders AlphaDCP made are removed once empty, nothing above them.
+    @discardableResult
+    public static func clearPreviewCache(at previewCache: URL, now: Date = Date()) -> Int64 {
+        // Any other folder is refused: this empties what it is given.
+        guard CacheLocation.isPreviewCache(previewCache) else { return 0 }
+        var freed = DCPSourcePreview.sweep(cache: previewCache, policy: everything, now: now).freedBytes
+        // Scratch only once a day old: another Mac may be writing a preview
+        // into a shared scratch volume right now.
+        for file in DCPSourcePreview.ownFiles(in: previewCache, matching: DCPSourcePreview.isScratchName)
+        where now.timeIntervalSince(file.used) > 86_400 {
+            freed += bytes(of: file)
+            try? FileManager.default.removeItem(at: file.url)
+        }
+        let fm = FileManager.default
+        let appFolder = previewCache.deletingLastPathComponent()
+        for folder in [previewCache, appFolder] where (try? fm.contentsOfDirectory(atPath: folder.path))?.isEmpty == true {
+            try? fm.removeItem(at: folder)
+        }
+        return freed
+    }
+
+    /// Everything but what was touched in the last two minutes.
+    private static let everything = DiskCacheJanitor.Policy(maxAge: 120, maxBytes: 0, recentGrace: 120)
+
     /// What `clearCaches` would look at, on disk: previews and extracted sound.
-    public static func cacheSize(previewCache: URL = DCPSourcePreview.defaultCache,
+    public static func cacheSize(previewCaches: [URL] = DCPSourcePreview.knownCaches,
                                  mediaCache: URL = DCPMediaExtractor.cacheRoot) -> Int64 {
-        size(of: previewCache) + size(of: mediaCache)
+        previewCaches.reduce(Int64(0)) { $0 + previewSize(at: $1) } + size(of: mediaCache)
+    }
+
+    /// AlphaDCP's previews and their scratch in one folder — nothing else
+    /// that may be there: what a change of location leaves.
+    public static func previewSize(at previewCache: URL) -> Int64 {
+        DCPSourcePreview.ownFiles(in: previewCache) {
+            DCPSourcePreview.isPreviewName($0) || DCPSourcePreview.isScratchName($0)
+        }.reduce(Int64(0)) { $0 + bytes(of: $1) }
     }
 
     private static func contents(of directory: URL) -> [URL] {
@@ -126,6 +205,10 @@ public enum ExportScratch {
 
     private static func modified(_ url: URL) -> Date {
         (try? url.resourceValues(forKeys: [.contentModificationDateKey]))?.contentModificationDate ?? .distantPast
+    }
+
+    private static func bytes(of file: DCPSourcePreview.OwnFile) -> Int64 {
+        file.isDirectory ? size(of: file.url) : file.bytes
     }
 
     private static func size(of url: URL) -> Int64 {

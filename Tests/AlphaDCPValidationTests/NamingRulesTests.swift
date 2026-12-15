@@ -157,6 +157,41 @@ final class NamingRulesTests: XCTestCase {
         XCTAssertTrue(f.message.contains("fr-CA"), f.message)
     }
 
+    /// A field naming several subtitle languages is compared per code: an
+    /// asset in any of them agrees, one in none of them is an error that
+    /// quotes the field.
+    func testEachSubtitleCodeOfTheFieldIsCompared() throws {
+        for field in ["FR-NL", "FR+NL"] {
+            let tmp = TempDir()
+            let agreeing = try SyntheticPackage.make(in: tmp.url) {
+                $0.name = self.name(subtitle: field)
+                $0.subtitleLanguage = "nl"
+            }
+            XCTAssertTrue(namingFindings(agreeing).isEmpty, field)
+
+            let tmp2 = TempDir()
+            let wrong = try SyntheticPackage.make(in: tmp2.url) {
+                $0.name = self.name(subtitle: field)
+                $0.subtitleLanguage = "de"
+            }
+            let f = try XCTUnwrap(ValidationEngine.validate(packageURL: wrong.root)
+                .errors.first { $0.ruleID == "ISDCF-NAME-SUBTITLE-LANGUAGE" }, field)
+            XCTAssertTrue(f.message.contains(field) && f.message.contains("de"), f.message)
+        }
+    }
+
+    /// Caption suffixes and case do not make a subtitle code of their own.
+    func testACaptionSuffixAndALowerCaseCodeAreNotLanguages() throws {
+        for field in ["FR-CCAP", "fr"] {
+            let tmp = TempDir()
+            let pkg = try SyntheticPackage.make(in: tmp.url) {
+                $0.name = self.name(subtitle: field)
+                $0.subtitleLanguage = "fr"
+            }
+            XCTAssertTrue(namingFindings(pkg).isEmpty, field)
+        }
+    }
+
     /// An asset that declares nothing is a presence question, not a
     /// contradiction — the language rule must not fill in the blank.
     func testAnUndeclaredAssetLanguageIsNotJudged() throws {

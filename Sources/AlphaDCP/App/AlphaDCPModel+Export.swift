@@ -32,12 +32,14 @@ extension AlphaDCPModel {
     }
 
     func exportPackage() {
+        commitPendingEdits()
         guard let store else { return }
 
         // Plan first, and fail before asking for a destination — there is no
         // point making someone pick a folder for an export that cannot happen.
-        let packageName = store.project.naming.manualOverride
-            ?? (store.project.cplMetadata.contentTitleText ?? store.project.title)
+        // The name the main window shows (`DCPPackageName.resolve`).
+        let packageName = self.packageName?.name
+            ?? DCPExportPlanner.packageName(of: store.project)
         let planResult = DCPExportPlanner.plan(project: store.project,
                                                tracks: store.allTracks(),
                                                packageName: packageName)
@@ -51,7 +53,7 @@ extension AlphaDCPModel {
             if case .frameRateMismatch(let details) = error {
                 ExportBlockerAlert.refuse(details)
             } else {
-                show(Self.describe(error), duration: 8)
+                warn(Self.describe(error), duration: 8)
             }
             return
         }
@@ -60,6 +62,10 @@ extension AlphaDCPModel {
         // than found in a QC report afterwards. Asking here — ahead of the
         // destination panel — is the difference between fixing a cue and
         // re-exporting a finished package.
+        guard plan.refusals.isEmpty else {
+            ExportBlockerAlert.refuse(plan.refusals)
+            return
+        }
         guard ExportBlockerAlert.confirm(plan.blockers) else { return }
 
         let panel = NSOpenPanel()
@@ -74,7 +80,7 @@ extension AlphaDCPModel {
         exportStage = String(localized: "Preparing…")
         exportWarnings = plan.warnings
         lastExportURL = nil
-        message = nil
+        dismissMessage()
 
         // Off the main thread: writing a package hashes and copies essence, and
         // for a real feature that is minutes, not milliseconds.
@@ -83,6 +89,12 @@ extension AlphaDCPModel {
         var request = plan.request
         request.sourceContentKeys = contentKeysHex
         request.keyDestinations = DCPKeyFileSettings.shared.destinations
+        // A chosen key destination that cannot be written is said before any
+        // essence is, and Stop ends the export there.
+        let stopped = DCPJobQueue.Cancellation()
+        let keyQuestion = KeyDestinationQuestion.Asker(stop: { stopped.cancel() })
+        request.isCancelled = { stopped.isCancelled }
+        request.keyDestinationProblems = { keyQuestion.tell($0) }
 
         // The writer's progress callback fires PER FRAME, and both properties
         // it sets are published on the model — so an unthrottled export
@@ -109,13 +121,24 @@ extension AlphaDCPModel {
                     // rather than letting the writer's overwrite the planner's.
                     self.exportWarnings = plan.warnings + result.warnings
                     self.lastExportURL = result.packageURL
-                    self.message = String(localized: "Exported to \(result.packageURL.lastPathComponent).")
+                    // Nothing else on screen records this export's outcome (the
+                    // export queue lists only the Export window's jobs), and it
+                    // ends while the operator is elsewhere: kept until clicked.
+                    self.showUntilDismissed(String(localized: "Exported to \(result.packageURL.lastPathComponent)."))
+                }
+            } catch is CancellationError {
+                await MainActor.run {
+                    self.exportProgress = nil
+                    self.exportStage = nil
+                    self.show(String(localized: "The export was stopped before anything was written."))
                 }
             } catch {
                 await MainActor.run {
                     self.exportProgress = nil
                     self.exportStage = nil
-                    self.message = error.localizedDescription
+                    // The writer's own sentence: it names the package folder
+                    // or key files left on disk, when there are any.
+                    self.warnUntilDismissed(error.localizedDescription)
                 }
             }
         }

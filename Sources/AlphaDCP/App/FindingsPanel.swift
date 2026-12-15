@@ -42,6 +42,9 @@ struct DCPFindings {
             case error
             /// Informational, never blocking.
             case warning
+            /// Not a fault: what a check could not look at. Listed in the
+            /// drawer, never counted, never quoted by the strip.
+            case information
         }
 
         let id: UUID
@@ -86,7 +89,7 @@ struct DCPFindings {
     /// The finding the strip quotes: the first error if there is one, else the
     /// first warning — the thing most worth fixing is always what you see.
     var headline: Finding? {
-        findings.first { $0.severity == .error } ?? findings.first
+        findings.first { $0.severity == .error } ?? findings.first { $0.severity == .warning }
     }
 
     // MARK: Compute
@@ -95,11 +98,13 @@ struct DCPFindings {
     ///
     /// Pure: no disk access, no mutation. `tracks` is the in-memory cue
     /// content (`store.allTracks()`), which the planner needs to slice
-    /// composition-time sources per reel. `packageName` defaults to the same
-    /// fallback chain the export flow uses.
+    /// composition-time sources per reel. `packageName` is the main window's
+    /// (`AlphaDCPModel.packageName`); without one, the planner's own reading
+    /// of the same rule (`DCPExportPlanner.packageName(of:)`).
     static func compute(project: DCPProject,
                         tracks: [UUID: Track],
-                        packageName: String? = nil) -> DCPFindings {
+                        packageName: String? = nil,
+                        exportsVersionFile: Bool? = nil) -> DCPFindings {
         var findings: [Finding] = []
 
         // 1. RDD 52 (Bv2.1) marker rules, per composition — and ONLY when the
@@ -138,11 +143,9 @@ struct DCPFindings {
         // planner is pure — building the request never touches disk — so its
         // warning list (dangling source references, subtitle gaps, diverging
         // edit rates, binding inconsistencies) doubles as validation.
-        let name = packageName
-            ?? project.naming.manualOverride
-            ?? project.cplMetadata.contentTitleText
-            ?? project.title
-        switch DCPExportPlanner.plan(project: project, tracks: tracks, packageName: name) {
+        let name = packageName ?? DCPExportPlanner.packageName(of: project)
+        switch DCPExportPlanner.plan(project: project, tracks: tracks, packageName: name,
+                                     exportsVersionFile: exportsVersionFile) {
         case .success(let plan):
             // Errors a validator will raise, known from the project alone —
             // a subtitle running past the end of its reel is the first. They
@@ -154,6 +157,13 @@ struct DCPFindings {
             // Where each one points comes from the planner's own record
             // (`Plan.locations`), never from the sentence: it is translated,
             // so a title in quotes or the word "reel" is not there to find.
+            // A refusal is the export's own "no": an error until the project
+            // changes, never something to confirm past.
+            for refusal in plan.refusals {
+                findings.append(Finding(severity: .error,
+                                        clause: "structural",
+                                        message: refusal))
+            }
             for blocker in plan.blockers {
                 let location = plan.location(of: blocker)
                 findings.append(Finding(severity: .error,
@@ -215,8 +225,14 @@ struct DCPFindings {
         // to remember to ask.
         for issue in DCPSubtitleConformance.check(project: project, tracks: tracks) {
             let cues = issue.cueNumbers.isEmpty ? "" : " (\(cueLabel(issue.cueNumbers)))"
+            let severity: Finding.Severity
+            switch issue.severity {
+            case .error: severity = .error
+            case .warning: severity = .warning
+            case .information: severity = .information
+            }
             findings.append(Finding(
-                severity: issue.severity == .error ? .error : .warning,
+                severity: severity,
                 clause: clause(for: issue.kind),
                 message: "\(issue.sourceName): \(issue.title)\(cues)",
                 compositionID: issue.compositionID,
@@ -236,6 +252,17 @@ struct DCPFindings {
         let word = numbers.count == 1
             ? String(localized: "Cue") : String(localized: "Cues")
         return rest > 0 ? "\(word) \(shown) +\(rest)" : "\(word) \(shown)"
+    }
+
+    /// A finding's clause as the interface shows it: a standard's clause as
+    /// written ("RDD 52 §7.2.5"), the two words the app uses where there is
+    /// none in the operator's language.
+    static func displayClause(_ clause: String) -> String {
+        switch clause {
+        case "structural": return String(localized: "structural")
+        case "subtitles": return String(localized: "subtitles")
+        default: return clause
+        }
     }
 
     /// The clause badge for a content finding. Spot duration and gap are RDD 52
@@ -281,7 +308,7 @@ struct FindingsStrip: View {
                 if let headline = result.headline {
                     // The clause is quoted so the claim stays checkable
                     // against the standard rather than taken on our word.
-                    Text("\(headline.clause) — \(headline.message)")
+                    Text("\(DCPFindings.displayClause(headline.clause)) — \(headline.message)")
                         .lineLimit(1)
                         .truncationMode(.tail)
                         .foregroundStyle(Theme.text2)
@@ -375,10 +402,19 @@ struct FindingsDrawer: View {
         result.findings
             .filter { $0.compositionID == compositionID }
             .sorted { lhs, rhs in
-                (lhs.severity == .error) != (rhs.severity == .error)
-                    ? lhs.severity == .error
+                rank(lhs.severity) != rank(rhs.severity)
+                    ? rank(lhs.severity) < rank(rhs.severity)
                     : (lhs.reelIndex ?? -1) < (rhs.reelIndex ?? -1)
             }
+    }
+
+    /// Errors, then warnings, then information.
+    private func rank(_ severity: DCPFindings.Finding.Severity) -> Int {
+        switch severity {
+        case .error: return 0
+        case .warning: return 1
+        case .information: return 2
+        }
     }
 
     var body: some View {
@@ -427,12 +463,17 @@ private struct FindingsRow: View {
             HStack(alignment: .firstTextBaseline, spacing: 8) {
                 // Severity: icon + the WORD + colour, per the colour system —
                 // colour is never the only signal.
-                if finding.severity == .error {
+                switch finding.severity {
+                case .error:
                     Label("Error", systemImage: "xmark.octagon.fill")
                         .foregroundStyle(DCPPalette.error)
-                } else {
+                case .warning:
                     Label("Warning", systemImage: "exclamationmark.triangle.fill")
                         .foregroundStyle(DCPPalette.warning)
+                case .information:
+                    // The QC's lowest level, drawn as it is there.
+                    Label("Information", systemImage: "info.circle")
+                        .foregroundStyle(Theme.text3)
                 }
 
                 ClauseBadge(clause: finding.clause)
@@ -474,7 +515,7 @@ private struct ClauseBadge: View {
     let clause: String
 
     var body: some View {
-        Text(clause)
+        Text(verbatim: DCPFindings.displayClause(clause))
             .font(Theme.mono(10, weight: .medium))
             .padding(.horizontal, 5)
             .padding(.vertical, 1)
@@ -499,14 +540,20 @@ private struct ClauseBadge: View {
 /// the project had not.
 struct FindingsHost: View {
     let store: DCPProjectStore
+    /// The package's name as the main window shows it (`AlphaDCPModel.packageName`).
+    var packageName: String?
     /// Wire to the shared selection/navigation (see §6.3): reel findings
     /// select that reel, composition findings select the composition.
     var onNavigate: (DCPFindings.Finding) -> Void
     /// Shown in the status bar before its chevron (the QC matrix).
     var accessory: AnyView = AnyView(EmptyView())
+    /// OV/VF as the naming helper holds it: what the export window will
+    /// write, so an encryption refusal here is the one the window shows.
+    var exportsVersionFile = false
 
     @State private var result = DCPFindings(findings: [])
-    @State private var drawerPresented = false
+    /// Open or closed as it was left, per Mac (`WindowLayoutStore`).
+    @State private var drawerPresented = WindowLayoutStore.shared.findingsDrawerOpen
     @State private var recomputeTask: Task<Void, Never>?
 
     var body: some View {
@@ -520,7 +567,15 @@ struct FindingsHost: View {
         .onAppear { schedule(immediate: true) }
         .onChange(of: store.project) { _, _ in schedule(immediate: false) }
         .onChange(of: store.contentRevision) { _, _ in schedule(immediate: false) }
+        .onChange(of: exportsVersionFile) { _, _ in schedule(immediate: false) }
+        .onChange(of: packageName) { _, _ in schedule(immediate: false) }
         .onDisappear { recomputeTask?.cancel() }
+        .onChange(of: drawerPresented) { _, open in
+            WindowLayoutStore.shared.setFindingsDrawerOpen(open)
+        }
+        .onReceive(NotificationCenter.default.publisher(for: WindowLayoutStore.didReset)) { _ in
+            drawerPresented = false
+        }
     }
 
     private func schedule(immediate: Bool) {
@@ -529,12 +584,15 @@ struct FindingsHost: View {
         // from the task. Both are value types, so this is a cheap copy.
         let project = store.project
         let tracks = store.allTracks()
+        let exportsVersionFile = exportsVersionFile
+        let name = packageName
         recomputeTask = Task { @MainActor in
             if !immediate {
                 try? await Task.sleep(for: .milliseconds(300))
                 guard !Task.isCancelled else { return }
             }
-            result = DCPFindings.compute(project: project, tracks: tracks)
+            result = DCPFindings.compute(project: project, tracks: tracks, packageName: name,
+                                         exportsVersionFile: exportsVersionFile)
         }
     }
 }

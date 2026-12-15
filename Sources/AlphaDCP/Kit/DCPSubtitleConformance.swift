@@ -31,6 +31,9 @@ public enum DCPSubtitleConformance {
         public enum Severity: String, Hashable, Sendable {
             case error
             case warning
+            /// Not a fault: what a check could not look at
+            /// (`ConformanceKind.isInformation`). Never counted as a problem.
+            case information
         }
 
         public var id: String { "\(sourceID)-\(kind)-\(cueNumbers.first ?? 0)" }
@@ -125,21 +128,43 @@ public enum DCPSubtitleConformance {
                 ? track
                 : retimed(track, to: rate)
 
-            let found = ConformanceValidator.validatePerCue(
-                [conformed], formatID: format, options: nil, expectedFrameRate: rate)
-
-            for issue in found.prefix(maxIssuesPerSource) {
-                issues.append(Issue(
-                    sourceID: source.id,
-                    sourceName: source.name,
-                    compositionID: source.compositionID,
-                    severity: issue.severity == .error ? .error : .warning,
-                    kind: issue.kind.rawValue,
-                    cueNumbers: issue.cueNumbers,
-                    title: issue.title,
-                    detail: issue.detail,
-                    fix: issue.fix))
+            // Subtitles drawn over each other: the picture they are drawn on
+            // is the composition's. A track still placed and worded as its
+            // package wrote it is judged where the FILE puts each line —
+            // the export's own judgement re-places every line, and on a
+            // package nobody touched that is a question nobody asked. Any
+            // other track is judged as it will be written. Never both.
+            let picture = pictureSize(for: source, in: project)
+            var found = ConformanceValidator.validatePerCue(
+                [conformed], formatID: format, options: nil, expectedFrameRate: rate,
+                pictureSize: picture)
+            var notes: [ConformanceIssue] = []
+            if track.isAsImportedFromDCP {
+                // The rest of `validatePerCue` (spot length, gap, line length)
+                // still applies; only its export placement is replaced.
+                found.removeAll { $0.kind == .overlapOnScreen }
+                // No font in memory here (this pass reads no disk): the check
+                // estimates the package's, and stays silent when unsure.
+                let inFile = ConformanceValidator.onScreenOverlaps(inFile: conformed, pictureSize: picture)
+                found += inFile.filter { !$0.kind.isInformation }
+                notes = inFile.filter { $0.kind.isInformation }
             }
+
+            func issue(_ issue: ConformanceIssue) -> Issue {
+                Issue(sourceID: source.id,
+                      sourceName: source.name,
+                      compositionID: source.compositionID,
+                      severity: issue.kind.isInformation ? .information
+                          : (issue.severity == .error ? .error : .warning),
+                      kind: issue.kind.rawValue,
+                      cueNumbers: issue.cueNumbers,
+                      title: issue.title,
+                      detail: issue.detail,
+                      fix: issue.fix)
+            }
+            issues += found.prefix(maxIssuesPerSource).map(issue)
+            // Information is never cut by the cap: it says what was not looked at.
+            issues += notes.map(issue)
             if found.count > maxIssuesPerSource {
                 issues.append(truncated(source: source,
                                         shown: maxIssuesPerSource,
@@ -149,16 +174,31 @@ public enum DCPSubtitleConformance {
         return issues
     }
 
+    /// The picture the source's subtitles are drawn on: the stored raster of
+    /// the composition it belongs to, as its CPL will state it. Nil (Flat)
+    /// when the source is not bound to one or nothing states a raster.
+    private static func pictureSize(for source: DCPSubtitleSource,
+                                    in project: DCPProject) -> CGSize? {
+        guard let uuid = compositionID(for: source),
+              let composition = project.compositions.first(where: { $0.uuid == uuid }),
+              let stored = DCPExportPlanner.resolvedPictureAreas(
+                  metadata: project.cplMetadata(for: uuid), composition: composition).stored
+        else { return nil }
+        return CGSize(width: stored.width, height: stored.height)
+    }
+
+    private static func compositionID(for source: DCPSubtitleSource) -> UUID? {
+        switch source.binding {
+        case .reelLocal(let compositionID, _): return compositionID
+        case .compositionTime: return source.compositionID
+        }
+    }
+
     /// The edit rate the source will be written at, from the composition it
     /// belongs to. Nil when the source is not bound to one yet.
     private static func compositionRate(for source: DCPSubtitleSource,
                                         in project: DCPProject) -> FrameRate? {
-        let uuid: UUID?
-        switch source.binding {
-        case .reelLocal(let compositionID, _): uuid = compositionID
-        case .compositionTime: uuid = source.compositionID
-        }
-        guard let uuid,
+        guard let uuid = compositionID(for: source),
               let composition = project.compositions.first(where: { $0.uuid == uuid })
         else { return nil }
         return DCPExportPlanner.frameRate(editRateNum: composition.editRateNum,

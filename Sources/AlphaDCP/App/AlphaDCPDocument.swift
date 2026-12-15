@@ -38,6 +38,12 @@ final class AlphaDCPDocument: ObservableObject {
     /// The one DCNC naming state — see AlphaDCPModel.naming.
     var naming: ISDCFNameModel { model.naming }
 
+    /// Drafts typed but not yet written — see `PendingEdits`.
+    var pendingEdits: PendingEdits { model.pendingEdits }
+
+    /// Write every pending draft before reading the project.
+    func commitPendingEdits() { model.commitPendingEdits() }
+
     /// The CPL selected in the main window, for panels that act on "this one".
     var selectedComposition: DCPComposition? { model.selectedComposition }
 
@@ -85,6 +91,18 @@ final class AlphaDCPDocument: ObservableObject {
             guard clamped != pictureBitRateMbps else { return }
             store.updatePackaging { $0.pictureBitRateMbps = clamped }
             model.markDirty()
+            objectWillChange.send()
+        }
+    }
+
+    /// Whether the export encrypts the package. The project's choice, the
+    /// same one the main window's "Encrypt DCP at Export" sets: the export
+    /// window used to keep a per-Mac switch of its own beside it.
+    var encryptPackage: Bool {
+        get { model.encryptsAtExport }
+        set {
+            guard newValue != encryptPackage else { return }
+            model.encryptsAtExport = newValue
             objectWillChange.send()
         }
     }
@@ -212,6 +230,21 @@ final class AlphaDCPDocument: ObservableObject {
     /// MainSoundConfiguration and the MXF's MCA labelling.
     var audioRouting: DCPAudioRouting? { store.project.audioRouting }
 
+    /// What `slot` of `reel` holds, as the Assets bin names it (#30).
+    func essence(_ slot: DCPEssenceSlot, of reel: DCPReel) -> DCPReelEssence? {
+        store.project.essence(slot, of: reel)
+    }
+
+    /// The pointer is over the Bin row `id` in the Composition pane (nil:
+    /// over none) — lights the row in the Assets.
+    func hoverEssence(_ id: UUID?) { model.assetLink.hover(id) }
+
+    /// The pointer left the slot of Bin row `id`.
+    func endHoverEssence(_ id: UUID) { model.assetLink.endHover(id) }
+
+    /// A slot clicked in the Composition pane selects its Bin row.
+    func selectEssence(_ id: UUID) { model.assetLink.select(id, in: model) }
+
     /// Import Video… from a reel's picture slot: the linked video (and its
     /// sound) go on that reel only.
     func importVideo(forReel reelIndex: Int, of compositionID: UUID) {
@@ -251,6 +284,58 @@ final class AlphaDCPDocument: ObservableObject {
         return nil
     }
 
+    // MARK: Naming
+    //
+    // The naming helper opens from the name it fills — see
+    // `AlphaDCPModel+PackageName`.
+
+    func openNamingHelper(for target: NamingTarget) { model.openNamingHelper(for: target) }
+
+    /// The ISDCF name proposed in an unnamed CPL's empty title field.
+    func proposedName(for composition: DCPComposition) -> String {
+        model.proposedName(for: composition)
+    }
+
+    /// The titles copied CPLs were copied from — see
+    /// `AlphaDCPModel.copiedCPLTitles`.
+    var copiedCPLTitles: [UUID: String] { model.copiedCPLTitles }
+
+    /// The reel editor copies CPLs too — see `AlphaDCPModel.noteCopy`.
+    func noteCopy(_ copy: DCPComposition, of source: DCPComposition) {
+        model.noteCopy(copy, of: source)
+    }
+
+    func noteNamingFocus(_ target: NamingTarget, focused: Bool) {
+        model.noteNamingFocus(target, focused: focused)
+    }
+
+    /// An unnamed CPL takes the name proposed for it — see
+    /// `AlphaDCPModel.useProposedName`. The Export window observes this
+    /// object, not the model.
+    func useProposedName(for id: UUID) {
+        model.useProposedName(for: id)
+        objectWillChange.send()
+    }
+
+    /// CPL titles written together — see `AlphaDCPModel.useNames`.
+    func useNames(_ titles: [UUID: String]) {
+        model.useNames(titles)
+        objectWillChange.send()
+    }
+
+    /// A CPL's title was typed: what it states follows into the CPL's
+    /// metadata — see `AlphaDCPModel.titleCommitted`.
+    func titleCommitted(_ id: UUID, replacing old: String) {
+        model.titleCommitted(id, replacing: old)
+    }
+
+    /// False while another sheet of the main window is up — see
+    /// `AlphaDCPModel.canOpenNamingHelper`.
+    var canOpenNamingHelper: Bool { model.canOpenNamingHelper }
+
+    /// The package's name as the export writes it — see `ExportNaming`.
+    var packageName: DCPPackageName.Resolution? { model.packageName }
+
     // MARK: Undo
 
     func snapshotForUndo(coalescingKey: String? = nil) {
@@ -276,10 +361,20 @@ final class AlphaDCPDocument: ObservableObject {
     }
 
     func loadVideo(from url: URL) {
-        // Not a package's sound: the routing goes by the file's own channels.
+        // Not a package's sound: the routing goes by the file's own channels,
+        // and a solo made on the package is not carried over to it.
+        model.monitorSolo.follow(nil)
+        model.monitorSolo.clear()
         model.playingPackageChannels = nil
         model.decodedSourceChannels = nil
         model.reextractAudio = nil
+        // A load like any other: nothing emptied is to be reopened over it.
+        model.emptiedByFollow = nil
+        // The package's load is over once its sound is in: dropping its gate,
+        // the load's token, keeps a re-read still running from putting the
+        // package's sound back. A load still waiting for its sound keeps its
+        // gate: that load ends the wait.
+        if !model.isSoundPending { model.pictureClockGate = nil }
         model.loadReferenceMedia(from: url)
     }
 

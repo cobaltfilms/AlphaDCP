@@ -99,6 +99,14 @@ final class ISDCFNameModel: ObservableObject {
     @Published var aspectRatio = "F-185"           // combined code from registry
     @Published var audioLanguage = "EN"
     @Published var subtitleLanguage = "XX"
+    /// Write `subtitleLanguage` in the case it holds: set when it was seeded
+    /// from a parsed name (`ISDCFNameParser.subtitleField`), where a
+    /// lower-case code means burned-in subtitles, and when the operator
+    /// types the code in the helper (`typeSubtitleLanguage`), whose help
+    /// says the same. Off for a code set by the app (a track's language).
+    @Published var preservesSubtitleCase = false
+    /// The language field's caption suffix — CCAP, OCAP, OPNCAP — or empty.
+    @Published var captions = ""
     @Published var territory = "INT"
     @Published var rating = ""
     @Published var audioConfig = "51"
@@ -131,6 +139,12 @@ final class ISDCFNameModel: ObservableObject {
         b.aspectRatio = parts.count > 1 ? String(parts[1]) : ""
         b.audioLanguage = audioLanguage
         b.subtitleLanguage = subtitleLanguage
+        b.preservesSubtitleCase = preservesSubtitleCase
+        b.captions = captions
+        // Typing 001 or choosing United Kingdom stores the name code
+        // (`DCPReleaseTerritory.nameInput`). AlphaShared's builder writes the
+        // registry's name code whatever is stored, so an imported `…_GB_…`
+        // name is re-exported `…_UK_…`.
         b.territory = territory
         b.rating = rating
         b.audioConfig = audioConfig
@@ -145,7 +159,9 @@ final class ISDCFNameModel: ObservableObject {
         return b
     }
 
-    private var seededFrom: String?
+    /// The name the fields were last read from. Internal so the naming
+    /// helper's Cancel can put it back with the fields (`Fields`).
+    var seededFrom: String?
 
     /// Inherit every recognizable field from the imported DCP's own DCNC
     /// name (title, aspect, audio language, territory, audio config,
@@ -159,18 +175,85 @@ final class ISDCFNameModel: ObservableObject {
         title = ""; contentType = "FTR"; dimension = ""; customModifiers = ""
         versionNumber = 1; showsVersionOne = false; frameRate = nil; aspectRatio = "F-185"
         audioLanguage = "EN"; subtitleLanguage = "XX"; territory = "INT"; rating = ""
+        preservesSubtitleCase = false; captions = ""
         audioConfig = "51"; resolution = "2K"; studio = "ALS"; facility = "ALS"
         packageVersion = 0; packageType = "OV"
         seededFrom = nil
     }
 
-    func seed(from compositionTitle: String?) {
-        guard let compositionTitle, compositionTitle != seededFrom else { return }
+    /// `compositionRate` is the edit rate of the composition the name is
+    /// for, when known: a last modifier that equals it is the FrameRate slot
+    /// (see below); any other number stays a modifier.
+    /// `stored`: the Metadata tab of the CPL the name is for — its
+    /// territory is the field's when the name has no territory token.
+    ///
+    /// True when it read the name; false when it had already, or there is
+    /// none to read.
+    @discardableResult
+    func seed(from compositionTitle: String?, compositionRate: Int? = nil,
+              stored: DCPCPLMetadata? = nil) -> Bool {
+        guard let compositionTitle, compositionTitle != seededFrom else { return false }
+        // "CPL 2" is the label a new CPL is given, not a name: parsed, it
+        // became the film's title and the package was written "Cpl2_FTR_…",
+        // over the project's name the helper had been given (#7).
+        guard !DCPPackageName.isUnnamedCPLTitle(compositionTitle) else { return false }
+        // Every field starts from the defaults, not from the name read
+        // before: read for another name, the helper kept the previous one's
+        // rating, 3D and modifiers, and a name with no studio before its date
+        // kept the previous project's resolution and sound, and the package
+        // kept a territory read from another CPL's title. Two are not the
+        // name's to reset: OV or VF is the export's, and the frame rate is
+        // the composition's — each caller sets it from the CPL it reads
+        // (`ExportNaming.prepare`, `openNamingHelper`,
+        // `adoptProjectVersionAndRate`).
+        let keptPackageType = packageType, keptRate = frameRate
+        reset()
+        packageType = keptPackageType; frameRate = keptRate
+        // The territory, in order: the name's own token, whatever it is (a
+        // title's territory is never replaced unasked); else what this CPL
+        // stores (a house default from Settings ▸ Metadata reaches it there);
+        // else none. `INT` stays the default of a project no name was read
+        // for yet (`reset`), as it was.
+        territory = ""
         seededFrom = compositionTitle
         let parsed = ISDCFNameParser.parse(compositionTitle)
         if let v = parsed.title { title = v }
+        // The content type's modifiers the parser does not model (RedBand,
+        // a chain, Temp…) are the helper's custom modifiers: read back, so a
+        // name made with them is not re-read without them.
+        let nameFields = compositionTitle.split(separator: "_")
+        if nameFields.count >= 4, let type = parsed.contentType,
+           nameFields[1].split(separator: "-").first.map({ $0.uppercased() }) == type {
+            var tokens = nameFields[1].split(separator: "-").dropFirst().map(String.init)
+            if let v = parsed.versionNumber, tokens.first == "\(v)" { tokens.removeFirst() }
+            // A `3D` after a custom modifier is not read by the parser (it
+            // stops at the modifier): it is still the dimension, not dropped.
+            if parsed.dimension == nil,
+               let stated = tokens.first(where: { ["2D", "3D"].contains($0.uppercased()) }) {
+                dimension = stated.uppercased()
+            }
+            tokens.removeAll { ["2D", "3D"].contains($0.uppercased()) }
+            if let rate = parsed.frameRate, tokens.last == "\(rate)" { tokens.removeLast() }
+            // The builder writes the custom modifiers BEFORE the frame rate
+            // (`FTR-AltCut-25`), and the shared parser stops at the first
+            // token it does not know, so it never reaches the rate. Left in
+            // the modifiers, the rate was written twice once the helper took
+            // the composition's (`FTR-AltCut-25-25`). Only a last token that
+            // IS the composition's rate is taken for it: any number of two
+            // digits or more was, and `FTR-Restored-2024` showed "2024 fps"
+            // while `TLR-Teaser-30` at 24 fps lost its `-30`.
+            // Not at 24 fps: the builder never writes 24, so `FTR-Cut-24`
+            // taken for the rate would lose its `-24` when rebuilt.
+            if parsed.frameRate == nil, let compositionRate, compositionRate != 24, let last = tokens.last,
+               last.allSatisfy(\.isNumber), Int(last) == compositionRate, !tokens.dropLast().isEmpty {
+                let rate = compositionRate
+                tokens.removeLast()
+                frameRate = rate
+            }
+            customModifiers = tokens.joined(separator: "-")
+        }
         if let v = parsed.contentType { contentType = v }
-        if let v = parsed.dimension { dimension = v }
+        if let v = parsed.dimension { dimension = v }   // else as read above
         // The version the imported name declared. Dropped until now — the whole
         // tail after the content type was discarded — so re-exporting an
         // `FTR-2` package renamed it `FTR` and wrote metadata version 1.
@@ -186,12 +269,67 @@ final class ISDCFNameModel: ObservableObject {
             aspectRatio = v
         }
         if let v = parsed.audioLanguage { audioLanguage = v }
-        if let v = parsed.territory { territory = v }
+        // The subtitle part as written (`FR`, `fr`, `FR-NL`, `FR+nl`): its case
+        // is information, so it is written back as it came.
+        //
+        // A name with a language field decides all three of its parts, the
+        // ones it leaves out included: read after an `EN-fr-CCAP` name, a
+        // plain `EN-FR` one kept the caption suffix (and would have kept the
+        // lower-case rule), and nothing in the helper clears either.
+        if parsed.languageField != nil {
+            if let v = parsed.subtitleField { subtitleLanguage = v }
+            preservesSubtitleCase = parsed.subtitleField != nil
+            captions = parsed.captions ?? ""
+        }
+        // The name's code, as the helper stores and shows it: the shared
+        // builder writes a stored `GB` as `_UK_` and `001` as `_INT_`, so the
+        // field holds what will be written (`DCPReleaseTerritory.nameInput`).
+        if let v = parsed.territory {
+            territory = DCPReleaseTerritory.nameInput(v)
+        } else if let stored {
+            start(from: stored)
+        }
         if let v = parsed.rating { rating = v }
         if let v = parsed.audioConfig { audioConfig = v }
         if let v = parsed.resolution { resolution = v }
         if let v = parsed.studio { studio = v }
         if let v = parsed.facility { facility = v }
+        // studio _ DATE _ facility, by what stands there: a resolution or an
+        // audio configuration before the date is no studio (the parser takes
+        // whatever stands there), and an empty slot is an empty field.
+        let slots = ExportNameCheck.slots(of: compositionTitle)
+        if slots[.date] != nil {
+            studio = slots[.studio] ?? ""
+            facility = slots[.facility] ?? ""
+        }
+        // With no studio, the parser takes the token before the date for it
+        // and misses the sound or the resolution that stands there.
+        if parsed.audioConfig == nil, let v = slots[.audio] { audioConfig = v }
+        if parsed.resolution == nil, let v = slots[.resolution] { resolution = v.uppercased() }
+        return true
+    }
+}
+
+/// The export window's sections, in the order they are drawn.
+///
+/// A section that holds a choice changing what pressing Export does comes
+/// before the Export button's section; after it come only the result and
+/// tools that act on another package. "Validate with ClairMeta after export"
+/// sat under the button and was missed (GitHub issue cobaltfilms/AlphaDCP#40);
+/// `ExportPanelOrderTests` keeps it from going back.
+enum ExportPanelSection: CaseIterable, Hashable {
+    case source, composition, subtitles, naming, signingAndEncryption, afterExport
+    case export
+    case qualityControl, keyDelivery
+
+    /// Holds a choice that changes what the export writes or does next.
+    var decidesTheExport: Bool {
+        switch self {
+        case .source, .composition, .subtitles, .naming, .signingAndEncryption, .afterExport:
+            return true
+        case .export, .qualityControl, .keyDelivery:
+            return false
+        }
     }
 }
 
@@ -252,8 +390,12 @@ struct DCPAuthoringPanel: View {
     @State private var addSilentAudio = false
     @State private var silentChannels = 6
     @AppStorage("dcpSignPackage") private var signPackage = true
-    @AppStorage("dcpEncrypt") private var encryptPackage = false
+    // No `dcpEncrypt` default here any more: whether the package is encrypted
+    // is the project's choice (`document.encryptPackage`), the one the main
+    // window sets and shows. A per-Mac switch beside it could say the
+    // opposite, and did not travel with the project.
     @AppStorage("dcpValidateAfterExport") private var validateAfterExport = true
+    @Environment(\.consoleAccent) private var accent
     @AppStorage("dcpDeepAnalysis") private var deepAnalysis = true
     /// The QC run, shared with the Quality Control window and the QC after
     /// an export: whichever started it, both show it.
@@ -290,20 +432,26 @@ struct DCPAuthoringPanel: View {
     }
 
     private var form: some View {
+        // Everything that decides what the export does comes before the
+        // Export button, and the button is the last control of its section
+        // (GitHub issue cobaltfilms/AlphaDCP#40: "run QC after export" sat
+        // under the button and was missed). What follows it is the result,
+        // or tools that act on some other package.
         Form {
-            sourceSection
-            compositionSection
-            subtitleSection
-            namingSection
-            exportSection
-            qcSection
-            kdmSection
+            ForEach(ExportPanelSection.allCases, id: \.self) { section in
+                self.section(section)
+            }
         }
         .formStyle(.grouped)
         .onAppear {
-            naming.seed(from: document.dcpComposition?.title)
+            naming.seed(from: document.dcpComposition?.title,
+                        compositionRate: document.dcpComposition?.editRateNum,
+                        stored: document.store.project.cplMetadata)
             adoptProjectVersionAndRate()
         }
+        // A key-folder check still waited for when the window closes is
+        // abandoned: its answer, whenever it comes, asks and queues nothing.
+        .onDisappear { keyCheck.abandon() }
         // The other direction: editing the version in the naming helper is
         // editing ST 429-16's VersionNumber, so it lands in the project the
         // metadata editor reads. Without this the helper would say 2, the
@@ -323,8 +471,25 @@ struct DCPAuthoringPanel: View {
         // It used to be copied into the project from here, which only happened
         // while this window was open and only over a value this window had
         // itself written: an imported package never got it at all.
-        .onChange(of: mediaMode) { if !encryptionAllowed { encryptPackage = false } }
-        .onChange(of: packageType) { if !encryptionAllowed { encryptPackage = false } }
+        //
+        // Encryption is no longer switched off behind the operator's back when
+        // the media mode or the package type changes: it is the project's
+        // choice, and the media mode follows it (see `effectiveMediaMode`).
+    }
+
+    @ViewBuilder
+    private func section(_ section: ExportPanelSection) -> some View {
+        switch section {
+        case .source:               sourceSection
+        case .composition:          compositionSection
+        case .subtitles:            subtitleSection
+        case .naming:               namingSection
+        case .signingAndEncryption: securitySection
+        case .afterExport:          afterExportSection
+        case .export:               exportSection
+        case .qualityControl:       qcSection
+        case .keyDelivery:          kdmSection
+        }
     }
 
     // MARK: Source DCP
@@ -411,16 +576,11 @@ struct DCPAuthoringPanel: View {
                 Text("Subtitles are wrapped in SMPTE 429-5 MXF track files. Note: Series-1 projectors cannot render SMPTE subtitles — deliver InterOp for older venues.")
                     .font(.caption).foregroundStyle(.secondary)
             }
-            if document.store.project.canBeVersionFile {
-                Picker(String(localized: "Package"), selection: $naming.packageType) {
-                    Text("Version File (VF)").tag("VF")
-                    Text("Original Version (OV)").tag("OV")
-                }
-                .pickerStyle(.segmented)
-            } else {
-                LabeledContent(String(localized: "Package"), value: String(localized: "Original Version (OV)"))
-                    .onAppear { naming.packageType = "OV" }
+            LabeledContent(String(localized: "Package")) {
+                PackageTypeSwitch(selection: $naming.packageType,
+                                  allowsVersionFile: document.store.project.canBeVersionFile)
             }
+            .onAppear { if !document.store.project.canBeVersionFile { naming.packageType = "OV" } }
             Text(effectivePackageType == "OV"
                  ? String(localized: "Self-contained package — includes the source picture and sound.")
                  : String(localized: "Subtitles that reference (don't ship) the source DCP's picture and sound."))
@@ -462,40 +622,6 @@ struct DCPAuthoringPanel: View {
                     .pickerStyle(.segmented)
                 }
             }
-            Toggle(String(localized: "Sign CPL and PKL"), isOn: $signPackage)
-                .help(String(localized: "Adds an XML digital signature with the signer certificate — required for encrypted deliveries and expected by many servers. A DCI-compliant self-signed chain is generated on first use; import a facility/registered signer via Manage Signer."))
-            if signPackage {
-                Button {
-                    showingSignerSheet = true
-                } label: {
-                    Label(String(localized: "Manage Signer…"), systemImage: "signature")
-                }
-                .buttonStyle(.link)
-            }
-            // Hidden rather than disabled for the one combination that cannot
-            // be encrypted (OV + Copy) — see `encryptionAllowed`.
-            if standard == .smpte && encryptionAllowed {
-                Toggle(String(localized: "Encrypt (AES-128)"),
-                       isOn: $encryptPackage)
-                    .help(effectivePackageType == "VF"
-                          ? String(localized: "Encrypts the essence this Version File writes — its subtitle track files. Picture and sound come from the Original Version and keep whatever state they have there. A KDM is required to play it back; the content keys are saved beside the package and are the only way to issue one later.")
-                          : String(localized: "Encrypts ALL essence — picture, sound and subtitles (the media is AES-encrypted during the rewrap pass). A KDM is required to play it back. The content keys are saved as a .dcpdig key file, where you choose below, and in this Mac's key store — keep the key file safe, it is the only way to issue KDMs on another workstation."))
-                if encryptPackage {
-                    Label(String(localized: "The content keys are written to a .dcpdig key file — required to issue KDMs. Keep it safe and out of the DCP."),
-                          systemImage: "key.fill")
-                        .font(.caption).foregroundStyle(.secondary)
-                    // Where those keys land is a house policy, so it is settled
-                    // here — at the moment encryption is chosen — and remembered
-                    // for the next export.
-                    DCPKeyFileDestinationsView()
-                        .padding(.leading, 20)
-                    if effectivePackageType == "VF" {
-                        Label(String(localized: "Subtitles only: the picture and sound this VF references stay as they are in the Original Version."),
-                              systemImage: "info.circle")
-                            .font(.caption).foregroundStyle(.secondary)
-                    }
-                }
-            }
             if effectivePackageType == "OV" {
                 if document.dcpComposition != nil, essenceIsAllLinked {
                     // Nothing to copy or rewrap: every picture and sound comes
@@ -504,16 +630,24 @@ struct DCPAuthoringPanel: View {
                         .font(.caption).foregroundStyle(.secondary)
                     pictureBitRateControl
                 } else if document.dcpComposition != nil {
-                    Picker(String(localized: "Media"), selection: $mediaMode) {
+                    // Shows the mode the export will use: when encryption or
+                    // Bv2.1 decides it, the operator's own choice is kept
+                    // underneath and comes back when that reason goes away.
+                    Picker(String(localized: "Media"),
+                           selection: Binding(get: { effectiveMediaMode },
+                                              set: { mediaMode = $0 })) {
                         Text("Copy MXF").tag(DCPPackageWriter.MediaMode.copy)
                         Text("Rewrap MXF").tag(DCPPackageWriter.MediaMode.rewrap)
                     }
                     .pickerStyle(.segmented)
                     .disabled(mediaModeIsForced)
-                    .onAppear { if mediaModeIsForced { mediaMode = .rewrap } }
+                    .onAppear { if exportProfile.enforcesBv21 { mediaMode = .rewrap } }
                     .onChange(of: exportProfile) { p in if p.enforcesBv21 { mediaMode = .rewrap } }
                     Text(exportProfile.enforcesBv21
                          ? String(localized: "Bv2.1 requires a rewrap: the sound has to be re-laid into the 16-channel container RDD 52 §10.3.1 specifies, and copying cannot change a container.")
+                         : encryption.forcesRewrap(hasSourceMedia: true)
+                         ? String(localized: "Encryption requires a rewrap: Copy MXF would put the source picture and sound in the package as they are, unencrypted.")
+                            .appendingSentence(DCPExportEncryptionText.newIdentity)
                          : (mediaMode == .copy
                             ? String(localized: "Copy keeps the source picture/sound MXFs byte-identical (hashes reused) — instant on the same volume.")
                             : String(localized: "Rewrap rewrites each frame into new MXF containers with fresh UUIDs (a new package identity; minutes for a feature). Required for encryption.")))
@@ -924,8 +1058,23 @@ struct DCPAuthoringPanel: View {
         if compositionDrivenSubtitles && exportedCompositions.isEmpty {
             return String(localized: "Every CPL is unticked — tick at least one to export.")
         }
+        // A CPL is written under its own name, and a label is not one; a
+        // name that contradicts this export is not written either
+        // (`ExportNameCheck`).
+        let issues = exportNames.nameIssues
+        if let unnamed = issues.first(where: \.unnamed) {
+            return String(localized: "“\(unnamed.current)” is not named yet: a title of the form “CPL n” is the label a new CPL is given, not a name, so it is not written. Name it in the reel editor, or use the name proposed for it below.")
+        }
+        if issues.contains(where: \.contradicts) {
+            return String(localized: "Some names say something this export does not do. Update them below before exporting.")
+        }
         if let duplicate = duplicateCPLReason {
             return duplicate
+        }
+        // Asked for and impossible: written anyway it would be a clear
+        // package the operator believes is encrypted.
+        if encryption.refusal == .interop {
+            return String(localized: "This project is marked to be encrypted at export, but an InterOp package cannot be encrypted. Switch the standard to SMPTE, or turn encryption off.")
         }
         return nil
     }
@@ -988,10 +1137,24 @@ struct DCPAuthoringPanel: View {
 
     private var namingSection: some View {
         Section(String(localized: "Naming (ISDCF)")) {
+            // The folder, first: the name set in the main window's Package
+            // row, or the one CPL's, or the helper's for several (#39).
+            if !perTrackVFPreview {
+                LabeledContent(String(localized: "Package folder")) {
+                    Text(plannedPackageFolderName)
+                        .font(.caption.monospaced())
+                        .textSelection(.enabled)
+                        .lineLimit(2)
+                }
+                .help(String(localized: "The package folder's name, from the Package row at the top of the main window's Compositions list."))
+            }
             // One CPL per selected track — generated from the helper's
             // fields with each track's subtitle language, editable in place.
             let tracks = document.subtitleDocument.tracks
-            if compositionDrivenSubtitles {
+            // What is written, in every mode that writes one CPL per
+            // composition — the re-export of an imported package included,
+            // where nothing is assigned in the reel editor.
+            if exportNames.compositionDriven {
                 // Show the name each CPL will actually be written under, not
                 // the helper's raw field: the language segment is derived from
                 // the subtitles assigned to that CPL, so a field reading
@@ -999,10 +1162,17 @@ struct DCPAuthoringPanel: View {
                 // confusion this replaces. What is listed here is what lands
                 // on disk.
                 ForEach(exportedCompositions, id: \.uuid) { comp in
-                    Text(compositionCPLName(for: comp))
-                        .font(.caption.monospaced())
-                        .textSelection(.enabled)
-                        .lineLimit(2)
+                    HStack(spacing: 6) {
+                        Text(verbatim: compositionCPLName(for: comp))
+                            .font(.caption.monospaced())
+                            .textSelection(.enabled)
+                            .lineLimit(2)
+                        if DCPPackageName.isUnnamedCPLTitle(comp.title) {
+                            Text("not named yet")
+                                .font(.caption2)
+                                .foregroundStyle(.orange)
+                        }
+                    }
                 }
                 if includeSubtitleFreeCPL, effectivePackageType == "OV",
                    document.dcpComposition != nil {
@@ -1011,7 +1181,7 @@ struct DCPAuthoringPanel: View {
                         .textSelection(.enabled)
                         .lineLimit(2)
                 }
-                Text("The language segment follows the subtitles assigned to each CPL in the reel editor.")
+                Text("Each CPL is written under its own name, as the main window and the reel editor show it.")
                     .font(.caption2).foregroundStyle(.secondary)
             } else if selectedTrackIndices.isEmpty {
                 Text(isdcfName)
@@ -1042,43 +1212,172 @@ struct DCPAuthoringPanel: View {
                 }
             }
             Button(String(localized: "Naming Helper…")) {
-                naming.seed(from: document.dcpComposition?.title)
+                naming.seed(from: document.dcpComposition?.title,
+                        compositionRate: document.dcpComposition?.editRateNum,
+                        stored: document.store.project.cplMetadata)
                 // Seed the language from what the CPLs actually carry. Seeding
                 // from the panel's ticked tracks gave "XX" in a
                 // composition-driven project (nothing is ticked there), so the
                 // helper opened claiming no subtitles for a package full of them.
-                naming.subtitleLanguage = compositionDrivenSubtitles
-                    ? (exportedCompositions.first.map(compositionSubtitleDCNC) ?? subtitleDCNC)
-                    : subtitleDCNC
+                // …and without undoing what the name just read says of them
+                // (`EN-fr`, `FR-NL`, a caption suffix).
+                ExportNaming.setSubtitleLanguage(
+                    exportNames.compositionDriven
+                        ? (exportedCompositions.first.map(compositionSubtitleDCNC) ?? subtitleDCNC)
+                        : subtitleDCNC,
+                    on: naming)
                 showingNamingSheet = true
             }
         }
     }
 
     private func cplName(for track: Track) -> String {
-        var builder = naming.builder(standard: standard,
-                                     packageType: effectivePackageType,
-                                     fallbackTitle: document.dcpComposition?.title ?? "Untitled")
-        builder.subtitleLanguage = dcncLanguage(for: track)
-        return builder.build()
+        exportNames.cplName(for: track)
     }
 
     /// CPL name for the subtitle-free "XX" composition.
     private func subtitleFreeCPLName() -> String {
-        var builder = naming.builder(standard: standard,
-                                     packageType: effectivePackageType,
-                                     fallbackTitle: document.dcpComposition?.title ?? "Untitled")
-        builder.subtitleLanguage = "XX"
-        return builder.build()
+        exportNames.subtitleFreeCPLName
     }
 
-    /// The name actually used at export: manual override when non-empty.
-    private func resolvedCPLName(for track: Track) -> String {
-        if let override = cplNameOverrides[track.id],
-           !override.trimmingCharacters(in: .whitespaces).isEmpty {
-            return override.trimmingCharacters(in: .whitespaces)
+    /// The names, kinds and metadata this export writes — one value, which
+    /// the list above, the checks below and the export itself all read.
+    private var exportNames: ExportWindowRequests {
+        ExportWindowRequests(project: document.store.project, naming: naming,
+                             tracks: document.subtitleDocument.tracks, standard: standard,
+                             packageType: effectivePackageType,
+                             exportedCompositions: exportedCompositions,
+                             selectedTracks: exportableSelectedTracks,
+                             cplNameOverrides: cplNameOverrides,
+                             compositionDrivenSubtitles: compositionDrivenSubtitles,
+                             includeSubtitleFreeCPL: includeSubtitleFreeCPL,
+                             separateVFPerTrack: separateVFPerTrack,
+                             essenceChannels: { AlphaDCPModel.cachedSoundChannelCount(of: $0) },
+                             copiedTitles: document.copiedCPLTitles)
+    }
+
+    /// Corrections typed over the proposed ones, by name.
+    @State private var nameEdits: [ExportWindowRequests.NameTarget: String] = [:]
+    /// The names the operator asked to be dated today. A date is never
+    /// changed unasked: it is part of a name somebody approved.
+    @State private var namesDatedToday: Set<ExportWindowRequests.NameTarget> = []
+    /// The check of the key destinations made when Export is pressed, while
+    /// it is waited for: the Export button shows it and stops it, and an
+    /// answer that comes after Stop, another Export or the window's closing
+    /// is not applied (`KeyCheckSession`).
+    @StateObject private var keyCheck = KeyCheckSession()
+    /// The notices whose correction the operator ticked, by row. A notice is
+    /// never applied unasked: it is not this export's to refuse.
+    @State private var noticesApplied: [ExportWindowRequests.NameTarget: Set<ExportNameCheck.Field>] = [:]
+
+    /// A row Update Names writes: every refused one, and a notice or a date
+    /// only once it is ticked.
+    private func isWritten(_ issue: ExportWindowRequests.NameIssue) -> Bool {
+        issue.blocks || namesDatedToday.contains(issue.id)
+            || !(noticesApplied[issue.id] ?? []).isEmpty
+    }
+
+    /// Every name the export would write that is not named yet, contradicts
+    /// this export or is dated another day: `current → corrected`, the
+    /// differing fields said, each correction editable. Update Names writes
+    /// the refused ones, and the dated ones that are ticked — never a name
+    /// nothing is wrong with.
+    @ViewBuilder
+    private var nameIssuesList: some View {
+        let issues = exportNames.nameIssues
+        if !issues.isEmpty {
+            ForEach(issues) { issue in
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(verbatim: issue.current)
+                        .font(.caption.monospaced())
+                        .strikethrough(isWritten(issue))
+                        .foregroundStyle(.secondary)
+                        .lineLimit(2)
+                        .textSelection(.enabled)
+                    if isWritten(issue) {
+                        HStack(spacing: 4) {
+                            Image(systemName: "arrow.turn.down.right")
+                                .font(.caption2)
+                                .foregroundStyle(.secondary)
+                            TextField("", text: Binding(
+                                get: {
+                                    nameEdits[issue.id]
+                                        ?? issue.proposed(datedToday: namesDatedToday.contains(issue.id),
+                                                          applying: noticesApplied[issue.id] ?? [])
+                                },
+                                set: { nameEdits[issue.id] = $0 }))
+                                .textFieldStyle(.plain)
+                                .font(.caption.monospaced())
+                        }
+                    }
+                    if !issue.note.isEmpty {
+                        Text(issue.note)
+                            .font(.caption2)
+                            .foregroundStyle(issue.blocks ? Color.orange : Color.secondary)
+                    }
+                    // Said, never refused: each with the correction of the
+                    // NAME it offers, applied only when ticked.
+                    ForEach(issue.notices, id: \.field) { notice in
+                        Text(notice.note)
+                            .font(.caption2)
+                            .foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                        if let offer = notice.offer {
+                            Toggle(String(localized: "Change the name: write \(offer)"), isOn: Binding(
+                                get: { noticesApplied[issue.id]?.contains(notice.field) ?? false },
+                                set: { ticked in
+                                    var applied = noticesApplied[issue.id] ?? []
+                                    if ticked { applied.insert(notice.field) } else { applied.remove(notice.field) }
+                                    noticesApplied[issue.id] = applied.isEmpty ? nil : applied
+                                    // The proposal changed under what was typed.
+                                    nameEdits[issue.id] = nil
+                                }))
+                                .toggleStyle(.checkbox)
+                                .font(.caption2)
+                                .help(String(localized: "Only the name changes. The Metadata tab and the picture are not touched; unticked, the name is written as it is."))
+                        }
+                    }
+                    if issue.dateIsNotToday {
+                        Toggle(String(localized: "Date it today"), isOn: Binding(
+                            get: { namesDatedToday.contains(issue.id) },
+                            set: { ticked in
+                                if ticked {
+                                    namesDatedToday.insert(issue.id)
+                                } else {
+                                    namesDatedToday.remove(issue.id)
+                                }
+                                // The proposal changed under what was typed.
+                                nameEdits[issue.id] = nil
+                            }))
+                            .toggleStyle(.checkbox)
+                            .font(.caption2)
+                            .help(String(localized: "Replace the date in this name with today's. Unticked, the name keeps the date it has."))
+                    }
+                }
+            }
+            if issues.contains(where: isWritten) {
+                HStack {
+                    Spacer()
+                    Button(String(localized: "Update Names")) { updateNames(issues) }
+                        .help(String(localized: "Write the corrected names above: every name this export refuses, and the changes ticked. CPL titles change in one undo step (⌘Z)."))
+                }
+            }
         }
-        return cplName(for: track)
+    }
+
+    /// The one action: CPL titles in one undo step, the names the helper
+    /// makes (ticked tracks, the "XX" CPL) as names typed over them here.
+    /// Only the rows shown with a correction — a name that is merely dated
+    /// another day is left alone unless its date was ticked.
+    private func updateNames(_ issues: [ExportWindowRequests.NameIssue]) {
+        let written = ExportWindowRequests.namesToWrite(issues, edits: nameEdits,
+                                                        datedToday: namesDatedToday,
+                                                        applying: noticesApplied)
+        for (key, name) in written.overrides { cplNameOverrides[key] = name }
+        nameEdits = [:]
+        namesDatedToday = []
+        noticesApplied = [:]
+        if !written.titles.isEmpty { document.useNames(written.titles) }
     }
 
     /// Point the name's version and frame rate at the project's own values, so
@@ -1103,9 +1402,7 @@ struct DCPAuthoringPanel: View {
     }
 
     private func dcncLanguage(for track: Track) -> String {
-        let raw = track.language.rawValue
-        if let dcnc = ISDCFLanguageTable.dcnc(forBCP47: raw) { return dcnc }
-        return raw.isEmpty ? "XX" : String(raw.prefix(2)).uppercased()
+        ExportWindowRequests.dcncLanguage(for: track)
     }
 
     private var subtitleDCNC: String {
@@ -1117,30 +1414,23 @@ struct DCPAuthoringPanel: View {
 
     /// Picture stored/active dimensions from the source picture asset's
     /// ScreenAspectRatio ("2048 858") — nil for subtitle-only OVs.
-    /// How many channels the composition's sound track file actually has.
+    /// What the composition's sound is measured as, for `DCPSoundStatement`.
     ///
-    /// Probed from the MXF, because that is the only place the answer lives:
+    /// The same probe Update DCP and the Metadata tab make
+    /// (`DCPSoundInputs.probe`, the first reel that has a sound track file):
     /// the CPL's `MainSoundConfiguration` has to describe the essence, and a
     /// guess produced a package whose name said 71, whose essence had eight
-    /// channels and whose metadata said 5.1.
-    ///
-    /// Falls back to the layout the operator recorded in the project metadata,
-    /// then to nil — which omits the element rather than stating something
-    /// unverified.
-    private func soundChannelCount(composition: DCPComposition?) -> Int? {
-        guard let sound = composition?.reels.first?.sound else { return nil }
-        if let path = sound.filePath,
-           let layout = SMPTEMXFWriter.probePCM(URL(fileURLWithPath: path)),
-           layout.channelCount > 0 {
-            return layout.channelCount
-        }
-        return DCPPackageWriter.CompositionMetadata
-            .channelCount(soundConfig: document.store.project.cplMetadata.mainSoundConfiguration)
+    /// channels and whose metadata said 5.1. The silent track counts only when
+    /// it is actually added — to a package with no sound — as the request
+    /// below adds it; it used to stand in for a real sound whenever the box was
+    /// ticked.
+    private func soundInputs(composition: DCPComposition?) -> DCPSoundInputs {
+        DCPSoundInputs.probe(composition,
+                             silentTrackChannels: (addSilentAudio && sourceHasNoSound) ? silentChannels : nil)
     }
 
     private var sourceHasNoSound: Bool {
-        guard let comp = document.dcpComposition else { return true }
-        return comp.reels.first?.sound == nil
+        DCPSoundInputs.addsSilentTrack(to: document.dcpComposition)
     }
 
     private var effectivePackageType: String {
@@ -1168,35 +1458,53 @@ struct DCPAuthoringPanel: View {
     /// export sources subtitles reel-by-reel from the compositions instead of
     /// splitting the panel-ticked tracks.
     private var compositionDrivenSubtitles: Bool {
-        document.dcpCompositions.contains { comp in
-            comp.reels.contains { $0.subtitle?.isReelEditorSubtitle == true }
-        }
+        ExportWindowRequests.hasReelEditorSubtitles(in: document.store.project)
     }
 
     /// The subtitle-language DCNC code for one composition's CPL: the
     /// composition's explicit language when set in the reel editor (including
     /// "XX"), else its first authored project track's language, else "XX".
     private func compositionSubtitleDCNC(for comp: DCPComposition) -> String {
-        let tracks = document.subtitleDocument.tracks
-        return comp.subtitleDCNC { id in
-            tracks.first(where: { $0.id == id })?.language.rawValue
-        }
+        ExportNaming.subtitleDCNC(for: comp, tracks: document.subtitleDocument.tracks)
     }
 
     /// The single CPL name for one composition of a composition-driven export.
     private func compositionCPLName(for comp: DCPComposition) -> String {
-        var builder = naming.builder(standard: standard,
-                                     packageType: effectivePackageType,
-                                     fallbackTitle: comp.title)
-        builder.subtitleLanguage = compositionSubtitleDCNC(for: comp)
-        return builder.build()
+        exportNames.cplName(for: comp)
     }
+
+    /// The folder this export will write, as listed at the top of Naming.
+    private var plannedPackageFolderName: String {
+        exportNames.plannedPackageFolderName ?? ""
+    }
+
+    /// Ticked and still offered, as `export` reads them.
+    private var exportableSelectedTracks: [Int] {
+        let tracks = document.subtitleDocument.tracks
+        let offered = Set(offeredTrackIndices)
+        return selectedTrackIndices.sorted().filter {
+            tracks.indices.contains($0) && offered.contains($0)
+        }
+    }
+
+    /// One VF per ticked track: a package each, so there is no single folder
+    /// to show.
+    private var perTrackVFPreview: Bool { exportNames.perTrackVF }
 
     /// Copy is not a choice when the media has to be re-laid: Bv2.1 changes the
     /// container. (Sound from WAVs no longer forces it — Import Audio wraps
     /// WAVs into track files, so every sound on a reel can be copied.)
+    /// Encryption takes the choice away too: copied track files would ship in
+    /// the clear (see `DCPExportEncryption.mediaMode`).
     private var mediaModeIsForced: Bool {
         exportProfile.enforcesBv21
+            || encryption.forcesRewrap(hasSourceMedia: writesSourceMedia)
+    }
+
+    /// An OV carrying the composition's picture and sound — the only package
+    /// whose media mode encryption can change. A VF references the OV's.
+    private var writesSourceMedia: Bool {
+        effectivePackageType == "OV" && document.dcpComposition != nil
     }
 
     /// Every reel's picture and sound comes from a linked source (a video, a
@@ -1217,9 +1525,59 @@ struct DCPAuthoringPanel: View {
     /// to show: the freshly encoded files are copied, or rewrapped when they
     /// have to be encrypted (or re-laid for Bv2.1).
     private var effectiveMediaMode: DCPPackageWriter.MediaMode {
-        if mediaModeIsForced { return .rewrap }
-        if essenceIsAllLinked { return encryptPackage ? .rewrap : .copy }
-        return mediaMode
+        encryption.mediaMode(chosen: mediaMode,
+                             enforcesBv21: exportProfile.enforcesBv21,
+                             essenceIsAllLinked: essenceIsAllLinked,
+                             hasSourceMedia: writesSourceMedia)
+    }
+
+    /// What the export will encrypt. Read from the project's own choice —
+    /// the value the main window sets and badges — with this window's
+    /// standard and package type, which are what the request is built from.
+    /// The same question the Findings strip and the main window ask
+    /// (`DCPExportEncryption.forExport`), with this window's standard and
+    /// track selection.
+    private var encryption: DCPExportEncryption {
+        DCPExportEncryption.forExport(project: document.store.project,
+                                      wantsVersionFile: packageType == "VF",
+                                      standard: standard,
+                                      writesOwnEssence: writesOwnEssence)
+    }
+
+    /// What this export would encrypt if the project were marked: what the
+    /// first-export question is about.
+    private var encryptionIfAsked: DCPExportEncryption {
+        DCPExportEncryption.forExport(project: document.store.project,
+                                      wantsVersionFile: packageType == "VF",
+                                      standard: standard,
+                                      writesOwnEssence: writesOwnEssence,
+                                      requested: true)
+    }
+
+    /// The operator chose, on this Mac, to export this project unencrypted.
+    private var recordedUnencrypted: Bool {
+        !document.encryptPackage
+            && EncryptionDefaults.current.isRecordedUnencrypted(document.store.project.id)
+    }
+
+    private var nothingToEncryptText: String {
+        let isVF = effectivePackageType == "VF"
+        return isVF
+            ? String(localized: "Nothing to encrypt in this VF: it writes no subtitle track file, and its picture and sound stay as they are in the Original Version. It is exported unencrypted.")
+            : String(localized: "Nothing to encrypt in this package: it writes no track file. It is exported unencrypted.")
+    }
+
+    /// Whether a package that encrypts only what it writes (a VF, a
+    /// subtitle-only OV) writes any track file at all: a subtitle, or a
+    /// generated silent sound. One with none has nothing to encrypt, and is
+    /// not called encrypted.
+    private var writesOwnEssence: Bool {
+        if addSilentAudio && sourceHasNoSound { return true }
+        if compositionDrivenSubtitles
+            || (selectedTrackIndices.isEmpty && document.dcpComposition != nil) {
+            return exportedCompositions.contains { $0.reels.contains { $0.subtitle != nil } }
+        }
+        return !selectedTrackIndices.isEmpty
     }
 
     /// Builds one `ReelSubtitles` per composition reel from the reel editor's
@@ -1338,108 +1696,219 @@ struct DCPAuthoringPanel: View {
         }
     }
 
-    /// Encryption covers the essence this package WRITES.
-    ///
-    /// Copy mode is the one combination refused: it puts the source picture and
-    /// sound in the package byte for byte, and a package advertised as
-    /// encrypted whose feature can be read off the drive is a lie. Rewrap
-    /// encrypts everything; a Version File writes no media at all, so it
-    /// encrypts its subtitles (an ordinary delivery that used to be impossible
-    /// here); a subtitle-only OV has no media to leave behind either.
-    /// The ST 429-16 metadata for one CPL written from this window.
-    ///
-    /// The project's metadata — what the Metadata tab shows — comes first, and
-    /// the naming fields fill only what it leaves empty. It was the other way
-    /// round, and worse: this window wrote the name's studio as Distributor,
-    /// its facility code as Facility, "theatre" and 14 fL whatever the
-    /// Metadata tab said, so an operator could fill that tab in and export a
-    /// package that carried none of it.
-    ///
-    /// The active area is resolved by the planner from `cplName`, so a name
-    /// changed in the naming helper moves it without anything being copied
-    /// into the project first.
-    private func panelMetadata(for composition: DCPComposition?, cplName: String,
-                               soundChannels: Int?) -> DCPPackageWriter.CompositionMetadata {
-        let project = document.store.project
-        let own = project.cplMetadata(for: composition?.uuid)
-        var metadata = DCPExportPlanner.compositionMetadata(
-            from: project, composition: composition, packageName: cplName,
-            fallbackAspectField: naming.aspectRatio.isEmpty ? nil : naming.aspectRatio)
-        if own.contentTitleText == nil {
-            metadata.fullContentTitle = naming.title.isEmpty
-                ? (composition?.title ?? "Untitled") : naming.title
+    private var isdcfName: String { exportNames.isdcfName }
+
+    // MARK: Signing & encryption
+
+    /// Signing and encryption, together: an encrypted package is always
+    /// signed, and both are about who may open the package rather than about
+    /// what is in it.
+    private var securitySection: some View {
+        Section(String(localized: "Signing & Encryption")) {
+            Toggle(String(localized: "Encrypt (AES-128)"),
+                   isOn: Binding(get: { document.encryptPackage },
+                                 set: { document.encryptPackage = $0 }))
+                // Off and InterOp: nothing to offer. On and InterOp: left
+                // enabled, because turning it off is the way out.
+                .disabled(standard != .smpte && !document.encryptPackage)
+                .help(effectivePackageType == "VF"
+                      ? String(localized: "Encrypts the essence this Version File writes — its subtitle track files. Picture and sound come from the Original Version and keep whatever state they have there. A KDM is required to play it back; the content keys are saved beside the package and are the only way to issue one later.")
+                      : String(localized: "Encrypts ALL essence — picture, sound and subtitles (the media is AES-encrypted during the rewrap pass). A KDM is required to play it back. The content keys are saved as a .dcpdig key file, where you choose below, and in this Mac's key store — keep the key file safe, it is the only way to issue KDMs on another workstation."))
+            encryptionNotice
+            if encryption.isEncrypting {
+                // Where those keys land is a house policy, so it is settled
+                // here — at the moment encryption is chosen — and remembered
+                // for the next export.
+                DCPKeyFileDestinationsView()
+                    .padding(.leading, 20)
+            }
+
+            // An encrypted package is signed whatever this says (the writer
+            // is handed a signer either way), so the switch shows it.
+            Toggle(String(localized: "Sign CPL and PKL"),
+                   isOn: encryption.isEncrypting ? .constant(true) : $signPackage)
+                .disabled(encryption.isEncrypting)
+                .help(String(localized: "Adds an XML digital signature with the signer certificate — required for encrypted deliveries and expected by many servers. A DCI-compliant self-signed chain is generated on first use; import a facility/registered signer via Manage Signer."))
+            if encryption.isEncrypting {
+                Text("An encrypted DCP is always signed.")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+            if signPackage || encryption.isEncrypting {
+                Button {
+                    showingSignerSheet = true
+                } label: {
+                    Label(String(localized: "Manage Signer…"), systemImage: "signature")
+                }
+                .buttonStyle(.link)
+            }
         }
-        if metadata.releaseTerritory == nil {
-            metadata.releaseTerritory = DCPPackageWriter.CompositionMetadata
-                .releaseTerritory(isdcf: naming.territory)
-        }
-        // The same number the name's `FTR-<n>` states; the two are kept in
-        // step by the form, and the name is what a booth reads.
-        if !project.hasOwnMetadataSlot(composition?.uuid) {
-            metadata.versionNumber = naming.versionNumber
-        }
-        if metadata.chain == nil { metadata.chain = "theatre" }
-        if metadata.distributor == nil, !naming.studio.isEmpty { metadata.distributor = naming.studio }
-        if metadata.facility == nil, !naming.facility.isEmpty { metadata.facility = naming.facility }
-        // The sound track file's own channel count, unless a routing states
-        // the layout — the routing is the project's invariant (RDD 52 §10.3.1).
-        if project.audioRouting == nil,
-           let measured = soundChannels.flatMap({
-               DCPPackageWriter.CompositionMetadata.soundConfig(channels: $0)
-           }) {
-            metadata.mainSoundConfig = measured
-        }
-        return metadata
     }
 
-    private var encryptionAllowed: Bool {
-        if effectivePackageType == "VF" { return true }
-        return document.dcpComposition == nil || essenceIsAllLinked || mediaMode == .rewrap
+    /// The plain sentence issue #9 asked for: whether this DCP will be
+    /// encrypted, what that covers, and what it means for playing it.
+    @ViewBuilder
+    private var encryptionNotice: some View {
+        if encryption.refusal == .interop {
+            Label(String(localized: "This project is marked to be encrypted at export, but an InterOp package cannot be encrypted. Switch the standard to SMPTE, or turn encryption off."),
+                  systemImage: "lock.trianglebadge.exclamationmark")
+                .font(.caption).foregroundStyle(.orange)
+                .fixedSize(horizontal: false, vertical: true)
+        } else if encryption.isEncrypting {
+            VStack(alignment: .leading, spacing: 4) {
+                Label {
+                    Text(encryptedHeadline)
+                        .fontWeight(.semibold)
+                } icon: {
+                    Image(systemName: "lock.fill")
+                }
+                .foregroundStyle(accent.color)
+                Text("A KDM is needed to play it. The content keys are written to a .dcpdig key file — required to issue KDMs. Keep it safe and out of the DCP.")
+                    .font(.caption).foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                // The operator had Copy MXF: encryption takes it away, and
+                // with it the package's identity.
+                if encryption.forcesRewrap(hasSourceMedia: writesSourceMedia),
+                   !essenceIsAllLinked, mediaMode == .copy {
+                    Label(DCPExportEncryptionText.newIdentity, systemImage: "exclamationmark.triangle")
+                        .font(.caption).foregroundStyle(.orange)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                if effectivePackageType == "VF", !encryption.writesOnlyReferencedKeys {
+                    Label(String(localized: "Subtitles only: the picture and sound this VF references stay as they are in the Original Version."),
+                          systemImage: "info.circle")
+                        .font(.caption).foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            .padding(8)
+            .background(accent.color.opacity(0.10), in: RoundedRectangle(cornerRadius: 5))
+            .overlay(RoundedRectangle(cornerRadius: 5).strokeBorder(accent.color.opacity(0.40), lineWidth: 1))
+        } else if encryption.nothingToEncrypt {
+            Label(nothingToEncryptText, systemImage: "lock.open")
+                .font(.caption).foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+        } else if standard != .smpte {
+            Text("Encryption needs a SMPTE package.")
+                .font(.caption).foregroundStyle(.secondary)
+        } else {
+            Text("Off: the package is written in the clear. Encryption is saved with the project: File ▸ Encrypt DCP at Export (All Assets), or right-click any asset or CPL in the main window.")
+                .font(.caption).foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        // Why there was no question at the first export, said where the
+        // choice is made.
+        if recordedUnencrypted {
+            Label(String(localized: "This project was set to export unencrypted on this Mac."),
+                  systemImage: "lock.open")
+                .font(.caption).foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
     }
 
-    private var isdcfName: String {
-        naming.builder(standard: standard,
-                       packageType: effectivePackageType,
-                       fallbackTitle: document.dcpComposition?.title ?? "Untitled").build()
+    private var encryptedHeadline: String {
+        if encryption.writesOnlyReferencedKeys {
+            return String(localized: "Nothing new is encrypted: this VF references the Original Version's encrypted picture and sound. Its key file is written; a KDM for this VF is needed to play it.")
+        }
+        return encryption.coverage == .allEssence
+            ? String(localized: "This DCP will be encrypted: picture, sound and subtitles.")
+            : String(localized: "This DCP will be encrypted: its subtitle track files.")
     }
 
-    /// The package name with an explicit version file number, for the
-    /// one-VF-per-track export.
-    ///
-    /// The number belongs INSIDE the DCNC name's package-type field — `…_VF-2`
-    /// — not bolted onto the end of a finished name. That is what this used to
-    /// do: `"\(isdcfName) VF-\(n + 1)"` produced `…_SMPTE_VF VF-1`, with a
-    /// space in a name that may not contain one and the field stated twice.
-    private func isdcfName(packageVersion: Int) -> String {
-        var builder = naming.builder(standard: standard,
-                                     packageType: effectivePackageType,
-                                     fallbackTitle: document.dcpComposition?.title ?? "Untitled")
-        builder.packageVersion = packageVersion
-        return builder.build()
+    // MARK: After export
+
+    /// What happens to the package once it is written. Above the Export
+    /// button, because it decides what pressing it does: under the button it
+    /// read as a separate tool and was missed (GitHub issue
+    /// cobaltfilms/AlphaDCP#40).
+    private var afterExportSection: some View {
+        Section(String(localized: "After Export")) {
+            Toggle(String(localized: "Validate with ClairMeta after export"),
+                   isOn: $validateAfterExport)
+                .help(String(localized: "Runs the open-source ClairMeta DCP validator on the package as soon as it's written, catching schema, signature, hash and naming issues before delivery."))
+            // Also what the checks under Quality Control use; it is here
+            // because the QC after export is the one most often run.
+            Toggle(String(localized: "Deep subtitle-content inspection"),
+                   isOn: $deepAnalysis)
+                .help(String(localized: "When on, the bundled asdcp-unwrap and asdcp-info tools are put on the ClairMeta PATH so it can unwrap and probe the subtitle MXFs (the full ~288-check suite). When off, only the fast schema/signature/naming checks run — useful for a quick sanity check."))
+            if !DCPValidator.isAvailable {
+                Label(String(localized: "ClairMeta not found — install with: pip3 install clairmeta"),
+                      systemImage: "info.circle")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+        }
     }
 
     // MARK: Export
 
+    /// What this export will do, said once more, then the button — the last
+    /// control of the form. Everything under it is a result, or a tool that
+    /// acts on another package.
     private var exportSection: some View {
-        Section {
-            Button {
-                exportDCP()
-            } label: {
-                Label(String(localized: "Export DCP…"), systemImage: "square.and.arrow.up")
-            }
-            .disabled(exportDisabledReason != nil)
-            .keyboardShortcut(.defaultAction)
+        Section(String(localized: "Export")) {
             if compositionDrivenSubtitles {
                 Label(String(localized: "Subtitles are assigned per reel in the reel editor — one composition (CPL) per CPL tab is exported using those assignments (the track list above is ignored)."),
                       systemImage: "film.stack")
                     .font(.caption).foregroundStyle(.secondary)
             }
+            // Said again beside the button: it is the last thing read before
+            // pressing it.
+            if encryption.isEncrypting {
+                Label(String(localized: "Encrypted DCP — a KDM will be needed to play it."),
+                      systemImage: "lock.fill")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(accent.color)
+            }
+            if validateAfterExport {
+                Label(String(localized: "ClairMeta validates the package as soon as it is written."),
+                      systemImage: "checkmark.seal")
+                    .font(.caption).foregroundStyle(.secondary)
+            } else {
+                Label(String(localized: "No QC after export."), systemImage: "seal")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
             Text("Authoring runs in the render queue (right) — progress and completion appear there.")
                 .font(.caption).foregroundStyle(.secondary)
+            // Why the button is disabled, above it: read before reaching it.
             if let reason = exportDisabledReason {
                 Label(reason, systemImage: "exclamationmark.triangle")
                     .font(.caption)
                     .foregroundStyle(.orange)
+            }
+            nameIssuesList
+            // A folder whose check, started by an earlier press, has still
+            // not answered: this press waits for that same check.
+            if let note = keyCheck.stillCheckingNote {
+                Label(note, systemImage: "hourglass")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+            HStack {
+                Spacer()
+                // The console's primary button, as in the main window's
+                // toolbar: the one action this window leads to.
+                Button {
+                    if keyCheck.isChecking {
+                        // Stop: the check may still be waiting on a dead
+                        // share, but its answer is no longer listened to.
+                        keyCheck.abandon()
+                    } else {
+                        exportDCP()
+                    }
+                } label: {
+                    if keyCheck.isChecking {
+                        Label(String(localized: "Checking the key folders…"), systemImage: "xmark.circle")
+                            .labelStyle(.titleAndIcon)
+                            .fixedSize()
+                    } else {
+                        Label(String(localized: "Export DCP…"), systemImage: "shippingbox")
+                            .labelStyle(.titleAndIcon)
+                            .fixedSize()
+                    }
+                }
+                .buttonStyle(.console(.primary, height: 24))
+                .disabled(exportDisabledReason != nil && !keyCheck.isChecking)
+                .keyboardShortcut(.defaultAction)
+                .help(!keyCheck.isChecking ? "" : String(localized: "The folders chosen for the content keys are checked before the export is queued. Click to stop: nothing is queued."))
             }
 
             if let lastResult {
@@ -1459,14 +1928,10 @@ struct DCPAuthoringPanel: View {
 
     // MARK: QC (ClairMeta)
 
+    /// Checks of a package other than the one being written, and the QC run
+    /// in progress — the one after an export included.
     private var qcSection: some View {
         Section(String(localized: "Quality Control")) {
-            Toggle(String(localized: "Validate with ClairMeta after export"),
-                   isOn: $validateAfterExport)
-                .help(String(localized: "Runs the open-source ClairMeta DCP validator on the package as soon as it's written, catching schema, signature, hash and naming issues before delivery."))
-            Toggle(String(localized: "Deep subtitle-content inspection"),
-                   isOn: $deepAnalysis)
-                .help(String(localized: "When on, the bundled asdcp-unwrap and asdcp-info tools are put on the ClairMeta PATH so it can unwrap and probe the subtitle MXFs (the full ~288-check suite). When off, only the fast schema/signature/naming checks run — useful for a quick sanity check."))
             HStack {
                 if let imported = document.importedPackageURL {
                     Button {
@@ -1491,11 +1956,6 @@ struct DCPAuthoringPanel: View {
                     openWindow(id: AlphaDCPApp.qcWindowID)
                 }
                 .buttonStyle(.link)
-            }
-            if !DCPValidator.isAvailable {
-                Label(String(localized: "ClairMeta not found — install with: pip3 install clairmeta"),
-                      systemImage: "info.circle")
-                    .font(.caption).foregroundStyle(.secondary)
             }
             switch qc.phase {
             case .running:
@@ -1530,19 +1990,16 @@ struct DCPAuthoringPanel: View {
     /// row too — the section is below the fold of a long form, and on its own
     /// it made a validation that ran look like one that never did.
     private func runQC(on packageURL: URL) {
-        guard !qc.isRunning else {
-            lastWarnings.append(String(localized: "A QC is already running, so the new package was not checked. Check it from the Quality Control window when that one ends."))
-            return
-        }
-        model.setQC(.running, forPackageAt: packageURL)
-        qc.start(packageURL: packageURL, deep: deepAnalysis, sessionKeys: document.sourceContentKeysByID,
-                 askForKeys: false) { report, saved in
-            model.setQC(report.toolError.map { .toolFailed($0) }
-                        ?? .done(valid: report.valid, summary: report.summary),
-                        forPackageAt: packageURL)
+        let model = model
+        let started = qc.startAfterExport(packageURL: packageURL, deep: deepAnalysis,
+                                          sessionKeys: document.sourceContentKeysByID,
+                                          record: { model.setQC($0, forPackageAt: packageURL) }) { report, saved in
             if saved == nil, report.toolError == nil {
                 lastWarnings.append(String(localized: "The QC report could not be saved beside the package — use “Save Report…” in the Quality Control section to save it yourself."))
             }
+        }
+        if !started {
+            lastWarnings.append(String(localized: "A QC is already running, so the new package was not checked. Check it from the Quality Control window when that one ends."))
         }
     }
 
@@ -1579,7 +2036,8 @@ struct DCPAuthoringPanel: View {
             packageType = "VF"
             errorMessage = nil
             lastResult = String(localized: "Imported \(result.composition.title) (\(result.composition.reels.count) reels).")
-            naming.seed(from: result.composition.title)
+            naming.seed(from: result.composition.title, compositionRate: result.composition.editRateNum,
+                        stored: document.store.project.cplMetadata(for: result.composition.uuid))
             // Build the full playback environment (audio + Grok picture).
             // This sets videoURL (via loadVideo from the extracted WAV) and
             // dcpPicture (the real-time Grok player), enabling both the
@@ -1592,7 +2050,32 @@ struct DCPAuthoringPanel: View {
         }
     }
 
-    private func exportDCP() {
+    /// What the export window hands the writer, built without asking anything
+    /// and before a folder is chosen: every refusal is said first, and the
+    /// requests can be checked by a test (`ExportRequestTests`).
+    struct PanelExport {
+        /// Unsigned: `DCPExportSigning` attaches the signer once the export
+        /// is going ahead.
+        var requests: [DCPPackageWriter.Request]
+        var versionCount: Int
+        var encrypting: Bool
+        /// Signing was asked for, or is implied by encryption.
+        var needsSigner: Bool
+        var preExportWarnings: [String]
+        var overruns: [String]
+        var undeliverableSubtitles: [String]
+    }
+
+    enum PreparedExport {
+        case nothingToExport
+        /// The one-time question for a project made before encryption was a
+        /// project setting, on a Mac whose old switch was on.
+        case needsEncryptionChoice(EncryptionQuestion.Effect)
+        case refused([String])
+        case ready(PanelExport)
+    }
+
+    func prepareExport() -> PreparedExport {
         let tracks = document.subtitleDocument.tracks
         let composition = document.dcpComposition
         // Ticked AND still offered: a track taken off its reel since it was
@@ -1609,167 +2092,37 @@ struct DCPAuthoringPanel: View {
         // returned, because the guard below demanded a ticked track.
         let compositionDriven = compositionDrivenSubtitles
             || (selected.isEmpty && composition != nil)
-        guard compositionDriven || !selected.isEmpty else { return }
+        guard compositionDriven || !selected.isEmpty else { return .nothingToExport }
 
-        let panel = NSOpenPanel()
-        panel.canChooseDirectories = true
-        panel.canChooseFiles = false
-        panel.canCreateDirectories = true
-        panel.prompt = String(localized: "Export Here")
-        panel.message = String(localized: "Choose where to create the DCP package folder")
-        guard panel.runModal() == .OK, let chosen = panel.url else { return }
-        // The panel reopens where the last import was — inside that package.
-        var directory = chosen
-        if let package = DCPExportDestination.enclosingPackage(of: chosen) {
-            guard let beside = ExportDestinationAlert.redirectOutOfPackage(package) else { return }
-            directory = beside
+        // Before anything is built: the answer changes the requests.
+        let ifAsked = encryptionIfAsked
+        if EncryptionDefaults.current.questionIsDue(projectID: document.store.project.id,
+                                                    isMarked: document.encryptPackage,
+                                                    couldEncrypt: ifAsked) {
+            return .needsEncryptionChoice(EncryptionQuestion.effect(
+                of: ifAsked,
+                copiesSourceMedia: writesSourceMedia && effectiveMediaMode == .copy))
+        }
+        if encryption.refusal == .interop {
+            return .refused([String(localized: "This project is marked to be encrypted at export, but an InterOp package cannot be encrypted. Switch the standard to SMPTE, or turn encryption off.")])
         }
 
-            let frameRate: FrameRate = compositionDriven
-                ? FrameRate.closest(to: composition?.editRate ?? 24)
-                : tracks[selected[0]].effectiveFrameRate(default: .fps24)
-
-            // One CPL/version per selected subtitle track, named for its language.
-            func makeVersion(for track: Track) -> DCPPackageWriter.SubtitleVersion {
-                let reels: [DCPPackageWriter.ReelSubtitles]
-                if let composition {
-                    reels = ReelMapper.splitIntoReels(
-                        track: track,
-                        reelDurations: composition.reels.map(\.durationEditUnits),
-                        editRate: composition.editRate)
-                } else {
-                    reels = [DCPPackageWriter.ReelSubtitles(track: track)]
-                }
-                return DCPPackageWriter.SubtitleVersion(
-                    cplName: resolvedCPLName(for: track), reels: reels)
-            }
-            let trackVersions = compositionDriven ? [] : selected.map { makeVersion(for: tracks[$0]) }
-            // OV only: an extra picture+sound-only "XX" CPL with no subtitles.
-            // Also available in composition-driven (per-reel) mode — the reel
-            // editor drives the subtitled CPL, the XX CPL rides alongside.
-            let subtitleFreeVersion: DCPPackageWriter.SubtitleVersion? =
-                (includeSubtitleFreeCPL && effectivePackageType == "OV" && composition != nil)
-                ? DCPPackageWriter.SubtitleVersion(cplName: subtitleFreeCPLName(),
-                                                   reels: [], isSubtitleFree: true)
-                : nil
-
-            // The name's content type and the CPL's ContentKind are one fact
-            // in two spellings, so the name decides when it says something
-            // ST 429-7 has a word for. When it does not, the project's own
-            // kind stands — this used to fall back to "test", so a project
-            // whose metadata said "feature" under a name with an unlisted
-            // type shipped as a test. Teaser, PSA and policy also have their
-            // own kinds; they were written as trailer and advertisement.
-            let projectMetadata = document.store.project.cplMetadata
-            let kind = DCPExportPlanner.contentKind(forDCNCType: naming.contentType)
-                ?? projectMetadata.contentKind
-            // SMPTE 429-16 CPL metadata, derived from the source DCP and the
-            // ISDCF naming fields.
-            var metadata: DCPPackageWriter.CompositionMetadata? = nil
-            if standard == .smpte {
-                // Resolved by the planner's rule, not this panel's own: the
-                // two used to disagree, and this one ignored the metadata the
-                // operator had edited (or a package had declared) in favour of
-                // the asset's aspect ratio alone.
-                // Ask the sound file how many channels it has. This used to
-                // assume SIX whenever a reel had sound at all, so an 8-channel
-                // 7.1 mix shipped a CPL declaring 51/L,R,C,LFE,Ls,Rs — the
-                // package name said 71, the essence had eight channels, and
-                // the metadata said 5.1. A CPL states what the track file
-                // contains; it does not get to guess.
-                let channels = addSilentAudio ? silentChannels
-                    : soundChannelCount(composition: composition)
-                metadata = panelMetadata(for: composition, cplName: isdcfName,
-                                         soundChannels: channels)
-            }
-            // Package specs: (folder name, versions). VF-per-track produces one
-            // package per subtitle track (VF-1, VF-2 …); otherwise a single
-            // package holds every version (all tracks + optional XX CPL).
-            let perTrackVF = !compositionDriven && effectivePackageType == "VF"
-                && separateVFPerTrack && selected.count > 1
-            var specs: [(name: String, versions: [DCPPackageWriter.SubtitleVersion])] = []
-            /// Non-blocking warnings computed before the export (e.g. the same
-            /// track feeding two CPLs); appended to the export's warning list.
-            var preExportWarnings: [String] = []
-            /// Reels whose own subtitle cannot reach this package — asked
-            /// about below, before anything is queued.
-            var undeliverableSubtitles: [String] = []
-            /// The tracks the composition-driven reels are written from.
-            var writtenTrackIDs: [UUID] = []
-            // A VF is only valid against the exact OV it references: the CPL
-            // names the OV's asset ids. If the OV is corrected or re-authored
-            // (the reason many VFs come back here), those ids may no longer
-            // exist — say so before the package goes out, not after a lab
-            // rejects it.
-            if effectivePackageType == "VF", composition != nil {
-                preExportWarnings.append(String(localized: "This VF references the assets of the OV it was built from. If the OV is corrected or re-authored, regenerate this VF from the NEW OV — a VF referencing assets its OV no longer ships will not ingest."))
-            }
-            if compositionDriven {
-                // One CPL per composition (reel-editor CPL tab), sourced
-                // reel-by-reel from each composition — all in one package.
-                var versions: [DCPPackageWriter.SubtitleVersion] = []
-                for comp in exportedCompositions {
-                    let reelSubs = buildCompositionReelSubtitles(composition: comp, tracks: tracks,
-                                                                warnings: &preExportWarnings,
-                                                                undeliverable: &undeliverableSubtitles,
-                                                                writtenTrackIDs: &writtenTrackIDs)
-                    var version = DCPPackageWriter.SubtitleVersion(
-                        cplName: compositionCPLName(for: comp), reels: reelSubs)
-                    // Each CPL states its own kind, version label, ratings and
-                    // ST 429-16 metadata — and its active area follows ITS
-                    // name, not the package's.
-                    let own = document.store.project.cplMetadata(for: comp.uuid)
-                    version.ratings = DCPExportPlanner.ratings(from: own)
-                    // Kind and version label only for a composition with
-                    // metadata of ITS OWN. One that never got any follows the
-                    // package's — the name's content type included — exactly
-                    // as before; overriding it from the first CPL's metadata
-                    // made CPL 1 a trailer (the name) and CPL 2 a feature.
-                    if document.store.project.compositionMetadata?[comp.uuid] != nil {
-                        version.contentKind = own.contentKind
-                        // Empty means this CPL's own name, not the first's label.
-                        version.contentVersionLabel = own.contentVersionLabel ?? version.cplName
-                    }
-                    if standard == .smpte {
-                        let channels = addSilentAudio ? silentChannels
-                            : soundChannelCount(composition: comp)
-                        version.metadata = panelMetadata(for: comp, cplName: version.cplName,
-                                                         soundChannels: channels)
-                    }
-                    versions.append(version)
-                }
-                // The optional picture+sound-only "XX" CPL rides alongside.
-                if let free = subtitleFreeVersion { versions.append(free) }
-                let base = versions.count == 1 ? versions[0].cplName : isdcfName
-                specs.append((base, versions))
-                // Safety net: the same project track feeding two CPLs is
-                // almost always a mix-up — both CPLs would carry identical
-                // subtitles. Non-blocking warning, surfaced after the export.
-                var used: [UUID: Int] = [:]
-                var warnedPairs = Set<String>()
-                for (i, comp) in exportedCompositions.enumerated() {
-                    for reel in comp.reels {
-                        guard let id = reel.subtitle?.sourceTrackID else { continue }
-                        if let first = used[id], first != i {
-                            let key = "\(min(first, i))-\(max(first, i))"
-                            if warnedPairs.insert(key).inserted {
-                                preExportWarnings.append(String(localized: "The same subtitle track is used in CPL \(first + 1) and CPL \(i + 1) — both CPLs will carry identical subtitles."))
-                            }
-                        } else {
-                            used[id] = i
-                        }
-                    }
-                }
-            } else if perTrackVF {
-                for (n, version) in trackVersions.enumerated() {
-                    specs.append((isdcfName(packageVersion: n + 1), [version]))
-                }
-            } else {
-                var versions = trackVersions
-                if let free = subtitleFreeVersion { versions.append(free) }
-                let base = (versions.count == 1) ? versions[0].cplName : isdcfName
-                specs.append((base, versions))
-            }
+            // What the packages are — folders, CPL names, kinds, metadata —
+            // `ExportWindowRequests`, the value the window lists above.
+            var built = exportNames.build(
+                mediaMode: effectiveMediaMode,
+                // The sound track file's own layout unless a routing states
+                // it, and its rate when nobody stated one (`DCPSoundStatement`).
+                sound: { soundInputs(composition: $0) },
+                reelSubtitles: { comp, warnings, undeliverable, written in
+                    buildCompositionReelSubtitles(composition: comp, tracks: tracks,
+                                                  warnings: &warnings,
+                                                  undeliverable: &undeliverable,
+                                                  writtenTrackIDs: &written)
+                })
+            var preExportWarnings = built.warnings
+            let undeliverableSubtitles = built.undeliverable
+            let writtenTrackIDs = built.writtenTrackIDs
             // Fonts: the authored project tracks (composition-driven, unioned
             // across all CPLs) or the panel-ticked tracks (track-based).
             let fontTracks: [Track]
@@ -1785,34 +2138,28 @@ struct DCPAuthoringPanel: View {
                 fontTracks = selected.map { tracks[$0] }
             }
             let fontData = document.loadFontData(preferredName: nil, tracks: fontTracks)
-            // Encryption is only honoured when the media can be encrypted too
-            // (OV + rewrap, or subtitle-only OV) — the UI gates this as well.
-            let encrypting = encryptPackage && standard == .smpte && encryptionAllowed
-            let signer = (signPackage || encrypting) ? try? DCPSigner.shared() : nil
+            // The project's choice. The media mode already follows it — an OV
+            // with track files is rewrapped — and InterOp is refused before
+            // the button can be pressed (`exportDisabledReason`).
+            let encrypting = encryption.isEncrypting
+            // The signer is attached by the caller, once it is known the
+            // export goes ahead — see `DCPExportSigning`.
             let subtitleLayout = subtitleLayoutForExport
             var markerWarnings: [String] = []
             let markers = composition.map {
                 document.markersForExport(composition: $0, warnings: &markerWarnings)
             } ?? [:]
             preExportWarnings.append(contentsOf: markerWarnings)
-            var requests = specs.map { spec -> DCPPackageWriter.Request in
-                var request = DCPPackageWriter.Request(
-                    packageName: spec.name,
-                    contentKind: kind,
-                    standard: standard,
-                    sourceComposition: composition,
-                    mediaMode: effectivePackageType == "OV" ? effectiveMediaMode : .reference,
-                    versions: spec.versions,
-                    fontData: fontData,
-                    frameRate: frameRate,
-                    silentAudioChannels: (addSilentAudio && sourceHasNoSound) ? silentChannels : nil,
-                    metadata: metadata,
-                    signer: signer,
-                    encrypt: encrypting)
+            for index in built.requests.indices {
+                var request = built.requests[index]
+                request.fontData = fontData
+                request.silentAudioChannels = (addSilentAudio && sourceHasNoSound) ? silentChannels : nil
+                // Unsigned here: `DCPExportSigning` attaches the signer once
+                // the export is going ahead.
+                request.signer = nil
+                request.encrypt = encrypting
                 request.subtitleLayout = subtitleLayout
                 request.markers = markers
-                request.contentVersionLabel = document.store.project.cplMetadata.contentVersionLabel
-                request.ratings = DCPExportPlanner.ratings(from: document.store.project.cplMetadata)
                 request.keyDestinations = DCPKeyFileSettings.shared.destinations
                 // Rewrapping an ALREADY encrypted source has to decrypt it on
                 // the way in. Without these the reader hands back ciphertext
@@ -1840,8 +2187,9 @@ struct DCPAuthoringPanel: View {
                 // No routed essence: the routing's sources never reach the
                 // export on their own (see DCPExportPlanner) — the sound on
                 // the reels is what ships.
-                return request
+                built.requests[index] = request
             }
+            let requests = built.requests
             // A cue running past the end of its reel is an error at QC, and
             // this path never went through the planner — so it asks the same
             // question of its own requests, before anything is queued. Found
@@ -1860,19 +2208,71 @@ struct DCPAuthoringPanel: View {
                 : exportedCompositions
             preExportWarnings.append(contentsOf: checked.compactMap(DCPExportPlanner.unsupportedEditRate(in:)))
             let rateProblems = checked.flatMap(DCPExportPlanner.frameRateMismatches(in:))
-            guard rateProblems.isEmpty else {
-                ExportBlockerAlert.refuse(rateProblems)
-                return
-            }
+            guard rateProblems.isEmpty else { return .refused(rateProblems) }
             let overruns = requests.flatMap {
                 DCPPackageWriter.subtitleOverruns(in: $0).map(\.message)
             }
-            guard ExportBlockerAlert.confirm(overruns) else { return }
-            // A subtitle that cannot reach the package is never a line in the
-            // warnings after a "QC passed": the operator decides now, and if
-            // they go ahead the reason stays on screen beside the result.
-            guard ExportBlockerAlert.confirmLeavingSubtitlesOut(undeliverableSubtitles) else { return }
-            preExportWarnings.append(contentsOf: undeliverableSubtitles)
+            return .ready(PanelExport(requests: requests,
+                                      versionCount: built.versionCount,
+                                      encrypting: encrypting,
+                                      needsSigner: signPackage || encrypting,
+                                      preExportWarnings: preExportWarnings,
+                                      overruns: overruns,
+                                      undeliverableSubtitles: undeliverableSubtitles))
+    }
+
+    private func exportDCP() {
+        // The names below are built from the CPLs' titles.
+        document.commitPendingEdits()
+        var prepared = prepareExport()
+        if case .needsEncryptionChoice(let effect) = prepared {
+            guard EncryptionQuestion.ask(document: document, effect: effect) else { return }
+            prepared = prepareExport()
+        }
+        let built: PanelExport
+        switch prepared {
+        case .nothingToExport, .needsEncryptionChoice:
+            return
+        case .refused(let reasons):
+            ExportBlockerAlert.refuse(reasons)
+            return
+        case .ready(let value):
+            built = value
+        }
+        // "An encrypted DCP is always signed" is a fact, not a hope: with no
+        // signer to be had, an encrypted export is refused here, before a
+        // folder is chosen or a byte written.
+        let signedRequests: [DCPPackageWriter.Request]
+        switch DCPExportSigning.attach(to: built.requests, needed: built.needsSigner,
+                                       encrypting: built.encrypting,
+                                       obtain: { try DCPSigner.shared() }) {
+        case .success(let requests): signedRequests = requests
+        case .failure(let refusal):
+            ExportBlockerAlert.refuse([refusal.message])
+            return
+        }
+        guard ExportBlockerAlert.confirm(built.overruns) else { return }
+        // A subtitle that cannot reach the package is never a line in the
+        // warnings after a "QC passed": the operator decides now, and if
+        // they go ahead the reason stays on screen beside the result.
+        guard ExportBlockerAlert.confirmLeavingSubtitlesOut(built.undeliverableSubtitles) else { return }
+        let preExportWarnings = built.preExportWarnings + built.undeliverableSubtitles
+        let composition = document.dcpComposition
+
+        let panel = NSOpenPanel()
+        panel.canChooseDirectories = true
+        panel.canChooseFiles = false
+        panel.canCreateDirectories = true
+        panel.prompt = String(localized: "Export Here")
+        panel.message = String(localized: "Choose where to create the DCP package folder")
+        guard panel.runModal() == .OK, let chosen = panel.url else { return }
+        // The panel reopens where the last import was — inside that package.
+        var directory = chosen
+        if let package = DCPExportDestination.enclosingPackage(of: chosen) {
+            guard let beside = ExportDestinationAlert.redirectOutOfPackage(package) else { return }
+            directory = beside
+        }
+
 
             // Never into a folder that is already there. The writer would
             // write into it without a word, and a cancelled job cannot clean
@@ -1881,14 +2281,20 @@ struct DCPAuthoringPanel: View {
             // the job exists; the names of exports still in the queue count as
             // taken too, because their folders are not on disk yet.
             let destination = DCPExportDestination.resolve(
-                names: requests.map(\.packageName), in: directory,
+                names: signedRequests.map(\.packageName), in: directory,
                 reserved: model.reservedFolderNames(in: directory))
             guard ExportDestinationAlert.confirm(destination.renames, in: directory) else { return }
+            var requests = signedRequests
             for index in requests.indices {
                 requests[index].packageName = destination.names[index]
             }
 
-            let versionCount = specs.first?.versions.count ?? 1
+            // What queues the job, once the key destinations are settled.
+            let settled = requests
+            let queueExport: @MainActor (Set<String>) -> Void = { agreedKeyDestinations in
+            let requests = settled
+            let versionCount = built.versionCount
+            let encrypting = built.encrypting
             // Queue the authoring on the shared render queue (same serial
             // runner as video exports) so it's managed + non-blocking.
             let title = requests.count > 1
@@ -1896,7 +2302,13 @@ struct DCPAuthoringPanel: View {
                 : String(localized: "DCP · \(requests[0].packageName)")
             let versionText = "\(versionCount)"
             var detailParts = [String(localized: "\(standard.displayName) · \(versionText) composition(s)")]
-            if encrypting { detailParts.append(String(localized: "encrypted")) }
+            if encrypting && encryption.writesOnlyReferencedKeys {
+                detailParts.append(String(localized: "references encrypted OV · key file"))
+            } else if encrypting {
+                detailParts.append(String(localized: "encrypted"))
+            } else if encryption.nothingToEncrypt {
+                detailParts.append(String(localized: "nothing to encrypt"))
+            }
             if effectivePackageType == "OV" {
                 detailParts.append(essenceIsAllLinked
                     ? String(localized: "encode")
@@ -1927,10 +2339,29 @@ struct DCPAuthoringPanel: View {
             // The closure runs off the main actor, later: it gets the names as
             // they were settled above.
             let settledRequests = requests
+            let queue = model
             model.enqueueDCP(
                 title: title, detail: detail, outputURL: firstOut,
                 outputURLs: requests.map { directory.appendingPathComponent($0.packageName) },
                 cancellableWrite: { report, cancellation in
+                    // A chosen key destination that cannot be written is said
+                    // before anything is encoded — sources are made into track
+                    // files below, before the writer's own check — and the
+                    // operator can stop there (KeyDestinationQuestion). What
+                    // was agreed to when Export was pressed is not asked again;
+                    // a destination that has failed since is.
+                    let keyQuestion = KeyDestinationQuestion.Asker(
+                        agreed: agreedKeyDestinations,
+                        stop: { queue.cancelRunning(cancellation) })
+                    if let encrypted = settledRequests.first(where: { $0.encrypt && $0.standard == .smpte }) {
+                        let problems = try DCPKeyBundle.checkDestinations(
+                            besides: directory.appendingPathComponent(encrypted.packageName),
+                            destinations: encrypted.keyDestinations)
+                        if !problems.isEmpty {
+                            keyQuestion.tell(problems)
+                            try cancellation.check()
+                        }
+                    }
                     // Scratch lives beside the package, on the drive the
                     // operator chose: a feature's J2K frames and MXFs are
                     // hundreds of GB, and the system temp folder put them all
@@ -1959,6 +2390,7 @@ struct DCPAuthoringPanel: View {
                         var request = original
                         try cancellation.check()
                         request.isCancelled = { cancellation.isCancelled }
+                        request.keyDestinationProblems = { keyQuestion.tell($0) }
                         // A cancelled export leaves nothing behind — but only a
                         // folder THIS export made. One that was already there is
                         // somebody's package and is never removed on their behalf.
@@ -1995,6 +2427,40 @@ struct DCPAuthoringPanel: View {
                 })
             lastResult = String(localized: "Queued — see the render queue on the right.")
             errorMessage = nil
+            }
+
+            // A chosen key destination that cannot take the content keys is
+            // asked about now, while the operator is here — not when the job
+            // starts, which behind a queued export is hours later. Stop queues
+            // nothing. The job checks again when it starts and asks only
+            // about a destination that was not failing now.
+            //
+            // The check writes a file in each destination, durably, and reads
+            // it back. Off the main thread and off the cooperative pool, one
+            // probe per folder (`KeyDestinationProbes`): a key folder on a
+            // share that has gone away answers after minutes, and the window
+            // froze for as long. The Export button says it is checking and
+            // stops it; stopped, replaced by another press or the window
+            // closed, the answer is dropped — nothing is asked, nothing is
+            // queued.
+            guard let encrypted = requests.first(where: { $0.encrypt && $0.standard == .smpte }) else {
+                queueExport([])
+                return
+            }
+            keyCheck.check(package: directory.appendingPathComponent(encrypted.packageName),
+                           destinations: encrypted.keyDestinations) { outcome in
+                if let reason = outcome.failure {
+                    // No destination can take the keys: the export would fail
+                    // the moment it starts. Said now, and nothing is queued.
+                    let alert = NSAlert()
+                    alert.alertStyle = .critical
+                    alert.messageText = reason
+                    alert.runModal()
+                    return
+                }
+                guard let agreed = KeyDestinationQuestion.askBeforeQueuing(outcome.problems) else { return }
+                queueExport(agreed)
+            }
     }
 }
 
@@ -2231,18 +2697,42 @@ private struct NamingComboField: View {
     /// named for the DCNC convention rather than for what they mean, so the
     /// name alone only helps someone who already knows the answer.
     var help: String? = nil
+    /// Applied when a value is typed and submitted: the territory field turns
+    /// 001 into INT there, where the operator sees it, not at export.
+    var normalize: ((String) -> String)? = nil
+    /// The field's naming presets, offered first, with Save as Preset… and
+    /// Manage Presets…; nil for a field that has none.
+    var presets: NamingPresetActions? = nil
 
     var body: some View {
         LabeledContent {
             HStack(spacing: 4) {
-                TextField(title, text: $value, prompt: prompt.map { Text($0) })
+                TextField(title, text: $value, prompt: prompt.map(NamingPlaceholder.text))
+                    .onSubmit { if let normalize { value = normalize(value) } }
                     .labelsHidden()
                     .multilineTextAlignment(.trailing)
                     .frame(minWidth: 120)
                 Menu {
+                    if let presets {
+                        // "CODE — description": the code is what is written.
+                        ForEach(presets.presets) { preset in
+                            Button(preset.menuTitle) { value = preset.code }
+                        }
+                        if !presets.presets.isEmpty, !options.isEmpty { Divider() }
+                    }
                     ForEach(options, id: \.code) { opt in
                         Button(opt.name.isEmpty ? opt.code : "\(opt.name) (\(opt.code))") {
                             value = opt.code
+                        }
+                    }
+                    if let presets {
+                        Divider()
+                        Button(String(localized: "Save as Preset…")) {
+                            presets.request(.save(presets.list, code: value))
+                        }
+                        .disabled(presets.readOnly || value.trimmingCharacters(in: .whitespaces).isEmpty)
+                        Button(String(localized: "Manage Presets…")) {
+                            presets.request(.manage(presets.list))
                         }
                     }
                 } label: {
@@ -2251,7 +2741,9 @@ private struct NamingComboField: View {
                 .menuStyle(.borderlessButton)
                 .menuIndicator(.hidden)
                 .fixedSize()
-                .help(String(localized: "Choose from the standard values"))
+                .help(options.isEmpty
+                      ? String(localized: "Choose a preset")
+                      : String(localized: "Choose from the standard values"))
             }
         } label: {
             FieldLabel(title, help: help)
@@ -2261,11 +2753,33 @@ private struct NamingComboField: View {
 
 struct ISDCFNamingSheet: View {
     @ObservedObject var naming: ISDCFNameModel
+    /// The studio, facility, modifier and aspect presets — read when the
+    /// helper opens, never copied into it.
+    @ObservedObject var presets: NamingPresetsModel = .shared
+    @State private var presetRequest: NamingPresetRequest?
     var standard: DCPStandard
     var fallbackTitle: String
     /// False when there is no existing OV to reference (picture and sound all
     /// come from linked media): only an OV can be named then.
     var allowsVersionFile: Bool = true
+    /// What the name is for, opened from the name it fills (#8): "Use for
+    /// the CPL" writes it there. Nil — the Export window's own helper — keeps
+    /// Copy & Close.
+    var purpose: NamingSheetPurpose?
+    /// The title the helper opened on, and its fields as they were read:
+    /// Use then writes only the fields changed in it (`NamingUse`). Nil —
+    /// the Export window's helper — builds the whole name.
+    var original: String? = nil
+    var openedFields: ISDCFNameModel.Fields? = nil
+    /// What the Export window checks the title against, read from the live
+    /// project by whoever shows the sheet (`AlphaDCPModel.nameFacts(for:)`),
+    /// never kept here: the rows under the fields are its notices.
+    var nameFacts: ExportNameFacts? = nil
+    /// The CPL's metadata, to say before Use what a studio or facility
+    /// preset will change in it.
+    var storedMetadata: DCPCPLMetadata? = nil
+    var onUse: (String) -> Void = { _ in }
+    var onCancel: () -> Void = {}
     @Environment(\.dismiss) private var dismiss
 
     /// Read from the model, not passed in: the sheet used to receive the export
@@ -2274,9 +2788,101 @@ struct ISDCFNamingSheet: View {
     /// the sheet and finding the picker on the panel behind it.
     private var packageType: String { allowsVersionFile ? naming.packageType : "OV" }
 
+    /// The title an empty Title field writes: the fallback, condensed as
+    /// the name writes it.
+    private var fallbackTitleToken: String {
+        ISDCFNameBuilder(title: fallbackTitle).segments().first?.value ?? fallbackTitle
+    }
+
+    /// The whole name the fields build.
     private var previewName: String {
         naming.builder(standard: standard, packageType: packageType,
-                       fallbackTitle: fallbackTitle).build()
+                       fallbackTitle: fallbackTitle).builtName()
+    }
+
+    /// "Date it today" and "Rebuild Name": off when the helper opens.
+    @State private var datedToday = false
+    @State private var rebuild = false
+    /// Fields the operator asked to write although unchanged ("Write It"):
+    /// their value differs from the title's, or the title has none.
+    @State private var written: Set<NamingUse.Field> = []
+
+    /// What Use writes, and why.
+    private var outcome: NamingUse.Outcome {
+        guard let openedFields else { return .built(previewName, .unnamed) }
+        return NamingUse.outcome(original: original, opened: openedFields, current: naming.fields,
+                                 builder: naming.builder(standard: standard, packageType: packageType,
+                                                         fallbackTitle: fallbackTitle),
+                                 written: written, facts: nameFacts,
+                                 datedToday: datedToday, rebuild: rebuild)
+    }
+
+    /// Fields whose value as the helper opened is not what the title says.
+    private var disagreements: [NamingUse.Field: NamingUse.Disagreement] {
+        guard let openedFields, !rebuild else { return [:] }
+        return NamingUse.disagreements(original: original, opened: openedFields, facts: nameFacts)
+    }
+
+    /// Under a field whose value is not what the title says: what the title
+    /// says, and "Write It" — nothing is written for it unless asked, or
+    /// unless the field is edited.
+    @ViewBuilder
+    private func disagreementRow(_ field: NamingUse.Field) -> some View {
+        if let found = disagreements[field], let openedFields,
+           !NamingUse.changedFields(from: openedFields, to: naming.fields).contains(field) {
+            HStack(spacing: 8) {
+                Label(found.said.map { String(localized: "The name says \($0)") }
+                        ?? String(localized: "Not in the name"),
+                      systemImage: "exclamationmark.circle")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                Spacer(minLength: 4)
+                if found.canWrite {
+                    // A notice writes its own correction (`EN-fr` for subtitles
+                    // with no track, never `XX`), the one the Export window offers.
+                    Button(written.contains(field) ? String(localized: "Don't Write It")
+                           : found.offer.map { String(localized: "Write \($0)") } ?? String(localized: "Write It")) {
+                        if written.contains(field) { written.remove(field) } else { written.insert(field) }
+                    }
+                    .controlSize(.small)
+                    .help(found.notice == nil
+                          ? String(localized: "Write this field's value into the name. Until then the name keeps what it says.")
+                          : String(localized: "Write the Export window's correction into the name. Only the name changes: the Metadata tab is not touched."))
+                }
+            }
+        }
+    }
+
+    /// The name shown large: what Use writes — or, while it waits for the
+    /// operator to choose the whole name, the title as it stands.
+    private var shownName: String { outcome.name ?? original ?? previewName }
+
+    /// Opened on a convention name: Use changes it field by field.
+    private var editsATitle: Bool {
+        openedFields != nil && (original.map(ExportNameCheck.isISDCFShaped) ?? false)
+    }
+
+    /// Said above the name when Use does not simply change the fields.
+    private var outcomeNotice: String? {
+        switch outcome {
+        case .built(_, .notAConventionName) where openedFields != nil:
+            return String(localized: "This title is not a convention name; Use will replace it with:")
+        default:
+            return nil
+        }
+    }
+
+    /// What Use also stores in the CPL's metadata through a studio or
+    /// facility preset, when it changes the value stored (#4) — said before
+    /// it happens, from the computation Use makes.
+    private var presetFill: AlphaDCPModel.PresetMetadata {
+        guard let openedFields, let storedMetadata, let name = outcome.name else {
+            return AlphaDCPModel.PresetMetadata()
+        }
+        return AlphaDCPModel.presetMetadata(opened: openedFields, accepted: name,
+                                            studios: presets.presets(.studio),
+                                            facilities: presets.presets(.facility))
+            .changing(storedMetadata)
     }
 
     /// DCNC audio-language quick-picks: "No dialogue" plus every audio-capable
@@ -2295,141 +2901,73 @@ struct ISDCFNamingSheet: View {
                 .compactMap { entry in entry.dcncTag.map { ($0, entry.dcncLanguage) } }
     }
 
+    /// The panel's size, kept between openings (`NamingHelperLayout.Keys`).
+    @AppStorage(NamingHelperLayout.Keys.width) private var storedWidth: Double = 0
+    @AppStorage(NamingHelperLayout.Keys.height) private var storedHeight: Double = 0
+    @State private var size: CGSize = .zero
+
+    /// The convention's groups, in the order its fields are written:
+    /// content, language, territory-rating, audio, resolution, studio and
+    /// facility, standard, package type.
+    private enum Group: CaseIterable {
+        case content, language, territory, audio, resolution, studioFacility, standard, package
+    }
+
+    private var groups: [Group] { Group.allCases }
+
+    /// Rows in each group, for sharing them out between the columns.
+    private func weight(_ group: Group) -> Int {
+        switch group {
+        case .content: return 8
+        case .language: return 4
+        case .territory: return 3
+        case .audio, .resolution, .standard: return 1
+        case .studioFacility: return 2
+        case .package: return naming.packageType == "VF" ? 2 : 1
+        }
+    }
+
+    @ViewBuilder
+    private func section(_ group: Group) -> some View {
+        switch group {
+        case .content: Section(String(localized: "Content")) { contentRows }
+        case .language: Section(String(localized: "Language (audio-subtitles)")) { languageRows }
+        case .territory: Section(String(localized: "Territory & Rating")) { territoryRows }
+        case .audio: Section(String(localized: "Audio")) { audioRows }
+        case .resolution: Section(String(localized: "Resolution")) { resolutionRows }
+        case .studioFacility: Section(String(localized: "Studio & Facility")) { studioFacilityRows }
+        case .standard: Section(String(localized: "Standard")) { standardRows }
+        case .package: Section(String(localized: "Package")) { packageRows }
+        }
+    }
+
     var body: some View {
+        let opening = NamingHelperLayout.openingSize(storedWidth: storedWidth, storedHeight: storedHeight,
+                                                     visible: NSScreen.main?.visibleFrame.size)
         VStack(spacing: 0) {
-            // EasyDCP-style colored segmented preview: each ISDCF field in its
-            // own color with the field label underneath, wrapping as needed.
-            coloredPreview
+            // The name is the panel's subject: large, each field's token in
+            // its own colour over the field's name, wrapping between fields.
+            namePreview
                 .padding(.horizontal, 20)
                 .padding(.top, 16)
-                .padding(.bottom, 10)
+                .padding(.bottom, editsATitle ? 4 : 10)
+            if editsATitle {
+                nameChoices
+                    .padding(.horizontal, 20)
+                    .padding(.bottom, 8)
+            }
 
-            // DaVinci-style two-column form: content & language on the left,
-            // release/package on the right.
-            HStack(alignment: .top, spacing: 0) {
-                Form {
-                    Section(String(localized: "Content")) {
-                        HelpTextField(String(localized: "Title"), text: $naming.title,
-                                      prompt: "AQuietSea",
-                                      help: String(localized: "The film's title as it appears in the package name. No spaces or punctuation — DCNC allows letters and digits, and words are run together (AQuietSea)."))
-                        NamingComboField(title: String(localized: "Type"),
-                                         value: $naming.contentType,
-                                         options: ISDCFNameBuilder.contentTypes,
-                                         help: String(localized: "The DCNC content type: FTR a feature, TLR a trailer, SHR a short, TST a test. It is the first field after the title and what a booth sorts by."))
-                        // The same number as ST 429-16's <VersionNumber>: the
-                        // panel keeps the two in step, so editing it here edits
-                        // the CPL metadata. 1 is omitted from the name, which is
-                        // what an absent modifier already means. DCNC's grammar
-                        // allows a single digit only, so 10+ can be carried in
-                        // the metadata but not stated in the name.
-                        Stepper(value: $naming.versionNumber, in: 1...9) {
-                            LabeledContent(String(localized: "Version"),
-                                           value: naming.versionNumber == 1 && !naming.showsVersionOne
-                                             ? String(localized: "1 (not shown in the name)")
-                                             : String(naming.versionNumber))
+            // As many columns as the width holds — three, two, one — each a
+            // run of whole groups, read down and on into the next.
+            GeometryReader { proxy in
+                let count = NamingHelperLayout.columnCount(forWidth: proxy.size.width)
+                let runs = NamingHelperLayout.columns(weights: groups.map(weight), count: count)
+                HStack(alignment: .top, spacing: NamingHelperLayout.columnSpacing) {
+                    ForEach(runs, id: \.lowerBound) { run in
+                        Form {
+                            ForEach(groups[run], id: \.self) { group in section(group) }
                         }
-                        .help(String(localized: "The version of this content — FTR-2 is the second version. Written to the CPL as ST 429-16 VersionNumber, and kept in step with the metadata editor."))
-                        if naming.versionNumber == 1 {
-                            Toggle(String(localized: "Show version 1 in the name"), isOn: $naming.showsVersionOne)
-                                .help(String(localized: "Off, version 1 is left implied (SHR). On, it is written (SHR-1)."))
-                        }
-                        if let rate = naming.frameRate, rate != 24 {
-                            LabeledContent(String(localized: "Frame rate"),
-                                           value: String(localized: "\(Int(rate)) fps (from the composition)"))
-                        }
-                        Picker(String(localized: "Dimension"), selection: $naming.dimension) {
-                            ForEach(ISDCFNameBuilder.dimensions, id: \.code) {
-                                Text($0.name).tag($0.code)
-                            }
-                        }
-                        HelpTextField(String(localized: "Custom modifiers"), text: $naming.customModifiers,
-                                      prompt: "1",
-                                      help: String(localized: "Free-form modifier token(s) appended to the content type, written as typed — AltCut gives FTR-AltCut, ALTCUT gives FTR-ALTCUT."))
-                        NamingComboField(title: String(localized: "Aspect ratio"),
-                                         value: $naming.aspectRatio,
-                                         options: ISDCFNameBuilder.aspectRatios,
-                                         prompt: "F-185")
-                            .help(String(localized: "Container letter then the image ratio ×100 — F (flat 1.85), S (scope 2.39) or C (full 1.90), and any 1–3 digit ratio. The two can differ: F-133 is 1.33 content inside the flat container. Type a value the list does not offer."))
-                        // Free text is the point — the list cannot hold every
-                        // ratio — so say when what was typed is not a field the
-                        // convention allows, rather than letting a typo ship.
-                        if !ISDCFNameBuilder.isValidAspectField(naming.aspectRatio) {
-                            Label(String(localized: "Not a DCNC aspect field — expected F, S or C, optionally followed by a 1–3 digit ratio (F-185, S-266)."),
-                                  systemImage: "exclamationmark.triangle")
-                                .font(.caption2).foregroundStyle(.orange)
-                        }
-                    }
-                    Section(String(localized: "Language (audio-subtitles)")) {
-                        NamingComboField(title: String(localized: "Audio"),
-                                         value: $naming.audioLanguage,
-                                         options: audioLanguageOptions,
-                                         prompt: "EN",
-                                         help: String(localized: "Language of the SOUND, as an ISDCF code — EN, FR, IT. The first half of the name's language pair."))
-                        NamingComboField(title: String(localized: "Subtitles"),
-                                         value: $naming.subtitleLanguage,
-                                         options: subtitleLanguageOptions,
-                                         prompt: "XX",
-                                         help: String(localized: "Language of the SUBTITLES, as an ISDCF code. XX means none; a lower-case code (fr) means burnt-in rather than a subtitle track."))
-                    }
-                }
-                Form {
-                    Section(String(localized: "Territory & Rating")) {
-                        NamingComboField(title: String(localized: "Territory"),
-                                         value: $naming.territory,
-                                         options: ISDCFNameBuilder.commonTerritories,
-                                         prompt: "INT",
-                                         help: String(localized: "The territory this release is for, as an ISDCF code — BE, FR, INT for international. It drives the CPL's ReleaseTerritory too."))
-                        HelpTextField(String(localized: "Rating (optional)"), text: $naming.rating,
-                                      prompt: "12",
-                                      help: String(localized: "The certificate for this territory, as the local agency writes it — 12, PG-13. Left empty the field is dropped from the name."))
-                    }
-                    Section(String(localized: "Release")) {
-                        NamingComboField(title: String(localized: "Audio config"),
-                                         value: $naming.audioConfig,
-                                         options: ISDCFNameBuilder.audioConfigs,
-                                         prompt: "51",
-                                         help: String(localized: "How the sound is laid out: 10 mono, 20 stereo, 51 for 5.1, 71 for 7.1. It has to match the channels actually in the sound track file."))
-                        NamingComboField(title: String(localized: "Resolution"),
-                                         value: $naming.resolution,
-                                         options: ISDCFNameBuilder.resolutions.map { ($0, "") },
-                                         prompt: "2K",
-                                         help: String(localized: "Picture resolution: 2K, 4K. What the essence really is, not what it was mastered from."))
-                        HelpTextField(String(localized: "Studio"), text: $naming.studio,
-                                      prompt: "CBT",
-                                      help: String(localized: "Three- or four-letter code for the studio or distributor releasing the film."))
-                        HelpTextField(String(localized: "Facility"), text: $naming.facility,
-                                      prompt: "CBT",
-                                      help: String(localized: "Three- or four-letter code for the house that mastered this package — yours."))
-                    }
-                    Section(String(localized: "Package")) {
-                        LabeledContent(String(localized: "Standard")) {
-                            Text(standard == .interop ? "InterOp" : "SMPTE")
-                                .foregroundStyle(.secondary)
-                        }
-                        if allowsVersionFile {
-                            Picker(String(localized: "Package"), selection: $naming.packageType) {
-                                Text("Version File (VF)").tag("VF")
-                                Text("Original Version (OV)").tag("OV")
-                            }
-                            .pickerStyle(.segmented)
-                            .help(String(localized: "The same choice as the export panel's — they are one value, so setting it here sets what the export writes."))
-                        } else {
-                            LabeledContent(String(localized: "Package"), value: String(localized: "Original Version (OV)"))
-                                .help(String(localized: "A Version File references an existing DCP's picture and sound. This project's come from linked media, so it can only be an Original Version."))
-                                .onAppear { naming.packageType = "OV" }
-                        }
-                        // Offered only for a VF: an OV is by definition the one
-                        // original. Mirrors the export panel's stepper, because
-                        // it is the same stored value.
-                        if naming.packageType == "VF" {
-                            Stepper(value: $naming.packageVersion, in: 0...9) {
-                                LabeledContent(String(localized: "Package version"),
-                                               value: naming.packageVersion == 0
-                                                 ? String(localized: "None (VF)")
-                                                 : String(localized: "VF-\(String(naming.packageVersion))"))
-                            }
-                            .help(String(localized: "Numbers this version file — VF-1, VF-2 — so several VFs cut against one OV can be told apart."))
-                        }
+                        .frame(maxWidth: .infinity)
                     }
                 }
             }
@@ -2437,27 +2975,333 @@ struct ISDCFNamingSheet: View {
 
             Divider()
             HStack {
-                Text(previewName)
-                    .font(.caption.monospaced())
-                    .lineLimit(2)
-                    .textSelection(.enabled)
-                Spacer()
-                // One button: the name is what this sheet is for, and it is
-                // pasted into a delivery form or an email next.
-                Button {
-                    NSPasteboard.general.clearContents()
-                    NSPasteboard.general.setString(previewName, forType: .string)
-                    dismiss()
-                } label: {
-                    Label(String(localized: "Copy & Close"), systemImage: "doc.on.doc")
+                if let purpose {
+                    Text(purpose.heading)
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                        .lineLimit(2)
+                        .truncationMode(.middle)
+                        .help(purpose.heading)
                 }
-                .buttonStyle(.borderedProminent)
-                .keyboardShortcut(.defaultAction)
-                .help(String(localized: "Copy the generated package name to the clipboard and close."))
+                Spacer(minLength: 8)
+                if let purpose {
+                    useButtons(purpose)
+                } else {
+                    copyAndCloseButton
+                }
             }
             .padding(12)
         }
-        .frame(width: 780, height: 640)
+        .frame(minWidth: NamingHelperLayout.minimumSize.width, idealWidth: opening.width,
+               maxWidth: .infinity,
+               minHeight: NamingHelperLayout.minimumSize.height, idealHeight: opening.height,
+               maxHeight: .infinity)
+        .background(GeometryReader { proxy in
+            Color.clear
+                .onAppear { size = proxy.size }
+                .onChange(of: proxy.size) { _, new in size = new }
+        })
+        .task { await presets.reload() }
+        .sheet(item: $presetRequest) { request in
+            switch request {
+            case .save(let list, let code):
+                NamingPresetSaveSheet(model: presets, list: list, code: code)
+            case .manage(let list):
+                NamingPresetManageSheet(model: presets, list: list)
+            }
+        }
+        // Kept when it closes, not at every step of a resize.
+        .onDisappear {
+            guard size.width >= NamingHelperLayout.minimumSize.width,
+                  size.height >= NamingHelperLayout.minimumSize.height else { return }
+            storedWidth = Double(size.width)
+            storedHeight = Double(size.height)
+        }
+    }
+
+    // MARK: The convention's groups
+
+    @ViewBuilder
+    private var contentRows: some View {
+        NamingTextField(title: String(localized: "Title"), text: $naming.title,
+                      // What an empty title writes, not an
+                      // example the name does not carry.
+                      placeholder: fallbackTitleToken,
+                      help: String(localized: "The film's title as it appears in the package name. No spaces or punctuation — DCNC allows letters and digits, and words are run together (AQuietSea)."))
+        NamingComboField(title: String(localized: "Type"),
+                         value: $naming.contentType,
+                         options: ISDCFNameBuilder.contentTypes,
+                         help: String(localized: "The DCNC content type: FTR a feature, TLR a trailer, SHR a short, TST a test. It is the first field after the title and what a booth sorts by."))
+        // The same number as ST 429-16's <VersionNumber>: the
+        // panel keeps the two in step, so editing it here edits
+        // the CPL metadata. 1 is omitted from the name, which is
+        // what an absent modifier already means. DCNC's grammar
+        // allows a single digit only, so 10+ can be carried in
+        // the metadata but not stated in the name.
+        Stepper(value: $naming.versionNumber, in: 1...9) {
+            LabeledContent(String(localized: "Version"),
+                           value: naming.versionNumber == 1 && !naming.showsVersionOne
+                             ? String(localized: "1 (not shown in the name)")
+                             : String(naming.versionNumber))
+        }
+        .help(String(localized: "The version of this content — FTR-2 is the second version. Written to the CPL as ST 429-16 VersionNumber, and kept in step with the metadata editor."))
+        disagreementRow(.version)
+        // Always there, so it can be found: on and fixed from
+        // version 2, which the name always states.
+        Toggle(String(localized: "Show version 1 in the name"), isOn: $naming.writesVersion)
+            .disabled(!naming.canChooseToWriteVersion)
+            .help(String(localized: "Off, version 1 is left implied (SHR). On, it is written (SHR-1)."))
+        // Read from the composition, never typed: DCNC states it only when
+        // it is not 24.
+        if let rate = naming.frameRate {
+            LabeledContent(String(localized: "Frame rate"),
+                           value: rate == 24
+                             ? String(localized: "24 fps — not written, the convention's default")
+                             : String(localized: "\(Int(rate)) fps (from the composition)"))
+        }
+        Picker(String(localized: "Dimension"), selection: $naming.dimension) {
+            ForEach(ISDCFNameBuilder.dimensions, id: \.code) {
+                Text($0.name).tag($0.code)
+            }
+        }
+        NamingComboField(title: String(localized: "Custom modifiers"), value: $naming.customModifiers,
+                         options: [],
+                         // Not "1": a 1 typed here is read back from the name
+                         // as the version.
+                         prompt: "AltCut",
+                         help: String(localized: "Free-form modifier token(s) appended to the content type, written as typed — AltCut gives FTR-AltCut, ALTCUT gives FTR-ALTCUT."),
+                         presets: presetActions(.customModifier))
+        NamingComboField(title: String(localized: "Aspect ratio"),
+                         value: $naming.aspectRatio,
+                         options: ISDCFNameBuilder.aspectRatios,
+                         prompt: "F-185",
+                         presets: presetActions(.aspectRatio))
+            .help(String(localized: "Container letter then the image ratio ×100 — F (flat 1.85), S (scope 2.39) or C (full 1.90), and any 1–3 digit ratio. The two can differ: F-133 is 1.33 content inside the flat container. Type a value the list does not offer."))
+        // Free text is the point — the list cannot hold every
+        // ratio — so say when what was typed is not a field the
+        // convention allows, rather than letting a typo ship.
+        disagreementRow(.aspect)
+        if !ISDCFNameBuilder.isValidAspectField(naming.aspectRatio) {
+            Label(String(localized: "Not a DCNC aspect field — expected F, S or C, optionally followed by a 1–3 digit ratio (F-185, S-266)."),
+                  systemImage: "exclamationmark.triangle")
+                .font(.caption2).foregroundStyle(.orange)
+        }
+    }
+
+    @ViewBuilder
+    private var languageRows: some View {
+        NamingComboField(title: String(localized: "Audio"),
+                         value: $naming.audioLanguage,
+                         options: audioLanguageOptions,
+                         prompt: "EN",
+                         help: String(localized: "Language of the SOUND, as an ISDCF code — EN, FR, IT. The first half of the name's language pair."))
+        disagreementRow(.audioLanguage)
+        NamingComboField(title: String(localized: "Subtitles"),
+                         // The case typed is kept: the help
+                         // below says a lower-case code is
+                         // burnt-in, and it was upper-cased.
+                         value: Binding(
+                            get: { naming.subtitleLanguage },
+                            set: { naming.typeSubtitleLanguage($0) }),
+                         options: subtitleLanguageOptions,
+                         prompt: "XX",
+                         help: String(localized: "Language of the SUBTITLES, as an ISDCF code. XX means none; a lower-case code (fr) means burnt-in rather than a subtitle track."))
+        disagreementRow(.subtitles)
+        // The language field's other two parts, as the shared builder
+        // writes them: the subtitle code's case and the caption suffix.
+        Toggle(String(localized: "Burned-in subtitles"), isOn: $naming.subtitlesBurnedIn)
+            .disabled(!naming.canBurnInSubtitles)
+            .help(String(localized: "On, the subtitle code is written in lower case (EN-fr): by the convention, subtitles burned into the picture rather than carried as a subtitle track."))
+        Picker(selection: $naming.captions) {
+            ForEach(ISDCFNameModel.captionChoices, id: \.self) { code in
+                if code.isEmpty {
+                    Text("None").tag(code)
+                } else {
+                    Text(verbatim: code).tag(code)
+                }
+            }
+        } label: {
+            FieldLabel(String(localized: "Captions"),
+                       help: String(localized: "Closes the language field: CCAP for closed captions, OCAP or OPNCAP for open captions. None leaves it off."))
+        }
+    }
+
+    @ViewBuilder
+    private var territoryRows: some View {
+        NamingComboField(title: String(localized: "Territory"),
+                         value: $naming.territory,
+                         options: DCPReleaseTerritory.nameOptions,
+                         prompt: "INT",
+                         help: String(localized: "The territory this release is for, as an ISDCF code — BE, FR, INT for international. It drives the CPL's ReleaseTerritory too, as its region code: 001 for INT."),
+                         normalize: DCPReleaseTerritory.nameInput)
+        disagreementRow(.territory)
+        if let cpl = DCPReleaseTerritory.cplCode(fromName: naming.territory) {
+            Text("In the name: \(naming.territory.trimmingCharacters(in: .whitespaces)). In the CPL, unless the Metadata tab states another: \(cpl).")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+        }
+        NamingTextField(title: String(localized: "Rating (optional)"), text: $naming.rating,
+                      placeholder: "12",
+                      help: String(localized: "The certificate for this territory, as the local agency writes it — 12, PG-13. Left empty the field is dropped from the name."))
+    }
+
+    @ViewBuilder
+    private var audioRows: some View {
+        NamingComboField(title: String(localized: "Audio config"),
+                         value: $naming.audioConfig,
+                         options: ISDCFNameBuilder.audioConfigs,
+                         prompt: "51",
+                         help: String(localized: "How the sound is laid out: 10 mono, 20 stereo, 51 for 5.1, 71 for 7.1. It has to match the channels actually in the sound track file."))
+        disagreementRow(.audio)
+    }
+
+    @ViewBuilder
+    private var resolutionRows: some View {
+        NamingComboField(title: String(localized: "Resolution"),
+                         value: $naming.resolution,
+                         options: ISDCFNameBuilder.resolutions.map { ($0, "") },
+                         prompt: "2K",
+                         help: String(localized: "Picture resolution: 2K, 4K. What the essence really is, not what it was mastered from."))
+        disagreementRow(.resolution)
+    }
+
+    /// A field's preset actions.
+    private func presetActions(_ list: NamingPresetList) -> NamingPresetActions {
+        NamingPresetActions(list: list, presets: presets.presets(list), readOnly: presets.isReadOnly,
+                            request: { presetRequest = $0 })
+    }
+
+    @ViewBuilder
+    private var studioFacilityRows: some View {
+        NamingComboField(title: String(localized: "Studio"), value: $naming.studio, options: [],
+                         prompt: "CBT",
+                         help: String(localized: "Three- or four-letter code for the studio or distributor releasing the film."),
+                         presets: presetActions(.studio))
+        disagreementRow(.studio)
+        if let distributor = presetFill.distributor {
+            presetNotice(String(localized: "Use also sets the CPL's Distributor to “\(distributor)”."))
+        }
+        NamingComboField(title: String(localized: "Facility"), value: $naming.facility, options: [],
+                         prompt: "CBT",
+                         help: String(localized: "Three- or four-letter code for the house that mastered this package — yours."),
+                         presets: presetActions(.facility))
+        disagreementRow(.facility)
+        if let facility = presetFill.facility {
+            presetNotice(String(localized: "Use also sets the CPL's Facility to “\(facility)”."))
+        }
+        if presets.isReadOnly {
+            Text(presets.statusText)
+                .font(.caption)
+                .foregroundStyle(.orange)
+        }
+    }
+
+    private func presetNotice(_ text: String) -> some View {
+        Label(text, systemImage: "arrow.turn.down.right")
+            .font(.caption)
+            .foregroundStyle(.secondary)
+            .fixedSize(horizontal: false, vertical: true)
+    }
+
+    /// Under the name when it is an existing title: the date changes only
+    /// when asked, and the whole name is rebuilt only when asked.
+    private var nameChoices: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            HStack(spacing: 16) {
+                if let date = original.flatMap(NamingUse.dateToken), date != ExportNameCheck.today() {
+                    Toggle(String(localized: "Date it today"), isOn: $datedToday)
+                        .help(String(localized: "Replace the date in this name with today's. Unticked, the name keeps the date it has."))
+                }
+                Toggle(String(localized: "Rebuild Name"), isOn: $rebuild)
+                    .help(String(localized: "Write the whole name from these fields — today's date, the title as the convention shortens it, the modifiers in the convention's order — instead of changing only the fields you changed."))
+                Spacer()
+            }
+            .toggleStyle(.checkbox)
+            // Why Use waits: the field whose change does not fit this name.
+            if case .cannotEdit(_, let failure) = outcome {
+                Label([failure.explanation,
+                       String(localized: "Tick Rebuild Name to write the whole name from the fields instead.")]
+                        .joined(separator: " "),
+                      systemImage: "exclamationmark.triangle")
+                    .foregroundStyle(.orange)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .controlSize(.small)
+    }
+
+    @ViewBuilder
+    private var standardRows: some View {
+        LabeledContent(String(localized: "Standard")) {
+            Text(standard == .interop ? "InterOp" : "SMPTE")
+                .foregroundStyle(.secondary)
+        }
+    }
+
+    @ViewBuilder
+    private var packageRows: some View {
+        LabeledContent(String(localized: "Package")) {
+            PackageTypeSwitch(selection: $naming.packageType,
+                              allowsVersionFile: allowsVersionFile)
+        }
+        .onAppear { if !allowsVersionFile { naming.packageType = "OV" } }
+        disagreementRow(.packageType)
+        // Offered only for a VF: an OV is by definition the one
+        // original. Mirrors the export panel's stepper, because
+        // it is the same stored value.
+        if naming.packageType == "VF" {
+            Stepper(value: $naming.packageVersion, in: 0...9) {
+                LabeledContent(String(localized: "Package version"),
+                               value: naming.packageVersion == 0
+                                 ? String(localized: "None (VF)")
+                                 : String(localized: "VF-\(String(naming.packageVersion))"))
+            }
+            .help(String(localized: "Numbers this version file — VF-1, VF-2 — so several VFs cut against one OV can be told apart."))
+        }
+    }
+
+    /// Opened from a name: the name is written back where it came from, in
+    /// one undo step. Copy is still there for the delivery form.
+    @ViewBuilder
+    private func useButtons(_ purpose: NamingSheetPurpose) -> some View {
+        Button(String(localized: "Cancel")) {
+            onCancel()
+            dismiss()
+        }
+        .keyboardShortcut(.cancelAction)
+        Button {
+            NSPasteboard.general.clearContents()
+            NSPasteboard.general.setString(shownName, forType: .string)
+        } label: {
+            Label(String(localized: "Copy"), systemImage: "doc.on.doc")
+        }
+        .help(String(localized: "Copy the generated name to the clipboard."))
+        Button {
+            guard let name = outcome.name else { return }
+            onUse(name)
+            dismiss()
+        } label: {
+            Label(purpose.useLabel, systemImage: "checkmark")
+        }
+        .buttonStyle(.borderedProminent)
+        .keyboardShortcut(.defaultAction)
+        .disabled(outcome.name == nil)
+        .help(purpose.useHelp)
+    }
+
+    /// The Export window's helper: the name is pasted into a delivery form or
+    /// an email next.
+    private var copyAndCloseButton: some View {
+        Button {
+            NSPasteboard.general.clearContents()
+            NSPasteboard.general.setString(previewName, forType: .string)
+            dismiss()
+        } label: {
+            Label(String(localized: "Copy & Close"), systemImage: "doc.on.doc")
+        }
+        .buttonStyle(.borderedProminent)
+        .keyboardShortcut(.defaultAction)
+        .help(String(localized: "Copy the generated package name to the clipboard and close."))
     }
 
     // MARK: Colored segmented preview
@@ -2468,89 +3312,81 @@ struct ISDCFNamingSheet: View {
         .orange, .mint, .green, .red, .blue, .yellow,
     ]
 
-    /// The full name on ONE colored line (each field its own color), a thin
-    /// rule underneath, then the field labels staggered on two rows with a
-    /// thin guide tick connecting each segment to its label (EasyDCP-style).
-    /// A greedy de-overlap pass keeps labels from colliding in any language.
-    private var coloredPreview: some View {
-        let segments = naming.builder(standard: standard,
-                                      packageType: packageType,
-                                      fallbackTitle: fallbackTitle).segments()
-        let nameFont = NSFont.monospacedSystemFont(ofSize: 13, weight: .bold)
-        let labelFont = NSFont.systemFont(ofSize: 8)
-        let charW = ("0" as NSString).size(withAttributes: [.font: nameFont]).width
+    /// Twice the size the name was drawn at (13 pt), in the same face.
+    static let nameFontSize: CGFloat = 26
 
-        // Segment label centers (in name characters → points).
-        struct LabelBox { let text: String; let row: Int; let segCenter: CGFloat
-                          var left: CGFloat; let width: CGFloat }
-        var boxes: [LabelBox] = []
-        var charOffset: CGFloat = 0
-        for (i, seg) in segments.enumerated() {
-            let center = (charOffset + CGFloat(seg.value.count) / 2) * charW
-            let text = labelFor(seg.field)
-            let width = (text as NSString).size(withAttributes: [.font: labelFont]).width
-            boxes.append(LabelBox(text: text, row: i % 2, segCenter: center,
-                                  left: center - width / 2, width: width))
-            charOffset += CGFloat(seg.value.count + 1)   // + the "_" separator
-        }
-        // De-overlap each row independently (labels can only shift right).
-        for row in 0...1 {
-            var rightEdge: CGFloat = -.infinity
-            for i in boxes.indices where boxes[i].row == row {
-                if boxes[i].left < rightEdge + 3 { boxes[i].left = rightEdge + 3 }
-                rightEdge = boxes[i].left + boxes[i].width
+    /// The whole name, each field's token in its colour with the field's
+    /// name under it, wrapping between fields — after an underscore, never
+    /// inside a token. Each token can be selected; Copy takes the whole name.
+    private var namePreview: some View {
+        let segments = shownSegments
+        let name = shownName
+        return VStack(alignment: .leading, spacing: 4) {
+            if let notice = outcomeNotice {
+                Text(notice)
+                    .font(.callout)
+                    .foregroundStyle(.orange)
+                    .fixedSize(horizontal: false, vertical: true)
             }
-        }
-
-        return VStack(alignment: .leading, spacing: 0) {
-            ZStack(alignment: .topLeading) {
-                // One continuous colored name line.
-                HStack(spacing: 0) {
-                    ForEach(Array(segments.enumerated()), id: \.offset) { i, seg in
-                        Text(seg.value)
-                            .foregroundStyle(Self.segmentColors[i % Self.segmentColors.count])
-                        if i < segments.count - 1 {
-                            Text("_").foregroundStyle(.secondary)
-                        }
+            ISDCFFlowLayout(spacing: 0, rowSpacing: 8) {
+                ForEach(Array(segments.enumerated()), id: \.offset) { i, seg in
+                    VStack(alignment: .leading, spacing: 1) {
+                        // Not fixed in size: a single token wider than the
+                        // panel (a long modifier) is truncated in the middle
+                        // rather than drawn past its edge.
+                        (Text(verbatim: seg.token)
+                            .foregroundColor(Self.color(of: seg.field))
+                         + Text(verbatim: i < segments.count - 1 ? "_" : "")
+                            .foregroundColor(.secondary))
+                            .font(.system(size: Self.nameFontSize, weight: .bold, design: .monospaced))
+                            .lineLimit(1)
+                            .truncationMode(.middle)
+                        // Padded, so a field's name wider than its token
+                        // stays apart from the next one's.
+                        Text(seg.field.map(labelFor) ?? "")
+                            .font(.system(size: 10))
+                            .foregroundStyle(.secondary)
+                            .lineLimit(1)
+                            .fixedSize()
+                            .padding(.trailing, 8)
                     }
                 }
-                .font(Font(nameFont as CTFont))
-                .lineLimit(1)
-                // The rule under the name (EasyDCP's baseline).
-                Rectangle()
-                    .fill(Color.secondary.opacity(0.45))
-                    .frame(height: 0.5)
-                    .offset(y: 21)
-                // Guide ticks: segment center → label center.
-                Canvas { ctx, _ in
-                    for box in boxes {
-                        var p = Path()
-                        p.move(to: CGPoint(x: box.segCenter, y: 0))
-                        p.addLine(to: CGPoint(x: box.left + box.width / 2,
-                                              y: box.row == 0 ? 6 : 20))
-                        ctx.stroke(p, with: .color(.secondary.opacity(0.45)), lineWidth: 0.5)
-                    }
-                }
-                .frame(height: 26)
-                .offset(y: 21)
-                // Staggered labels.
-                ForEach(Array(boxes.enumerated()), id: \.offset) { i, box in
-                    Text(box.text)
-                        .font(Font(labelFont as CTFont))
-                        .foregroundStyle(.secondary)
-                        .fixedSize()
-                        .offset(x: box.left, y: box.row == 0 ? 28 : 42)
-                }
             }
-            .frame(height: 56, alignment: .topLeading)
-            HStack {
-                Spacer()
-                Text("\(previewName.count) characters")
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .help(name)
+            HStack(alignment: .firstTextBaseline, spacing: 12) {
+                // The whole name as one text, to select all or part of it.
+                Text(verbatim: name)
+                    .font(.system(.callout, design: .monospaced))
+                    .foregroundStyle(.secondary)
+                    .textSelection(.enabled)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                Text("\(name.count) characters")
                     .font(.caption2)
                     .foregroundStyle(.secondary)
                     .monospacedDigit()
             }
         }
+    }
+
+    /// The tokens drawn: the builder's segments for a built name, the
+    /// title's own fields for an edited one.
+    private var shownSegments: [(token: String, field: ISDCFNameBuilder.ISDCFField?)] {
+        if case .built = outcome {
+            return naming.builder(standard: standard, packageType: packageType,
+                                  fallbackTitle: fallbackTitle).builtSegments().map { ($0.value, $0.field) }
+        }
+        return ExportNameCheck.labelledFields(of: shownName)
+    }
+
+    /// Each field's colour, the same wherever it stands; a field the
+    /// convention does not place is grey.
+    private static func color(of field: ISDCFNameBuilder.ISDCFField?) -> Color {
+        guard let field, let index = ISDCFNameBuilder.ISDCFField.allCases.firstIndex(of: field) else {
+            return .secondary
+        }
+        return segmentColors[index % segmentColors.count]
     }
 
     private func labelFor(_ field: ISDCFNameBuilder.ISDCFField) -> String {
@@ -2578,11 +3414,19 @@ private struct ISDCFFlowLayout: Layout {
     var spacing: CGFloat = 0
     var rowSpacing: CGFloat = 6
 
+    /// A subview's own size, but never wider than the row: one wider than
+    /// that is offered the row's width, and truncates.
+    static func size(of sub: LayoutSubview, within width: CGFloat) -> CGSize {
+        let ideal = sub.sizeThatFits(.unspecified)
+        guard width.isFinite, ideal.width > width else { return ideal }
+        return sub.sizeThatFits(ProposedViewSize(width: width, height: nil))
+    }
+
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
         let maxWidth = proposal.width ?? .infinity
         var x: CGFloat = 0, y: CGFloat = 0, rowHeight: CGFloat = 0, usedWidth: CGFloat = 0
         for sub in subviews {
-            let size = sub.sizeThatFits(.unspecified)
+            let size = Self.size(of: sub, within: maxWidth)
             if x > 0, x + size.width > maxWidth {
                 x = 0
                 y += rowHeight + rowSpacing
@@ -2598,13 +3442,14 @@ private struct ISDCFFlowLayout: Layout {
     func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
         var x = bounds.minX, y = bounds.minY, rowHeight: CGFloat = 0
         for sub in subviews {
-            let size = sub.sizeThatFits(.unspecified)
+            let size = Self.size(of: sub, within: bounds.width)
             if x > bounds.minX, x + size.width > bounds.maxX {
                 x = bounds.minX
                 y += rowHeight + rowSpacing
                 rowHeight = 0
             }
-            sub.place(at: CGPoint(x: x, y: y), anchor: .topLeading, proposal: .unspecified)
+            sub.place(at: CGPoint(x: x, y: y), anchor: .topLeading,
+                      proposal: ProposedViewSize(width: size.width, height: size.height))
             x += size.width + spacing
             rowHeight = max(rowHeight, size.height)
         }

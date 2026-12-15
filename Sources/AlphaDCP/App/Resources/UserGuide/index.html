@@ -20,6 +20,7 @@
     <a href="#timeline">The timeline</a>
     <a href="#assets">Assets</a>
     <a href="#reels">Reels</a>
+    <a href="#naming">The Naming Helper</a>
     <a href="#subtitles">Subtitles</a>
     <a href="#markers">Markers</a>
     <a href="#metadata">CPL metadata</a>
@@ -27,6 +28,7 @@
     <a href="#export">Export</a>
     <a href="#kdm">Delivering keys</a>
     <a href="#conformance">Conformance</a>
+    <a href="#qc">Quality Control</a>
     <h2>Help</h2>
     <a href="#preferences">Preferences</a>
     <a href="#limits">Limitations</a>
@@ -58,17 +60,19 @@
     findings bar along the bottom:</p>
     <figure>
         <img src="img/01-main-window.webp" alt="AlphaDCP's main window">
-        <figcaption>The main window: the package outline on the left, player and timeline in the centre, the CPL metadata inspector on the right, and the findings bar along the bottom.</figcaption>
+        <figcaption>The main window: the navigator on the left, player and timeline in the centre, the CPL metadata inspector on the right, and the findings bar along the bottom.</figcaption>
     </figure>
     <ul>
         <li><strong>Left — the navigator.</strong> Two tabs:
-        <strong>Compositions</strong> shows the package outline (each CPL with
-        its reels, and each reel's picture, sound and subtitle slots);
         <strong>Assets</strong> is the bin holding every piece of essence the
-        project knows about.</li>
+        project knows about; <strong>Quality Control</strong> checks a package
+        and shows the result (see <a href="#qc">Quality Control</a>). The
+        compositions are not listed here: they are in the Composition tab of
+        the centre pane.</li>
         <li><strong>Centre.</strong> The player sits on top, always visible.
         Below it, two tabs: <strong>Timeline</strong> (the reel timeline) and
-        <strong>Composition</strong> (the reel editor).</li>
+        <strong>Composition</strong> (the reel editor, with the package name
+        and the CPLs — see <a href="#reels">Reels</a>).</li>
         <li><strong>Right — the inspector.</strong> Five tabs:
         <strong>Metadata</strong> (the CPL metadata editor),
         <strong>Subtitles</strong> (the cue browser),
@@ -82,20 +86,36 @@
     </ul>
     <p>Tabs are switched with the chip row at the top of each pane. When a
     pane is too narrow for all its chips, the row scrolls sideways and ends in
-    a double chevron, <strong>All Tabs</strong>, a menu of every tab. An
-    inspector tab can be torn off into its own window with the detach button;
-    the pane shows a placeholder with <strong>Bring It Back</strong> while the
-    tab is detached.</p>
+    a double chevron, <strong>All Tabs</strong>, a menu of every tab. The five
+    inspector tabs, the navigator's <strong>Quality Control</strong> tab, the
+    audio meters and the video scopes can be torn off with the detach button;
+    the Assets, Timeline and Composition tabs cannot. A torn-off panel floats
+    above the application's other windows and is hidden while another
+    application is in front. A torn-off inspector tab or Quality Control tab
+    leaves a placeholder in its pane, with <strong>Bring It Back</strong>.</p>
     <p>The <strong>findings bar</strong> runs along the bottom of the window and
     is always visible. It shows the live conformance state of the project —
     a green seal naming the profile when everything passes, or the error and
     warning counts. Clicking it opens the findings drawer. See
-    <a href="#conformance">Conformance</a>.</p>
+    <a href="#conformance">Conformance</a>. Beside it, nine small lights show the result of the last Quality Control of the project's package, one for each family of checks (see <a href="#qc">Quality Control</a>).</p>
     <p>The toolbar carries the profile badge (click to switch the project's
-    DCP profile), <strong>Composition</strong> (shows the reel editor in the
-    centre pane), <strong>Package Name</strong> (the naming helper), the
-    <strong>Subtitle Inspector</strong> toggle — pressed again, it opens the
-    inspector in its own window — and <strong>Export DCP</strong>.</p>
+    DCP profile) and <strong>Export DCP</strong>.</p>
+
+    <h3>Folding and remembering the layout</h3>
+    <p>The navigator, the pane under the player and the inspector can each be
+    folded away to the edge they sit on: the chevron in the pane's tab row
+    hides it, and the thin rail left behind, which carries the pane's name,
+    brings it back when clicked.</p>
+    <p>The layout is remembered on this Mac, not in the project file: the
+    width of the navigator and of the inspector and the height of the pane
+    under the player, the tab each pane shows, which panes are folded, whether
+    the findings drawer is open, whether the Composition tab shows its CPLs as
+    tabs or as a list, whether the audio meters and the video scopes are shown
+    and where the meters sit, and the position of each torn-off panel.
+    <strong>View&nbsp;&rsaquo;&nbsp;Reset Layout</strong> puts all of it back:
+    every pane unfolded at its default size, the default tabs, the findings
+    drawer closed, the CPLs as tabs, the meters and the scopes hidden, and no
+    panel torn off.</p>
 
     <h2 id="home">Home and projects</h2>
     <p>AlphaDCP opens on <strong>Home</strong>: the ways in — New Project,
@@ -160,7 +180,7 @@
     essence is inside the package. A <strong>Version File (VF)</strong> carries
     only what is new — typically subtitles — and references the picture and
     sound of another package. When you import a VF, the referenced assets show
-    in the outline and bin but have no local file; AlphaDCP keeps the original
+    in the bin but have no local file; AlphaDCP keeps the original
     CPL data so the VF can be re-emitted faithfully. See
     <a href="#export">Export</a> for writing either kind.</p>
 
@@ -175,8 +195,7 @@
     <p>Keys are held for the session and in this Mac's key store, never in
     the project file: an <code>.alphadcp</code> is something you hand to a
     colleague, and an AES content key is the one thing that must not travel
-    with it. The lock badge in the Compositions navigator shows whether a
-    composition is clear, locked — and how many keys are missing — or
+    with it. The lock badge on a composition's line in the list of CPLs (see <a href="#reels">Reels</a>) shows whether it is clear, locked — and how many keys are missing — or
     unlocked.</p>
     <ul>
         <li><strong>File&nbsp;&rsaquo;&nbsp;Import KDM…</strong> — point at a
@@ -190,8 +209,7 @@
         mastering house's own copy: the <code>.dcpdig</code> written at export
         (<code>.keys.json</code> from earlier versions), or an easyDCP
         <code>.dcpdig</code> digest. Enabled only while something in the
-        project is locked. Dropping a key file on a composition in the
-        Compositions navigator applies it as well.</li>
+        project is locked. Dropping a key file on a composition's line in the list of CPLs applies it as well.</li>
         <li><strong>File&nbsp;&rsaquo;&nbsp;Export Content Keys for
         easyDCP…</strong> — writes the loaded keys in the Fraunhofer digest
         namespace that easyDCP reads, for a colleague on that tool. AlphaDCP's
@@ -216,7 +234,7 @@
         constraint set), or <strong>SMPTE Bv2.1</strong> (SMPTE plus
         RDD 52:2020; the default). Marker tracks exist only with Bv2.1.</li>
         <li><strong>Title</strong> — seeds the ISDCF naming.</li>
-        <li><strong>Edit rate</strong> — 24, 25 or 48 fps.</li>
+        <li><strong>Edit rate</strong> — 24, 25 or 48 fps. While the project holds no picture, sound or subtitle and nothing is placed on a reel, the first picture brought in sets the edit rate to its own, and says so; <kbd>⌘Z</kbd> undoes it.</li>
     </ul>
     <p>The profile can be changed later from the toolbar badge. Switching away
     from Bv2.1 discards any marker tracks, and the app warns you first.</p>
@@ -242,14 +260,118 @@
         mini timeline in a player window.</li>
     </ul>
 
+    <h3>The preview follows the CPL in view</h3>
+
+    <p>Once something has been opened in the player, selecting another CPL — its
+    tab, or its line in the list — opens that CPL's picture and sound there, so
+    the preview is never another CPL's under this one's tab. The new CPL opens
+    at the same position, and plays on once its sound is in if the player was
+    playing; a position past its end is put on its last frame, paused. Two CPLs
+    that play the same picture and sound carry on untouched, without a new load.
+    Selecting alone opens nothing in a player that has nothing open, and a pause
+    pressed during the wait stays a pause. An edit that gives the CPL in view
+    other media, and its undo and redo, are followed the same way.</p>
+
+    <p>A CPL with nothing to play — a new, empty one — empties the player, with
+    no error: an empty CPL is not a fault. The player then shows its
+    placeholder, <em>No picture in this composition</em>, with a second line,
+    <em>Import a DCP, or place a picture MXF on a reel.</em> Play does nothing
+    there, and the forward shuttle is refused as well. A CPL whose keys are
+    missing is not loaded either: the player is emptied, and the message
+    <em>This CPL is encrypted and its key is not loaded. File ▸ Import Content
+    Keys… unlocks it.</em> is shown once for that CPL, not on every visit to its
+    tab. While it is in view the viewer says <em>Picture not open</em> and
+    offers <strong>Play This CPL</strong>; that button tries anyway, and reports
+    that the encrypted picture could not be played and that the audio still
+    works. Import the keys instead: once they are imported, the CPL in view
+    opens at once. Going back to the CPL that was open, or to one that has since
+    been given media, opens it again, paused, at the playhead the player had
+    when it was emptied — one playhead for the player, not one remembered for
+    each CPL.</p>
+
+    <h3>The end of a composition</h3>
+
+    <p>Playback that reaches the end of the composition stops there, on the last
+    frame, and the transport shows Play again, not Pause. The composition
+    timecode and the reel's own timecode both read that last frame, not the
+    duration one frame past it. One press of Play, or of the forward shuttle,
+    then starts again from the start (there is no loop); after a seek, a step or
+    a shuttle it plays from where the playhead was put — except on the last
+    frame itself, where Play starts again from the start. A CPL shortened under
+    the playhead while it plays stops on its last frame too, rather than jumping
+    to the start.</p>
+
     <h3>Audio meters</h3>
     <p><strong>View ▸ Show Audio Meters</strong> (<kbd>⌥⌘M</kbd>) adds a
-    per-channel level meter to the player for the sound being played, with a
-    peak hold and a clip indicator per channel — click the meters to clear the
-    indicators. The channels are the room's outputs after the
-    <a href="#preferences">channel mapping</a>, so what the meters show is what
-    leaves the Mac, not what the package says it carries. The meters can be
-    torn off into their own window.</p>
+    level meter to the player, with a peak hold and a clip indicator per
+    channel — click the meters to clear the indicators. Their header has
+    <strong>Audio Routing…</strong> (see below), a menu that places them
+    <strong>Beside the Viewer</strong>, as vertical bars, or at the
+    <strong>Bottom of the Inspector</strong>, as horizontal ones (a folded
+    inspector unfolds for it), and a detach button for a window of their own.
+    The choice is remembered on this Mac.</p>
+
+    <p>There are two banks. <strong>Source</strong> shows the package's own
+    channels as they are decoded, before any routing, in D-Cinema order and
+    named as the Audio Routing window names them (L, R, C, LFE, Ls, Rs, HI,
+    VI-N, then numbers). <strong>Output</strong>, headed with the name of the
+    interface (on SDI, where this Mac's own output is muted, it reads <em>Output
+    · muted</em>), shows what the routing hands to the interface after the
+    matrix, any solo and the monitor trim, under the interface's own output
+    numbers; only the outputs the routing feeds appear. When nothing is routed
+    to an interface the Output bank shows a dash, and the player's own mix is
+    heard.</p>
+
+    <p><strong>Solo.</strong> The <strong>S</strong> key under a Source
+    channel adds that channel to the solo or takes it out;
+    <kbd>⌥</kbd>-click listens to that channel alone. A soloed channel is lit,
+    and so is the meters button of the transport bar while any solo is on; the
+    <strong>Solo</strong> pill clears them all. A solo is for monitoring only:
+    it is not saved in the project, never reaches an export or a QC, and is
+    cleared when another composition, video or project is opened.</p>
+
+    <p>The solo goes through the routing, and the meters say in words where it
+    does not. A soloed channel that the routing sends nowhere — HI, VI-N or the
+    LFE on a stereo routing — is auditioned on outputs 1 and 2, marked with an
+    ear, or is silent when those outputs are muted; on the SDI card the routing
+    is never bent that way, so such a channel is silent there. A channel the
+    decode did not read for the current routing has a greyed key (<em>not read
+    with this routing</em>) until <strong>Read All Channels</strong> reads the
+    sound again with every channel, keeping the playback position. In shuttle
+    and reverse the Output bank reads <strong>Not metered</strong>, and returns
+    at normal speed. The pill reads <em>Solo · not applied</em> whenever the
+    solo is not what is heard: in shuttle and reverse on this Mac, where the
+    player's own full mix is heard meanwhile, and whenever nothing is routed to
+    this Mac, where the player's own output is heard and no solo reaches it. On
+    SDI the solo stays applied and the pill reads <em>Solo</em>.</p>
+
+    <h3>Audio routing</h3>
+    <p><strong>Window&nbsp;&rsaquo;&nbsp;Audio Routing</strong> — also the
+    <strong>Audio Routing…</strong> button of the meters and of the Video Output
+    menu — opens the routing matrix: the package's channels down the side, the
+    outputs across the top. A click on a crosspoint routes that channel to that
+    output at 0&nbsp;dB, a second click removes it, and a right-click offers a
+    gain (0, −3, −6, −10, −20&nbsp;dB or Off) or <strong>Only This Source on
+    Output n</strong>. Each output has a mute button. The control at the top
+    chooses what is being routed: <strong>This Mac</strong>, with its output
+    device, or <strong>SDI</strong>, the Blackmagic card, on 2, 8 or 16 channels
+    — the window warns when <strong>Embed Audio</strong> is off in the Video
+    Output menu, because the card then carries no sound. Changes are heard at
+    once, and the routing is kept for each interface. Opened afresh, by any of
+    these ways in, the window starts on <strong>This Mac</strong>: choose
+    <strong>SDI</strong> at its top to route the card. A window that is already
+    open stays as it was.</p>
+    <p>The <strong>Preset</strong> menu starts from a built-in routing or one
+    of your own. Once the matrix is edited the window says
+    <em>Modified</em> and offers <strong>Revert</strong>, and <strong>Save as
+    Preset…</strong> keeps the result under a name; the menu beside it
+    updates, renames or deletes a preset of yours and exports or imports
+    preset files, to carry a room's set-up to another Mac. At the foot,
+    <strong>Package channels</strong> says how the package's channels are laid
+    out — <em>Automatic</em>, or a layout chosen by hand —,
+    <strong>Monitor trim</strong> raises or lowers this Mac's output, and a
+    line names the programme channels that reach no output. While a solo is
+    on, a banner says so and offers <strong>Clear Solo</strong>.</p>
 
     <h3>Video scopes</h3>
     <p><strong>View ▸ Show Video Scopes</strong> (<kbd>⌥⌘V</kbd>) opens a
@@ -323,12 +445,12 @@
         sound to meet the SDI picture. Its last entry,
         <strong>Custom…</strong>, takes any value to the millisecond, up to one
         second.</li>
-        <li><strong>Discrete Channel Output</strong> embeds the package's own
-        channels instead of a stereo fold. <strong>Package Channels</strong> and
-        <strong>Room Channels</strong> say what those channels are,
-        <strong>Swap Centre and LFE</strong> suits a chain that expects LFE in
-        slot 3, and <strong>Channel Mapping…</strong> patches each output by
-        hand.</li>
+        <li><strong>Audio Routing…</strong> sets which package channel goes to
+        which of the card's outputs, and on how many channels (2, 8 or 16): see
+        <em>Audio routing</em>, above; unless it is already open, the window
+        opens on <strong>This Mac</strong>, so choose <strong>SDI</strong> at
+        its top. It replaces the discrete-output and channel-mapping items of
+        earlier versions.</li>
     </ul>
     <p><strong>Playback Statistics</strong>, in the same menu, shows the
     picture rate, the speed and the dropped frames over the player — and,
@@ -344,7 +466,7 @@
     <p>The Timeline tab shows the composition as stacked lanes: a timecode
     ruler, REELS, PICTURE, SOUND, SUBTITLE and — for Bv2.1 projects — MARKERS.
     The ruler counts composition time; each reel is drawn in its identity
-    colour.</p>
+    colour. Clips carry the name the Assets bin gives their essence, so a rename there relabels them here; a long name is shortened to fit the clip, keeping both ends, and the id shows while no name is known.</p>
     <figure>
         <img src="img/04-timeline.webp" alt="The reel timeline">
         <figcaption>The timeline: one lane per track kind, tinted by kind, with the reel lane above them.</figcaption>
@@ -364,6 +486,15 @@
         SOUND lane's header, unfolds the lane into one waveform per channel,
         labelled by the package's layout. Two ways of writing the same
         setting, so the menu and the header never disagree.</li>
+        <li><strong>Clips and the bin</strong> — hovering over a clip shows its
+        name and lights its row in the Assets bin. Clicking a clip moves the
+        playhead as before and also selects its row in the bin, which scrolls
+        only if the row is out of sight; the inspector is neither switched nor
+        unfolded. While a name is being typed in the Inspect tab, or when the
+        Reformat tab's target would change, the row is only lit and the
+        selection stays. <strong>Inspect</strong>, in a clip's context menu,
+        opens the Inspect tab on that file, unfolding the inspector if need
+        be, under the same two conditions.</li>
     </ul>
 
     <h3>The razor tool and reel cuts</h3>
@@ -406,7 +537,7 @@
         Removing a reel drops its markers and degrades its reel-local subtitle
         bindings to composition time.</li>
         <li><strong>Append</strong> — dropping an asset past the last reel adds
-        a new reel automatically.</li>
+        a new reel automatically. On a composition with no length yet, the drop goes to its last reel, or makes the first reel when there is none.</li>
     </ul>
     <p>Every structural edit is undoable with <kbd>⌘Z</kbd> /
     <kbd>⇧⌘Z</kbd>.</p>
@@ -417,7 +548,7 @@
     <strong>Subtitle Sources</strong> section for the editable subtitle tracks
     (see <a href="#subtitles">Subtitles</a>). Each row shows the probed essence
     label (such as “JPEG 2000 pictures” or “PCM audio”), duration and rate;
-    encrypted assets carry a lock and their key ID.</p>
+    encrypted assets carry a lock and their key ID. A row the next export will encrypt carries an <strong>AES</strong> chip (see <a href="#export">Export</a>).</p>
     <figure>
         <img src="img/05-assets-bin.webp" alt="The Assets bin">
         <figcaption>The bin holds every piece of essence the project knows about. The glyph's colour is its kind.</figcaption>
@@ -441,7 +572,14 @@
     but is not wrapped yet — bring MXF essence, make a video of the sequence,
     or let <a href="#open">Import DCP…</a> supply it from an existing
     package.</p>
-    <p>A dropped file goes where its kind belongs: MXF, WAV and DCP subtitle XML into the bin, a video into <em>Importing a video</em>'s sheet, and a subtitle in a text format (SRT, WebVTT, STL…) into the subtitle sources. A sound made with Import Audio can be changed afterwards: right-click it and choose <strong>Edit Audio Routing…</strong> to move a channel, replace a file or change the layout. Every reel the sound is on keeps it.</p>
+    <p>A dropped file goes where its kind belongs: MXF, WAV and DCP subtitle XML into the bin, a video into <em>Importing a video</em>'s sheet, and a subtitle in a text format (SRT, WebVTT, STL…) into the subtitle sources. A sound made with Import Audio can be changed afterwards: right-click it and choose <strong>Edit Audio Channels…</strong> to move a channel, replace a file or change the layout. Every reel the sound is on keeps it. A sound track file that is already wrapped in an MXF shows the item greyed out, because its channels and layout are inside it: <strong>Unwrap Essence…</strong> gives its WAV back, to import again with another layout.</p>
+
+    <p>An asset can be renamed where it is listed: double-click its row, or
+    choose <strong>Rename…</strong> in its menu, type, then press
+    <kbd>↵</kbd> or click elsewhere to keep the name, or <kbd>Esc</kbd> to
+    drop it. The name is kept in the project; the package keeps the file names
+    it has. A renamed asset's menu offers <strong>Reset Name to File
+    Name</strong>.</p>
 
     <h3>Importing a video</h3>
     <p><strong>Import Video…</strong> — from the bin's <strong>+</strong> menu,
@@ -530,6 +668,224 @@
     subtitles — a mixed composition raises a
     <a href="#conformance">finding</a>.</p>
 
+    <h3>The package name</h3>
+    <p>A <strong>Package</strong> band across the top of the Composition tab,
+    shown whenever the project has a CPL, names the folder the export writes.
+    While its field is empty it shows the name that would be used, in grey, and
+    a line under it says where that name comes from:</p>
+    <ul>
+        <li><strong>Follows the CPL's name</strong> — the package has no name of
+        its own and holds one CPL, so it is named after it and follows it when
+        it is renamed (the line says so when the CPL is not named yet).</li>
+        <li><strong>The package's own name</strong> — a name was typed in the
+        field, and it is used as typed. <strong>Use the CPL's name</strong>
+        hands the name back to the CPL when the package has one.</li>
+        <li><strong>Several CPLs — the naming helper's name</strong> — with
+        several CPLs and no name of its own, the name comes from the naming
+        helper. It is read from the first CPL's title and dated today; a studio,
+        facility, resolution or sound code the title lacks is left out together
+        with its underscore. The territory is the title's own token, else the
+        one on the first CPL's Metadata tab, else none.</li>
+    </ul>
+    <p>When a second CPL is added to a package that followed the first one's
+    name, the band says in orange that the package no longer takes the CPL's
+    name, and shows the name it had. Characters a folder name cannot carry are
+    replaced by a hyphen (<code>/ \ : ? * " &lt; &gt; |</code>), and control
+    characters, a leading dot and a trailing dot or space are removed. Typing
+    in the field is one undo step.</p>
+
+    <p>Beside the field, an <strong>OV | VF</strong> switch sets the package's
+    type: the same setting as <strong>Package</strong> in the Export window and
+    in the naming helper. It is greyed, with a tooltip saying why, when no
+    picture or sound of the project comes from the track files of an existing
+    package, because a Version File references the picture and sound of an
+    existing package. The tag button next to the name opens the naming helper
+    for the package, and the same button sits beside a CPL's title;
+    <strong>Window&nbsp;&rsaquo;&nbsp;Naming Helper…</strong> (<kbd>⇧⌘N</kbd>)
+    names the field the cursor is in, else the selected CPL, else the package.
+    See <a href="#naming">The Naming Helper</a>.</p>
+
+    <h3>CPLs as tabs or as a list</h3>
+    <p>Each CPL of the project is a tab along the top of the Composition tab. A
+    tab carries the CPL's number and the languages read from its name — or from
+    its sound and subtitles when the name gives none — and whatever sets it
+    apart from the others: 5.1 or 7.1, 2D or 3D, the aspect, the territory, OV
+    or VF. Its tooltip gives the whole title. Drag a tab to reorder the CPLs
+    (one undo step). The selected tab, and the one under the pointer, has a
+    <strong>×</strong> that removes the CPL when there is more than one. The
+    context menu offers <strong>Duplicate CPL</strong>, <strong>Move
+    Left</strong>, <strong>Move Right</strong> and <strong>Remove CPL</strong>;
+    <strong>+</strong> duplicates the selected CPL, and its menu offers
+    <strong>Duplicate This CPL</strong> and <strong>New Empty CPL</strong>.</p>
+    <p>The list button at the right of the tab row shows the CPLs as a list
+    instead, which suits a package with many of them and still works when there
+    is none. A dot marks the CPL being edited, then come its short label, its
+    title (<em>Untitled CPL</em> when it has none, <em>not named yet</em> when
+    the title is only a placeholder such as <code>CPL 2</code>) and its lock and
+    AES badges. A click selects a CPL; a double-click, or <kbd>↵</kbd>, renames
+    it in place — <kbd>↵</kbd> keeps the name and <kbd>Esc</kbd> drops it. The
+    context menu offers Duplicate CPL, Move Up, Move Down, Remove CPL, Rename…,
+    <strong>Edit Subtitles in AlphaSUB…</strong> and <strong>Send to AlphaSUB
+    (Read only)…</strong> when there is a package to open (see
+    <a href="#subtitles">Subtitles</a>), and <strong>Encrypt DCP at Export (All
+    Assets)</strong>; a key file dropped on a line unlocks that CPL. The menu
+    ends with <strong>Duplicate This CPL</strong> and <strong>New Empty
+    CPL</strong>, the same two as the <strong>+</strong>; the list's header has
+    that <strong>+</strong> too, and with no CPL it makes a new, empty one. The
+    choice between tabs and list is remembered.</p>
+    <p>On the page of the selected CPL, its title field shows a proposed name
+    in grey while the CPL has none: it is shown, never written. A copy of a
+    CPL proposes the name of the one it was copied from, with its own subtitle
+    language and today's date.</p>
+    <p>Durations on the reel cards, and of the assets in them, are shown in
+    frames. Click one to show every duration as timecode at the edit rate, and
+    click again to go back; the choice is remembered on this Mac.</p>
+
+    <h2 id="naming">The Naming Helper</h2>
+
+    <p>The naming helper builds a name in the ISDCF convention — the
+    underscore-separated name that cinemas and laboratories read, such as
+    <code>AQuietSea_FTR_F_EN-XX_INT_51_2K_ABC_20261215_XYZ_SMPTE_OV</code> —
+    from fields, and writes it as the title of a CPL or as the name of the
+    package folder. There are three ways in: the tag button beside the package
+    name in the Composition tab (see <a href="#reels">Reels</a>), the same
+    button beside a CPL's title, and <strong>Window&nbsp;&rsaquo;&nbsp;Naming
+    Helper…</strong> (<kbd>⇧⌘N</kbd>), which names the field the cursor is in,
+    else the selected CPL, else the package. The menu item is greyed when the
+    project has no CPL and while another sheet, such as the Export window, is
+    open. The Export window has its own <strong>Naming Helper…</strong> button
+    (see <a href="#export">Export</a>): from there the helper writes no title
+    and has no Cancel; what you change in it stays, for it names the CPLs the
+    export builds from subtitle tracks, the one without subtitles
+    (<code>XX</code>) and a package of several CPLs. It offers <strong>Copy
+    &amp; Close</strong>, which copies the name it has built.</p>
+
+    <h3>The fields</h3>
+
+    <p>The name is shown large, each field's part in its own colour, with the
+    number of characters. Below it come the fields, in groups:
+    <strong>Content</strong> (title, type, version, dimension, custom modifiers,
+    aspect ratio), <strong>Language (audio-subtitles)</strong> (the two
+    languages, <strong>Burned-in subtitles</strong> and
+    <strong>Captions</strong>), <strong>Territory &amp; Rating</strong>,
+    <strong>Audio</strong> (the audio configuration),
+    <strong>Resolution</strong>, <strong>Studio &amp; Facility</strong>,
+    <strong>Standard</strong> and <strong>Package</strong>. The sheet lays them
+    out in three, two or one column according to its width, and its size is
+    remembered. Two fields are read, not typed: the <strong>Frame rate</strong>
+    is the composition's (24&nbsp;fps is not written, as the convention has it)
+    and the <strong>Standard</strong> is the project's. A subtitle code in lower
+    case, as in <code>EN-fr</code>, means subtitles burned into the picture. A
+    territory is typed as the name writes it (<code>INT</code>,
+    <code>BE</code>), and the sheet says what the CPL will carry, unless the
+    Metadata tab states another. In <strong>Package</strong>, the OV | VF switch
+    is the same setting as the Export window's, and a VF also has its package
+    version.</p>
+
+    <h3>What Use writes</h3>
+
+    <p>On a CPL that is not named yet, or whose title is not in the convention's
+    form, <strong>Use for the CPL</strong> writes the whole name built from the
+    fields; for a title that is not a convention name, the sheet says so above
+    the name — <em>This title is not a convention name; Use will replace it
+    with:</em>. On a title that already is a convention name, Use changes
+    <strong>only the fields you changed</strong>, each where it stands: a new
+    facility replaces the facility's token and nothing else, an emptied studio
+    is taken out with its separator, a field the name leaves out is inserted at
+    the convention's place. Everything else stays as it was written — the date,
+    the title as it was abbreviated, the territory the name states (a rating you
+    add goes beside it), a part the helper has no field for — and nothing
+    changed writes the title as it is. <strong>Use for the Package</strong> does
+    the same, token by token, for a package that has a name of its own.</p>
+
+    <p>On a convention name, two boxes under it are unticked each time the sheet
+    opens. <strong>Date it today</strong>, shown when the name's date is not
+    today's, replaces the date. <strong>Rebuild Name</strong> writes the whole
+    name from the fields instead: today's date, the title as the convention
+    shortens it, the modifiers in the convention's order, an empty field dropped
+    with its underscore.</p>
+
+    <p>When a change cannot be written into the name, Use is greyed and an
+    orange line names the field and says why: the name has no place for it (a
+    studio in a name that has no date); its place in the name cannot be told
+    with certainty; written there, the name would no longer read as meant; or
+    what you typed would be read as another field — <code>2K</code>,
+    <code>4K</code>, <code>8K</code>, <code>MOS</code> or a code starting 10,
+    20, 51 or 71, as a studio. The line ends with the way out, to tick
+    <strong>Rebuild Name</strong>: the helper never rebuilds a name unasked.</p>
+
+    <h3>Where a field disagrees</h3>
+
+    <p>The sheet opens on what the title says and on what the CPL carries. Under
+    a field you have not edited whose value is not what the title says, a row
+    says <em>The name says …</em> — or <em>Not in the name</em> when the title
+    leaves the field out — with a <strong>Write It</strong> button, which turns
+    into <strong>Don't Write It</strong>. Until it is pressed the name keeps
+    what it says. Some rows are the Export window's own notices: the subtitle
+    language against the CPL's subtitle track, the version and the territory
+    against the Metadata tab, OV or VF against the OV | VF switch, which is
+    forced to OV when the project can only be an OV. Their button reads
+    <em>Write …</em> and the correction it makes, the one the Export window
+    offers — for subtitles on a CPL with no subtitle track, the burned-in form
+    (<code>EN-fr</code>), never <code>XX</code> — and only the name changes: the
+    Metadata tab is not touched. The rows follow the Metadata tab while the
+    sheet is open, and are hidden while <strong>Rebuild Name</strong> is ticked.
+    A notice whose correction is not certain has no button.</p>
+
+    <h3>Presets</h3>
+
+    <p><strong>Studio</strong>, <strong>Facility</strong>, <strong>Custom
+    modifiers</strong> and <strong>Aspect ratio</strong> offer presets in their
+    menu: a code, as the name writes it, and what it stands for (<em>ABC —
+    Example Distribution</em>). <strong>Save as Preset…</strong> keeps the code
+    in the field with a description you give; <strong>Manage Presets…</strong>
+    opens the list, to add, edit, delete and reorder its presets, and
+    <strong>Save</strong> writes it. A studio or a facility preset also fills in
+    the CPL: when you change the studio or the facility to a preset's code and
+    the preset has a description, the sheet says, before Use, <em>Use also sets
+    the CPL's Distributor to “…”</em> (or <em>… Facility to “…”</em>), and Use
+    does it in the same undo step. A code that is no preset's, or a preset with
+    no description, fills in nothing.</p>
+
+    <p>The presets are kept on this Mac, one small file per list. The Metadata
+    pane of <strong>Preferences</strong> has a <strong>Naming presets
+    folder</strong>: <strong>Choose…</strong> a folder on a server share, or one
+    a sync client keeps in step, and every station that chooses it uses the same
+    presets; <strong>Use This Mac's Folder</strong> goes back to the local ones.
+    A station that saves a list another one has changed meanwhile keeps what the
+    other added, changed or deleted, unless it changed the same preset. A preset
+    that one station deleted and another changed meanwhile is kept. When the
+    folder cannot be reached, or may not be written, the presets last read from
+    it are offered, the sheet says so in orange, and they cannot be changed
+    until it is back.</p>
+
+    <h3>Each CPL keeps its title</h3>
+
+    <p>A CPL is written under the title typed for it, and the helper only ever
+    writes that title. <strong>Use for the CPL</strong> changes this CPL's title
+    in one undo step (<kbd>⌘Z</kbd> puts the previous one back) and no other
+    CPL's. What the name states that a CPL keeps elsewhere — its kind, its
+    version, its territory — is stored with it only where you changed it: a
+    value left as it opened is never written over the Metadata tab, and the
+    version is the CPL's own version number. <strong>Use for the
+    Package</strong> gives the package folder the name instead.
+    <strong>Cancel</strong> leaves both as they were.</p>
+
+    <h3>What the export asks of a name</h3>
+
+    <p>Only a title in the convention's form is compared with what the export
+    does (see <a href="#export">Export</a>). Four things make the export wait,
+    each with a one-click correction that <strong>Update Names</strong> writes:
+    the subtitle language of a subtitle track that exists, OV or VF as chosen
+    for the export, the standard as chosen for the export, and a title that is
+    only the label <code>CPL n</code>. Everything else the Export window finds —
+    the raster against the aspect letter, the channel count against the sound
+    code, the edit rate, the territory and the version against the Metadata tab,
+    a name that states subtitles over no subtitle track — is a notice: it never
+    stops an export, and its correction is a box you tick. A date that is not
+    today's is not a notice: it has its own box, <strong>Date it today</strong>,
+    unticked, and is never changed unasked.</p>
+
     <h2 id="subtitles">Subtitles</h2>
     <p>The Subtitles inspector tab is a read-only cue browser. It follows the
     playhead by default — the <strong>Tracks</strong> menu pins it to one
@@ -540,7 +896,7 @@
         <figcaption>The cue browser, listing the subtitles of the selected composition.</figcaption>
     </figure>
 
-    <p>The tab exists only while a composition has subtitles: a project with none shows no Subtitles tab, and the toolbar button says why. Clicking a row moves the playhead to the first frame on which that subtitle is on screen.</p>
+    <p>The tab exists only while a composition has subtitles: a project with none shows no Subtitles tab. Clicking a row moves the playhead to the first frame on which that subtitle is on screen.</p>
 
     <h3>Importing subtitles</h3>
     <p><strong>File&nbsp;&rsaquo;&nbsp;Import Subtitles…</strong>
@@ -565,8 +921,7 @@
     <strong>File&nbsp;&rsaquo;&nbsp;Edit All Subtitles in AlphaSUB…</strong>
     does the same for the whole package in one AlphaSUB document, one track
     per subtitle source.</p>
-    <p>A composition's context menu in the Compositions navigator offers the
-    same per CPL: <strong>Edit Subtitles in AlphaSUB…</strong> opens that
+    <p>The context menu of a composition's line in the list of CPLs (see <a href="#reels">Reels</a>) offers the same per CPL: <strong>Edit Subtitles in AlphaSUB…</strong> opens that
     composition's subtitle sources, with the same round trip.
     <strong>Send to AlphaSUB (Read only)…</strong> is different: it opens the
     DCP folder in AlphaSUB as a new, untitled project, and nothing saved there
@@ -579,7 +934,7 @@
     <p>The <strong>Reformat</strong> inspector tab imposes one format on all
     the cues of a subtitle that is already in the project — a finished file
     whose sizes, colours or positions are not the ones the delivery asks for.
-    It acts on the subtitle selected in the Assets or in the outline, and
+    It acts on the subtitle selected in the Assets bin, and
     otherwise on the track the Subtitles tab is showing. When the CPL holds
     other subtitle tracks in the same language — one per reel, in a multi-reel
     package — <strong>Apply to</strong> chooses between <strong>This
@@ -771,12 +1126,22 @@
         <li><strong>Origin</strong> — chain, distributor, facility, release
         territory, and the ratings list (agency/rating pairs).</li>
         <li><strong>Technical</strong> — sound configuration and sample rate,
-        stored and active picture area, luminance, and the main and additional subtitle languages.
+        stored and active picture area and luminance.
         <strong>Channel assignment</strong> is what the sound track files
         declare: under SMPTE 429, Wild Track Format by default, or Automatic
         (the layout's own configuration); under Bv2.1 it is fixed at Wild
         Track, as RDD 52 requires; under InterOp it is <strong>None
         (InterOp)</strong> unless you choose Wild Track Format.</li>
+        <li><strong>Languages</strong> — the main subtitle language is not typed:
+        it is the language of the subtitle the CPL carries, read from its
+        project track, or from the subtitle file itself when the CPL
+        references one, so the CPL and its subtitle cannot disagree. To change
+        it, change the track's language. A line under it says where it comes
+        from, and warns when the track states no language, in which case the CPL
+        lists none. <strong>Additional subtitle languages</strong> are yours to
+        add, and <strong>Written to the CPL</strong> shows the list the CPL will
+        carry. A CPL with no subtitle writes no language list, and the tab
+        says so.</li>
     </ul>
     <p>An empty field means the element is <em>omitted</em> from the CPL, per
     RDD 52 §8.6.1 — clearing a field never writes an empty string. Issuer and
@@ -790,8 +1155,33 @@
     change only the XML of a package in place, use
     <strong>Update DCP…</strong> (see <a href="#export">Export</a>).</p>
 
-    <p>Each composition playlist carries its own metadata — ST 429-7 and ST 429-16 state it per CPL, not per package — so in a project with several CPLs the tab edits the one selected in the outline, and names it at the top. An imported package keeps what each of its CPLs declared.</p>
-    <p>The sound sample rate, the stored and active picture areas and the luminance are always written, so they are always ticked. The active area follows the aspect field of the CPL's name: <code>F-137</code> in a 1998×1080 raster is 1480×1080, and <code>S-239</code> is the whole 2048×858. Type your own numbers and they stay; <strong>Use the name's…</strong> hands the area back to the name.</p>
+    <p>Each composition playlist carries its own metadata — ST 429-7 and ST 429-16 state it per CPL, not per package — so in a project with several CPLs the tab edits the CPL selected in the Composition tab, and names it at the top. An imported package keeps what each of its CPLs declared.</p>
+    <p>The sound sample rate, the stored and active picture areas and the luminance are always written, because SMPTE ST 429-16 requires them, so there is no way to leave them out; a value typed here replaces the one read from the essence. The active area follows the aspect field of the CPL's name: <code>F-137</code> in a 1998×1080 raster is 1480×1080, and <code>S-239</code> is the whole 2048×858. Type your own numbers and they stay; <strong>Use the name's…</strong> hands the area back to the name.</p>
+
+    <p>The <strong>Release territory</strong> field takes either spelling: the
+    ISDCF code used in names (<code>INT</code>, <code>UK</code>,
+    <code>BE</code>) or the region code a CPL carries (<code>001</code>,
+    <code>GB</code>), and the chevron beside it lists the usual territories.
+    What is stored and written is the CPL's code, so typing <code>INT</code>
+    stores <code>001</code>. Under the field, the tab says what the CPL will
+    state, with the country's name. When an imported CPL states a territory
+    that is not written that way — <em>The imported CPL says UK; it will be
+    written GB</em> — the tab says so as information, not as a fault; a code the
+    registry spells otherwise, such as a lower-case <code>be</code>, is flagged
+    with a one-click correction (<strong>Use BE in the CPL</strong>). With the
+    field empty, an export from the Export window writes the naming helper's
+    territory into the CPL, and the tab says so. It also shows the territory the
+    package name carries, and warns when the name and the CPL name different
+    territories.</p>
+    <p>The sound sample rate is read from the CPL's sound track file, and the
+    tab says so; when a different rate was stated earlier it says what the CPL
+    will state, and <strong>Use the File's Rate</strong> goes back to the
+    file's. The sound configuration picker offers only the layouts that
+    describe a file of that many channels, <em>From the sound track file</em>
+    being the file's own; a layout stated earlier that does not describe the
+    file is not written, and the tab says so. A CPL with no sound track file
+    says that if the Export window adds a silent track, the CPL will state that
+    track's layout instead.</p>
     <p><strong>Fill Empty Fields from Defaults</strong> fills what is still empty with the values set in Preferences&nbsp;&rsaquo;&nbsp;Metadata, and never replaces a field that already says something.</p>
     <p>The <strong>Issuer</strong> written in the CPL, the PKL and the ASSETMAP is the organisation of the signing certificate — the <strong>Organization</strong> set in <strong>Manage Signer…</strong>, or the one an imported chain carries. A composition imported from a package keeps the issuer it arrived with.</p>
 
@@ -835,8 +1225,10 @@
     each subtitle XML and its font in a folder of their own, and writes the
     CPL's <code>ScreenAspectRatio</code> as a decimal such as 2.39. Its sound
     carries no channel assignment unless you choose Wild Track Format (see
-    <a href="#metadata">CPL metadata</a>). Encryption is offered only for the
-    SMPTE profiles.</p>
+    <a href="#metadata">CPL metadata</a>). On an InterOp package the
+    <strong>Encrypt (AES-128)</strong> switch is greyed out, not hidden — but
+    only while it is off: once on, it stays enabled so that it can be turned
+    off.</p>
 
     <h3>Signing and encryption</h3>
     <p><strong>Sign CPL and PKL</strong> (on by default) signs the package with
@@ -857,7 +1249,14 @@
     (SMPTE ST 429-6). In an OV all essence — picture, sound and subtitles — is
     encrypted during the rewrap pass; a VF encrypts only the subtitle track
     files it writes, because its picture and sound stay as they are in the
-    OV. The content keys are saved as a <code>&lt;package&gt;.dcpdig</code>
+    OV. Encryption is a choice of the project, saved with it, and one setting
+    with several ways in: this switch,
+    <strong>File&nbsp;&rsaquo;&nbsp;Encrypt DCP at Export (All
+    Assets)</strong>, and the same item in the menu of any asset, source or CPL
+    in the main window. Whatever the export will encrypt carries an
+    <strong>AES</strong> chip there, which turns into a warning when encryption
+    is asked for on an InterOp package, because that cannot be encrypted.
+    The content keys are saved as a <code>&lt;package&gt;.dcpdig</code>
     key file. Where it goes is chosen under the toggle and remembered for the
     next export:</p>
     <ul>
@@ -873,17 +1272,87 @@
     ticked. Keep the key file safe and out of the DCP: the keys cannot be
     recovered from the package, and without the key file — or this Mac's key
     store — no KDM can be issued for it.</p>
+
+    <p>When this Mac encrypts new projects (Preferences&nbsp;&rsaquo;&nbsp;Metadata),
+    an imported package or a project made before is not marked, and its first
+    export on this Mac asks <strong>Encrypt this DCP?</strong> The alert says
+    what encrypting would do — rewrap the essence copied from the package,
+    encrypt all of it, encrypt only the subtitles of a VF, or only write a key
+    file — and offers <strong>Encrypt This DCP</strong>, <strong>Export
+    Unencrypted</strong> or <strong>Cancel</strong>. Encrypt is saved in the
+    project. Export Unencrypted is remembered for this project on this Mac,
+    and the Export window says so until encryption is switched on again.
+    Turning encryption on for an OV whose essence is already in track files
+    warns that the rewrap gives the package a new identity: its track files get
+    new UUIDs, so Version Files made against the unencrypted OV will not refer
+    to it.</p>
+    <p>An encrypted DCP is always signed: with no usable signer, the export is
+    refused. Before an encrypted export is queued, AlphaDCP writes a small file
+    in every key destination that is ticked and reads it back
+    (<strong>Checking the key folders…</strong>; click the button again to stop,
+    and nothing is queued). If none can take the keys, an alert gives the reason
+    and nothing is queued. If only some cannot, the alert <em>A chosen key
+    destination cannot take the content keys</em> lists them with the reason and
+    offers <strong>Continue Export</strong>, which saves the keys in the others
+    only, or <strong>Stop Export</strong>. When no delivery copy would be
+    written at all, the Export window warns that no key file will travel with
+    the package: the keys stay in this Mac's key store, so KDMs can be issued
+    here and nowhere else.</p>
     <p><strong>Issue KDM…</strong>, in the <strong>Key Delivery
     (KDM)</strong> section, opens <strong>Key Management</strong>, where KDMs
     and DKDMs are issued from any workstation. It is covered under
     <a href="#kdm">Delivering keys</a>.</p>
 
     <h3>Naming</h3>
-    <p>Each CPL gets a generated ISDCF content title, seeded from the imported
-    package when there is one. Edit the fields directly, or open the
-    <strong>Naming Helper…</strong> for the structured form — content type,
-    aspect ratio, resolution, languages, territory and rating, audio config,
-    facility, custom modifiers — with a live segmented preview.</p>
+    <p>Each CPL is written under its own title, exactly as it was typed in the
+    main window or the reel editor; the export no longer builds a name from
+    other fields. A title that is only a placeholder — <code>CPL 2</code>, the
+    label a new CPL is given — is not a name and is not written: the Export
+    window shows <em>not named yet</em> until the CPL is named. The package
+    folder takes the name of the <strong>Package</strong> band (see
+    <a href="#reels">Reels</a>). The <strong>Naming Helper…</strong> button
+    opens the helper, which builds structured names (see <a href="#naming">The
+    Naming Helper</a>). From here it writes no title and has no Cancel; what you
+    change in it stays, for it names the CPLs the export builds from subtitle
+    tracks, the one without subtitles (<code>XX</code>) and a package of several
+    CPLs. It offers <strong>Copy &amp; Close</strong>, which copies the name it
+    has built.</p>
+
+    <p><strong>Checking names before export.</strong> A package imported and
+    exported again unchanged is never refused: only titles in the ISDCF form
+    are compared with what the export does, and a free-text title is written as
+    typed. Some disagreements make the export wait, with the reason in orange
+    above the button; others are only noted.</p>
+    <p>These make it wait, and the window offers a correction for each: the
+    subtitle language of a subtitle track that exists, OV or VF as chosen for
+    this export, the standard as chosen for this export, and a title of the form
+    <code>CPL n</code> — the label a new CPL is given, which is not a name, so
+    the window proposes one. The window lists these names, each as the current
+    name struck through, an arrow and the corrected name, which you can edit;
+    <strong>Update Names</strong> writes every one of them, the CPL titles in
+    one undo step. A correction changes only the words in dispute: it never
+    rebuilds a name and never changes its date. Other things make the export
+    wait with no name to correct: two CPLs that would be written under the same
+    name, no CPL ticked, timecode errors, and encryption asked for on an InterOp
+    package.</p>
+    <p>These are notices and never stop an export, a queued job or Update DCP:
+    the picture's raster against the aspect letter (F, S or C), the sound file's
+    channel count against the sound code (10, 20, 51 or 71), the edit rate
+    against a frame rate stated in the name, the territory and the version in
+    the name against the Metadata tab (both are written as they are), a name
+    that states subtitles on a CPL with no subtitle track, and parts of the name
+    that cannot be read with certainty. Most come with a box, unticked,
+    <em>Change the name: write …</em>: tick it and Update Names writes that
+    correction, in the name only — the Metadata tab and the picture are not
+    touched; unticked, the name is written as it is. A name that states
+    subtitles over no subtitle track offers the burned-in form, in lower case,
+    as in <code>EN-fr</code>; a part of the name that cannot be read with
+    certainty has no box and is never corrected. A name dated another day is
+    noted, with <strong>Date it today</strong>, a box also unticked: a date is
+    never changed unasked. Update Names writes the refused names, and a notice
+    or a date only once its box is ticked. Update DCP refuses only a
+    disagreement of subtitle language: it changes no picture or sound and keeps
+    the package's type and standard.</p>
 
     <h3>DCP Subtitle Settings</h3>
     <p><strong>DCP Subtitle Settings…</strong> is one of three places that
@@ -915,8 +1384,7 @@
     shows its phase and progress, can be cancelled (a running job stops at its
     next progress point), and <strong>Clear</strong> removes finished jobs.
     When a job succeeds, the package is revealed in the Finder, and QC —
-    ClairMeta and AlphaDCP's own checks — runs if you left it enabled (see
-    <a href="#conformance">Conformance</a>).</p>
+    ClairMeta and AlphaDCP's own checks — runs if you left it enabled (see <a href="#qc">Quality Control</a>); if another QC is still running, the new package is not checked and the message says so.</p>
 
     <p>Only subtitles that are in a composition — placed on a reel, or part of the imported package — are offered for export; one that merely sits in the Assets is not, and the window says how many were left out. Cancelling a running job shows <strong>Cancelling…</strong> at once and stops the writer at the end of its current step. A package folder that this export created is removed; one that was already there is left alone.</p>
 
@@ -1037,12 +1505,11 @@
 
     <h2 id="conformance">Conformance</h2>
     <p>The findings bar at the bottom of the window is the live conformance
-    state of the project, recomputed on every change. When everything passes,
-    it shows a green seal naming the profile checked; otherwise it shows the
-    error and warning counts and the first finding's clause. Clicking the bar
-    opens the drawer — findings grouped by composition, errors before
-    warnings — and clicking a finding navigates to the offending reel or
-    composition.</p>
+    state of the project, recomputed on every change. When everything passes, it
+    shows a green seal naming the profile checked; otherwise it shows the error
+    and warning counts and the first finding's clause. Clicking the bar opens
+    the drawer — findings grouped by composition, errors before warnings — and
+    clicking a finding navigates to the offending reel or composition.</p>
     <figure>
         <img src="img/12-findings.webp" alt="The findings drawer">
         <figcaption>Findings grouped by CPL. Each cites the clause it comes from, so it can be checked against the text.</figcaption>
@@ -1065,6 +1532,22 @@
         §7.2.5); lines longer than 52 characters (RDD 52 §7.2.7, a
         recommendation). These are warnings, and each names its cues; fixing
         them is AlphaSUB's job.</li>
+        <li><strong>Subtitles overlap on screen</strong> — two subtitles on
+        screen at the same time with their text in the same place, so that the
+        picture shows neither. A warning, never an error and never a blocker:
+        text over text can be deliberate, a forced translation over dialogue for
+        instance, so check it on the picture. Each finding names the subtitles
+        and the time they share, and the picture they are judged on is the CPL's
+        stored raster, Flat when none is stated. The judgement is made track by
+        track: a track still exactly as imported from a package is judged where
+        the file itself puts each line, and a track in which a single subtitle
+        has been edited is judged whole, as the export will write it. In that
+        export, a subtitle of three lines or more at the default bottom position
+        is written with its lines stacked, one above the other; a subtitle
+        placed by a teletext row or a line shift is still written with its lines
+        at one height, and is reported as <em>Lines written at the same
+        height</em>. The check estimates the package's font without reading it,
+        and stays silent where it is not sure.</li>
         <li><strong>Timecode validation</strong> at export — a track whose
         frame rate differs from the composition's edit rate is an error; cues
         starting after the package ends (dropped) or running past it (clipped),
@@ -1091,9 +1574,7 @@
     run. The report gives one verdict, describes the package and each composition,
     and lists the checks by category — package structure, packing list,
     composition, naming, picture, sound, subtitles, signatures — each with its
-    result; whatever was found is quoted in full at the top. <strong>Export
-    Report…</strong> writes it as a self-contained HTML document, in English,
-    for the client or the lab.</p>
+    result; whatever was found is quoted in full at the top. The report is a self-contained HTML document, in English, for the client or the lab; it is saved beside the package (see <a href="#qc">Quality Control</a>).</p>
 
     <h3>AlphaDCP's own checks</h3>
     <p>Every QC run — after an export, or from <strong>Validate a
@@ -1117,7 +1598,87 @@
     <p>Encrypted essence is read with the keys the project holds; without
     them, the report says the asset was not checked — never that it passed.
     After an export, the HTML report is saved beside the package as
-    <code>&lt;package&gt;_QC.html</code>, unless ClairMeta could not run.</p>
+    <code>&lt;package&gt;_QC.html</code>, unless ClairMeta could not run. When it cannot be saved there, <strong>Save Report…</strong> in the Quality Control view saves it where you choose.</p>
+
+    <h2 id="qc">Quality Control</h2>
+    <p>Quality Control checks a Digital Cinema Package — the one open in
+    AlphaDCP, one just exported, or any package folder — and shows what it
+    found, family by family. The view is the same in the
+    <strong>Quality Control</strong> tab of the navigator and in a window of its
+    own (<strong>Window&nbsp;&rsaquo;&nbsp;Quality Control</strong>, or
+    <strong>Open the QC Window</strong> in the Export window), and the Export
+    window's own <strong>Quality Control</strong> section shows a compact
+    version of it. The checks are ClairMeta's and AlphaDCP's own (see
+    <a href="#conformance">Conformance</a>). The tab can be torn off with its
+    detach button; it then says <em>Quality Control is in its own window</em>,
+    and <strong>Bring It Back</strong> returns it.</p>
+
+    <h3>Running a check</h3>
+    <p>With nothing running, the view offers a well to drop a DCP folder on and
+    two buttons: <strong>Check “<em>name</em>”</strong> for the DCP open in
+    AlphaDCP, and <strong>Choose Another DCP…</strong> (<strong>Choose a
+    DCP…</strong> when none is open). <strong>Deep analysis (every picture
+    frame, every subtitle track)</strong> reads every picture frame instead of a
+    sample; it is on by default and is the same setting as <strong>Deep
+    subtitle-content inspection</strong> in the Export window. An encrypted
+    package is read with the keys the project holds; when none is found, you
+    are asked for its <code>.dcpdig</code>. The report is written beside the
+    package.</p>
+    <p>While it runs, the view shows the package, how far the check is, the
+    time gone and an estimate of the time left, and the stages in turn:
+    <em>Content keys</em>, <em>ClairMeta (structure, hashes, naming)</em>,
+    <em>JPEG 2000 frames</em>, <em>Subtitle fonts</em>, <em>Signatures</em> and
+    <em>Report beside the package</em>. <strong>Cancel QC</strong>
+    (<kbd>Esc</kbd>) stops the run, and no report is written. A tool that fails
+    gives an incomplete report, not a cancelled run.</p>
+
+    <h3>The result</h3>
+    <p>The verdict heads the result: <strong>Passed</strong>, <strong>Passed
+    with warnings</strong>, <strong>Failed</strong> or
+    <strong>Incomplete</strong>. Under it come the package, its standard, the
+    number of checks that failed, warned and passed, whether the analysis was
+    deep or standard, the keys when they matter, and the report: its file name
+    with <strong>Open</strong> and <strong>Show in Finder</strong>, or
+    <em>Not saved</em> with <strong>Save Report…</strong> when it could not be
+    written beside the package. <strong>Check Again</strong> and
+    <strong>Check Another DCP…</strong> are at the foot.</p>
+    <p>The checks are listed by family, in this order: Structure, Hashes and
+    file integrity, Composition, Picture, Sound, Subtitles, Signatures, Markers
+    and Naming (STRUCT, HASH, COMP, PIC, SND, SUB, SIGN, MARK, NAME). A family's
+    row gives its code, its name and its result — <em>2 errors</em>, <em>16
+    passed</em>, <em>not checked</em> — and opens and closes on a click;
+    families with errors or warnings start open, the others folded. A check that
+    passed takes one line, with its title and the clause it comes from. The
+    words of a family's result, and the clause of a passed check, are shown from
+    330 points of width; in a narrower pane, such as the navigator's tab, the
+    result is the number alone (a dash when nothing was checked) with the words
+    in its tooltip, and the clause is in the tooltip too. One that failed,
+    warned or noted something shows the clause and its source under the title,
+    then each message. The counts are of checks: one check failing on five files
+    is one error. A family that was not checked says that nothing of it was
+    checked in this package, rather than that it passed.</p>
+
+    <h3>The lights in the status bar</h3>
+    <p>Beside the findings counts, nine lights stand for the nine families, with
+    a total at the end: a green circle for passed, an amber diamond for
+    warnings, a red diamond for errors, and a hollow ring for not checked. The
+    total reads <em>Not checked</em>, a percentage while the QC runs, the number
+    of errors or warnings, or <em>QC passed</em>. The lights show the last check
+    of this project's own package — the one imported, or the one exported in
+    this session — and nothing else. A click on a light opens the navigator's
+    Quality Control tab on that family alone, with <strong>Show All
+    Families</strong> to widen it; a click on the total shows every family (with
+    the tab torn off, the click brings its window forward). A check that starts
+    or ends by itself never changes the navigator's tab: only a click
+    does.</p>
+
+    <h3>After an export</h3>
+    <p>With <strong>Validate with ClairMeta after export</strong> on, in the
+    Export window's After Export section, the check runs by itself when an
+    export succeeds, and the report is saved beside the package as
+    <code>&lt;package&gt;_QC.html</code>. If a QC is already running, the new
+    package is not checked, and the message says to check it from the Quality
+    Control window.</p>
 
     <h2 id="preferences">Preferences</h2>
     <p>Preferences (<kbd>⌘,</kbd>) holds the interface language and the
@@ -1131,7 +1692,7 @@
     </figure>
     <figure>
         <img src="img/13-preferences-03.webp" alt="Audio monitoring">
-        <figcaption>The Audio tab: which channel of the package is heard on which output, the monitor trim, and the output device.</figcaption>
+        <figcaption>What you hear is an explicit choice: a routing for this Mac and one for SDI, each a preset that can be edited and saved.</figcaption>
     </figure>
 
     <h3>General</h3>
@@ -1140,8 +1701,29 @@
     cleared here; Find Project (<kbd>⌘⇧K</kbd>) and Reopen Last Project
     (<kbd>⌘⌥⇧K</kbd>) read the same list.</p>
 
+    <p><strong>Appearance</strong> — <em>Follow System</em>, <em>Dark</em> or
+    <em>Light</em> — sets the look of the panes, lists, inspectors and sheets.
+    The player and the timeline stay dark, because the picture and the
+    waveforms are judged on dark.</p>
+    <p>The <strong>Caches</strong> row gives the size of the sound previews
+    AlphaDCP keeps so that playback starts at once — those of linked sources,
+    and the sound read out of DCPs — and <strong>Clear Caches…</strong> empties
+    them; they are made again when needed, and the next play of each project
+    waits while its sound is prepared. <strong>Remove when unused for</strong>
+    (3 days to 3 months, or never; 2 weeks by default) and <strong>Keep them
+    under</strong> (5 to 100&nbsp;GB, or no limit; 15&nbsp;GB by default) apply
+    at once. <strong>Location</strong> chooses another folder for the previews,
+    a larger disk say, and <strong>Reset to Default</strong> goes back; the
+    previews sit in a folder named AlphaDCP inside it, and nothing else there
+    is touched. Changing the location moves nothing: previews are made again in
+    the new place, and AlphaDCP offers to clear the old ones. If the chosen
+    disk is not connected, the previews go to the default location until it is
+    back. The limits and the location apply to AlphaDCP's own previews; the
+    sound read out of DCPs is shared with AlphaSUB and kept by the shared rule,
+    two weeks unused and 15&nbsp;GB.</p>
+
     <h3>Metadata</h3>
-    <p>The values a new project's Metadata tab starts with: content kind, facility, distributor, chain, release territory and luminance. A field left empty here is left out of the CPL. An imported DCP keeps its own values, and a project that is already open takes these only through <strong>Fill Empty Fields from Defaults</strong> in its Metadata tab.</p>
+    <p>The values a new project's Metadata tab starts with: content kind, facility, distributor, chain, release territory and luminance. A field left empty here is left out of the CPL. An imported DCP keeps its own values, and a project that is already open takes these only through <strong>Fill Empty Fields from Defaults</strong> in its Metadata tab. <strong>Encrypt new projects</strong>, under Encryption, marks every new SMPTE project to be encrypted at export; imported packages and earlier projects are not marked and ask once, at their first export on this Mac (see <a href="#export">Export</a>). It starts from the per-Mac switch the Export window used to have. <strong>Naming presets folder</strong>, in the same pane, chooses where the naming helper's presets are kept: on this Mac, or in a folder several stations share (see <a href="#naming">The Naming Helper</a>).</p>
 
     <h3>Language</h3>
     <p><strong>Interface language</strong> switches the whole interface,
@@ -1194,20 +1776,34 @@
 
     <h3>Audio</h3>
     <p>A DCP carries 5.1, 7.1 or 16-channel MCA sound. A Mac usually has two
-    speakers, so something has to decide what you hear. <strong>Listen to</strong>
-    makes that an explicit choice rather than a fixed downmix:</p>
+    speakers, so something has to decide what you hear. The
+    <strong>Routing</strong> section names the routing in use for <strong>This
+    Mac</strong> and for <strong>SDI</strong> — the preset chosen, followed by
+    “(modified)” when it has been edited — and <strong>Open Audio
+    Routing…</strong> opens the window where it is set (see
+    <a href="#player">The player</a>). The routing replaces the fixed
+    <em>Listen to</em> choice of earlier versions: that choice and the SDI
+    channel mapping are carried over the first time. The presets that come with
+    the app are:</p>
     <ul>
-        <li><strong>Stereo downmix</strong> — every channel folded to two. What
+        <li><strong>Stereo downmix</strong> — everything that is programme
+        folded to outputs 1 and 2: L and R at unity, centre and surrounds at
+        −3&nbsp;dB, a centre surround (Cs) at −6&nbsp;dB, the LFE left out. What
         a cinema with no surrounds would hear. This is the default.</li>
-        <li><strong>L / R only (no fold-down)</strong> — channels 1 and 2 taken
-        discretely, without C, LFE or the surrounds folded in.</li>
-        <li><strong>Centre — dialogue</strong> — channel 3 on its own, sent to
-        both ears. This is the usual way to check a subtitle against the line
+        <li><strong>L / R only</strong> — L and R alone, with nothing folded
+        in.</li>
+        <li><strong>Centre — dialogue</strong> — the centre channel on outputs 1
+        and 2. This is the usual way to check a subtitle against the line
         actually being spoken: a downmix buries dialogue under music and
         effects, and the centre channel is where the dialogue lives.</li>
-        <li><strong>Single channel…</strong> — any one channel, by number.
-        Useful for confirming that a surround or an accessibility channel
-        carries what it should.</li>
+        <li><strong>Discrete (L R C LFE Ls Rs …)</strong> — each output takes
+        the channel of the same role, for a room wired in that order.</li>
+        <li><strong>Discrete, HDMI order (LFE on 3, C on 4)</strong> — the same
+        with centre and LFE exchanged, as HDMI and most AV receivers carry
+        them.</li>
+        <li><strong>Direct — channel n to output n</strong> — source n on
+        output n, whatever it is, for a recorder or a desk that does its own
+        routing.</li>
     </ul>
     <p>Channels are numbered in D-Cinema order: 1&nbsp;L, 2&nbsp;R, 3&nbsp;C,
     4&nbsp;LFE, 5&nbsp;Ls, 6&nbsp;Rs, then 7&nbsp;HI and 8&nbsp;VI-N. Beyond
@@ -1220,10 +1816,11 @@
     <p><strong>Output device</strong> sends monitoring audio to a chosen
     interface without changing the whole system's output, so DCP monitoring can
     stay off the built-in speakers. Only devices that actually have output
-    channels are listed.</p>
-    <div class="note">Changing the monitor re-extracts the sound the next time
-    a composition is opened, because the decode is different. Each setting is
-    cached separately, so switching back is immediate.</div>
+    channels are listed. <strong>Refresh Devices</strong> lists them again after an interface is plugged in.</p>
+    <div class="note">The sound is decoded for the routing in use, so a channel
+    that no output takes may not be read at all: its solo key is then greyed
+    until <strong>Read All Channels</strong> reads the sound again with every
+    channel (see <a href="#player">The player</a>).</div>
 
     <h3>Updates</h3>
     <p>The <strong>update channel</strong> — <em>Stable</em> for released
@@ -1252,8 +1849,7 @@
             playback runs out of frames and shows nothing. Step backwards one
             frame at a time instead.</td></tr>
         <tr><td>Encrypt an InterOp package</td><td>Not offered</td>
-            <td><strong>Encrypt (AES-128)</strong> appears only for the SMPTE
-            profiles. Make an encrypted delivery as SMPTE 429 or Bv2.1.</td></tr>
+            <td><strong>Encrypt (AES-128)</strong> is greyed out on an InterOp package. Make an encrypted delivery as SMPTE 429 or Bv2.1.</td></tr>
         <tr><td>Verify a KDM's signature or issuing chain</td><td>By design</td>
             <td>AlphaDCP trusts the file you point it at. A forged KDM can only
             deliver keys that do not fit, which import reports as a mismatch.</td></tr>
@@ -1271,8 +1867,7 @@
         message names the reason: wrong recipient, or outside its validity
         window.</li>
         <li><strong>The timecode moves but the picture is black.</strong> The
-        reel has no picture assigned, or its picture file is missing. The
-        outline shows an empty slot; the findings bar names the reel.</li>
+        reel has no picture assigned, or its picture file is missing. The Composition tab shows an empty slot; the findings bar names the reel.</li>
         <li><strong>Nothing appears when shuttling backwards.</strong> Expected
         in this build — see <a href="#limits">What AlphaDCP cannot do yet</a>.</li>
         <li><strong>The export warns that a sound source “will not be
@@ -1347,7 +1942,7 @@
         <tr><td>Show Audio Meters / Expand Sound Channels</td><td><kbd>⌥⌘M</kbd> · <kbd>⌥⌘E</kbd></td></tr>
         <tr><td>Show Video Scopes</td><td><kbd>⌥⌘V</kbd></td></tr>
         <tr><td>Find Project / Reopen Last Project</td><td><kbd>⌘⇧K</kbd> · <kbd>⌘⌥⇧K</kbd></td></tr>
-        <tr><td>Package Name… / Duplicate CPL</td><td><kbd>⌘⇧N</kbd> · <kbd>⌘D</kbd></td></tr>
+        <tr><td>Naming Helper… / Duplicate CPL</td><td><kbd>⌘⇧N</kbd> · <kbd>⌘D</kbd></td></tr>
         <tr><td>Export Video</td><td><kbd>⇧⌘E</kbd></td></tr>
         <tr><td>Key Management</td><td><kbd>⌥⌘K</kbd></td></tr>
     </table>

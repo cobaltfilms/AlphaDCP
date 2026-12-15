@@ -412,7 +412,8 @@ final class DCPExportPlannerTests: XCTestCase {
         let plan = try planned(DCPExportPlanner.plan(project: project, tracks: [:],
                                                      packageName: "PKG"))
 
-        XCTAssertEqual(plan.request.mediaMode, .copy)
+        XCTAssertEqual(plan.request.mediaMode, .rewrap,
+                       "encrypted: rewrapped, as the export window does — never Copy MXF")
         XCTAssertNil(plan.request.sourceComposition, "an OV carries no VF reference")
         XCTAssertEqual(plan.request.silentAudioChannels, 6)
         XCTAssertTrue(plan.request.encrypt)

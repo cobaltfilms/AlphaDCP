@@ -48,6 +48,11 @@ public enum DCPExportPlanner {
         /// package, a QC pass and a re-export, for a cue that is usually a few
         /// frames long.
         public let blockers: [String]
+        /// What makes the request unwritable as the project asks for it — an
+        /// InterOp package marked to be encrypted. Unlike `blockers`, these
+        /// are not confirmed past: the export is refused until the project
+        /// changes.
+        public let refusals: [String]
         /// The one entry of `warnings` that is a note to the export flow and
         /// not a defect of the project: signing was asked for, and a plan
         /// carries no certificate chain. It stays in `warnings` for the export
@@ -66,11 +71,13 @@ public enum DCPExportPlanner {
 
         public init(request: DCPPackageWriter.Request, warnings: [String],
                     blockers: [String] = [],
+                    refusals: [String] = [],
                     signingWarning: String? = nil,
                     locations: [String: Location] = [:]) {
             self.request = request
             self.warnings = warnings
             self.blockers = blockers
+            self.refusals = refusals
             self.signingWarning = signingWarning
             self.locations = locations
         }
@@ -219,7 +226,8 @@ public enum DCPExportPlanner {
     public static func updateRequest(project: DCPProject,
                                      composition: DCPComposition,
                                      fallbackAspectField: String? = nil,
-                                     soundChannels: Int? = nil) -> DCPPackageWriter.Request {
+                                     soundChannels: Int? = nil,
+                                     soundSampleRateHz: Int? = nil) -> DCPPackageWriter.Request {
         // This composition's own metadata. It was the project's — the first
         // CPL's — for every composition, so updating a package of two CPLs
         // wrote the first one's kind, version label and territory over the
@@ -236,16 +244,14 @@ public enum DCPExportPlanner {
             mediaMode: .reference,
             versions: [],
             frameRate: FrameRate.closest(to: composition.editRate))
+        // The essence over a hand-picked value, the routing over both — the
+        // rule the export panel and the Metadata tab ask (`DCPSoundStatement`).
+        // An update adds no silent track.
         request.metadata = compositionMetadata(from: project, composition: composition,
                                                packageName: composition.title,
-                                               fallbackAspectField: fallbackAspectField)
-        // The essence over a hand-picked value, the routing over both — the
-        // order the export panel applies (RDD 52 §10.3.1 makes the routed
-        // layout the project's invariant).
-        if project.audioRouting == nil,
-           let measured = soundChannels.flatMap(DCPSoundConfiguration.string(channels:)) {
-            request.metadata?.mainSoundConfig = measured
-        }
+                                               fallbackAspectField: fallbackAspectField,
+                                               sound: DCPSoundInputs(measuredChannels: soundChannels,
+                                                                     measuredSampleRateHz: soundSampleRateHz))
         request.profile = project.profile
         request.contentVersionLabel = metadata.contentVersionLabel
         // The same version of the same content: its ContentVersion Id stays.
@@ -454,9 +460,28 @@ public enum DCPExportPlanner {
 
     // MARK: Entry
 
+    /// The package's name for a plan made without the app — the rule every
+    /// path uses (`DCPPackageName.resolve`), over the names this planner
+    /// writes its CPLs under. The app passes its own (`AlphaDCPModel.packageName`),
+    /// which reads the same rule over the names the Export window writes.
+    public static func packageName(of project: DCPProject) -> String {
+        let combined = project.cplMetadata.contentTitleText ?? project.title
+        let cplNames = project.compositions.map {
+            project.cplNameOverrides[$0.uuid] ?? $0.title
+        }
+        let name = DCPPackageName.resolve(explicit: project.naming.manualOverride,
+                                          cplNames: cplNames, combined: combined).name
+        return name.isEmpty ? combined : name
+    }
+
+    /// - Parameter exportsVersionFile: OV/VF as the app's naming helper and
+    ///   export window hold it, for the encryption verdict, so the Findings
+    ///   strip asks `DCPExportEncryption.forExport` exactly what the export
+    ///   window asks. Nil reads the project's own packaging.
     public static func plan(project: DCPProject,
                             tracks: [UUID: Track],
-                            packageName: String) -> Result<Plan, PlanError> {
+                            packageName: String,
+                            exportsVersionFile: Bool? = nil) -> Result<Plan, PlanError> {
         guard !project.compositions.isEmpty else { return .failure(.noCompositions) }
         // Before anything else about the package is decided: essence that does
         // not run at the rate the CPL claims cannot be made into a valid one.
@@ -478,6 +503,15 @@ public enum DCPExportPlanner {
         // rates across compositions cannot be represented — say so rather than
         // silently retime the later ones.
         let first = project.compositions[0]
+        // This planner opens no file, so nothing is measured: only the silent
+        // track it is told to add, as wide as the routing — and, as in the
+        // export panel, only to a composition with no sound of its own.
+        let silentChannels = project.audioRouting?.containerChannelCount(for: project.profile)
+            ?? project.packaging.silentChannels
+        func plannedSound(_ composition: DCPComposition) -> DCPSoundInputs {
+            DCPSoundInputs(silentTrackChannels: project.packaging.addSilentAudio
+                           && DCPSoundInputs.addsSilentTrack(to: composition) ? silentChannels : nil)
+        }
         let frameRate = self.frameRate(editRateNum: first.editRateNum,
                                        editRateDen: first.editRateDen)
         for composition in project.compositions.dropFirst()
@@ -518,6 +552,18 @@ public enum DCPExportPlanner {
                 warnings.append(message)
                 locations[message] = Location(compositionID: first.uuid)
             }
+        }
+
+        // The project's encryption choice, read through the same rule the
+        // export window and the main window's badges use: an encrypted OV is
+        // rewrapped (copied track files would ship in the clear), and asked
+        // for and impossible is a refusal — the writer would ignore the flag
+        // for InterOp and write a clear package.
+        let encryption = DCPExportEncryption.forExport(
+            project: project, wantsVersionFile: exportsVersionFile ?? isVF)
+        var refusals: [String] = []
+        if encryption.refusal == .interop {
+            refusals.append(String(localized: "This project is marked to be encrypted at export, but an InterOp package cannot be encrypted. Switch the standard to SMPTE, or turn encryption off."))
         }
 
         // The planner holds no certificate chain — the caller attaches one.
@@ -564,7 +610,9 @@ public enum DCPExportPlanner {
             sourceComposition: sourceComposition,
             // Every sound on a reel is a track file now (Import Audio wraps
             // WAVs at import), so an OV can always be copied.
-            mediaMode: isVF ? .reference : .copy,
+            mediaMode: isVF ? .reference
+                : encryption.mediaMode(chosen: .copy, enforcesBv21: false,
+                                       essenceIsAllLinked: false, hasSourceMedia: true),
             versions: versions,
             frameRate: frameRate,
             // A generated silent track must be as wide as the container the
@@ -575,14 +623,15 @@ public enum DCPExportPlanner {
                 ? (project.audioRouting?.containerChannelCount(for: project.profile)
                    ?? project.packaging.silentChannels) : nil,
             metadata: compositionMetadata(from: project, composition: first,
-                                          packageName: packageName),
-            encrypt: project.packaging.encrypt)
+                                          packageName: packageName, sound: plannedSound(first)),
+            encrypt: encryption.isEncrypting)
         request.ratings = ratings(from: project.cplMetadata)
         // The first CPL's metadata under the name IT is written with — the
         // active area follows that name, not the package folder's.
         if let firstVersion = request.versions.first {
             request.versions[0].metadata = compositionMetadata(
-                from: project, composition: first, packageName: firstVersion.cplName)
+                from: project, composition: first, packageName: firstVersion.cplName,
+                sound: plannedSound(first))
         }
         // Every CPL after the first states its own ratings and ST 429-16
         // metadata — they are per composition playlist, not per package. Its
@@ -603,7 +652,8 @@ public enum DCPExportPlanner {
             request.versions[index].ratings = ratings(from: own)
             request.versions[index].metadata = compositionMetadata(
                 from: project, composition: composition,
-                packageName: request.versions[index].cplName)
+                packageName: request.versions[index].cplName,
+                sound: plannedSound(composition))
         }
         request.profile = project.profile
         // The label the operator (or the imported CPL) states. Nil keeps the
@@ -657,6 +707,7 @@ public enum DCPExportPlanner {
         let blockers = undeliverable + overruns.map(\.message)
 
         return .success(Plan(request: request, warnings: warnings, blockers: blockers,
+                             refusals: refusals,
                              signingWarning: signingWarning, locations: locations))
     }
 
@@ -1035,7 +1086,8 @@ public enum DCPExportPlanner {
     public static func compositionMetadata(from project: DCPProject,
                                            composition: DCPComposition?,
                                            packageName: String,
-                                           fallbackAspectField: String? = nil) -> DCPPackageWriter.CompositionMetadata {
+                                           fallbackAspectField: String? = nil,
+                                           sound: DCPSoundInputs = DCPSoundInputs()) -> DCPPackageWriter.CompositionMetadata {
         let metadata = project.cplMetadata(for: composition?.uuid)
         // The name the CPL is written under decides the active area, so it is
         // the one handed in — not the composition's title, which an export
@@ -1046,7 +1098,9 @@ public enum DCPExportPlanner {
                                  fallbackAspectField: fallbackAspectField)
         var result = baseCompositionMetadata(metadata, project: project,
                                              packageName: packageName, areas: areas)
-        result.mainSoundSampleRateHz = metadata.mainSoundSampleRateHz
+        let statement = DCPSoundStatement.resolve(project: project, metadata: metadata, inputs: sound)
+        result.mainSoundConfig = statement.configuration
+        result.mainSoundSampleRateHz = statement.sampleRateHz
         // The subtitle track's own language is written first by the writer;
         // these are the ones the composition ADDS to it. `mainSubtitleLanguages`
         // is deliberately not among them: it is filled at import from the
@@ -1062,23 +1116,16 @@ public enum DCPExportPlanner {
     ) -> DCPPackageWriter.CompositionMetadata {
         return DCPPackageWriter.CompositionMetadata(
             fullContentTitle: metadata.contentTitleText ?? packageName,
-            releaseTerritory: DCPPackageWriter.CompositionMetadata
-                .releaseTerritory(isdcf: metadata.releaseTerritory),
+            // AlphaShared's writer rule: the stored value trimmed, a registry
+            // name code written as its CPL tag (INT as 001, UK as GB); any
+            // other misspelling is flagged in the Metadata tab, not rewritten.
+            releaseTerritory: DCPReleaseTerritory.written(metadata.releaseTerritory),
             versionNumber: metadata.versionNumber,
             chain: metadata.chain,
             distributor: metadata.distributor,
             facility: metadata.facility,
             luminanceFootLamberts: metadata.luminanceFootLamberts ?? 14,
-            // The routing wins over the hand-picked metadata value: RDD 52
-            // §10.3.1 makes the layout a project-level invariant, so the CPL
-            // must describe the routing, never a possibly-stale picker choice.
-            mainSoundConfig: project.audioRouting?.mainSoundConfiguration(for: project.profile)
-                ?? metadata.mainSoundConfiguration
-                ?? (project.packaging.addSilentAudio
-                    ? DCPPackageWriter.CompositionMetadata.soundConfig(
-                        channels: project.audioRouting?.containerChannelCount(for: project.profile)
-                            ?? project.packaging.silentChannels)
-                    : nil),
+            // The sound is DCPSoundStatement's, set by the caller.
             pictureWidth: areas.storedWidth,
             pictureHeight: areas.storedHeight,
             activePictureWidth: areas.activeWidth,

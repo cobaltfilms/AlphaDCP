@@ -81,12 +81,14 @@ struct PaneTabBar<Trailing: View>: View {
     @ViewBuilder var trailing: Trailing
 
     /// Where the chip row is inside the scrolling strip, and how wide the
-    /// strip is. Only to know at which ends chips are hidden — see `edgeFade`.
+    /// strip is. Only to know at which ends chips are hidden — see
+    /// `ScrollEdgeFade`.
     @State private var rowFrame: CGRect = .zero
     @State private var stripWidth: CGFloat = 0
+    /// Each chip's width, so a tab brought into view never leaves the one
+    /// at the leading edge cut in half (see `reveal`).
+    @State private var chipWidths: [Int: CGFloat] = [:]
 
-    /// How far the scrolling row fades out at an end that hides chips.
-    private static var fade: CGFloat { 12 }
     private static var stripSpace: String { "PaneTabBar.strip" }
 
     var body: some View {
@@ -118,6 +120,12 @@ struct PaneTabBar<Trailing: View>: View {
                 let tab = tabs[index]
                 PaneTabChip(title: tab.title, isSelected: tab.isSelected,
                             isDisabled: tab.isDisabled, help: tab.help, action: tab.action)
+                    .background {
+                        GeometryReader { chip in
+                            Color.clear.preference(key: PaneTabChipWidthsKey.self,
+                                                   value: [index: chip.size.width])
+                        }
+                    }
                     .id(index)
             }
         }
@@ -147,33 +155,14 @@ struct PaneTabBar<Trailing: View>: View {
                 }
                 .onPreferenceChange(PaneTabRowFrameKey.self) { rowFrame = $0 }
                 .onPreferenceChange(PaneTabStripWidthKey.self) { stripWidth = $0 }
-                .mask { edgeFade }
+                .onPreferenceChange(PaneTabChipWidthsKey.self) { chipWidths = $0 }
+                .mask { ScrollEdgeFade(rowFrame: rowFrame, stripWidth: stripWidth) }
                 .onAppear { reveal(selectedIndex, with: proxy) }
                 .onChange(of: selectedIndex) { _, index in
                     withAnimation(.easeOut(duration: 0.15)) { reveal(index, with: proxy) }
                 }
             }
             allTabsMenu
-        }
-    }
-
-    /// The strip fades out at an end that hides chips, and only there. A chip
-    /// cut mid-word reads as a broken title; faded, it reads as a row that
-    /// goes on. An end with nothing beyond it is left sharp — a fade there
-    /// would promise more tabs where there are none, and soften the edge of a
-    /// selected chip resting against it.
-    private var edgeFade: some View {
-        // Half a point of slack: the row rests on fractional offsets.
-        let hidesLeading = rowFrame.minX < -0.5
-        let hidesTrailing = rowFrame.maxX > stripWidth + 0.5
-        return HStack(spacing: 0) {
-            LinearGradient(colors: [hidesLeading ? .clear : .black, .black],
-                           startPoint: .leading, endPoint: .trailing)
-                .frame(width: Self.fade)
-            Color.black
-            LinearGradient(colors: [.black, hidesTrailing ? .clear : .black],
-                           startPoint: .leading, endPoint: .trailing)
-                .frame(width: Self.fade)
         }
     }
 
@@ -202,21 +191,99 @@ struct PaneTabBar<Trailing: View>: View {
 
     private func reveal(_ index: Int?, with proxy: ScrollViewProxy) {
         guard let index, tabs.indices.contains(index) else { return }
-        // No anchor: scrolled only as far as it takes. Centring the selected
-        // chip cut the first one in half on a row that was already showing
-        // the selection whole.
-        proxy.scrollTo(index)
+        // Scrolled only as far as it takes, and to a chip's edge: scrolled
+        // just far enough to show a tab beyond the trailing end, the strip
+        // left the one at its leading end cut mid-word ("IÉTADONNÉES").
+        switch PaneTabReveal.target(of: index, widths: tabs.indices.map { chipWidths[$0] ?? 0 },
+                                    rowMinX: rowFrame.minX, stripWidth: stripWidth) {
+        case .none: break
+        case .leading(let first): proxy.scrollTo(first, anchor: .leading)
+        case .unmeasured: proxy.scrollTo(index)
+        }
     }
 }
 
-/// The chip row's frame inside the scrolling strip.
-private struct PaneTabRowFrameKey: PreferenceKey {
+/// Where a scrolling tab bar scrolls to show a tab (`PaneTabBar.reveal`).
+enum PaneTabReveal {
+    enum RevealTarget: Equatable {
+        /// Already wholly in view.
+        case none
+        /// Scroll this chip to the leading edge.
+        case leading(Int)
+        /// Widths not known yet: scroll as little as it takes.
+        case unmeasured
+    }
+
+    /// Where to scroll to show chip `index` whole: nowhere if it already
+    /// is; it at the leading edge if it is cut there; else the first chip
+    /// from which every chip up to it fits, at the leading edge — so the
+    /// chip at that edge is whole too.
+    static func target(of index: Int, widths: [CGFloat], rowMinX: CGFloat,
+                       stripWidth: CGFloat) -> RevealTarget {
+        guard widths.indices.contains(index), stripWidth > 0,
+              !widths.contains(where: { $0 <= 0 }) else { return .unmeasured }
+        let minX = rowMinX + widths[..<index].reduce(0, +)
+        let maxX = minX + widths[index]
+        if minX >= -0.5, maxX <= stripWidth + 0.5 { return .none }
+        if minX < -0.5 { return .leading(index) }
+        var first = index
+        var used = widths[index]
+        while first > 0, used + widths[first - 1] <= stripWidth + 0.5 {
+            first -= 1
+            used += widths[first]
+        }
+        return .leading(first)
+    }
+}
+
+/// Each chip's width in a pane tab bar, by index.
+struct PaneTabChipWidthsKey: PreferenceKey {
+    static var defaultValue: [Int: CGFloat] { [:] }
+    static func reduce(value: inout [Int: CGFloat], nextValue: () -> [Int: CGFloat]) {
+        value.merge(nextValue()) { $1 }
+    }
+}
+
+/// The mask of a sideways-scrolling row of tabs — the pane tab bars' and the
+/// CPL tabs'.
+///
+/// The strip fades out at an end that hides tabs, and only there. A tab cut
+/// mid-word reads as a broken title; faded, it reads as a row that goes on.
+/// An end with nothing beyond it is left sharp — a fade there would promise
+/// more tabs where there are none, and soften the edge of a selected tab
+/// resting against it.
+struct ScrollEdgeFade: View {
+    /// The row's frame in the scrolling strip's coordinates.
+    let rowFrame: CGRect
+    let stripWidth: CGFloat
+
+    /// How far the scrolling row fades out at an end that hides tabs.
+    static var fade: CGFloat { 12 }
+
+    var body: some View {
+        // Half a point of slack: the row rests on fractional offsets.
+        let hidesLeading = rowFrame.minX < -0.5
+        let hidesTrailing = rowFrame.maxX > stripWidth + 0.5
+        return HStack(spacing: 0) {
+            LinearGradient(colors: [hidesLeading ? .clear : .black, .black],
+                           startPoint: .leading, endPoint: .trailing)
+                .frame(width: Self.fade)
+            Color.black
+            LinearGradient(colors: [.black, hidesTrailing ? .clear : .black],
+                           startPoint: .leading, endPoint: .trailing)
+                .frame(width: Self.fade)
+        }
+    }
+}
+
+/// The tab row's frame inside a scrolling strip.
+struct PaneTabRowFrameKey: PreferenceKey {
     static var defaultValue: CGRect { .zero }
     static func reduce(value: inout CGRect, nextValue: () -> CGRect) { value = nextValue() }
 }
 
-/// The width of the scrolling strip.
-private struct PaneTabStripWidthKey: PreferenceKey {
+/// The width of a scrolling strip.
+struct PaneTabStripWidthKey: PreferenceKey {
     static var defaultValue: CGFloat { 0 }
     static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) { value = nextValue() }
 }

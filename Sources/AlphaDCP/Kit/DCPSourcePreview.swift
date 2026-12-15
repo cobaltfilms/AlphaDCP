@@ -22,13 +22,47 @@ import AlphaSubDCPNaming
 // a cache with limits (`sweep`): "Caches, which the system may purge" was
 // the whole policy until 2026-12-08, when one Mac held 15 GB of previews of
 // sources from projects long closed, two of them the same 8 GB file linked
-// twice.
+// twice. How long they live and where they are is Settings ▸ General ▸
+// Caches (`CacheSettings`).
 
 public enum DCPSourcePreview {
 
+    /// `~/Library/Caches/AlphaDCP/SourcePreview`: where previews are unless
+    /// another folder was chosen, and where they go while it is away.
     public static var defaultCache: URL {
-        FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("AlphaDCP/SourcePreview", isDirectory: true)
+        CacheLocation.previewCache(under: CacheLocation.systemCaches)
+    }
+
+    /// Where previews are read and written now: the last location
+    /// `CacheLocationMonitor` resolved, read without touching the disk, so
+    /// starting playback never waits on a chosen folder's disk.
+    public static var activeCache: URL {
+        CacheLocationMonitor.shared.current.previewCache
+    }
+
+    /// Every preview folder a sweep looks at now: the default one first,
+    /// then the active one if it is another. From `CacheLocationMonitor`'s
+    /// last answer: nothing waits on a chosen folder's disk to learn where
+    /// it is, and the default folder is never behind it in the queue.
+    public static var knownCaches: [URL] {
+        knownCaches(active: activeCache, default: defaultCache)
+    }
+
+    static func knownCaches(active: URL, default fallback: URL) -> [URL] {
+        active.standardizedFileURL == fallback.standardizedFileURL ? [fallback] : [fallback, active]
+    }
+
+    /// A name this app gives a preview: `<source uuid>-<16 hex digits>.mxf`.
+    /// Only such files are ever removed from a preview folder by a sweep —
+    /// whatever else is in it, put there by someone else, stays.
+    public static func isPreviewName(_ name: String) -> Bool {
+        name.range(of: #"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}-[0-9a-f]{16}\.mxf$"#,
+                   options: .regularExpression) != nil
+    }
+
+    /// The scratch a preview being written leaves: `prep-…` and `….partial`.
+    public static func isScratchName(_ name: String) -> Bool {
+        name.hasPrefix("prep-") || name.hasSuffix(".partial")
     }
 
     /// Playback and the waveform can both ask for the same preview at once;
@@ -45,7 +79,7 @@ public enum DCPSourcePreview {
     /// Whether playing `composition` would first have to write a preview — for
     /// saying so before a feature-length wait.
     public static func needsWriting(_ composition: DCPComposition, project: DCPProject,
-                                    cache: URL = defaultCache) -> Bool {
+                                    cache: URL = activeCache) -> Bool {
         var seen = Set<UUID>()
         for reel in composition.reels {
             guard let ref = reel.sound, let id = ref.sourceTrackID, seen.insert(id).inserted,
@@ -60,7 +94,7 @@ public enum DCPSourcePreview {
 
     /// `composition` as playback and the waveform read it.
     public static func playable(_ composition: DCPComposition, project: DCPProject,
-                                cache: URL = defaultCache,
+                                cache: URL = activeCache,
                                 progress: @escaping (String, Double) -> Void = { _, _ in }) throws -> DCPComposition {
         guard needsPreview(composition) else { return composition }
         var result = composition
@@ -126,7 +160,9 @@ public enum DCPSourcePreview {
             return (url, plan.durationFrames)
         }
 
-        try FileManager.default.createDirectory(at: cache, withIntermediateDirectories: true)
+        // Owner-only: a chosen folder may be on a scratch disk other
+        // accounts can read, and a preview is a feature's sound.
+        try PrivateFiles.ensureDirectory(cache)
         let scratch = cache.appendingPathComponent("prep-\(UUID().uuidString)", isDirectory: true)
         defer { try? FileManager.default.removeItem(at: scratch) }
         // Written beside its final name and moved into place, so an interrupted
@@ -147,31 +183,88 @@ public enum DCPSourcePreview {
         prune(source: source.id, keeping: url, cache: cache)
         try FileManager.default.moveItem(at: partial, to: url)
         // A new preview is the moment the cache grows past its limits.
-        sweep(cache: cache, keeping: url)
+        sweep(cache: cache, keeping: url, policy: CacheSettings.load().policy)
         return (url, plan.durationFrames)
     }
 
-    /// Previews unused for two weeks go, then the least recently used until
-    /// the folder is under 15 GB (`DiskCacheJanitor.Policy.mediaDefault`).
-    /// `prep-` and `.partial` scratch is `ExportScratch.sweepOrphans`'s.
+    /// Previews unused for `policy.maxAge` go, then the least recently used
+    /// until the previews total under `policy.maxBytes` — the settings'
+    /// choice, passed by the callers; two weeks and 15 GB by default.
+    ///
+    /// Done here rather than by `DiskCacheJanitor.sweep`, which removes any
+    /// entry of the folder: only regular files with a preview's name are
+    /// looked at, counted or removed, and nothing at all is done in a folder
+    /// that is, or sits in, a link (`CacheLocation.isSafeFolder`). `prep-` and
+    /// `.partial` scratch is `ExportScratch.sweepOrphans`'s.
     @discardableResult
-    public static func sweep(cache: URL = defaultCache, keeping url: URL? = nil,
+    public static func sweep(cache: URL = activeCache, keeping url: URL? = nil,
                              policy: DiskCacheJanitor.Policy = .mediaDefault,
                              now: Date = Date()) -> DiskCacheJanitor.Result {
-        DiskCacheJanitor.sweep(cache, policy: policy, now: now) { entry in
-            let name = entry.lastPathComponent
-            return entry.lastPathComponent == url?.lastPathComponent
-                || name.hasPrefix("prep-") || name.hasSuffix(".partial")
+        var result = DiskCacheJanitor.Result()
+        let previews = ownFiles(in: cache, matching: isPreviewName).filter { !$0.isDirectory }
+        guard !previews.isEmpty else { return result }
+        var total = previews.reduce(Int64(0)) { $0 + $1.bytes }
+        var survivors: [OwnFile] = []
+        for entry in previews {
+            if entry.url.lastPathComponent != url?.lastPathComponent,
+               now.timeIntervalSince(entry.used) > policy.maxAge, remove(entry.url) {
+                result.removedEntries += 1
+                result.freedBytes += entry.bytes
+                total -= entry.bytes
+            } else {
+                survivors.append(entry)
+            }
         }
+        for entry in survivors.sorted(by: { $0.used < $1.used }) where total > policy.maxBytes {
+            guard now.timeIntervalSince(entry.used) > policy.recentGrace else { break }
+            guard entry.url.lastPathComponent != url?.lastPathComponent else { continue }
+            if remove(entry.url) {
+                result.removedEntries += 1
+                result.freedBytes += entry.bytes
+                total -= entry.bytes
+            }
+        }
+        return result
+    }
+
+    struct OwnFile {
+        let url: URL
+        let used: Date
+        let bytes: Int64
+        let isDirectory: Bool
+    }
+
+    /// The entries of `folder` this app made, by name, that are what they
+    /// claim to be: never a link, whatever it is named. Empty when the
+    /// folder itself is not safe to sweep.
+    static func ownFiles(in folder: URL, matching matches: (String) -> Bool) -> [OwnFile] {
+        guard CacheLocation.isSafeFolder(folder),
+              let names = try? FileManager.default.contentsOfDirectory(atPath: folder.path) else { return [] }
+        var files: [OwnFile] = []
+        for name in names where matches(name) {
+            let url = folder.appendingPathComponent(name)
+            guard let attributes = try? FileManager.default.attributesOfItem(atPath: url.path),
+                  let type = attributes[.type] as? FileAttributeType,
+                  type == .typeRegular || type == .typeDirectory else { continue }
+            let used = attributes[.modificationDate] as? Date ?? .distantPast
+            let bytes = Int64((try? url.resourceValues(forKeys: [.totalFileAllocatedSizeKey]))?
+                .totalFileAllocatedSize ?? 0)
+            files.append(OwnFile(url: url, used: used, bytes: bytes, isDirectory: type == .typeDirectory))
+        }
+        return files
+    }
+
+    private static func remove(_ url: URL) -> Bool {
+        (try? FileManager.default.removeItem(at: url)) != nil
     }
 
     /// One preview per source: an older one is a layout or a file that no
     /// longer exists in the project.
     private static func prune(source id: UUID, keeping url: URL, cache: URL) {
         let prefix = id.uuidString.lowercased()
-        guard let names = try? FileManager.default.contentsOfDirectory(atPath: cache.path) else { return }
-        for name in names where name.hasPrefix(prefix) && name != url.lastPathComponent {
-            try? FileManager.default.removeItem(at: cache.appendingPathComponent(name))
+        for file in ownFiles(in: cache, matching: isPreviewName)
+        where file.url.lastPathComponent.hasPrefix(prefix) && file.url.lastPathComponent != url.lastPathComponent {
+            _ = remove(file.url)
         }
     }
 }

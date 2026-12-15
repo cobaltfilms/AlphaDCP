@@ -35,13 +35,17 @@ enum NamingRules {
         ]
     }
 
-    /// The DCNC language field's subtitle half, uppercased, for a CPL — or nil
-    /// when the name does not state one.
-    private static func namedSubtitleLanguage(_ cpl: ParsedCPL) -> String? {
+    /// The subtitle codes of a CPL's DCNC language field, upper-cased — `["FR"]`
+    /// for `EN-FR`, `["FR", "NL"]` for `EN-FR-NL` or `EN-FR+NL`, `["XX"]` for
+    /// none — and the subtitle part as the name writes it, for messages. nil
+    /// when the name states no language field.
+    private static func namedSubtitles(_ cpl: ParsedCPL) -> (display: String, codes: [String])? {
         guard let title = cpl.contentTitleText, !title.isEmpty else { return nil }
-        guard let code = ISDCFNameParser.parse(title).subtitleLanguage,
-              !code.isEmpty else { return nil }
-        return code.uppercased()
+        let parsed = ISDCFNameParser.parse(title)
+        let codes = parsed.subtitleLanguages.filter { !$0.isEmpty }
+        guard !codes.isEmpty else { return nil }
+        let display = parsed.subtitleField?.uppercased() ?? codes.joined(separator: "+")
+        return (display, codes)
     }
 
     /// ISDCF: the subtitle half of the language field is `XX` when the
@@ -64,11 +68,12 @@ enum NamingRules {
         func check(_ ctx: PackageContext) -> [Finding] {
             var out: [Finding] = []
             for cpl in ctx.cpls {
-                guard let named = NamingRules.namedSubtitleLanguage(cpl) else { continue }
+                guard let (named, codes) = NamingRules.namedSubtitles(cpl) else { continue }
+                let saysNone = codes == ["XX"]
                 let subtitles = cpl.reels.flatMap(\.timedText)
                 let hasSubtitles = !subtitles.isEmpty
 
-                if named == "XX", hasSubtitles {
+                if saysNone, hasSubtitles {
                     let reels = cpl.reels.enumerated()
                         .filter { !$0.element.timedText.isEmpty }
                         .map { "reel \($0.offset + 1)" }
@@ -79,7 +84,7 @@ enum NamingRules {
                         detail: "\(cpl.contentTitleText ?? "")\nSubtitles in \(reels). "
                               + "Rename the package to the subtitle language, or remove the subtitles.",
                         cplID: cpl.id))
-                } else if named != "XX", !hasSubtitles {
+                } else if !saysNone, !hasSubtitles {
                     out.append(Finding(
                         ruleID: id, clause: clause, severity: .error,
                         message: "The name says the subtitles are “\(named)” but this composition carries none.",
@@ -128,7 +133,9 @@ enum NamingRules {
         func check(_ ctx: PackageContext) -> [Finding] {
             var out: [Finding] = []
             for cpl in ctx.cpls {
-                guard let named = NamingRules.namedSubtitleLanguage(cpl), named != "XX"
+                // Compared per code: an asset agrees with the name when it is
+                // one of the field's subtitle languages (`EN-FR-NL` names two).
+                guard let (named, codes) = NamingRules.namedSubtitles(cpl), codes != ["XX"]
                 else { continue }
                 for (index, reel) in cpl.reels.enumerated() {
                     for asset in reel.timedText {
@@ -137,11 +144,13 @@ enum NamingRules {
                         guard let raw = asset.language, !raw.isEmpty else { continue }
                         let declared = (ISDCFLanguageTable.dcnc(forBCP47: raw)
                                         ?? raw.uppercased())
-                        guard declared != named else { continue }
+                        guard !codes.contains(declared) else { continue }
 
-                        let namedBase = NamingRules.baseLanguage(ofDCNC: named)
                         let declaredBase = NamingRules.baseLanguage(ofBCP47: raw)
-                        if namedBase != declaredBase {
+                        let sameBase = codes.contains {
+                            NamingRules.baseLanguage(ofDCNC: $0) == declaredBase
+                        }
+                        if !sameBase {
                             // Wrong language outright — the audience gets
                             // subtitles in a language nobody ordered.
                             out.append(Finding(

@@ -135,6 +135,15 @@ func reelTimelineInsertionIndex(ranges: [(start: Double, end: Double)], at t: Do
     return ranges.count
 }
 
+// MARK: - The cut's symbol
+
+/// The cut, one symbol wherever it is offered: the timeline's razor tool and
+/// the Composition pane's Split are the same edit, so they look the same
+/// (#15).
+enum CutSymbol {
+    static let name = "scissors"
+}
+
 // MARK: - Sound analysis status
 
 /// Where the sound lane's analysis is, from `TimelineWaveformStore`: the lane
@@ -275,6 +284,19 @@ struct ReelTimelineView: View {
     /// new `requiredHeight` so the host can resize the container. Optional —
     /// without it the view still updates its `intrinsicContentSize`.
     var onTimelineHeightChange: ((CGFloat) -> Void)? = nil
+    /// What each reel's slots hold, under the Bin's names, one entry per reel
+    /// (`DCPProject.essences(of:)`). The clips are labelled with the names;
+    /// empty, or a count that does not match, labels them by id as before.
+    var reelEssences: [DCPReelEssences] = []
+    /// The pointer moved onto an essence that has a Bin row (its id), or off
+    /// every one (nil). Fired on a change only, never per mouse move.
+    var onHoverEssence: ((UUID?) -> Void)? = nil
+    /// A click on an essence that has a Bin row, with the selection tool.
+    /// The click still moves the playhead as it always did.
+    var onSelectEssence: ((UUID) -> Void)? = nil
+    /// "Inspect" in the context menu of an essence that has a Bin row: show
+    /// what that file is, in the inspector, in one gesture.
+    var onInspectEssence: ((UUID) -> Void)? = nil
 
     @StateObject private var control = ReelTimelineControlState()
     /// True while the canvas holds the keyboard, so the whole pane — control
@@ -318,6 +340,10 @@ struct ReelTimelineView: View {
                 onRemoveReel: onRemoveReel,
                 onAddReel: onAddReel,
                 onTimelineHeightChange: onTimelineHeightChange,
+                reelEssences: reelEssences,
+                onHoverEssence: onHoverEssence,
+                onSelectEssence: onSelectEssence,
+                onInspectEssence: onInspectEssence,
                 onActiveChange: { hasKeyboard = $0 },
                 control: control)
             .onChange(of: control.tool) { newTool in
@@ -332,7 +358,8 @@ struct ReelTimelineView: View {
     private var controlBar: some View {
         HStack(spacing: 8) {
             // Icons, not words (user feedback): a mouse cursor for Select,
-            // a razor blade for Razor. Tooltips name the tool and its key.
+            // scissors for Razor — the Composition pane's Split, which is the
+            // same edit (#15). Tooltips name the tool and its key.
             // Console keys, not a system segmented control — see
             // `ConsoleKeyStyle` for what that control did to a file dialog.
             ConsoleKeyGroup {
@@ -345,8 +372,7 @@ struct ReelTimelineView: View {
                 .accessibilityLabel(Text("Selection tool (V)"))
                 .accessibilityAddTraits(control.tool == .selection ? .isSelected : [])
                 Button { control.tool = .razor } label: {
-                    Image(nsImage: ReelTimelineNSView.razorToolImage)
-                        .renderingMode(.template)
+                    Image(systemName: CutSymbol.name)
                 }
                 .buttonStyle(ConsoleKeyStyle(isOn: control.tool == .razor, width: 30, height: 22,
                                              isChoice: true))
@@ -453,6 +479,10 @@ private struct ReelTimelineCanvasRepresentable: NSViewRepresentable {
     var onRemoveReel: (Int) -> Void
     var onAddReel: () -> Void
     var onTimelineHeightChange: ((CGFloat) -> Void)?
+    var reelEssences: [DCPReelEssences]
+    var onHoverEssence: ((UUID?) -> Void)?
+    var onSelectEssence: ((UUID) -> Void)?
+    var onInspectEssence: ((UUID) -> Void)?
     /// True while the timeline holds the keyboard — drives the active-region ring.
     var onActiveChange: ((Bool) -> Void)? = nil
 
@@ -513,6 +543,10 @@ private struct ReelTimelineCanvasRepresentable: NSViewRepresentable {
         nsView.onRemoveReel = onRemoveReel
         nsView.onAddReel = onAddReel
         nsView.onTimelineHeightChange = onTimelineHeightChange
+        nsView.reelEssences = reelEssences
+        nsView.onHoverEssence = onHoverEssence
+        nsView.onSelectEssence = onSelectEssence
+        nsView.onInspectEssence = onInspectEssence
         nsView.onZoomPan = { start, duration in
             $visibleStart.wrappedValue = start
             $visibleDuration.wrappedValue = duration
@@ -576,6 +610,22 @@ final class ReelTimelineNSView: NSView {
     var onSelectionChange: ((Set<Int>) -> Void)?
     /// Lane-height drags report the new wanted height so the host can resize.
     var onTimelineHeightChange: ((CGFloat) -> Void)?
+    /// Each reel's essences under the Bin's names (see `ReelTimelineView`).
+    /// Set on every SwiftUI update; compared here, once, so the follow —
+    /// which recomputes the signatures every frame — hashes a counter and not
+    /// every name.
+    var reelEssences: [DCPReelEssences] = [] {
+        didSet { if reelEssences != oldValue { essencesRevision &+= 1 } }
+    }
+    private var essencesRevision = 0
+    var onHoverEssence: ((UUID?) -> Void)?
+    var onSelectEssence: ((UUID) -> Void)?
+    var onInspectEssence: ((UUID) -> Void)?
+    /// The Bin row last reported under the pointer, so a report is made on a
+    /// change and not on every mouse move.
+    private var reportedHoverEssence: UUID?
+    /// Clip names fitted to their clips (`TimelineLabelFitter`).
+    private lazy var labelFitter = TimelineLabelFitter(font: style.clipLabelFont)
 
     private var currentTime: Double = 0
     /// Paced by the display (see `startTimer`).
@@ -912,13 +962,12 @@ final class ReelTimelineNSView: NSView {
         }
     }
 
-    /// The razor blade glyph, shared by the razor cursor and the Razor
-    /// segment of the control bar. macOS has no razor NSCursor and SF Symbols
-    /// has no razor blade either ("scissors" reads as the wrong tool), so we
-    /// draw the same 16×16 blade for both.
-    /// - Parameter template: true for the toolbar image (black silhouette,
-    ///   `isTemplate` set so SwiftUI tints it like a symbol); false for the
-    ///   cursor (white blade with a dark outline, visible on any content).
+    /// The razor blade glyph of the razor cursor. macOS has no razor
+    /// NSCursor, so we draw a 16×16 blade. The control bar's Razor key shows
+    /// `CutSymbol` instead, the symbol of the Composition pane's Split (#15).
+    /// - Parameter template: true for a black silhouette with `isTemplate`
+    ///   set; false for the cursor (white blade with a dark outline, visible
+    ///   on any content).
     static func drawRazorBladeImage(template: Bool) -> NSImage {
         let size = NSSize(width: 16, height: 16)
         let img = NSImage(size: size)
@@ -960,9 +1009,6 @@ final class ReelTimelineNSView: NSView {
         img.unlockFocus()
         return img
     }
-
-    /// The control bar's Razor segment image.
-    static let razorToolImage: NSImage = drawRazorBladeImage(template: true)
 
     /// macOS has no razor NSCursor — use the blade, hot spot on the cutting
     /// tip (the exact cut point).
@@ -1326,6 +1372,8 @@ final class ReelTimelineNSView: NSView {
             h.combine(cue.end)
         }
         h.combine(cueTextsForTimeline)
+        // The clips' names: a rename in the Bin relabels them.
+        h.combine(essencesRevision)
         h.combine(selection.sorted())
         // The lane's status note: what it says changes with each percent.
         h.combine(soundStatusText)
@@ -1647,7 +1695,10 @@ final class ReelTimelineNSView: NSView {
             return
         }
 
-        // 2. Ruler or empty lane space: seek and scrub the playhead.
+        // 2. Ruler or a lane: seek and scrub the playhead. A click on an
+        //    essence also selects it in the Assets (#30) — and still moves
+        //    the playhead, as it always did.
+        if let id = essence(at: pt)?.binItemID { onSelectEssence?(id) }
         dragging = .playhead
         scrubTo(pt)
         needsDisplay = true
@@ -1760,6 +1811,7 @@ final class ReelTimelineNSView: NSView {
     }
 
     override func mouseExited(with event: NSEvent) {
+        reportHoveredEssence(nil)
         hoveredReel = nil
         razorGuideX = nil
         toolTip = nil
@@ -1794,6 +1846,14 @@ final class ReelTimelineNSView: NSView {
                 }
             }
         }
+        // An essence under the pointer lights its row in the Assets (#30),
+        // and is named in the tooltip. Not with the razor: there a click cuts.
+        var hoveredEssence: DCPReelEssence?
+        if !razorActive, newHoveredReel == nil, pt.x >= Self.headerWidth {
+            hoveredEssence = essence(at: pt)
+            if newToolTip == nil, let name = hoveredEssence?.name, !name.isEmpty { newToolTip = name }
+        }
+        reportHoveredEssence(hoveredEssence?.binItemID)
         if newHoveredReel != hoveredReel {
             hoveredReel = newHoveredReel
             needsDisplay = true
@@ -1814,6 +1874,19 @@ final class ReelTimelineNSView: NSView {
 
     override func rightMouseDown(with event: NSEvent) {
         let pt = convert(event.locationInWindow, from: nil)
+        // A clip on an essence lane: "Inspect", what the navigator's outline
+        // of CPLs did on a click of a reel's slot before it went.
+        if let id = essence(at: pt)?.binItemID, let onInspectEssence {
+            let box = MenuActionBox { onInspectEssence(id) }
+            let inspect = NSMenuItem(title: String(localized: "Inspect"),
+                                     action: #selector(MenuActionBox.run), keyEquivalent: "")
+            inspect.target = box
+            inspect.representedObject = box
+            let menu = NSMenu()
+            menu.addItem(inspect)
+            NSMenu.popUpContextMenu(menu, with: event, for: self)
+            return
+        }
         guard pt.x >= Self.headerWidth, totalDuration > 1e-6,
               laneRect(.reels).contains(pt) else {
             super.rightMouseDown(with: event)
@@ -2720,6 +2793,7 @@ final class ReelTimelineNSView: NSView {
         drawReelsLane(in: c)
         drawPictureLabels(in: c)
         drawSoundEmptySlots(in: c)
+        drawSoundLabels(in: c)
         drawSoundStatus(in: c)
         drawSubtitleLane(in: c)
         drawMarkersLane(in: c)
@@ -2787,12 +2861,61 @@ final class ReelTimelineNSView: NSView {
                 TimelineLaneTrack.drawEmpty(in: c, rect: frame, emphasised: differentiateWithoutColor, style: style)
                 continue
             }
-            TimelineClip.drawLabel(in: c, frame: frame, text: Self.shortID(picture.uuid),
+            TimelineClip.drawLabel(in: c, frame: frame,
+                                   label: clipLabel(essence(.picture, reel: i)?.name ?? Self.shortID(picture.uuid),
+                                                    reel: r),
                                    background: style.picture, ink: style.pictureInk, style: style)
         }
     }
 
-    /// "2c7f8d71": how a track file is named on a timeline.
+    // MARK: Essences (#30)
+
+    /// What `slot` of reel `index` holds, as the Bin names it — nil when the
+    /// host gave no essences, or not one per reel.
+    private func essence(_ slot: DCPEssenceSlot, reel index: Int) -> DCPReelEssence? {
+        guard let c = composition, reelEssences.count == c.reels.count,
+              reelEssences.indices.contains(index) else { return nil }
+        return reelEssences[index][slot]
+    }
+
+    /// The essence lane under `pt`.
+    private func essenceSlot(at pt: NSPoint) -> DCPEssenceSlot? {
+        if laneRect(.picture).contains(pt) { return .picture }
+        if laneRect(.sound).contains(pt) { return .sound }
+        if laneRect(.subtitle).contains(pt) { return .subtitle }
+        return nil
+    }
+
+    /// The essence on the clip under `pt`, if there is one.
+    private func essence(at pt: NSPoint) -> DCPReelEssence? {
+        guard pt.x >= Self.headerWidth, totalDuration > 1e-6, let slot = essenceSlot(at: pt),
+              let reel = hitTestReel(pt) else { return nil }
+        return essence(slot, reel: reel)
+    }
+
+    /// Tell the host which Bin row is under the pointer, on a change only.
+    private func reportHoveredEssence(_ id: UUID?) {
+        guard id != reportedHoverEssence else { return }
+        reportedHoverEssence = id
+        onHoverEssence?(id)
+    }
+
+    /// A name cut to fit the clip of reel range `r`: its WHOLE width, from
+    /// its length and the zoom, so scrolling (the follow, every frame while
+    /// playing) never refits it. The label tag's text room is the clip less
+    /// the gaps (1 pt either side) and the tag's 6 pt either side. Where only
+    /// part of the clip is on screen, the drawing cuts the label there.
+    private func clipLabel(_ name: String, reel r: (start: Double, end: Double)) -> TimelineFittedLabel {
+        let duration = effVisibleDuration
+        guard duration > 1e-9 else { return .empty }
+        let clipWidth = CGFloat((r.end - r.start) / duration) * timelineWidth
+        return labelFitter.fit(name, width: clipWidth - 14)
+    }
+
+    /// The fitter, for the tests that count its work.
+    var labelFitterForTests: TimelineLabelFitter { labelFitter }
+
+    /// "11111111": how a track file is named on a timeline.
     static func shortID(_ uuid: UUID) -> String {
         String(uuid.uuidString.lowercased().prefix(8))
     }
@@ -2964,6 +3087,26 @@ final class ReelTimelineNSView: NSView {
         }
     }
 
+    /// Each sound clip's name in a tag at its top-left, as the picture
+    /// clips have (sticky: clamped to the view). Where the first visible tag
+    /// ends is kept, so the analysis note starts after it.
+    private func drawSoundLabels(in c: CGContext) {
+        firstSoundLabelMaxX = nil
+        guard let comp = composition else { return }
+        let lane = track(.sound)
+        for (i, r) in reelRanges().enumerated() where comp.reels.indices.contains(i) {
+            guard let sound = comp.reels[i].sound, let clip = soundClipRect(r, lane: lane, space: viewSpace)
+            else { continue }
+            let label = clipLabel(essence(.sound, reel: i)?.name ?? Self.shortID(sound.uuid), reel: r)
+            TimelineClip.drawLabel(in: c, frame: clip, label: label, background: style.sound, ink: style.reelInk,
+                                   style: style)
+            if firstSoundLabelMaxX == nil, !label.text.isEmpty, clip.width >= 24 {
+                firstSoundLabelMaxX = clip.minX + min(label.width + 12, clip.width)
+            }
+        }
+    }
+    private var firstSoundLabelMaxX: CGFloat?
+
     /// What the sound lane says while it has no waveform: the analysis's
     /// progress, or why it failed. Nil once the peaks are in, or when there
     /// is no sound to analyse.
@@ -2993,8 +3136,11 @@ final class ReelTimelineNSView: NSView {
         let width = min(size.width + 12, max(0, lane.width - 16))
         let height = min(max(rowHeight, 1), TimelineDrawing.lineHeight(font) + 2)
         guard width > 24 else { return }
-        let plate = CGRect(x: lane.minX + 8, y: (rowTop + (rowHeight - height) / 2).rounded(.down),
-                           width: width, height: height)
+        // After the first clip's name tag, not under it.
+        let left = max(lane.minX + 8, (firstSoundLabelMaxX ?? 0) + 6)
+        let plate = CGRect(x: left, y: (rowTop + (rowHeight - height) / 2).rounded(.down),
+                           width: min(width, max(0, lane.maxX - 8 - left)), height: height)
+        guard plate.width > 24 else { return }
         c.addPath(CGPath(roundedRect: plate, cornerWidth: 2, cornerHeight: 2, transform: nil))
         c.setFillColor(style.soundClipFill.cgColor)
         c.fillPath()
@@ -3026,7 +3172,9 @@ final class ReelTimelineNSView: NSView {
                 TimelineClip.draw(in: c, frame: frame,
                                   fill: tone.mixed(0.22, over: TimelineDrawing.token(style.laneTrack)).nsColor,
                                   bar: style.subtitle)
-                TimelineClip.drawLabel(in: c, frame: frame, text: Self.shortID(subtitle.uuid),
+                TimelineClip.drawLabel(in: c, frame: frame,
+                                       label: clipLabel(essence(.subtitle, reel: i)?.name ?? Self.shortID(subtitle.uuid),
+                                                        reel: r),
                                        background: style.subtitle, ink: style.reelInk, style: style)
             }
             return

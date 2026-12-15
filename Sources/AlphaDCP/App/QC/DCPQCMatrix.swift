@@ -77,6 +77,9 @@ struct DCPQCMatrixState: Equatable {
     }
 
     var lights: [DCPQCFamily: Light] = [:]
+    /// Checks that failed, and checks with a warning — as the report and
+    /// the Quality Control tab count them (`QCWording`), not their messages:
+    /// one check failing on five files is one error.
     var errors = 0
     var warnings = 0
     /// False until a QC report describes the package.
@@ -88,8 +91,9 @@ struct DCPQCMatrixState: Equatable {
 
     init(report: DCPValidator.Report) {
         hasReport = true
-        errors = report.errors.count
-        warnings = report.warnings.count
+        let counts = QCWording.Counts(report: report)
+        errors = counts.failed
+        warnings = counts.warnings
         for check in report.checks {
             let family = DCPQCFamily.of(check)
             let light: Light
@@ -131,7 +135,6 @@ struct DCPQCMatrixView: View {
     var height: CGFloat = 26
     /// What a click does; nil where the matrix is only a readout.
     var onOpen: (() -> Void)? = nil
-
     /// The packages of this project: the one it was imported from, and the
     /// ones exported this session.
     private var projectPackages: Set<String> {
@@ -157,23 +160,16 @@ struct DCPQCMatrixView: View {
     }
 
     var body: some View {
-        let state = state
+        row(state)
+    }
+
+    /// One line, at its own width.
+    private func row(_ state: DCPQCMatrixState) -> some View {
         // Every light is a button: it shows that family of the report. The
         // total shows them all.
         HStack(spacing: compact ? 6 : 10) {
             ForEach(DCPQCFamily.allCases) { family in
-                Button {
-                    session.focusedFamily = session.focusedFamily == family && onOpen == nil ? nil : family
-                    onOpen?()
-                } label: {
-                    light(family, state.light(family))
-                        .padding(.horizontal, 2)
-                        .background(session.focusedFamily == family && state.hasReport
-                                    ? Theme.text1.opacity(0.10) : Color.clear,
-                                    in: RoundedRectangle(cornerRadius: 3))
-                        .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
+                lightButton(family, state)
             }
             Button {
                 session.focusedFamily = nil
@@ -196,6 +192,21 @@ struct DCPQCMatrixView: View {
         .fixedSize()
     }
 
+    private func lightButton(_ family: DCPQCFamily, _ state: DCPQCMatrixState) -> some View {
+        Button {
+            session.focusedFamily = session.focusedFamily == family && onOpen == nil ? nil : family
+            onOpen?()
+        } label: {
+            light(family, state.light(family))
+                .padding(.horizontal, 2)
+                .background(session.focusedFamily == family && state.hasReport
+                            ? Theme.text1.opacity(0.10) : Color.clear,
+                            in: RoundedRectangle(cornerRadius: 3))
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+    }
+
     @ViewBuilder
     private func summary(_ state: DCPQCMatrixState) -> some View {
         Group {
@@ -205,11 +216,9 @@ struct DCPQCMatrixView: View {
             } else if !state.hasReport {
                 Text("Not checked").foregroundStyle(Theme.text3)
             } else if state.errors > 0 {
-                let count = String(state.errors)
-                Text("\(count) errors").foregroundStyle(DCPPalette.error)
+                Text(verbatim: QCWording.errors(state.errors)).foregroundStyle(DCPPalette.error)
             } else if state.warnings > 0 {
-                let count = String(state.warnings)
-                Text("\(count) warnings").foregroundStyle(Theme.warning)
+                Text(verbatim: QCWording.warnings(state.warnings)).foregroundStyle(Theme.warning)
             } else {
                 Text("QC passed").foregroundStyle(DCPPalette.conformant)
             }

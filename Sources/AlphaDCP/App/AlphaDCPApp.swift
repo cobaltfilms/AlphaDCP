@@ -38,9 +38,10 @@ struct AlphaDCPApp: App {
     @StateObject private var updater = UpdateManager()
     /// Mirrors the same key `PlayerArea` reads, so the menu and the panel are
     /// two views of one preference rather than two states that can disagree.
-    @AppStorage("dcp.showAudioMeters") private var showAudioMeters = false
+    @AppStorage(PanelVisibilityKey.audioMeters) private var showAudioMeters = false
+    @AppStorage(PanelVisibilityKey.audioMetersPlacement) private var audioMetersPlacement: AudioMeterPlacement = .default
     @AppStorage("alphadcp.timeline.soundExpanded") private var soundExpanded = false
-    @AppStorage("dcp.showVideoScopes") private var showVideoScopes = false
+    @AppStorage(PanelVisibilityKey.videoScopes) private var showVideoScopes = false
     /// The safe areas belong to ViewerGuideSettings, which both apps share.
     /// Bound to the OBJECT rather than to its UserDefaults keys: @AppStorage
     /// would write the same keys without the shared object ever learning, so
@@ -59,7 +60,11 @@ struct AlphaDCPApp: App {
     static let qcWindowID = "dcpQC"
     static let audioRoutingWindowID = "dcpAudioRouting"
 
-    private func openVideoExport() { openWindow(id: Self.videoExportWindowID) }
+    private func openVideoExport() {
+        // The export reads the project: a title still being typed goes in first.
+        model.commitPendingEdits()
+        openWindow(id: Self.videoExportWindowID)
+    }
     private func openKeyManagement() { openWindow(id: Self.kdmWindowID) }
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
 
@@ -133,6 +138,7 @@ struct AlphaDCPApp: App {
                     }
                 }
         }
+        .defaultSize(MainWindowSize.initial)
         .commands {
             CommandGroup(after: .appInfo) {
                 Button("Check for Updates…") { updater.check(userInitiated: true) }
@@ -219,6 +225,12 @@ struct AlphaDCPApp: App {
             CommandGroup(after: .toolbar) {
                 Toggle("Show Audio Meters", isOn: $showAudioMeters)
                     .keyboardShortcut("m", modifiers: [.command, .option])
+                // Where they sit (#24): the same key the meters' own menu
+                // writes, remembered per Mac.
+                Picker("Audio Meters Position", selection: $audioMetersPlacement) {
+                    Text("Beside the Viewer").tag(AudioMeterPlacement.viewer)
+                    Text("Bottom of the Inspector").tag(AudioMeterPlacement.inspector)
+                }
                 // Same defaults key the timeline canvas reads, so this and the
                 // lane header's disclosure are two ways of writing one thing
                 // rather than two states that can disagree.
@@ -229,18 +241,24 @@ struct AlphaDCPApp: App {
                     .keyboardShortcut("v", modifiers: [.command, .option])
                 Toggle("Action Safe", isOn: $viewerGuides.showsActionSafe)
                 Toggle("Title Safe", isOn: $viewerGuides.showsTitleSafe)
+                Divider()
+                // The panes' folds, sizes and tabs, the findings drawer, the
+                // meters and scopes and the torn-off panels, back to how a
+                // fresh install opens (GitHub issue cobaltfilms/AlphaDCP#26).
+                Button("Reset Layout") { WindowLayoutStore.shared.reset() }
             }
-            // The naming helper is a Window-menu item as well as a toolbar
-            // button. It used to live only inside the Export window, which
-            // meant naming a package required opening the form you would fill
-            // in AFTER naming it.
+            // The naming helper opens from the name it fills: the button
+            // beside a CPL's title and beside the package's name (#8, cobaltfilms/AlphaSub#16).
+            // The menu item stays, for the keyboard: it names the field the
+            // cursor is in, else the selected CPL.
             CommandGroup(after: .windowList) {
                 Button("Home") { openWindow(id: HomeView.windowID) }
                 Button("Quality Control") { openWindow(id: Self.qcWindowID) }
                 Button("Audio Routing") { openWindow(id: Self.audioRoutingWindowID) }
-                Button("Package Name…") { model.showingNamingHelper = true }
+                Button("Naming Helper…") { model.openNamingHelperForCommand() }
                     .keyboardShortcut("n", modifiers: [.command, .shift])
-                    .disabled(!model.isLoaded)
+                    // Not under another sheet (Export…): it could not appear.
+                    .disabled(!model.canOpenNamingHelper)
             }
             CommandGroup(after: .pasteboard) {
                 // Same action as right-clicking the CPL tab in the reel
@@ -266,6 +284,10 @@ struct AlphaDCPApp: App {
                 Button("Export DCP…") { model.requestExport() }
                     .keyboardShortcut("e")
                     .disabled(!model.canExport)
+                // Decided before the export window, next to the command it
+                // changes; the same project setting the export window's
+                // "Encrypt (AES-128)" shows (GitHub issue cobaltfilms/AlphaDCP#9).
+                EncryptAtExportMenuItem(model: model)
                 // Corrections that touch nothing but XML go back into the
                 // package they came from, keeping its identity, instead of
                 // copying the essence to produce a different package that then
@@ -427,6 +449,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func applicationWillTerminate(_ notification: Notification) {
+        // A check still running would leave ClairMeta's process running on
+        // after the app: cancelling sends it its termination now.
+        MainActor.assumeIsolated { DCPQCSession.shared.cancel() }
         CrashDetector.recordCleanExit()
     }
 
@@ -436,6 +461,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// machine where it was installed — and QC-after-export never ran.
     func applicationDidFinishLaunching(_ notification: Notification) {
         DCPValidator.warmUp()
+        // Where the previews go is known before the first play, resolved off
+        // the main thread, and again whenever a disk comes or goes (#32).
+        CacheLocationMonitor.shared.refresh()
+        for name in [NSWorkspace.didMountNotification, NSWorkspace.didUnmountNotification] {
+            NSWorkspace.shared.notificationCenter.addObserver(forName: name, object: nil, queue: nil) { _ in
+                CacheLocationMonitor.shared.refresh()
+            }
+        }
         // Signer keys, content keys and decrypted media written 0755/0644 by
         // an older build are made owner-only (DCP-M2). Off the main thread:
         // DCPMedia can hold a feature's worth of files.
@@ -462,14 +495,25 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let bundleID = Bundle.main.bundleIdentifier ?? ""
         let copies = NSRunningApplication.runningApplications(withBundleIdentifier: bundleID).count
         if copies <= 1 {
+            // The default preview folder and the temp folder at once; a
+            // chosen location only once it has answered, on its own, so a
+            // share that hangs holds up nothing else (#32).
+            let defaultCache = DCPSourcePreview.defaultCache
             DispatchQueue.global(qos: .utility).async {
-                let freed = ExportScratch.sweepOrphans()
+                let freed = ExportScratch.sweepOrphans(previewCaches: [defaultCache])
                 if freed > 0 {
                     NSLog("AlphaDCP: removed %lld bytes of scratch left by an interrupted export", freed)
                 }
-                let cached = ExportScratch.sweepCaches()
+                let cached = ExportScratch.sweepCaches(previewCaches: [defaultCache])
                 if cached > 0 {
                     NSLog("AlphaDCP: removed %lld bytes of old previews and extracted sound", cached)
+                }
+            }
+            CacheLocationMonitor.shared.refresh { resolved in
+                guard !resolved.isFallback,
+                      resolved.previewCache.standardizedFileURL != defaultCache.standardizedFileURL else { return }
+                DispatchQueue.global(qos: .utility).async {
+                    ExportScratch.sweepChosenLocation(resolved.previewCache)
                 }
             }
         }
@@ -560,7 +604,33 @@ final class AlphaDCPModel: ObservableObject {
     /// an export form. One instance, so the toolbar button, the Window menu
     /// and the export panel are all editing the same name.
     let naming = ISDCFNameModel()
-    @Published var showingNamingHelper = false
+    /// The naming helper on screen, and the name it writes back to — see
+    /// `AlphaDCPModel+PackageName`.
+    @Published var namingRequest: NamingRequest?
+    /// The naming presets the helper offers and Use reads (a test's own).
+    var namingPresets = NamingPresetsModel.shared
+    /// The name field the cursor is in (a CPL's title, the package's name),
+    /// for the menu's Naming Helper… command. Not published: nothing is drawn
+    /// from it.
+    var focusedNamingTarget: NamingTarget?
+    /// The title each copied CPL was copied from: while the copy is still
+    /// "CPL n", the name proposed for it is that title in the copy's own
+    /// subtitle language (`ExportNaming.proposedName`). Kept for the session
+    /// only — the project file has no place for it — so a copy left unnamed
+    /// across a reopen is proposed the helper's name, as a new CPL is.
+    var copiedCPLTitles: [UUID: String] = [:]
+    /// How Update DCP asks its two questions — alerts, unless a test answers.
+    var packageUpdatePrompts = PackageUpdatePrompts.alerts
+    /// OV or VF changes what an encrypted export covers, and the Bin and the
+    /// outline badge it; they observe this model, not the naming helper.
+    private var packageTypeObserver: AnyCancellable?
+
+    init() {
+        packageTypeObserver = naming.$packageType
+            .dropFirst()
+            .removeDuplicates()
+            .sink { [weak self] _ in self?.objectWillChange.send() }
+    }
 
     /// What is ticked in the Reformat tab. Owned here for the same reason as
     /// `naming`: the inspector builds only the tab that is showing and a
@@ -629,6 +699,7 @@ final class AlphaDCPModel: ObservableObject {
     /// Compositions navigator's context menu and the menu bar, so all three
     /// produce exactly the same copy.
     func duplicateComposition(_ compositionID: UUID) {
+        commitPendingEdits()
         guard let store,
               let source = store.project.compositions.first(where: { $0.uuid == compositionID })
         else { return }
@@ -638,6 +709,7 @@ final class AlphaDCPModel: ObservableObject {
         // could tell apart, and the export refuses two CPLs sharing a name.
         copy.title = Self.duplicateTitle(of: source.title,
                                          among: store.project.compositions.map(\.title))
+        noteCopy(copy, of: source)
         // Fresh reel Ids: a reel belongs to its CPL, and two CPLs sharing one
         // Reel Id is both a conformance smell and, in the app, two rows with
         // the same identity.
@@ -651,7 +723,7 @@ final class AlphaDCPModel: ObservableObject {
         store.copyCPLMetadata(from: source.uuid, to: copy.uuid)
         requestCompositionSelection(copy.uuid)
         markDirty()
-        show(String(localized: "CPL duplicated — modify it before exporting: two CPLs cannot share a name or content."),
+        warn(String(localized: "CPL duplicated — modify it before exporting: two CPLs cannot share a name or content."),
              duration: 6)
     }
 
@@ -678,6 +750,11 @@ final class AlphaDCPModel: ObservableObject {
     /// am I inspecting" are the same question once there is somewhere to show
     /// the answer.
     @Published var selectedBinItemID: UUID?
+
+    /// The timeline's and the Composition pane's hover and click on an
+    /// essence, pointing into the Assets. Owned here, NOT republished: only
+    /// the Bin observes it (see `AssetLink`).
+    let assetLink = AssetLink()
 
     /// The track the Subtitles tab is showing.
     ///
@@ -781,21 +858,92 @@ final class AlphaDCPModel: ObservableObject {
     // that set these moved to AlphaDCPModel+Import.swift.
     @Published internal(set) var fileURL: URL?
     @Published internal(set) var isDirty = false
+    /// The project as it was last saved or opened — what "not edited" means.
+    /// Update DCP compares against it, because it saves only part of a
+    /// project (see `DCPProject.hasChangesUpdateDCPDoesNotSave`).
+    internal(set) var cleanBaseline: DCPProject?
     /// Transient status, shown as a banner at the bottom of the window and
     /// cleared on its own — the same treatment AlphaSub uses, rather than a
     /// pill wedged into the toolbar where it competes with the controls and
     /// stays until something else replaces it.
-    @Published var message: String?
+    @Published private(set) var message: String?
+    /// What `message` is: news, or something that went wrong. Drawn as an
+    /// information sign or a warning sign, never the same one for both.
+    @Published private(set) var messageKind: StatusKind = .information
     private var messageClearTask: Task<Void, Never>?
+    /// The last message posted to stay until clicked. A timed message shown
+    /// over it gives the banner back to it when its time is up, so the
+    /// failure of an export nobody watched survives the "Saved." that
+    /// followed it.
+    private(set) var heldMessage: (text: String, kind: StatusKind)?
+
+    /// The two kinds of bottom-of-window message.
+    ///
+    /// Everything used to be drawn under a yellow warning sign, so "Saved."
+    /// and "Added 1 asset to the bin" looked like problems (#17, #36).
+    enum StatusKind: Equatable {
+        /// Something happened as asked. Glanced at, then gone.
+        case information
+        /// Something failed or needs attention. Read, so it stays longer.
+        case warning
+
+        var symbolName: String {
+            switch self {
+            case .information: return "info.circle.fill"
+            case .warning: return "exclamationmark.triangle.fill"
+            }
+        }
+
+        /// How long it stays when the caller does not say.
+        var defaultDuration: TimeInterval {
+            switch self {
+            case .information: return 4
+            case .warning: return 8
+            }
+        }
+    }
     /// Non-fatal notes from a migration, surfaced rather than swallowed.
     @Published var migrationWarnings: [String] = []
 
     var isLoaded: Bool { store != nil }
 
+    /// Drafts typed but not yet in the project — see `PendingEdits`.
+    let pendingEdits = PendingEdits()
+
+    /// Write every pending draft. Called by everything that reads the project
+    /// for the operator: save, export, Update Package, the naming helper,
+    /// duplicate, play, undo, closing the project and quitting. A text field
+    /// keeps focus through a toolbar click or a menu command, so waiting for
+    /// it to end editing would save or export the previous title.
+    func commitPendingEdits() {
+        pendingEdits.commitAll()
+    }
+
+
     var project: DCPProject? { store?.project }
 
+    /// Remember what a copy still called "CPL n" was copied from, for the
+    /// name proposed for it (`copiedCPLTitles`). The copy of a copy not
+    /// named yet is still a copy of the first.
+    func noteCopy(_ copy: DCPComposition, of source: DCPComposition) {
+        guard DCPPackageName.isUnnamedCPLTitle(copy.title) else { return }
+        copiedCPLTitles[copy.uuid] = copiedCPLTitles[source.uuid]
+            ?? (ExportNameCheck.isISDCFShaped(source.title) ? source.title : nil)
+    }
+
     /// "Film copy", then "Film copy 2"… — the first one no CPL already has.
+    ///
+    /// A name in ISDCF form is not copied with "copy" in it: the copy is
+    /// another version, and "copy" in a DCNC name is a name no lab reads. It
+    /// gets the next "CPL n" instead, which the title field shows as not
+    /// named yet under the name proposed for it — what `main` named a new CPL
+    /// by, its own language.
     static func duplicateTitle(of title: String, among existing: [String]) -> String {
+        if ExportNameCheck.isISDCFShaped(title) {
+            var number = existing.count + 1
+            while existing.contains(DCPPackageName.unnamedCPLTitle(number)) { number += 1 }
+            return DCPPackageName.unnamedCPLTitle(number)
+        }
         let base = String(localized: "\(title) copy")
         guard existing.contains(base) else { return base }
         var number = 2
@@ -811,17 +959,75 @@ final class AlphaDCPModel: ObservableObject {
         return isDirty ? String(localized: "\(name) — Edited") : name
     }
 
-    /// Show a status message that clears itself.
+    /// Show an informational message that clears itself.
     ///
     /// Errors linger longer than confirmations: "imported 3 CPLs" is glanced
-    /// at, "reel 2's picture could not be opened" is read.
-    func show(_ text: String, duration: TimeInterval = 4) {
+    /// at, "reel 2's picture could not be opened" is read — that one goes
+    /// through `warn`.
+    func show(_ text: String, duration: TimeInterval = StatusKind.information.defaultDuration) {
+        post(text, kind: .information, duration: duration)
+    }
+
+    /// Show a warning — a failure, or something that needs doing — under the
+    /// warning sign. It clears itself too, later, or when clicked.
+    func warn(_ text: String, duration: TimeInterval = StatusKind.warning.defaultDuration) {
+        post(text, kind: .warning, duration: duration)
+    }
+
+    /// A warning that stays until clicked: the failure of something that runs
+    /// while the operator may be elsewhere — an export, Update Package, an
+    /// import, reading a DCP's sound. A timed one vanished before anyone came
+    /// back to read it.
+    func warnUntilDismissed(_ text: String) {
+        post(text, kind: .warning, untilDismissed: true)
+    }
+
+    /// Information that stays until clicked: the outcome of a long job that
+    /// nothing else on screen records.
+    func showUntilDismissed(_ text: String) {
+        post(text, kind: .information, untilDismissed: true)
+    }
+
+    /// Either kind, decided by the caller at run time.
+    ///
+    /// The one way a message reaches the banner. Setting `message` directly
+    /// gave it no timer: it stayed until clicked. Timed is for the reaction to
+    /// a gesture (a refused drop, an invalid edit); `untilDismissed` is for
+    /// outcomes that can arrive while nobody is looking.
+    func post(_ text: String, kind: StatusKind, duration: TimeInterval? = nil,
+              untilDismissed: Bool = false) {
         messageClearTask?.cancel()
+        messageClearTask = nil
+        messageKind = kind
         message = text
+        if untilDismissed {
+            heldMessage = (text, kind)
+            return
+        }
+        let duration = duration ?? kind.defaultDuration
         messageClearTask = Task { @MainActor [weak self] in
             try? await Task.sleep(nanoseconds: UInt64(duration * 1_000_000_000))
             guard !Task.isCancelled else { return }
-            self?.message = nil
+            self?.timedMessageExpired()
+        }
+    }
+
+    /// The banner was clicked, or what it said no longer applies (another
+    /// project, a new export): nothing is shown, nothing is held.
+    func dismissMessage() {
+        messageClearTask?.cancel()
+        messageClearTask = nil
+        heldMessage = nil
+        message = nil
+    }
+
+    private func timedMessageExpired() {
+        messageClearTask = nil
+        if let held = heldMessage {
+            messageKind = held.kind
+            message = held.text
+        } else {
+            message = nil
         }
     }
 
@@ -833,6 +1039,7 @@ final class AlphaDCPModel: ObservableObject {
     @Published var showingFeedback = false
 
     func requestExport() {
+        commitPendingEdits()
         showingExport = true
     }
 
@@ -847,13 +1054,37 @@ final class AlphaDCPModel: ObservableObject {
     var canRedo: Bool { store?.canRedo ?? false }
 
     func undo() {
+        // A rename still being typed is the step ⌘Z undoes.
+        commitPendingEdits()
+        let before = selectedPlaybackMedia
         guard let store, store.undo() else { return }
         afterHistoryChange()
+        followAfterHistoryChange(selectedMediaBefore: before)
     }
 
     func redo() {
+        commitPendingEdits()
+        let before = selectedPlaybackMedia
         guard let store, store.redo() else { return }
         afterHistoryChange()
+        followAfterHistoryChange(selectedMediaBefore: before)
+    }
+
+    /// What the CPL in view plays, to tell whether an undo or a redo changed it.
+    private var selectedPlaybackMedia: PlaybackMedia? {
+        guard let id = selectedCompositionID,
+              let composition = store?.project.compositions.first(where: { $0.uuid == id })
+        else { return nil }
+        return PlaybackMedia(composition)
+    }
+
+    /// An undo or a redo that changed what the CPL in view plays is handled
+    /// as the reel edit it undoes: the CPL on screen is reloaded, or the
+    /// player follows the CPL in view (`reloadCompositionPlaybackIfPlaying`).
+    /// A change of selection reaches the window's own follow.
+    private func followAfterHistoryChange(selectedMediaBefore before: PlaybackMedia?) {
+        guard let id = selectedCompositionID, selectedPlaybackMedia != before else { return }
+        reloadCompositionPlaybackIfPlaying(id)
     }
 
     /// Undo can restore a project whose reels — and therefore whose reel
@@ -906,13 +1137,34 @@ final class AlphaDCPModel: ObservableObject {
     var reextractAudio: ((Int) -> Void)?
     /// The sample rate of the file being played, read once per file.
     var referenceSampleRate: (url: URL, rate: Double)?
+    /// The re-read under way, if any: see `SoundReRead`.
+    var soundReRead: SoundReRead?
     /// A re-read for a wider routing is under way.
-    var isReloadingAudio = false
+    var isReloadingAudio = false {
+        // Shown on Read All Channels, which cannot be pressed again meanwhile.
+        didSet { monitorSolo.setReadingChannels(isReloadingAudio) }
+    }
     /// The routed output could not be opened, said once per cause.
     var audioRoutingError: String?
+    /// The channels soloed while listening (#27). A monitoring state handed
+    /// to the outputs with their routing, never stored: see `MonitorSolo`.
+    /// Not republished — the meters observe it, nothing else needs to.
+    let monitorSolo = MonitorSolo()
+    /// The audio meters, source and output. Owned here, not by a view, so
+    /// that the player, the inspector and a torn-off window all show the one
+    /// bank wherever the operator puts it; held unobserved for the reason
+    /// `AudioMeterBridge` gives — it publishes at 30 Hz.
+    let audioMeters = AudioMeterBridge()
 
     /// Audio or proxy media backing the transport.
     @Published internal(set) var referenceMediaURL: URL?
+
+    /// Set while the transport is a composition's silent one (no sound of
+    /// its own: `loadSilentTransport`), and why — the player says so.
+    @Published internal(set) var silentTransport: SilentTransportReason?
+    /// Where the silent transport's one small file is kept: the temporary
+    /// directory, unless a test gives its own.
+    var silentTransportDirectory: URL?
 
     /// The transport. The picture host runs in FOLLOWER mode against this, so
     /// the engine — playing the DCP's extracted WAV — stays the single clock
@@ -968,9 +1220,41 @@ final class AlphaDCPModel: ObservableObject {
     /// "opening…" instead of showing a black rectangle.
     @Published internal(set) var isOpeningPicture = false
 
+    /// True from "Play this CPL" until the composition's sound is in the
+    /// transport, or has failed: play, the shuttle, stepping and seeking do
+    /// nothing meanwhile, and nothing pressed is kept for later. The transport
+    /// still holds the previous media (or none), and AVPlayer keeps its rate
+    /// across a change of item, so a Play pressed now would play the previous
+    /// composition's sound under this picture and then start the new sound by
+    /// itself (GitHub issue cobaltfilms/AlphaDCP#3).
+    ///
+    /// Not published: a cached sound is in within a few milliseconds, and the
+    /// views must not grey the transport for that. `isWaitingForSound` is what
+    /// they show.
+    internal(set) var isSoundPending = false
+    /// True while the sound has to be extracted (or a linked sound's preview
+    /// written) rather than read from the cache: the wait the viewer says it is
+    /// waiting for, and the views grey the transport for.
+    @Published internal(set) var isWaitingForSound = false
+    /// A reload of the composition that was playing: play again once the new
+    /// sound is in, unless the operator pauses or stops meanwhile.
+    internal(set) var resumesWhenSoundIsIn = false
+    /// What the picture now on screen follows: see PictureClockGate.
+    internal(set) var pictureClockGate: PictureClockGate?
+
     /// The composition the player was last told to load. Kept so a reel edit
     /// can reload exactly the CPL on screen — and only that one.
     var playingCompositionID: UUID?
+
+    /// Set when following the selection emptied the player (a CPL with
+    /// nothing to play, or locked): the CPL that was open and its playhead, so
+    /// that going back to it, or the CPL in view getting media, opens again
+    /// where the operator was. Cleared by any load and any stop.
+    var emptiedByFollow: (compositionID: UUID, playhead: Double)?
+
+    /// Locked CPLs already told about while following the selection: said
+    /// once, not on every visit to the tab.
+    var lockedCompositionsNoted: Set<UUID> = []
 
     var playbackTask: Task<Void, Never>?
 

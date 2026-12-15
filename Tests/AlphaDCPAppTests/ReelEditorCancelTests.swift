@@ -122,3 +122,53 @@ final class ReelEditorCancelTests: XCTestCase {
         XCTAssertEqual(document.dcpCompositions.map(\.title), ["A", "Added elsewhere"])
     }
 }
+
+/// The CPL title is committed once, to the CPL it was typed on (#35).
+@MainActor
+final class ReelEditorTitleCommitTests: XCTestCase {
+
+    private var model: AlphaDCPModel!
+
+    override func tearDown() {
+        model = nil
+        super.tearDown()
+    }
+
+    private func makeEditor() -> (AlphaDCPDocument, ReelEditorModel) {
+        model = AlphaDCPModel()
+        model.createProject(title: "Test", profile: .smpteBv21, fps: 25)
+        let document = model.document!
+        document.dcpCompositions = [DCPComposition(standard: .smpte, title: "First"),
+                                    DCPComposition(standard: .smpte, title: "Second")]
+        return (document, ReelEditorModel(initial: document.dcpCompositions, document: document))
+    }
+
+    /// A commit that lands after the tabs moved on renames the CPL it was
+    /// typed on, not the one now showing.
+    func testARenameGoesToTheCompositionItWasTypedOn() {
+        let (document, editor) = makeEditor()
+        let first = document.dcpCompositions[0].uuid
+        editor.selectedCPL = 1
+        editor.setTitle("First renamed", ofComposition: first)
+        XCTAssertEqual(document.dcpCompositions.map(\.title), ["First renamed", "Second"])
+    }
+
+    /// Leaving the field without changing it is not an edit.
+    func testAnUnchangedTitleIsNoEdit() {
+        let (document, editor) = makeEditor()
+        model.isDirty = false
+        let before = model.store!.canUndo
+        editor.setTitle("First", ofComposition: document.dcpCompositions[0].uuid)
+        XCTAssertFalse(model.isDirty)
+        XCTAssertEqual(model.store!.canUndo, before)
+    }
+
+    /// One rename is one undo step.
+    func testARenameIsOneUndoStep() {
+        let (document, editor) = makeEditor()
+        editor.setTitle("Renamed", ofComposition: document.dcpCompositions[1].uuid)
+        XCTAssertEqual(document.dcpCompositions[1].title, "Renamed")
+        model.undo()
+        XCTAssertEqual(model.store!.project.compositions[1].title, "Second")
+    }
+}

@@ -20,6 +20,7 @@
     <a href="#timeline">Die Timeline</a>
     <a href="#assets">Assets</a>
     <a href="#reels">Akte</a>
+    <a href="#naming">Die Benennungshilfe</a>
     <a href="#subtitles">Untertitel</a>
     <a href="#markers">Marker</a>
     <a href="#metadata">CPL-Metadaten</a>
@@ -27,6 +28,7 @@
     <a href="#export">Export</a>
     <a href="#kdm">Schlüssel ausliefern</a>
     <a href="#conformance">Konformität</a>
+    <a href="#qc">Qualitätskontrolle</a>
     <h2>Hilfe</h2>
     <a href="#preferences">Einstellungen</a>
     <a href="#limits">Grenzen</a>
@@ -59,17 +61,19 @@
     Ergebnisleiste am unteren Rand:</p>
     <figure>
         <img src="img/01-main-window.webp" alt="AlphaDCPs Hauptfenster">
-        <figcaption>Das Hauptfenster: die Paketgliederung links, Player und Timeline in der Mitte, der CPL-Metadaten-Inspektor rechts und unten die Ergebnisleiste.</figcaption>
+        <figcaption>Das Hauptfenster: links der Navigator, in der Mitte Player und Timeline, rechts der CPL-Metadaten-Inspektor und ganz unten die Ergebnisleiste.</figcaption>
     </figure>
     <ul>
         <li><strong>Links — der Navigator.</strong> Zwei Tabs:
-        <strong>Kompositionen</strong> zeigt die Paketstruktur (jede CPL mit
-        ihren Akten und die Bild-, Ton- und Untertitel-Slots jedes Akts);
-        <strong>Assets</strong> ist der Bin, der alle Essenz-Dateien enthält,
-        die das Projekt kennt.</li>
+        <strong>Assets</strong> ist das Bin mit jeder Essenz, die das Projekt
+        kennt; <strong>Qualitätskontrolle</strong> prüft ein Paket und zeigt das
+        Ergebnis (siehe <a href="#qc">Qualitätskontrolle</a>). Die Kompositionen
+        stehen hier nicht: Sie sind im Tab Komposition des mittleren
+        Bereichs.</li>
         <li><strong>Mitte.</strong> Oben sitzt der Player, immer sichtbar.
         Darunter zwei Tabs: <strong>Timeline</strong> (die Akt-Timeline) und
-        <strong>Composition</strong> (der Akt-Editor).</li>
+        <strong>Komposition</strong> (der Akt-Editor, mit dem Paketnamen und den
+        CPLs — siehe <a href="#reels">Akte</a>).</li>
         <li><strong>Rechts — der Inspektor.</strong> Fünf Tabs:
         <strong>Metadaten</strong> (der CPL-Metadaten-Editor),
         <strong>Untertitel</strong> (der Browser für Untertitel-Einträge),
@@ -82,23 +86,39 @@
         AlphaDCP lesen konnte; der Marker-Tab existiert nur in
         SMPTE-Bv2.1-Projekten.</li>
     </ul>
-    <p>Tabs werden über die Schalterreihe oben in jedem Bereich umgeschaltet.
-    Ist ein Bereich zu schmal für alle seine Schalter, scrollt die Reihe
-    seitlich und endet in einem Doppelpfeil, <strong>Alle Tabs</strong>, einem
-    Menü aller Tabs. Ein Inspektor-Tab lässt sich mit der Ablöse-Taste in ein
-    eigenes Fenster auslagern; der Bereich zeigt dann einen Platzhalter mit
-    <strong>Zurückholen</strong>, solange der Tab ausgelagert ist.</p>
+    <p>Zwischen den Tabs wechselt man mit der Chip-Reihe am oberen Rand jedes
+    Bereichs. Ist ein Bereich für alle Chips zu schmal, scrollt die Reihe seitlich
+    und endet in einem doppelten Winkel, <strong>Alle Tabs</strong>, einem Menü
+    aller Tabs. Die fünf Inspektor-Tabs, der Tab <strong>Qualitätskontrolle</strong>
+    des Navigators, die Audiopegel und die Video-Scopes lassen sich mit dem
+    Ablösen-Knopf herauslösen; die Tabs Assets, Timeline und Komposition nicht.
+    Ein herausgelöstes Fenster schwebt über den übrigen Fenstern der Anwendung
+    und ist verborgen, solange ein anderes Programm im Vordergrund ist. Ein
+    herausgelöster Inspektor-Tab oder Qualitätskontrolle-Tab hinterlässt in seinem
+    Bereich einen Platzhalter mit <strong>Zurückholen</strong>.</p>
     <p>Die <strong>Ergebnisleiste</strong> verläuft am unteren Fensterrand und
     ist immer sichtbar. Sie zeigt den aktuellen Konformitätsstatus des Projekts —
     ein grünes Siegel mit dem Namen des Profils, wenn alles fehlerfrei ist, sonst die Anzahl
     der Fehler und Warnungen. Ein Klick öffnet die Ergebnis-Schublade. Siehe
-    <a href="#conformance">Konformität</a>.</p>
-    <p>Die Symbolleiste trägt die Profil-Badge (Klick wechselt das
-    DCP-Profil des Projekts), <strong>Komposition</strong> (zeigt den
-    Akt-Editor im mittleren Bereich), <strong>Paketname</strong> (die
-    Benennungshilfe), den Schalter <strong>Untertitel-Inspektor</strong> — ein
-    zweiter Druck öffnet den Inspektor in einem eigenen Fenster — und
-    <strong>DCP exportieren</strong>.</p>
+    <a href="#conformance">Konformität</a>. Daneben zeigen neun kleine Lichter das Ergebnis der letzten Qualitätskontrolle des Pakets des Projekts, eines je Prüfungsfamilie (siehe <a href="#qc">Qualitätskontrolle</a>).</p>
+    <p>Die Symbolleiste trägt das Profil-Badge (ein Klick wechselt das DCP-Profil
+    des Projekts) und <strong>DCP exportieren</strong>.</p>
+
+    <h3>Einklappen und Merken der Anordnung</h3>
+    <p>Der Navigator, der Bereich unter dem Player und der Inspektor lassen sich
+    jeweils zu dem Rand hin einklappen, an dem sie sitzen: Der Winkel in der
+    Tab-Reihe des Bereichs verbirgt ihn, und die schmale Leiste, die übrig bleibt
+    und den Namen des Bereichs trägt, holt ihn per Klick zurück.</p>
+    <p>Die Anordnung wird auf diesem Mac gemerkt, nicht in der Projektdatei: die
+    Breite von Navigator und Inspektor und die Höhe des Bereichs unter dem
+    Player, der Tab, den jeder Bereich zeigt, welche Bereiche eingeklappt sind,
+    ob die Ergebnis-Schublade offen ist, ob der Tab Komposition seine CPLs als
+    Tabs oder als Liste zeigt, ob die Audiopegel und die Video-Scopes sichtbar
+    sind und wo die Pegel sitzen, und die Position jedes herausgelösten Fensters.
+    <strong>Darstellung&nbsp;&rsaquo;&nbsp;Layout zurücksetzen</strong> stellt
+    alles wieder her: jeder Bereich ausgeklappt in seiner Standardgröße, die
+    Standard-Tabs, die Ergebnis-Schublade geschlossen, die CPLs als Tabs, Pegel
+    und Scopes verborgen und kein Fenster herausgelöst.</p>
 
     <h2 id="home">Start und Projekte</h2>
     <p>AlphaDCP öffnet sich mit <strong>Start</strong>: den Wegen hinein —
@@ -166,7 +186,7 @@
     Essenz liegt im Paket. Ein <strong>Version File (VF)</strong> enthält
     nur das Neue — typischerweise Untertitel — und referenziert Bild und
     Ton eines anderen Pakets. Beim Import eines VF erscheinen die referenzierten Assets
-    in Struktur und Bin, haben aber keine lokale Datei; AlphaDCP bewahrt die ursprünglichen
+    im Bin, haben aber keine lokale Datei; AlphaDCP bewahrt die ursprünglichen
     CPL-Daten, damit das VF originalgetreu neu ausgegeben werden kann. Siehe
     <a href="#export">Export</a> für das Schreiben beider Arten.</p>
 
@@ -182,8 +202,7 @@
     <p>Schlüssel werden für die Sitzung und im Schlüsselspeicher dieses Macs
     gehalten, nie in der Projektdatei: ein <code>.alphadcp</code> gibt man
     einem Kollegen in die Hand, und ein AES-Inhaltsschlüssel ist genau das,
-    was nicht mitreisen darf. Das Schloss im Kompositionen-Navigator zeigt,
-    ob eine Komposition unverschlüsselt, gesperrt — und wie viele Schlüssel
+    was nicht mitreisen darf. Das Schloss in der Zeile einer Komposition in der CPL-Liste (siehe <a href="#reels">Akte</a>) zeigt, ob sie unverschlüsselt, gesperrt — und wie viele Schlüssel
     fehlen — oder entsperrt ist.</p>
     <ul>
         <li><strong>Ablage&nbsp;&rsaquo;&nbsp;KDM importieren…</strong> —
@@ -199,9 +218,7 @@
         importieren…</strong> — die eigene Kopie des Mastering-Hauses: die
         beim Export geschriebene <code>.dcpdig</code> (<code>.keys.json</code>
         bei früheren Versionen) oder ein easyDCP-Digest <code>.dcpdig</code>.
-        Nur aktiv, solange etwas im Projekt gesperrt ist. Eine Schlüsseldatei
-        auf eine Komposition im Kompositionen-Navigator zu ziehen, wendet sie
-        ebenfalls an.</li>
+        Nur aktiv, solange etwas im Projekt gesperrt ist. Eine Schlüsseldatei auf die Zeile einer Komposition in der CPL-Liste zu ziehen, wendet sie ebenfalls an.</li>
         <li><strong>Ablage&nbsp;&rsaquo;&nbsp;Inhaltsschlüssel für easyDCP
         exportieren…</strong> — schreibt die geladenen Schlüssel im
         Fraunhofer-Digest-Namensraum, den easyDCP liest, für einen Kollegen
@@ -227,7 +244,7 @@
         oder <strong>SMPTE Bv2.1</strong> (SMPTE plus
         RDD 52:2020; die Voreinstellung). Markerspuren gibt es nur mit Bv2.1.</li>
         <li><strong>Titel</strong> — liefert die Grundlage für die ISDCF-Benennung.</li>
-        <li><strong>Bildrate</strong> — 24, 25 oder 48 fps.</li>
+        <li><strong>Bildrate</strong> — 24, 25 oder 48 fps. Solange das Projekt weder Bild noch Ton noch Untertitel enthält und nichts auf einem Akt liegt, setzt das erste importierte Bild die Bildrate des Projekts auf seine eigene und sagt es; <kbd>⌘Z</kbd> macht das rückgängig.</li>
     </ul>
     <p>Das Profil lässt sich später über die Badge in der Symbolleiste ändern. Der Wechsel weg
     von Bv2.1 verwirft alle Markerspuren — die App warnt Sie vorher.</p>
@@ -253,14 +270,131 @@
         Mini-Timeline in einem Player-Fenster.</li>
     </ul>
 
+    <h3>Die Vorschau folgt der angezeigten CPL</h3>
+
+    <p>Sobald im Player etwas geöffnet wurde, öffnet das Wählen einer anderen
+    CPL — ihres Tabs oder ihrer Zeile in der Liste — dort Bild und Ton dieser
+    CPL, sodass die Vorschau unter dem Tab einer CPL nie die einer anderen ist.
+    Die neue CPL öffnet sich an derselben Position und spielt weiter, sobald ihr
+    Ton da ist, wenn der Player spielte; eine Position hinter ihrem Ende wird
+    auf ihr letztes Bild gesetzt, angehalten. Zwei CPLs, die dasselbe Bild und
+    denselben Ton spielen, laufen unberührt weiter, ohne neues Laden. Das Wählen
+    allein öffnet in einem Player, in dem nichts geöffnet ist, nichts, und eine
+    während des Wartens gedrückte Pause bleibt eine Pause. Eine Änderung, die
+    der angezeigten CPL andere Medien gibt, und ihr Rückgängigmachen und
+    Wiederholen werden ebenso befolgt.</p>
+
+    <p>Eine CPL ohne etwas zum Abspielen — eine neue, leere — leert den Player,
+    ohne Fehler: Eine leere CPL ist kein Fehler. Der Player zeigt dann seinen
+    Platzhalter <em>Kein Bild in dieser Komposition</em>, mit einer zweiten
+    Zeile, <em>Importieren Sie ein DCP oder platzieren Sie ein Bild-MXF auf
+    einem Akt.</em> Wiedergabe tut dort nichts, und auch das Vorwärts-Shuttle
+    wird abgelehnt. Auch eine CPL, deren Schlüssel fehlen, wird nicht geladen:
+    Der Player wird geleert, und die Meldung <em>Diese CPL ist verschlüsselt und
+    ihr Schlüssel ist nicht geladen. Datei ▸ Inhaltsschlüssel importieren…
+    entsperrt sie.</em> erscheint einmal für diese CPL, nicht bei jedem Besuch
+    ihres Tabs. Solange sie angezeigt wird, sagt der Player <em>Bild nicht
+    geöffnet</em> und bietet <strong>Diese CPL abspielen</strong> an; diese
+    Schaltfläche versucht es trotzdem und meldet, dass das verschlüsselte Bild
+    nicht wiedergegeben werden konnte und dass der Ton weiterhin funktioniert.
+    Importieren Sie stattdessen die Schlüssel: Sind sie importiert, öffnet sich
+    die angezeigte CPL sofort. Die Rückkehr zur CPL, die offen war, oder zu
+    einer, die inzwischen Medien erhalten hat, öffnet sie wieder, angehalten, am
+    Abspielkopf, den der Player hatte, als er geleert wurde — ein Abspielkopf
+    für den Player, nicht einer je CPL.</p>
+
+    <h3>Das Ende einer Komposition</h3>
+
+    <p>Eine Wiedergabe, die das Ende der Komposition erreicht, bleibt dort auf
+    dem letzten Bild stehen, und der Transport zeigt wieder Wiedergabe, nicht
+    Pause. Der Timecode der Komposition und der des Akts zeigen beide dieses
+    letzte Bild, nicht die Dauer, ein Bild weiter. Ein Druck auf Wiedergabe oder
+    auf das Vorwärts-Shuttle beginnt dann wieder am Anfang (es gibt keine
+    Schleife); nach einer Suche, einem Schritt oder einem Shuttle wird ab dem
+    Punkt abgespielt, an den der Abspielkopf gesetzt wurde — außer auf dem
+    letzten Bild selbst, von dem aus Wiedergabe wieder am Anfang beginnt. Eine
+    CPL, die unter dem Abspielkopf verkürzt wird, während sie spielt, bleibt
+    ebenfalls auf ihrem letzten Bild stehen, statt an den Anfang zu
+    springen.</p>
+
     <h3>Audiopegel</h3>
     <p><strong>Darstellung ▸ Audiopegel anzeigen</strong> (<kbd>⌥⌘M</kbd>)
-    fügt dem Player eine Pegelanzeige je Kanal für den gerade gespielten Ton
-    hinzu, mit Spitzenwerthaltung und einer Clip-Anzeige je Kanal — ein
-    Klick auf die Pegel löscht die Anzeigen. Die Kanäle sind die Ausgänge des
-    Raums nach dem <a href="#preferences">Kanal-Mapping</a>, sodass die Pegel
-    zeigen, was den Mac verlässt, nicht, was das Paket zu tragen behauptet.
-    Die Pegel lassen sich in ein eigenes Fenster abreißen.</p>
+    fügt dem Player eine Pegelanzeige hinzu, mit Spitzenwert-Haltung und
+    Übersteuerungsanzeige je Kanal — ein Klick auf die Pegel setzt die Anzeigen
+    zurück. Ihre Kopfzeile hat <strong>Audio-Routing…</strong> (siehe unten), ein
+    Menü, das sie <strong>Neben dem Viewer</strong> als senkrechte Balken oder
+    <strong>Unten im Inspektor</strong> als waagerechte Balken platziert (ein
+    eingeklappter Inspektor klappt dafür aus), und einen Ablösen-Knopf für ein
+    eigenes Fenster. Die Wahl wird auf diesem Mac gemerkt.</p>
+
+    <p>Es gibt zwei Bänke. <strong>Quelle</strong> zeigt die eigenen Kanäle des
+    Pakets, wie sie decodiert werden, vor jedem Routing, in D-Cinema-Reihenfolge
+    und so benannt, wie das Fenster Audio-Routing sie benennt (L, R, C, LFE, Ls,
+    Rs, HI, VI-N, dann Nummern). <strong>Ausgabe</strong>, mit dem Namen des
+    Interfaces als Titel (bei SDI, wo die eigene Ausgabe dieses Macs stumm ist,
+    steht dort <em>Ausgabe · stumm</em>), zeigt, was das Routing nach der
+    Matrix, einem etwaigen Solo und dem Monitor-Pegel an das Interface übergibt,
+    unter den eigenen Ausgangsnummern des Interfaces; es erscheinen nur die
+    Ausgänge, die das Routing speist. Ist nichts auf ein Interface geroutet,
+    zeigt die Bank Ausgabe einen Strich, und die eigene Mischung des Players ist
+    zu hören.</p>
+
+    <p><strong>Solo.</strong> Die Taste <strong>S</strong> unter einem Kanal der
+    Quelle nimmt diesen Kanal ins Solo auf oder aus ihm heraus; ein Klick mit
+    gedrückter <kbd>⌥</kbd>-Taste hört diesen Kanal allein. Ein Solo-Kanal leuchtet,
+    und ebenso der Pegel-Knopf der Transportleiste, solange ein Solo aktiv ist;
+    die Schaltfläche <strong>Solo</strong> hebt alle auf. Ein Solo dient nur dem
+    Abhören: Es wird nicht im Projekt gespeichert, erreicht nie einen Export oder
+    eine QC und wird aufgehoben, wenn eine andere Komposition, ein anderes Video
+    oder ein anderes Projekt geöffnet wird.</p>
+
+    <p>Das Solo läuft über das Routing, und die Pegel sagen im Klartext, wo es
+    das nicht tut. Ein Solo-Kanal, den das Routing nirgends hinschickt — HI,
+    VI-N oder das LFE bei einem Stereo-Routing — wird auf den Ausgängen 1 und 2
+    abgehört, mit einem Ohr markiert, oder ist stumm, wenn diese Ausgänge
+    stummgeschaltet sind; auf der SDI-Karte wird das Routing nie so umgebogen,
+    ein solcher Kanal ist dort also stumm. Ein Kanal, den die Decodierung für
+    das aktuelle Routing nicht gelesen hat, hat eine ausgegraute Taste (<em>mit
+    diesem Routing nicht gelesen</em>), bis <strong>Alle Kanäle lesen</strong>
+    den Ton mit allen Kanälen neu liest und die Wiedergabeposition beibehält. Im
+    Shuttle und bei Rückwärtswiedergabe zeigt die Bank Ausgabe <strong>Nicht
+    gemessen</strong> und kehrt bei normaler Geschwindigkeit zurück. Die
+    Schaltfläche zeigt <em>Solo · nicht angewendet</em>, wann immer das Solo
+    nicht das ist, was zu hören ist: im Shuttle und bei Rückwärtswiedergabe auf
+    diesem Mac, wo währenddessen die ganze Mischung des Players zu hören ist,
+    und wann immer nichts zu diesem Mac geroutet ist, wo die eigene Ausgabe des
+    Players zu hören ist, die kein Solo erreicht. Bei SDI bleibt das Solo
+    angewendet, und die Schaltfläche zeigt <em>Solo</em>.</p>
+
+    <h3>Audio-Routing</h3>
+    <p><strong>Fenster&nbsp;&rsaquo;&nbsp;Audio-Routing</strong> — auch der
+    Knopf <strong>Audio-Routing…</strong> der Pegel und des Menüs Videoausgabe —
+    öffnet die Routing-Matrix: die Kanäle des Pakets an der Seite, die Ausgänge
+    oben. Ein Klick auf einen Kreuzungspunkt routet diesen Kanal mit 0&nbsp;dB
+    auf diesen Ausgang, ein zweiter Klick entfernt ihn, und ein Rechtsklick
+    bietet einen Pegel (0, −3, −6, −10, −20&nbsp;dB oder Aus) oder <strong>Nur
+    diese Quelle auf Ausgang n</strong>. Jeder Ausgang hat eine Stummschaltung.
+    Das Steuerelement oben wählt, was geroutet wird: <strong>Dieser Mac</strong>
+    mit seinem Ausgabegerät oder <strong>SDI</strong>, die Blackmagic-Karte, auf
+    2, 8 oder 16 Kanälen — das Fenster warnt, wenn <strong>Audio
+    einbetten</strong> im Menü Videoausgabe aus ist, denn dann trägt die Karte
+    keinen Ton. Änderungen sind sofort zu hören, und das Routing wird für jedes
+    Interface gemerkt. Neu geöffnet, auf jedem dieser Wege, beginnt das Fenster
+    auf <strong>Dieser Mac</strong>: Wählen Sie oben <strong>SDI</strong>, um
+    die Karte zu routen. Ein Fenster, das schon offen ist, bleibt, wie es
+    war.</p>
+    <p>Das Menü <strong>Voreinstellung</strong> geht von einem eingebauten Routing
+    oder einem eigenen aus. Sobald die Matrix bearbeitet ist, zeigt das Fenster
+    <em>Geändert</em> und bietet <strong>Zurücksetzen</strong>, und <strong>Als
+    Voreinstellung sichern…</strong> bewahrt das Ergebnis unter einem Namen; das
+    Menü daneben aktualisiert, benennt um oder löscht eine eigene Voreinstellung
+    und exportiert oder importiert Voreinstellungsdateien, um den Aufbau eines
+    Raums auf einen anderen Mac mitzunehmen. Unten sagt <strong>Kanäle des
+    Pakets</strong>, wie die Kanäle des Pakets angeordnet sind —
+    <em>Automatisch</em> oder eine von Hand gewählte Belegung —,
+    <strong>Monitor-Pegel</strong> hebt oder senkt den Ausgang dieses Mac, und
+    eine Zeile nennt die Programmkanäle, die keinen Ausgang erreichen. Solange ein
+    Solo aktiv ist, sagt ein Banner es und bietet <strong>Solo aufheben</strong>.</p>
 
     <h3>Video-Scopes</h3>
     <p><strong>Darstellung ▸ Video-Scopes einblenden</strong>
@@ -339,12 +473,12 @@
         Ton des Macs, damit er zum SDI-Bild passt. Der letzte Eintrag,
         <strong>Eigene…</strong>, nimmt jeden Wert auf die Millisekunde
         genau an, bis zu einer Sekunde.</li>
-        <li><strong>Diskrete Kanalausgabe</strong> bettet die eigenen Kanäle des
-        Pakets ein statt eines Stereo-Downmixes. <strong>Paketkanäle</strong>
-        und <strong>Saalkanäle</strong> sagen, was diese Kanäle sind,
-        <strong>Center und LFE tauschen</strong> passt zu einer Kette, die LFE
-        in Slot 3 erwartet, und <strong>Kanalzuordnung…</strong> belegt jeden
-        Ausgang von Hand.</li>
+        <li><strong>Audio-Routing…</strong> legt fest, welcher Kanal des Pakets
+        auf welchen Ausgang der Karte geht und auf wie vielen Kanälen (2, 8 oder
+        16): siehe <em>Audio-Routing</em> oben; ist es nicht schon offen, öffnet
+        sich das Fenster auf <strong>Dieser Mac</strong>, wählen Sie also oben
+        <strong>SDI</strong>. Es ersetzt die Einträge für diskrete Ausgabe und
+        Kanalzuordnung früherer Versionen.</li>
     </ul>
     <p><strong>Wiedergabestatistik</strong> im selben Menü zeigt Bildrate,
     Geschwindigkeit und verlorene Bilder über dem Player — und, solange die
@@ -360,7 +494,7 @@
     <p>Der Timeline-Tab zeigt die Komposition als gestapelte Spuren: ein
     Timecode-Lineal, REELS, PICTURE, SOUND, SUBTITLE und — bei Bv2.1-Projekten — MARKERS.
     Das Lineal zählt die Kompositionszeit; jeder Akt wird in seiner Identitätsfarbe
-    gezeichnet.</p>
+    gezeichnet. Clips tragen den Namen, den das Bin Assets ihrer Essenz gibt, ein Umbenennen dort benennt sie also hier um; ein langer Name wird gekürzt, damit er in den Clip passt, wobei beide Enden erhalten bleiben, und die ID erscheint, solange kein Name bekannt ist.</p>
     <figure>
         <img src="img/04-timeline.webp" alt="Die Akt-Timeline">
         <figcaption>Die Timeline: eine Spur je Spurart, nach Art eingefärbt, darüber die Aktspur.</figcaption>
@@ -381,6 +515,15 @@
         eine Waveform je Kanal auf, beschriftet nach dem Layout des Pakets.
         Zwei Schreibweisen derselben Einstellung, damit Menü und Kopfzeile nie
         auseinanderlaufen.</li>
+    <li><strong>Clips und das Bin</strong> — Überfahren eines Clips zeigt seinen
+        Namen und lässt seine Zeile im Bin Assets aufleuchten. Ein Klick auf einen
+        Clip bewegt den Abspielkopf wie bisher und wählt zusätzlich seine Zeile im
+        Bin, das nur scrollt, wenn die Zeile außer Sicht ist; der Inspektor wird
+        weder umgeschaltet noch ausgeklappt. Während im Tab Prüfen ein Name getippt
+        wird oder wenn sich das Ziel des Tabs Umformatieren ändern würde, leuchtet
+        die Zeile nur, und die Auswahl bleibt. <strong>Prüfen</strong> im
+        Kontextmenü eines Clips öffnet den Tab Prüfen für diese Datei und klappt
+        den Inspektor bei Bedarf aus, unter denselben zwei Bedingungen.</li>
     </ul>
 
     <h3>Das Razor-Werkzeug und Aktschnitte</h3>
@@ -426,7 +569,7 @@
         Das Entfernen eines Akts verwirft seine Marker und stuft seine akt-lokalen
         Untertitel-Zuordnungen auf Kompositionszeit zurück.</li>
         <li><strong>Anhängen</strong> — ein Asset hinter dem letzten Akt abzulegen
-        fügt automatisch einen neuen Akt hinzu.</li>
+        fügt automatisch einen neuen Akt hinzu. Auf einer Komposition ohne Länge geht das Ablegen auf ihren letzten Akt, oder es legt den ersten Akt an, wenn es keinen gibt.</li>
     </ul>
     <p>Jede strukturelle Bearbeitung lässt sich mit <kbd>⌘Z</kbd> /
     <kbd>⇧⌘Z</kbd> rückgängig machen.</p>
@@ -437,7 +580,7 @@
     Bereich <strong>Untertitelquellen</strong> für die bearbeitbaren Untertitelspuren
     (siehe <a href="#subtitles">Untertitel</a>). Jede Zeile zeigt das ausgelesene Essenz-Label
     (etwa „JPEG 2000 pictures“ oder „PCM audio“), Dauer und Rate;
-    verschlüsselte Assets tragen ein Schloss und ihre Schlüssel-ID.</p>
+    verschlüsselte Assets tragen ein Schloss und ihre Schlüssel-ID. Eine Zeile, die der nächste Export verschlüsselt, trägt einen <strong>AES</strong>-Chip (siehe <a href="#export">Export</a>).</p>
     <figure>
         <img src="img/05-assets-bin.webp" alt="Der Assets-Bin">
         <figcaption>Der Bin enthält jede Essenz, die das Projekt kennt. Die Farbe des Symbols steht für die Art.</figcaption>
@@ -461,7 +604,14 @@
     angeboten, aber noch nicht gewrappt — bringen Sie MXF-Essenz mit, machen
     Sie ein Video aus der Sequenz, oder lassen Sie <a href="#open">DCP
     importieren…</a> sie aus einem bestehenden Paket liefern.</p>
-    <p>Eine abgelegte Datei landet dort, wo ihre Art hingehört: MXF, WAV und DCP-Untertitel-XML in der Ablage, ein Video im Videoimport-Dialog und ein Untertitel in einem Textformat (SRT, WebVTT, STL…) bei den Untertitelquellen. Ein mit „Audio importieren“ erzeugter Ton lässt sich nachträglich ändern: Rechtsklick und <strong>Audio-Routing bearbeiten…</strong>, um einen Kanal zu verschieben, eine Datei zu ersetzen oder das Layout zu ändern. Jede Rolle, auf der der Ton liegt, behält ihn.</p>
+    <p>Eine abgelegte Datei landet dort, wo ihre Art hingehört: MXF, WAV und DCP-Untertitel-XML in der Ablage, ein Video im Videoimport-Dialog und ein Untertitel in einem Textformat (SRT, WebVTT, STL…) bei den Untertitelquellen. Ein mit „Audio importieren“ erzeugter Ton lässt sich nachträglich ändern: Rechtsklick und <strong>Audiokanäle bearbeiten…</strong>, um einen Kanal zu verschieben, eine Datei zu ersetzen oder das Layout zu ändern. Jede Rolle, auf der der Ton liegt, behält ihn. Eine Tonspurdatei, die schon in ein MXF gewrappt ist, zeigt den Eintrag ausgegraut, weil ihre Kanäle und deren Belegung darin stecken: <strong>Essenz entpacken…</strong> gibt ihre WAV zurück, um sie mit anderer Belegung erneut zu importieren.</p>
+
+    <p>Ein Asset lässt sich dort umbenennen, wo es aufgelistet ist: Doppelklick auf
+    seine Zeile oder <strong>Umbenennen…</strong> in seinem Menü, tippen, dann
+    <kbd>↵</kbd> drücken oder anderswo klicken, um den Namen zu behalten, oder
+    <kbd>Esc</kbd>, um ihn zu verwerfen. Der Name wird im Projekt gespeichert; das
+    Paket behält die Dateinamen, die es hat. Das Menü eines umbenannten Assets
+    bietet <strong>Namen auf Dateinamen zurücksetzen</strong>.</p>
 
     <h3>Ein Video importieren</h3>
     <p><strong>Video importieren…</strong> — aus dem <strong>+</strong>-Menü
@@ -556,6 +706,253 @@
     Untertitel trägt — eine gemischte Komposition löst ein
     <a href="#conformance">Ergebnis</a> aus.</p>
 
+    <h3>Der Paketname</h3>
+    <p>Eine Leiste <strong>Paket</strong> am oberen Rand des Tabs Komposition, die
+    erscheint, sobald das Projekt eine CPL hat, benennt den Ordner, den der Export
+    schreibt. Solange ihr Feld leer ist, zeigt sie in Grau den Namen, der
+    verwendet würde, und eine Zeile darunter sagt, woher dieser Name kommt:</p>
+    <ul>
+        <li><strong>Folgt dem Namen der CPL</strong> — das Paket hat keinen eigenen
+        Namen und enthält eine CPL, trägt also deren Namen und folgt ihr, wenn sie
+        umbenannt wird (die Zeile sagt es, wenn die CPL noch nicht benannt
+        ist).</li>
+        <li><strong>Der eigene Name des Pakets</strong> — im Feld wurde ein Name
+        getippt, und er wird so verwendet. <strong>Namen der CPL verwenden</strong>
+        gibt den Namen an die CPL zurück, wenn das Paket eine hat.</li>
+        <li><strong>Mehrere CPLs — der Name der Benennungshilfe</strong> — bei
+        mehreren CPLs und ohne eigenen Namen kommt der Name aus der
+        Benennungshilfe. Er wird aus dem Titel der ersten CPL gelesen und auf
+        heute datiert; ein Studio, ein Betrieb, eine Auflösung oder ein
+        Tonkürzel, die der Titel nicht hat, entfallen samt ihrem Unterstrich.
+        Das Gebiet ist das Token des Titels selbst, sonst das aus dem Tab
+        Metadaten der ersten CPL, sonst keines.</li>
+    </ul>
+    <p>Wird einem Paket, das dem Namen der ersten CPL folgte, eine zweite CPL
+    hinzugefügt, sagt die Leiste in Orange, dass das Paket nicht mehr den Namen der
+    CPL übernimmt, und zeigt den Namen, den es hatte. Zeichen, die ein Ordnername
+    nicht tragen kann, werden durch einen Bindestrich ersetzt (<code>/ \ : ? * "
+    &lt; &gt; |</code>), und Steuerzeichen, ein führender Punkt sowie ein
+    abschließender Punkt oder ein Leerzeichen am Ende werden entfernt. Das Tippen
+    im Feld ist ein einziger Schritt zum Rückgängigmachen.</p>
+
+    <p>Neben dem Feld stellt ein Umschalter <strong>OV | VF</strong> den Typ des
+    Pakets ein: dieselbe Einstellung wie <strong>Paket</strong> im Exportfenster
+    und in der Benennungshilfe. Er ist ausgegraut, mit einem Tooltip, der sagt
+    warum, wenn weder Bild noch Ton des Projekts aus den Spurdateien eines
+    bestehenden Pakets stammen, denn ein Version File verweist auf Bild und Ton
+    eines bestehenden Pakets. Die Etikett-Schaltfläche neben dem Namen öffnet
+    die Benennungshilfe für das Paket, und dieselbe Schaltfläche steht neben dem
+    Titel einer CPL;
+    <strong>Fenster&nbsp;&rsaquo;&nbsp;Benennungshilfe…</strong>
+    (<kbd>⇧⌘N</kbd>) benennt das Feld, in dem der Cursor steht, sonst die
+    gewählte CPL, sonst das Paket. Siehe <a href="#naming">Die
+    Benennungshilfe</a>.</p>
+
+    <h3>CPLs als Tabs oder als Liste</h3>
+    <p>Jede CPL des Projekts ist ein Tab am oberen Rand des Tabs Komposition.
+    Ein Tab trägt die Nummer der CPL und die aus ihrem Namen gelesenen Sprachen
+    — oder aus ihrem Ton und ihren Untertiteln, wenn der Name keine nennt — und
+    das, was sie von den anderen unterscheidet: 5.1 oder 7.1, 2D oder 3D, das
+    Bildformat, das Gebiet, OV oder VF. Sein Tooltip nennt den ganzen Titel. Ein
+    Tab lässt sich ziehen, um die CPLs neu zu ordnen (ein Schritt zum
+    Rückgängigmachen). Der gewählte Tab und der unter dem Zeiger hat ein
+    <strong>×</strong>, das die CPL entfernt, wenn es mehr als eine gibt. Das
+    Kontextmenü bietet <strong>CPL duplizieren</strong>, <strong>Nach links
+    verschieben</strong>, <strong>Nach rechts verschieben</strong> und
+    <strong>CPL entfernen</strong>; <strong>+</strong> dupliziert die gewählte
+    CPL, und sein Menü bietet <strong>Diese CPL duplizieren</strong> und
+    <strong>Neue leere CPL</strong> an.</p>
+    <p>Der Listenknopf rechts neben der Tab-Reihe zeigt die CPLs stattdessen als
+    Liste, was zu einem Paket mit vielen von ihnen passt und auch funktioniert,
+    wenn es keine gibt. Ein Punkt markiert die CPL, die bearbeitet wird, dann
+    folgen ihr Kurzlabel, ihr Titel (<em>Unbenanntes CPL</em>, wenn sie keinen
+    hat, <em>noch nicht benannt</em>, wenn der Titel nur ein Platzhalter wie
+    <code>CPL 2</code> ist) und ihre Schloss- und AES-Badges. Ein Klick wählt
+    eine CPL; ein Doppelklick oder <kbd>↵</kbd> benennt sie an Ort und Stelle um
+    — <kbd>↵</kbd> behält den Namen, <kbd>Esc</kbd> verwirft ihn. Das
+    Kontextmenü bietet CPL duplizieren, Nach oben, Nach unten, CPL entfernen,
+    Umbenennen…, <strong>Untertitel in AlphaSUB bearbeiten…</strong> und
+    <strong>An AlphaSUB senden (nur lesen)…</strong>, wenn es ein Paket zu
+    öffnen gibt (siehe <a href="#subtitles">Untertitel</a>), und <strong>DCP
+    beim Export verschlüsseln (alle Assets)</strong>; eine auf eine Zeile
+    gezogene Schlüsseldatei entsperrt diese CPL. Das Menü endet mit
+    <strong>Diese CPL duplizieren</strong> und <strong>Neue leere CPL</strong>,
+    denselben beiden wie das <strong>+</strong>; auch der Kopf der Liste hat
+    dieses <strong>+</strong>, und ohne CPL legt es eine neue, leere an. Die
+    Wahl zwischen Tabs und Liste wird gemerkt.</p>
+    <p>Auf der Seite der gewählten CPL zeigt ihr Titelfeld in Grau einen
+    vorgeschlagenen Namen, solange die CPL keinen hat: Er wird angezeigt, nie
+    geschrieben. Eine Kopie einer CPL schlägt den Namen der CPL vor, von der sie
+    kopiert wurde, mit ihrer eigenen Untertitelsprache und dem heutigen Datum.</p>
+    <p>Dauern auf den Akt-Karten und die der darin liegenden Assets werden in
+    Bildern angezeigt. Ein Klick auf eine zeigt alle Dauern als Timecode mit der
+    Bildrate der Komposition, ein weiterer Klick geht zurück; die Wahl wird auf diesem Mac
+    gemerkt.</p>
+
+    <h2 id="naming">Die Benennungshilfe</h2>
+
+    <p>Die Benennungshilfe baut aus Feldern einen Namen nach der
+    ISDCF-Konvention — den Namen mit Unterstrichen, den Kinos und Labore lesen,
+    etwa <code>AQuietSea_FTR_F_EN-XX_INT_51_2K_ABC_20261215_XYZ_SMPTE_OV</code>
+    — und schreibt ihn als Titel einer CPL oder als Namen des Paketordners. Es
+    gibt drei Wege hinein: die Etikett-Schaltfläche neben dem Paketnamen im Tab
+    Komposition (siehe <a href="#reels">Akte</a>), dieselbe Schaltfläche neben
+    dem Titel einer CPL und
+    <strong>Fenster&nbsp;&rsaquo;&nbsp;Benennungshilfe…</strong>
+    (<kbd>⇧⌘N</kbd>), das das Feld benennt, in dem der Cursor steht, sonst die
+    gewählte CPL, sonst das Paket. Der Menüeintrag ist ausgegraut, solange das
+    Projekt keine CPL hat und solange ein anderes Blatt, etwa das Exportfenster,
+    offen ist. Das Exportfenster hat seine eigene Schaltfläche
+    <strong>Benennungshilfe…</strong> (siehe
+    <a href="#export">Export</a>)&nbsp;: von dort schreibt die Hilfe keinen
+    Titel und hat kein Abbrechen; was Sie darin ändern, bleibt, denn es benennt
+    die CPLs, die der Export aus Untertitelspuren baut, die ohne Untertitel
+    (<code>XX</code>) und ein Paket aus mehreren CPLs. Sie bietet
+    <strong>Kopieren und schließen</strong> an, das den gebauten Namen
+    kopiert.</p>
+
+    <h3>Die Felder</h3>
+
+    <p>Der Name wird groß angezeigt, der Teil jedes Felds in seiner eigenen
+    Farbe, mit der Zahl der Zeichen. Darunter stehen die Felder in Gruppen:
+    <strong>Inhalt</strong> (Titel, Typ, Version, Dimension, eigene
+    Modifikatoren, Bildformat), <strong>Sprache (Ton-Untertitel)</strong> (die
+    beiden Sprachen, <strong>Eingebrannte Untertitel</strong> und
+    <strong>Captions</strong>), <strong>Gebiet &amp; Altersfreigabe</strong>,
+    <strong>Audio</strong> (die Audiokonfiguration), <strong>Auflösung</strong>,
+    <strong>Studio und Betrieb</strong>, <strong>Standard</strong> und
+    <strong>Paket</strong>. Das Blatt ordnet sie je nach Breite in drei, zwei
+    oder einer Spalte an, und seine Größe wird gemerkt. Zwei Felder werden
+    gelesen, nicht eingetippt: die <strong>Bildrate</strong> ist die der
+    Komposition (24&nbsp;fps wird nicht geschrieben, wie es die Konvention will)
+    und der <strong>Standard</strong> ist der des Projekts. Ein
+    kleingeschriebener Untertitelcode wie in <code>EN-fr</code> steht für ins
+    Bild eingebrannte Untertitel. Ein Gebiet wird so getippt, wie der Name es
+    schreibt (<code>INT</code>, <code>BE</code>), und das Blatt sagt, was die
+    CPL tragen wird, sofern der Tab Metadaten kein anderes nennt. In
+    <strong>Paket</strong> ist der Umschalter OV | VF dieselbe Einstellung wie
+    im Exportfenster, und ein VF hat zusätzlich seine Paketversion.</p>
+
+    <h3>Was „Verwenden“ schreibt</h3>
+
+    <p>Bei einer CPL, die noch keinen Namen hat oder deren Titel nicht die Form
+    der Konvention hat, schreibt <strong>Für die CPL verwenden</strong> den
+    ganzen aus den Feldern gebauten Namen; bei einem Titel, der kein Name nach
+    der Konvention ist, sagt das Blatt es über dem Namen — <em>Dieser Titel ist
+    kein Name nach der Konvention; „Verwenden“ ersetzt ihn durch:</em>. Bei
+    einem Titel, der bereits ein Name nach der Konvention ist, ändert
+    „Verwenden“ <strong>nur die Felder, die Sie geändert haben</strong>, jedes
+    an seiner Stelle: Ein neuer Betrieb ersetzt das Token des Betriebs und sonst
+    nichts, ein geleertes Studio wird mit seinem Trennzeichen entfernt, ein
+    Feld, das der Name auslässt, wird an der Stelle eingefügt, die die
+    Konvention dafür vorsieht. Alles Übrige bleibt, wie es geschrieben war — das
+    Datum, der Titel in seiner Kurzform, das Gebiet, das der Name nennt (eine
+    hinzugefügte Altersfreigabe kommt daneben), ein Teil, für den die Hilfe kein
+    Feld hat — und ohne Änderung wird der Titel unverändert geschrieben.
+    <strong>Für das Paket verwenden</strong> macht dasselbe, Token für Token,
+    bei einem Paket, das einen eigenen Namen hat.</p>
+
+    <p>Bei einem Namen nach der Konvention sind zwei Felder darunter bei jedem
+    Öffnen des Blatts nicht angehakt. <strong>Auf heute datieren</strong>,
+    angezeigt, wenn das Datum des Namens nicht das heutige ist, ersetzt das
+    Datum. <strong>Namen neu aufbauen</strong> schreibt stattdessen den ganzen
+    Namen aus den Feldern: das heutige Datum, den Titel in der Kurzform der
+    Konvention, die Modifikatoren in der Reihenfolge der Konvention, ein leeres
+    Feld mit seinem Unterstrich weggelassen.</p>
+
+    <p>Lässt sich eine Änderung nicht in den Namen schreiben, ist „Verwenden“
+    ausgegraut, und eine orange Zeile nennt das Feld und sagt, warum: Der Name
+    hat keinen Platz dafür (ein Studio in einem Namen ohne Datum); sein Platz im
+    Namen lässt sich nicht sicher bestimmen; dort geschrieben, würde sich der
+    Name nicht mehr wie gewollt lesen; oder das Eingetippte würde als anderes
+    Feld gelesen — <code>2K</code>, <code>4K</code>, <code>8K</code>,
+    <code>MOS</code> oder ein Code, der mit 10, 20, 51 oder 71 beginnt, als
+    Studio. Die Zeile endet mit dem Ausweg, <strong>Namen neu aufbauen</strong>
+    anzuhaken: Die Hilfe baut einen Namen nie ungefragt neu auf.</p>
+
+    <h3>Wenn ein Feld abweicht</h3>
+
+    <p>Das Blatt öffnet sich mit dem, was der Titel sagt, und dem, was die CPL
+    trägt. Unter einem Feld, das Sie nicht bearbeitet haben und dessen Wert
+    nicht der des Titels ist, sagt eine Zeile <em>Der Name sagt …</em> — oder
+    <em>Nicht im Namen</em>, wenn der Titel das Feld auslässt — mit einer
+    Schaltfläche <strong>Schreiben</strong>, die zu <strong>Nicht
+    schreiben</strong> wird. Solange sie nicht gedrückt ist, behält der Name,
+    was er sagt. Manche Zeilen sind die Hinweise des Exportfensters: die
+    Untertitelsprache gegenüber der Untertitelspur der CPL, die Version und das
+    Gebiet gegenüber dem Tab Metadaten, OV oder VF gegenüber dem Umschalter OV |
+    VF, der auf OV gezwungen wird, wenn das Projekt nur eine OV sein kann. Ihre
+    Schaltfläche lautet <em>… schreiben</em> mit der Korrektur, die sie
+    vornimmt, derselben, die das Exportfenster anbietet — bei Untertiteln auf
+    einer CPL ohne Untertitelspur die eingebrannte Form (<code>EN-fr</code>),
+    nie <code>XX</code> — und nur der Name ändert sich: Der Tab Metadaten wird
+    nicht berührt. Die Zeilen folgen dem Tab Metadaten, solange das Blatt offen
+    ist, und sind ausgeblendet, solange <strong>Namen neu aufbauen</strong>
+    angehakt ist. Ein Hinweis, dessen Korrektur nicht sicher ist, hat keine
+    Schaltfläche.</p>
+
+    <h3>Voreinstellungen</h3>
+
+    <p><strong>Studio</strong>, <strong>Betrieb</strong>, <strong>Eigene
+    Modifikatoren</strong> und <strong>Bildformat</strong> bieten in ihrem Menü
+    Voreinstellungen an: einen Code, wie ihn der Name schreibt, und was er
+    bedeutet (<em>ABC — Example Distribution</em>). <strong>Als Voreinstellung
+    sichern…</strong> behält den Code des Felds mit einer Beschreibung, die Sie
+    angeben; <strong>Vorlagen verwalten …</strong> öffnet die Liste, um ihre
+    Voreinstellungen hinzuzufügen, zu ändern, zu löschen und umzusortieren, und
+    <strong>Sichern</strong> schreibt sie. Eine Studio- oder
+    Betriebsvoreinstellung füllt auch die CPL: Ändern Sie Studio oder Betrieb
+    auf den Code einer Voreinstellung mit Beschreibung, sagt das Blatt vor
+    „Verwenden“: <em>„Verwenden“ setzt auch den Distributor der CPL auf „…“</em>
+    (oder <em>… die Facility der CPL auf „…“</em>), und „Verwenden“ tut es im
+    selben Schritt des Rückgängigmachens. Ein Code, der keiner Voreinstellung
+    gehört, oder eine Voreinstellung ohne Beschreibung füllt nichts.</p>
+
+    <p>Die Voreinstellungen werden auf diesem Mac gehalten, eine kleine Datei je
+    Liste. Der Bereich Metadaten der <strong>Einstellungen</strong> hat einen
+    <strong>Ordner der Namensvorlagen</strong>: <strong>Wählen…</strong> Sie
+    einen Ordner auf einer Serverfreigabe oder einen, den ein Sync-Client
+    abgleicht, und jeder Platz, der ihn wählt, nutzt dieselben Voreinstellungen;
+    <strong>Ordner dieses Macs verwenden</strong> kehrt zu den lokalen zurück.
+    Ein Platz, der eine Liste sichert, die ein anderer inzwischen geändert hat,
+    behält, was der andere hinzugefügt, geändert oder gelöscht hat, es sei denn,
+    er hat dieselbe Voreinstellung geändert. Eine Voreinstellung, die ein Platz
+    gelöscht und ein anderer inzwischen geändert hat, bleibt erhalten. Ist der
+    Ordner nicht erreichbar oder nicht beschreibbar, werden die zuletzt daraus
+    gelesenen Voreinstellungen angeboten, das Blatt sagt es in Orange, und sie
+    lassen sich nicht ändern, bis er wieder da ist.</p>
+
+    <h3>Jede CPL behält ihren Titel</h3>
+
+    <p>Eine CPL wird unter dem Titel geschrieben, der für sie eingetippt wurde,
+    und die Hilfe schreibt immer nur diesen Titel. <strong>Für die CPL
+    verwenden</strong> ändert den Titel dieser CPL in einem einzigen Schritt des
+    Rückgängigmachens (<kbd>⌘Z</kbd> stellt den vorherigen wieder her) und den
+    keiner anderen. Was der Name nennt und eine CPL anderswo führt — ihre Art,
+    ihre Version, ihr Gebiet —, wird dort nur gespeichert, wo Sie es geändert
+    haben: Ein Wert, den Sie so gelassen haben, wie er beim Öffnen war, wird nie
+    über den Tab Metadaten geschrieben, und die Version ist die eigene
+    Versionsnummer der CPL. <strong>Für das Paket verwenden</strong> gibt
+    stattdessen dem Paketordner den Namen. <strong>Abbrechen</strong> lässt
+    beides, wie es war.</p>
+
+    <h3>Was der Export von einem Namen verlangt</h3>
+
+    <p>Nur ein Titel in der Form der Konvention wird mit dem verglichen, was der
+    Export tut (siehe <a href="#export">Export</a>). Vier Dinge lassen den
+    Export warten, jedes mit einer Korrektur per Klick, die <strong>Namen
+    aktualisieren</strong> schreibt: die Untertitelsprache einer Untertitelspur,
+    die es gibt, OV oder VF wie für den Export gewählt, der Standard wie für den
+    Export gewählt und ein Titel, der nur die Bezeichnung <code>CPL n</code>
+    ist. Alles Übrige, was das Exportfenster findet — das Raster gegenüber dem
+    Formatbuchstaben, die Kanalzahl gegenüber dem Tonkürzel, die Edit Rate, das
+    Gebiet und die Version gegenüber dem Tab Metadaten, ein Name, der Untertitel
+    nennt, ohne dass es eine Untertitelspur gibt — ist ein Hinweis: Er hält nie
+    einen Export an, und seine Korrektur ist ein Feld, das Sie anhaken. Ein
+    Datum, das nicht das heutige ist, ist kein Hinweis: Es hat sein eigenes
+    Feld, <strong>Auf heute datieren</strong>, nicht angehakt, und wird nie
+    ungefragt geändert.</p>
+
     <h2 id="subtitles">Untertitel</h2>
     <p>Der Untertitel-Tab des Inspektors ist ein schreibgeschützter Browser für Untertitel-Einträge. Er
     folgt standardmäßig der Abspielposition — das Menü <strong>Spuren</strong> pinnt ihn
@@ -566,7 +963,7 @@
         <figcaption>Der Untertitel-Browser mit den Untertiteln der gewählten Komposition.</figcaption>
     </figure>
 
-    <p>Den Tab gibt es nur, solange eine Komposition Untertitel hat: Ein Projekt ohne Untertitel zeigt keinen Untertitel-Tab, und die Schaltfläche in der Symbolleiste sagt, warum. Ein Klick auf eine Zeile setzt den Abspielkopf auf das erste Bild, auf dem dieser Untertitel zu sehen ist.</p>
+    <p>Den Tab gibt es nur, solange eine Komposition Untertitel hat: Ein Projekt ohne Untertitel zeigt keinen Untertitel-Tab. Ein Klick auf eine Zeile setzt den Abspielkopf auf das erste Bild, auf dem dieser Untertitel zu sehen ist.</p>
 
     <h3>Untertitel importieren</h3>
     <p><strong>Ablage&nbsp;&rsaquo;&nbsp;Untertitel importieren…</strong>
@@ -592,8 +989,7 @@
     <strong>Ablage&nbsp;&rsaquo;&nbsp;Alle Untertitel in AlphaSUB
     bearbeiten…</strong> tut dasselbe für das ganze Paket in einem einzigen
     AlphaSUB-Dokument, eine Spur je Untertitelquelle.</p>
-    <p>Das Kontextmenü einer Komposition im Kompositionen-Navigator bietet
-    dasselbe je CPL: <strong>Untertitel in AlphaSUB bearbeiten…</strong>
+    <p>Das Kontextmenü der Zeile einer Komposition in der CPL-Liste (siehe <a href="#reels">Akte</a>) bietet dasselbe je CPL: <strong>Untertitel in AlphaSUB bearbeiten…</strong>
     öffnet die Untertitelquellen dieser Komposition, mit demselben Hin und
     Zurück. <strong>An AlphaSUB senden (nur lesen)…</strong> ist etwas
     anderes: Es öffnet den DCP-Ordner in AlphaSUB als neues, unbenanntes
@@ -607,8 +1003,7 @@
     <p>Der Inspektor-Tab <strong>Umformatieren</strong> gibt allen Einträgen
     eines Untertitels, der schon im Projekt ist, dasselbe Format vor — einer
     fertigen Datei, deren Größen, Farben oder Positionen nicht die sind, die
-    die Auslieferung verlangt. Er wirkt auf den Untertitel, der in den Assets
-    oder in der Paketstruktur ausgewählt ist, und sonst auf die Spur, die der
+    die Auslieferung verlangt. Er wirkt auf den Untertitel, der im Bin Assets ausgewählt ist, und sonst auf die Spur, die der
     Untertitel-Tab zeigt. Enthält die CPL weitere Untertitelspuren in
     derselben Sprache — eine je Akt in einem Paket mit mehreren Akten —, wählt
     <strong>Anwenden auf</strong> zwischen <strong>Diese Spur</strong> und
@@ -816,13 +1211,22 @@
         <li><strong>Herkunft</strong> — Verleihkette, Verleiher, Betrieb, Veröffentlichungsgebiet
         und die Altersfreigabe-Liste (Paare aus Stelle/Freigabe).</li>
         <li><strong>Technik</strong> — Tonkonfiguration und Abtastrate,
-        gespeicherter und aktiver Bildbereich,
-        Luminanz sowie Haupt- und zusätzliche Untertitelsprachen.
+        gespeicherter und aktiver Bildbereich sowie Luminanz.
         <strong>Kanalzuordnung</strong> ist das, was die Tonspurdateien
         deklarieren: unter SMPTE 429 standardmäßig Wild Track Format, oder
         Automatic (die eigene Konfiguration des Layouts); unter Bv2.1 ist sie
         fest auf Wild Track, wie RDD 52 es verlangt; unter InterOp ist sie
         <strong>Keine (InterOp)</strong>, außer Sie wählen Wild Track Format.</li>
+        <li><strong>Sprachen</strong> — die Haupt-Untertitelsprache wird nicht
+        getippt: Es ist die Sprache des Untertitels, den die CPL trägt, gelesen
+        aus ihrer Projektspur oder aus der Untertiteldatei selbst, wenn die CPL
+        eine referenziert; CPL und Untertitel können sich also nicht
+        widersprechen. Um sie zu ändern, ändert man die Sprache der Spur. Eine
+        Zeile darunter sagt, woher sie kommt, und warnt, wenn die Spur keine
+        Sprache nennt; dann listet die CPL keine. <strong>Zusätzliche
+        Untertitelsprachen</strong> fügt man selbst hinzu, und <strong>In die CPL
+        geschrieben</strong> zeigt die Liste, die die CPL tragen wird. Eine CPL
+        ohne Untertitel schreibt keine Sprachliste, und der Tab sagt es.</li>
     </ul>
     <p>Ein leeres Feld bedeutet, dass das Element aus der CPL <em>weggelassen</em> wird, per
     RDD 52 §8.6.1 — ein Feld zu leeren schreibt nie eine leere Zeichenkette. Issuer und
@@ -836,8 +1240,33 @@
     gewrappt; um nur die XML eines Pakets an Ort und Stelle zu ändern, nutzen
     Sie <strong>DCP aktualisieren…</strong> (siehe <a href="#export">Export</a>).</p>
 
-    <p>Jede Composition Playlist trägt ihre eigenen Metadaten — ST 429-7 und ST 429-16 legen sie pro CPL fest, nicht pro Paket. In einem Projekt mit mehreren CPLs bearbeitet der Tab daher die in der Gliederung gewählte und nennt sie oben. Ein importiertes Paket behält, was jede seiner CPLs angegeben hat.</p>
-    <p>Die Ton-Abtastrate, der gespeicherte und der aktive Bildbereich und die Leuchtdichte werden immer geschrieben und sind deshalb immer angehakt. Der aktive Bereich folgt dem Formatfeld im Namen der CPL: <code>F-137</code> in einem 1998×1080-Raster ergibt 1480×1080, <code>S-239</code> das ganze Raster 2048×858. Eigene Zahlen bleiben erhalten; <strong>… aus dem Namen verwenden</strong> gibt den Bereich an den Namen zurück.</p>
+    <p>Jede Composition Playlist trägt ihre eigenen Metadaten — ST 429-7 und ST 429-16 legen sie pro CPL fest, nicht pro Paket. In einem Projekt mit mehreren CPLs bearbeitet der Tab daher die im Tab Komposition gewählte CPL und nennt sie oben. Ein importiertes Paket behält, was jede seiner CPLs angegeben hat.</p>
+    <p>Die Ton-Abtastrate, der gespeicherte und der aktive Bildbereich und die Leuchtdichte werden immer geschrieben, weil SMPTE ST 429-16 sie verlangt; man kann sie also nicht weglassen, und ein hier getippter Wert ersetzt den aus der Essenz gelesenen. Der aktive Bereich folgt dem Formatfeld im Namen der CPL: <code>F-137</code> in einem 1998×1080-Raster ergibt 1480×1080, <code>S-239</code> das ganze Raster 2048×858. Eigene Zahlen bleiben erhalten; <strong>… aus dem Namen verwenden</strong> gibt den Bereich an den Namen zurück.</p>
+
+    <p>Das Feld <strong>Auswertungsgebiet</strong> nimmt beide Schreibweisen:
+    den in Namen verwendeten ISDCF-Code (<code>INT</code>, <code>UK</code>,
+    <code>BE</code>) oder den Regionscode, den eine CPL trägt (<code>001</code>,
+    <code>GB</code>); der Winkel daneben listet die üblichen Gebiete. Gespeichert
+    und geschrieben wird der Code der CPL, das Tippen von <code>INT</code>
+    speichert also <code>001</code>. Unter dem Feld sagt der Tab, was die CPL
+    angeben wird, mit dem Namen des Landes. Gibt eine importierte CPL ein Gebiet
+    an, das nicht so geschrieben wird — <em>Die importierte CPL gibt UK an;
+    geschrieben wird GB</em> —, sagt der Tab das als Information, nicht als
+    Fehler; ein Code, den das Register anders schreibt, etwa ein kleingeschriebenes
+    <code>be</code>, wird mit einer Korrektur per Klick markiert (<strong>BE in der
+    CPL verwenden</strong>). Bei leerem Feld schreibt ein Export aus dem
+    Exportfenster das Gebiet der Benennungshilfe in die CPL, und der Tab sagt es.
+    Er zeigt auch das Gebiet, das der Paketname trägt, und warnt, wenn Name und CPL
+    verschiedene Gebiete nennen.</p>
+    <p>Die Ton-Abtastrate wird aus der Tonspurdatei der CPL gelesen, und der Tab
+    sagt es; wurde zuvor eine andere Rate angegeben, sagt er, was die CPL angeben
+    wird, und <strong>Abtastrate der Datei verwenden</strong> geht zu der der Datei
+    zurück. Die Auswahl der Tonkonfiguration bietet nur die Belegungen an, die eine
+    Datei mit so vielen Kanälen beschreiben, <em>Aus der Tondatei</em> ist die
+    eigene der Datei; eine zuvor angegebene Belegung, die die Datei nicht
+    beschreibt, wird nicht geschrieben, und der Tab sagt es. Bei einer CPL ohne
+    Tonspurdatei sagt der Tab, dass die CPL stattdessen die Belegung dieser Spur
+    angeben wird, wenn das Exportfenster eine stumme Spur hinzufügt.</p>
     <p><strong>Leere Felder mit Standardwerten füllen</strong> ergänzt, was noch leer ist, mit den Werten aus Einstellungen&nbsp;&rsaquo;&nbsp;Metadaten und ersetzt nie ein Feld, das bereits etwas enthält.</p>
     <p>Der <strong>Issuer</strong>, der in CPL, PKL und ASSETMAP geschrieben wird, ist die Organisation des Signaturzertifikats — die <strong>Organisation</strong>, die unter <strong>Signierer verwalten…</strong> festgelegt ist, oder die einer importierten Kette. Eine aus einem Paket importierte Komposition behält den Issuer, mit dem sie angekommen ist.</p>
 
@@ -881,9 +1310,12 @@
     <p>Ein InterOp-Paket wird mit RSA-SHA1 signiert (ein SMPTE-Paket mit
     RSA-SHA256), legt jede Untertitel-XML mit ihrer Schrift in einen eigenen
     Ordner und schreibt das <code>ScreenAspectRatio</code> der CPL als
-    Dezimalzahl wie 2.39. Sein Ton trägt keine Kanalzuordnung, außer Sie
-    wählen Wild Track Format (siehe <a href="#metadata">CPL-Metadaten</a>).
-    Verschlüsselung wird nur für die SMPTE-Profile angeboten.</p>
+    Dezimalzahl wie 2.39. Sein Ton trägt keine Kanalzuordnung, außer Sie wählen
+    Wild Track Format (siehe <a href="#metadata">CPL-Metadaten</a>). Bei einem
+    InterOp-Paket ist der Schalter <strong>Verschlüsseln (AES-128)</strong>
+    ausgegraut, nicht ausgeblendet — aber nur, solange er aus ist: Einmal
+    eingeschaltet, bleibt er bedienbar, damit er wieder ausgeschaltet werden
+    kann.</p>
 
     <h3>Signierung und Verschlüsselung</h3>
     <p><strong>CPL und PKL signieren</strong> (standardmäßig an) signiert das Paket mit
@@ -903,12 +1335,18 @@
     signierte Pakete sind nicht betroffen.</div>
     <p><strong>Verschlüsseln (AES-128)</strong> schreibt ein verschlüsseltes Paket
     (SMPTE ST 429-6). In einer OV wird die gesamte Essenz — Bild, Ton und
-    Untertitel — während des Rewrap-Durchlaufs verschlüsselt; ein VF
-    verschlüsselt nur die Untertitel-Spurdateien, die es schreibt, weil Bild
-    und Ton so bleiben, wie sie in der OV sind. Die Content-Schlüssel werden
-    als Schlüsseldatei <code>&lt;package&gt;.dcpdig</code> gespeichert. Wohin
-    sie kommt, wird unter dem Schalter gewählt und für den nächsten Export
-    gemerkt:</p>
+    Untertitel — während des Rewrap-Durchlaufs verschlüsselt; ein VF verschlüsselt
+    nur die Untertitel-Spurdateien, die es schreibt, weil Bild und Ton so bleiben,
+    wie sie in der OV sind. Die Verschlüsselung ist eine Entscheidung des Projekts,
+    mit ihm gespeichert, und eine einzige Einstellung mit mehreren Zugängen: dieser
+    Schalter, <strong>Ablage&nbsp;&rsaquo;&nbsp;DCP beim Export verschlüsseln (alle
+    Assets)</strong> und derselbe Eintrag im Menü jedes Assets, jeder Quelle und
+    jeder CPL im Hauptfenster. Was der Export verschlüsselt, trägt dort einen
+    <strong>AES</strong>-Chip, der zur Warnung wird, wenn die Verschlüsselung für
+    ein InterOp-Paket verlangt wird, denn das lässt sich nicht verschlüsseln. Die
+    Content-Schlüssel werden als Schlüsseldatei <code>&lt;Paket&gt;.dcpdig</code>
+    gespeichert. Wohin sie kommt, wird unter dem Schalter gewählt und für den
+    nächsten Export gemerkt:</p>
     <ul>
         <li><strong>Schlüsseldatei neben dem Paket</strong> — standardmäßig an;
         neben dem DCP-Ordner, nie darin.</li>
@@ -924,6 +1362,35 @@
     wiederherstellen, und ohne die Schlüsseldatei — oder den
     Schlüsselspeicher dieses Mac — kann keine KDM dafür ausgestellt
     werden.</p>
+
+    <p>Wenn dieser Mac neue Projekte verschlüsselt
+    (Einstellungen&nbsp;&rsaquo;&nbsp;Metadaten), ist ein importiertes Paket oder
+    ein früheres Projekt nicht markiert, und sein erster Export auf diesem Mac
+    fragt <strong>Dieses DCP verschlüsseln?</strong> Die Meldung sagt, was das
+    Verschlüsseln täte — die aus dem Paket kopierte Essenz neu wrappen, sie ganz
+    verschlüsseln, nur die Untertitel eines VF verschlüsseln oder nur eine
+    Schlüsseldatei schreiben — und bietet <strong>Dieses DCP verschlüsseln</strong>,
+    <strong>Unverschlüsselt exportieren</strong> oder <strong>Abbrechen</strong>.
+    Verschlüsseln wird im Projekt gespeichert. Unverschlüsselt exportieren wird
+    für dieses Projekt auf diesem Mac gemerkt, und das Exportfenster sagt es, bis
+    die Verschlüsselung wieder eingeschaltet wird. Wird die Verschlüsselung für
+    eine OV eingeschaltet, deren Essenz schon in Spurdateien liegt, warnt das
+    Fenster, dass der Rewrap dem Paket eine neue Identität gibt: Seine Spurdateien
+    bekommen neue UUIDs, sodass Version Files, die gegen die unverschlüsselte OV
+    gemacht wurden, nicht darauf verweisen.</p>
+    <p>Ein verschlüsseltes DCP wird immer signiert: Ohne brauchbaren Signierer wird
+    der Export abgelehnt. Bevor ein verschlüsselter Export eingereiht wird,
+    schreibt AlphaDCP in jedes angehakte Schlüsselziel eine kleine Datei und liest
+    sie zurück (<strong>Schlüsselordner werden geprüft…</strong>; ein erneuter
+    Klick auf den Knopf bricht ab, und nichts wird eingereiht). Kann keines die
+    Schlüssel aufnehmen, nennt eine Meldung den Grund, und nichts wird eingereiht.
+    Können es nur einige nicht, listet die Meldung <em>Ein gewähltes Schlüsselziel
+    kann die Inhaltsschlüssel nicht aufnehmen</em> sie mit dem Grund auf und bietet
+    <strong>Export fortsetzen</strong>, das die Schlüssel nur in den anderen
+    speichert, oder <strong>Export abbrechen</strong>. Wird gar keine
+    Auslieferungskopie geschrieben, warnt das Exportfenster, dass keine
+    Schlüsseldatei mit dem Paket reist: Die Schlüssel bleiben im Schlüsselspeicher
+    dieses Mac, KDMs lassen sich also hier und nirgends sonst ausstellen.</p>
     <p><strong>KDM ausstellen…</strong> im Abschnitt
     <strong>Schlüsselauslieferung (KDM)</strong> öffnet die
     <strong>Schlüsselverwaltung</strong>, in der KDMs und DKDMs von jedem
@@ -931,11 +1398,62 @@
     <a href="#kdm">Schlüssel ausliefern</a> behandelt.</p>
 
     <h3>Benennung</h3>
-    <p>Jede CPL bekommt einen generierten ISDCF-Inhaltstitel, aus dem importierten
-    Paket vorbefüllt, wenn es eines gibt. Bearbeiten Sie die Felder direkt, oder öffnen Sie die
-    <strong>Benennungshilfe…</strong> für das strukturierte Formular — Inhaltstyp,
-    Seitenverhältnis, Auflösung, Sprachen, Gebiet und Freigabe, Audiokonfiguration,
-    Betrieb, eigene Modifikatoren — mit einer segmentierten Live-Vorschau.</p>
+    <p>Jede CPL wird unter ihrem eigenen Titel geschrieben, genau so, wie er im
+    Hauptfenster oder im Akt-Editor getippt wurde; der Export baut keinen Namen
+    mehr aus anderen Feldern. Ein Titel, der nur ein Platzhalter ist — <code>CPL
+    2</code>, die Bezeichnung einer neuen CPL —, ist kein Name und wird nicht
+    geschrieben: Das Exportfenster zeigt <em>noch nicht benannt</em>, bis die
+    CPL benannt ist. Der Paketordner übernimmt den Namen der Leiste
+    <strong>Paket</strong> (siehe <a href="#reels">Akte</a>). Die Schaltfläche
+    <strong>Benennungshilfe…</strong> öffnet die Hilfe, die strukturierte Namen
+    baut (siehe <a href="#naming">Die Benennungshilfe</a>). Von hier schreibt
+    sie keinen Titel und hat kein Abbrechen; was Sie darin ändern, bleibt, denn
+    es benennt die CPLs, die der Export aus Untertitelspuren baut, die ohne
+    Untertitel (<code>XX</code>) und ein Paket aus mehreren CPLs. Sie bietet
+    <strong>Kopieren und schließen</strong> an, das den gebauten Namen
+    kopiert.</p>
+
+    <p><strong>Namen vor dem Export prüfen.</strong> Ein importiertes und
+    unverändert wieder exportiertes Paket wird nie abgelehnt: Nur Titel in
+    ISDCF-Form werden mit dem verglichen, was der Export tut, und ein Freitext-Titel
+    wird so geschrieben, wie er getippt wurde. Manche Abweichungen lassen den
+    Export warten, mit dem Grund in Orange über der Schaltfläche; andere werden nur
+    vermerkt.</p>
+    <p>Diese lassen ihn warten, und das Fenster bietet für jedes eine Korrektur
+    an: die Untertitelsprache einer Untertitelspur, die es gibt, OV oder VF wie
+    für diesen Export gewählt, der Standard wie für diesen Export gewählt und
+    ein Titel der Form <code>CPL n</code> — die Bezeichnung, die eine neue CPL
+    erhält, die kein Name ist, sodass das Fenster einen vorschlägt. Das Fenster
+    listet diese Namen auf, jeden als den aktuellen Namen durchgestrichen, einen
+    Pfeil und den korrigierten Namen, den Sie bearbeiten können; <strong>Namen
+    aktualisieren</strong> schreibt sie alle, die CPL-Titel in einem einzigen
+    Schritt des Rückgängigmachens. Eine Korrektur ändert nur die strittigen
+    Wörter: Sie baut nie einen Namen neu auf und ändert nie sein Datum. Anderes
+    lässt den Export warten, ohne dass ein Name zu korrigieren wäre: zwei CPLs,
+    die unter demselben Namen geschrieben würden, keine angehakte CPL,
+    Timecode-Fehler und eine für ein InterOp-Paket verlangte
+    Verschlüsselung.</p>
+    <p>Diese sind Hinweise und halten nie einen Export, einen Auftrag in der
+    Warteschlange oder DCP aktualisieren an: das Raster des Bilds gegenüber dem
+    Formatbuchstaben (F, S oder C), die Kanalzahl der Tondatei gegenüber dem
+    Tonkürzel (10, 20, 51 oder 71), die Edit Rate gegenüber einer im Namen
+    genannten Bildrate, das Gebiet und die Version im Namen gegenüber dem Tab
+    Metadaten (beide werden so geschrieben, wie sie sind), ein Name, der
+    Untertitel nennt, bei einer CPL ohne Untertitelspur, und Teile des Namens,
+    die sich nicht sicher lesen lassen. Die meisten haben ein Feld, nicht
+    angehakt, <em>Namen ändern: … schreiben</em>: Haken Sie es an, und Namen
+    aktualisieren schreibt diese Korrektur, nur im Namen — der Tab Metadaten und
+    das Bild werden nicht berührt; nicht angehakt, wird der Name so geschrieben,
+    wie er ist. Ein Name, der Untertitel nennt, ohne dass es eine Untertitelspur
+    gibt, bietet die eingebrannte Form in Kleinbuchstaben an, wie in
+    <code>EN-fr</code>; ein Teil des Namens, der sich nicht sicher lesen lässt,
+    hat kein Feld und wird nie korrigiert. Ein Name, der auf einen anderen Tag
+    datiert ist, wird mit <strong>Auf heute datieren</strong> vermerkt, einem
+    ebenfalls nicht angehakten Feld: Ein Datum wird nie ungefragt geändert.
+    Namen aktualisieren schreibt die abgelehnten Namen und einen Hinweis oder
+    ein Datum erst, wenn sein Feld angehakt ist. DCP aktualisieren lehnt nur
+    eine Abweichung der Untertitelsprache ab: Es ändert weder Bild noch Ton und
+    behält Typ und Standard des Pakets.</p>
 
     <h3>DCP-Untertiteleinstellungen</h3>
     <p><strong>DCP-Untertiteleinstellungen…</strong> ist einer von drei Orten,
@@ -969,8 +1487,7 @@
     zeigt seine Phase und seinen Fortschritt, kann abgebrochen werden (ein laufender Job stoppt an seinem
     nächsten Fortschrittspunkt), und <strong>Löschen</strong> entfernt fertige Jobs.
     Wenn ein Job gelingt, wird das Paket im Finder angezeigt, und die QC —
-    ClairMeta und AlphaDCPs eigene Prüfungen — läuft, wenn Sie sie aktiviert
-    gelassen haben (siehe <a href="#conformance">Konformität</a>).</p>
+    ClairMeta und AlphaDCPs eigene Prüfungen — läuft, wenn Sie sie aktiviert gelassen haben (siehe <a href="#qc">Qualitätskontrolle</a>); läuft noch eine andere QC, wird das neue Paket nicht geprüft, und die Meldung sagt es.</p>
 
     <p>Nur Untertitel, die in einer Komposition liegen — auf einer Rolle platziert oder Teil des importierten Pakets —, werden zum Export angeboten; einer, der nur in den Assets liegt, nicht, und das Fenster sagt, wie viele ausgelassen wurden. Das Abbrechen eines laufenden Auftrags zeigt sofort <strong>Wird abgebrochen…</strong> und stoppt das Schreiben am Ende des aktuellen Schritts. Ein von diesem Export angelegter Paketordner wird entfernt; einer, der schon vorhanden war, bleibt unberührt.</p>
 
@@ -1095,13 +1612,14 @@
     <div class="note">Wer die Datei und ihre Passphrase hat, kann im Namen Ihres Hauses DCPs signieren und DKDMs öffnen. AlphaDCP schreibt sie nicht in die Schlüsselbibliothek, den freigegebenen Ordner oder den Sicherungsordner, denn diese werden auf andere Computer kopiert. Transportieren Sie sie auf einem USB-Stick oder an einem anderen privaten Ort, geben Sie die Passphrase getrennt weiter, und löschen Sie die Datei, sobald jeder Arbeitsplatz sie hat. Ein Arbeitsplatz, der einen Signierer importiert hat, erneuert ihn nie selbst: Wird das Zertifikat des ursprünglichen Arbeitsplatzes erneuert, exportieren Sie es erneut und importieren Sie es an den anderen.</div>
 
     <h2 id="conformance">Konformität</h2>
-    <p>Die Ergebnisleiste am unteren Fensterrand ist der aktuelle Konformitätsstatus
-    des Projekts, bei jeder Änderung neu berechnet. Wenn alles fehlerfrei ist,
-    zeigt sie ein grünes Siegel mit dem Namen des geprüften Profils; sonst zeigt sie die
-    Fehler- und Warnungsanzahl und die Klausel des ersten Ergebnisses. Ein Klick auf die Leiste
-    öffnet die Schublade — Ergebnisse gruppiert nach Komposition, Fehler vor
-    Warnungen —, und ein Klick auf ein Ergebnis navigiert zum betreffenden Akt oder
-    zur betreffenden Komposition.</p>
+    <p>Die Ergebnisleiste am unteren Fensterrand ist der aktuelle
+    Konformitätsstatus des Projekts, bei jeder Änderung neu berechnet. Wenn
+    alles fehlerfrei ist, zeigt sie ein grünes Siegel mit dem Namen des
+    geprüften Profils; sonst zeigt sie die Fehler- und Warnungsanzahl und die
+    Klausel des ersten Ergebnisses. Ein Klick auf die Leiste öffnet die
+    Schublade — Ergebnisse gruppiert nach Komposition, Fehler vor Warnungen —,
+    und ein Klick auf ein Ergebnis navigiert zum betreffenden Akt oder zur
+    betreffenden Komposition.</p>
     <figure>
         <img src="img/12-findings.webp" alt="Die Ergebnisschublade">
         <figcaption>Befunde nach CPL gruppiert. Jeder nennt die Klausel, aus der er stammt, und lässt sich so am Text prüfen.</figcaption>
@@ -1124,6 +1642,25 @@
         berührender Einträge (RDD 52 §7.2.5); Zeilen länger als 52 Zeichen
         (RDD 52 §7.2.7, eine Empfehlung). Das sind Warnungen, und jede nennt
         ihre Einträge; sie zu beheben ist AlphaSUBs Aufgabe.</li>
+        <li><strong>Untertitel überlagern sich im Bild</strong> — zwei
+        Untertitel, die gleichzeitig im Bild stehen und deren Text an derselben
+        Stelle liegt, sodass das Bild keinen von beiden zeigt. Eine Warnung, nie
+        ein Fehler und nie ein Blocker: Text über Text kann gewollt sein, etwa
+        eine erzwungene Übersetzung über Dialog, prüfen Sie es also im Bild.
+        Jeder Befund nennt die Untertitel und die Zeit, die sie teilen, und das
+        Bild, auf dem sie beurteilt werden, ist das gespeicherte Raster der CPL,
+        Flat, wenn keines angegeben ist. Beurteilt wird Spur für Spur: Eine
+        Spur, die noch genau so ist, wie sie aus einem Paket importiert wurde,
+        wird dort beurteilt, wo die Datei selbst jede Zeile hinsetzt, und eine
+        Spur, in der ein einziger Untertitel bearbeitet wurde, wird als Ganzes
+        beurteilt, so wie der Export sie schreiben wird. In diesem Export wird
+        ein Untertitel mit drei oder mehr Zeilen an der unteren Standardposition
+        mit gestapelten Zeilen geschrieben, eine über der anderen; ein
+        Untertitel, der nach Teletext-Zeile oder per Zeilenversatz platziert
+        ist, wird dennoch mit seinen Zeilen auf einer Höhe geschrieben und als
+        <em>Zeilen auf derselben Höhe geschrieben</em> gemeldet. Die Prüfung
+        schätzt die Schrift des Pakets, ohne sie zu lesen, und schweigt, wo sie
+        nicht sicher ist.</li>
         <li><strong>Timecode-Validierung</strong> beim Export — eine Spur, deren
         Bildrate von der Bildrate der Komposition abweicht, ist ein Fehler; Einträge,
         die nach dem Ende des Pakets beginnen (verworfen) oder darüber hinauslaufen (beschnitten),
@@ -1153,8 +1690,7 @@
     Komposition und ordnet die Prüfungen nach Kategorie — Paketstruktur, PKL,
     Komposition, Benennung, Bild, Ton, Untertitel, Signaturen —, jede mit ihrem
     Ergebnis; was gefunden wurde, steht ausgeschrieben am Anfang.
-    <strong>Bericht exportieren…</strong> schreibt ihn als in sich geschlossenes
-    HTML-Dokument, auf Englisch, für den Kunden oder das Labor.</p>
+    Der Bericht ist ein in sich geschlossenes HTML-Dokument, auf Englisch, für den Kunden oder das Labor; er wird neben dem Paket gespeichert (siehe <a href="#qc">Qualitätskontrolle</a>).</p>
 
     <h3>AlphaDCPs eigene Prüfungen</h3>
     <p>Jeder QC-Lauf — nach einem Export oder über <strong>Ein DCP
@@ -1182,7 +1718,92 @@
     hält; ohne sie sagt der Bericht, dass das Asset nicht geprüft wurde — nie,
     dass es bestanden hat. Nach einem Export wird der HTML-Bericht als
     <code>&lt;package&gt;_QC.html</code> neben dem Paket gesichert, außer
-    ClairMeta konnte nicht laufen.</p>
+    ClairMeta konnte nicht laufen. Lässt er sich dort nicht speichern, sichert <strong>Bericht sichern…</strong> in der Ansicht Qualitätskontrolle ihn, wo Sie es wählen.</p>
+
+    <h2 id="qc">Qualitätskontrolle</h2>
+    <p>Die Qualitätskontrolle prüft ein Digital Cinema Package — das in AlphaDCP
+    geöffnete, ein soeben exportiertes oder einen beliebigen Paketordner — und
+    zeigt, was sie gefunden hat, Familie für Familie. Die Ansicht ist dieselbe im
+    Tab <strong>Qualitätskontrolle</strong> des Navigators und in einem eigenen
+    Fenster (<strong>Fenster&nbsp;&rsaquo;&nbsp;Qualitätskontrolle</strong> oder
+    <strong>Fenster „Qualitätskontrolle“ öffnen</strong> im Exportfenster), und der
+    eigene Abschnitt <strong>Qualitätskontrolle</strong> des Exportfensters zeigt
+    eine kompakte Fassung davon. Die Prüfungen sind die von ClairMeta und die
+    eigenen von AlphaDCP (siehe <a href="#conformance">Konformität</a>). Der Tab
+    lässt sich mit seinem Ablösen-Knopf herauslösen; er sagt dann <em>Die
+    Qualitätskontrolle ist in einem eigenen Fenster</em>, und
+    <strong>Zurückholen</strong> bringt ihn zurück.</p>
+
+    <h3>Eine Prüfung starten</h3>
+    <p>Wenn nichts läuft, bietet die Ansicht eine Fläche, auf die man einen
+    DCP-Ordner ziehen kann, und zwei Knöpfe: <strong>„<em>Name</em>“ prüfen</strong>
+    für das in AlphaDCP geöffnete DCP und <strong>Anderes DCP wählen…</strong>
+    (<strong>DCP wählen…</strong>, wenn keines geöffnet ist). <strong>Tiefenanalyse
+    (jedes Bild, jede Untertitelspur)</strong> liest jedes Bild statt einer
+    Stichprobe; sie ist standardmäßig an und dieselbe Einstellung wie
+    <strong>Tiefenprüfung des Untertitelinhalts</strong> im Exportfenster. Ein
+    verschlüsseltes Paket wird mit den Schlüsseln gelesen, die das Projekt hält;
+    wird keiner gefunden, werden Sie nach seiner <code>.dcpdig</code> gefragt. Der
+    Bericht wird neben dem Paket geschrieben.</p>
+    <p>Während sie läuft, zeigt die Ansicht das Paket, wie weit die Prüfung ist,
+    die verstrichene Zeit und eine Schätzung der Restzeit sowie die Stufen der
+    Reihe nach: <em>Inhaltsschlüssel</em>, <em>ClairMeta (Struktur, Hashes,
+    Benennung)</em>, <em>JPEG-2000-Bilder</em>, <em>Untertitelschriften</em>,
+    <em>Signaturen</em> und <em>Bericht neben dem Paket</em>. <strong>QC
+    abbrechen</strong> (<kbd>Esc</kbd>) stoppt den Lauf, und es wird kein Bericht
+    geschrieben. Ein Werkzeug, das scheitert, ergibt einen unvollständigen
+    Bericht, keinen abgebrochenen Lauf.</p>
+
+    <h3>Das Ergebnis</h3>
+    <p>Das Urteil steht über dem Ergebnis: <strong>Bestanden</strong>,
+    <strong>Bestanden mit Warnungen</strong>, <strong>Nicht bestanden</strong> oder
+    <strong>Unvollständig</strong>. Darunter folgen das Paket, sein Standard, die
+    Zahl der fehlgeschlagenen, warnenden und bestandenen Prüfungen, ob die Analyse
+    tief oder normal war, die Schlüssel, wenn sie eine Rolle spielen, und der
+    Bericht: sein Dateiname mit <strong>Öffnen</strong> und <strong>Im Finder
+    zeigen</strong> oder <em>Nicht gespeichert</em> mit <strong>Bericht
+    sichern…</strong>, wenn er nicht neben dem Paket geschrieben werden konnte.
+    <strong>Erneut prüfen</strong> und <strong>Weiteres DCP prüfen…</strong> stehen
+    unten.</p>
+    <p>Die Prüfungen sind nach Familien aufgelistet, in dieser Reihenfolge:
+    Struktur, Hashes und Dateiintegrität, Komposition, Bild, Ton, Untertitel,
+    Signaturen, Marker und Benennung (STRUCT, HASH, COMP, PIC, SND, SUB, SIGN,
+    MARK, NAME). Die Zeile einer Familie nennt ihren Code, ihren Namen und ihr
+    Ergebnis — <em>2 Fehler</em>, <em>16 bestanden</em>, <em>nicht geprüft</em>
+    — und öffnet und schließt sich per Klick; Familien mit Fehlern oder
+    Warnungen beginnen offen, die anderen eingeklappt. Eine bestandene Prüfung
+    braucht eine Zeile, mit ihrem Titel und der Klausel, aus der sie stammt. Die
+    Worte des Ergebnisses einer Familie und die Klausel einer bestandenen
+    Prüfung werden ab 330 Punkt Breite angezeigt; in einem schmaleren Bereich,
+    etwa dem Tab des Navigators, ist das Ergebnis nur die Zahl (ein Strich, wenn
+    nichts geprüft wurde) mit den Worten in ihrem Tooltip, und die Klausel steht
+    ebenfalls im Tooltip. Eine, die fehlschlug, warnte oder etwas vermerkte,
+    zeigt Klausel und Quelle unter dem Titel, dann jede Meldung. Die Zahlen sind
+    Zahlen von Prüfungen: Eine Prüfung, die an fünf Dateien fehlschlägt, ist ein
+    Fehler. Eine Familie, die nicht geprüft wurde, sagt, dass nichts von ihr in
+    diesem Paket geprüft wurde, statt zu sagen, sie sei bestanden.</p>
+
+    <h3>Die Lichter in der Statusleiste</h3>
+    <p>Neben den Zahlen der Ergebnisse stehen neun Lichter für die neun Familien,
+    mit einer Summe am Ende: ein grüner Kreis für bestanden, eine gelbe Raute für
+    Warnungen, eine rote Raute für Fehler und ein hohler Ring für nicht geprüft.
+    Die Summe zeigt <em>Nicht geprüft</em>, einen Prozentwert, solange die QC
+    läuft, die Zahl der Fehler oder Warnungen oder <em>QC bestanden</em>. Die
+    Lichter zeigen die letzte Prüfung des eigenen Pakets dieses Projekts — des
+    importierten oder des in dieser Sitzung exportierten — und nichts sonst. Ein
+    Klick auf ein Licht öffnet den Tab Qualitätskontrolle des Navigators nur für
+    diese Familie, mit <strong>Alle Familien anzeigen</strong>, um ihn zu
+    erweitern; ein Klick auf die Summe zeigt jede Familie (bei herausgelöstem Tab
+    bringt der Klick sein Fenster nach vorn). Eine Prüfung, die von selbst beginnt
+    oder endet, ändert nie den Tab des Navigators: Nur ein Klick tut das.</p>
+
+    <h3>Nach einem Export</h3>
+    <p>Ist <strong>Nach dem Export mit ClairMeta prüfen</strong> im Abschnitt Nach
+    dem Export des Exportfensters an, läuft die Prüfung von selbst, wenn ein
+    Export gelingt, und der Bericht wird neben dem Paket als
+    <code>&lt;Paket&gt;_QC.html</code> gespeichert. Läuft schon eine QC, wird das
+    neue Paket nicht geprüft, und die Meldung sagt, es in der Qualitätskontrolle zu
+    prüfen.</p>
 
     <h2 id="preferences">Einstellungen</h2>
     <p>Die Einstellungen (<kbd>⌘,</kbd>) enthalten die Sprache der Oberfläche und die
@@ -1196,7 +1817,7 @@
     </figure>
     <figure>
         <img src="img/13-preferences-03.webp" alt="Audio-Monitoring">
-        <figcaption>Der Tab Audio: welcher Kanal des Pakets auf welchem Ausgang zu hören ist, der Monitor-Pegel und das Ausgabegerät.</figcaption>
+        <figcaption>Was Sie hören, ist eine ausdrückliche Wahl: ein Routing für diesen Mac und eines für SDI, jedes eine Voreinstellung, die sich bearbeiten und sichern lässt.</figcaption>
     </figure>
 
     <h3>Allgemein</h3>
@@ -1205,8 +1826,31 @@
     Projekte lässt sich hier leeren; Projekt suchen (<kbd>⌘⇧K</kbd>) und
     Letztes Projekt erneut öffnen (<kbd>⌘⌥⇧K</kbd>) lesen dieselbe Liste.</p>
 
+    <p><strong>Erscheinungsbild</strong> — <em>System folgen</em>,
+    <em>Dunkel</em> oder <em>Hell</em> — bestimmt das Aussehen der Bereiche, Listen,
+    Inspektoren und Blätter. Player und Timeline bleiben dunkel, weil Bild und
+    Wellenformen auf dunklem Grund beurteilt werden.</p>
+    <p>Die Zeile <strong>Caches</strong> nennt die Größe der Ton-Vorschauen, die
+    AlphaDCP behält, damit die Wiedergabe sofort startet — die verknüpfter Quellen
+    und den aus DCPs gelesenen Ton — und <strong>Caches leeren…</strong> leert
+    sie; sie werden bei Bedarf neu erzeugt, und die nächste Wiedergabe jedes
+    Projekts wartet, während sein Ton vorbereitet wird. <strong>Entfernen, wenn
+    unbenutzt seit</strong> (3 Tage bis 3 Monate oder nie; standardmäßig 2 Wochen)
+    und <strong>Unter dieser Größe halten</strong> (5 bis 100&nbsp;GB oder keine
+    Grenze; standardmäßig 15&nbsp;GB) gelten sofort. <strong>Speicherort</strong>
+    wählt einen anderen Ordner für die Vorschauen, etwa eine größere Platte, und
+    <strong>Auf Standard zurücksetzen</strong> kehrt zurück; die Vorschauen liegen
+    in einem Ordner namens AlphaDCP darin, und nichts sonst dort wird angefasst.
+    Das Ändern des Speicherorts verschiebt nichts: Vorschauen werden am neuen Ort
+    neu erzeugt, und AlphaDCP bietet an, die alten zu leeren. Ist die gewählte
+    Platte nicht angeschlossen, gehen die Vorschauen an den Standardort, bis sie
+    wieder da ist. Die Grenzen und der Speicherort gelten für die eigenen
+    Vorschauen von AlphaDCP; der aus DCPs gelesene Ton wird mit AlphaSUB geteilt und
+    nach der gemeinsamen Regel gehalten, zwei Wochen unbenutzt und
+    15&nbsp;GB.</p>
+
     <h3>Metadaten</h3>
-    <p>Die Werte, mit denen der Metadaten-Tab eines neuen Projekts beginnt: Inhaltsart, Facility, Verleih, Kette, Auswertungsgebiet und Leuchtdichte. Ein hier leer gelassenes Feld wird in der CPL weggelassen. Ein importiertes DCP behält seine eigenen Werte, und ein bereits geöffnetes Projekt übernimmt sie nur über <strong>Leere Felder mit Standardwerten füllen</strong> in seinem Metadaten-Tab.</p>
+    <p>Die Werte, mit denen der Metadaten-Tab eines neuen Projekts beginnt: Inhaltsart, Facility, Verleih, Kette, Auswertungsgebiet und Leuchtdichte. Ein hier leer gelassenes Feld wird in der CPL weggelassen. Ein importiertes DCP behält seine eigenen Werte, und ein bereits geöffnetes Projekt übernimmt sie nur über <strong>Leere Felder mit Standardwerten füllen</strong> in seinem Metadaten-Tab. <strong>Neue Projekte verschlüsseln</strong> markiert unter Verschlüsselung jedes neue SMPTE-Projekt für die Verschlüsselung beim Export; importierte Pakete und frühere Projekte sind nicht markiert und fragen einmal, bei ihrem ersten Export auf diesem Mac (siehe <a href="#export">Export</a>). Es geht vom Schalter je Mac aus, den das Exportfenster früher hatte. <strong>Ordner der Namensvorlagen</strong> im selben Bereich legt fest, wo die Voreinstellungen der Benennungshilfe gehalten werden: auf diesem Mac oder in einem Ordner, den mehrere Plätze teilen (siehe <a href="#naming">Die Benennungshilfe</a>).</p>
 
     <h3>Sprache</h3>
     <p><strong>Sprache der Oberfläche</strong> schaltet die gesamte Oberfläche um,
@@ -1262,20 +1906,35 @@
 
     <h3>Audio</h3>
     <p>Ein DCP trägt 5.1-, 7.1- oder 16-Kanal-MCA-Ton. Ein Mac hat meist zwei
-    Lautsprecher, also muss etwas entscheiden, was Sie hören. <strong>Wiedergeben</strong>
-    macht daraus eine explizite Wahl statt eines festen Downmix:</p>
+    Lautsprecher, also muss etwas entscheiden, was Sie hören. Der Abschnitt
+    <strong>Routing</strong> nennt das verwendete Routing für <strong>Dieser
+    Mac</strong> und für <strong>SDI</strong> — die gewählte Voreinstellung,
+    gefolgt von „(geändert)“, wenn sie bearbeitet wurde — und <strong>Audio-Routing
+    öffnen…</strong> öffnet das Fenster, in dem es eingestellt wird (siehe
+    <a href="#player">Der Player</a>). Das Routing ersetzt die feste Wahl
+    <em>Wiedergeben</em> früherer Versionen: Diese Wahl und die SDI-Kanalzuordnung
+    werden beim ersten Mal übernommen. Die mit der App gelieferten
+    Voreinstellungen sind:</p>
     <ul>
-        <li><strong>Stereo-Downmix</strong> — jeder Kanal auf zwei gefaltet. Was
-        ein Kino ohne Surrounds hören würde. Dies ist die Voreinstellung.</li>
-        <li><strong>Nur L / R (kein Downmix)</strong> — die Kanäle 1 und 2 diskret
-        genommen, ohne dass C, LFE oder die Surrounds eingefaltet werden.</li>
-        <li><strong>Center — Dialog</strong> — Kanal 3 allein, an
-        beide Ohren geschickt. Dies ist der übliche Weg, einen Untertitel gegen die tatsächlich
-        gesprochene Zeile zu prüfen: Ein Downmix begräbt Dialog unter Musik und
-        Effekten, und der Center-Kanal ist der Ort, an dem der Dialog lebt.</li>
-        <li><strong>Einzelner Kanal…</strong> — ein beliebiger Kanal, nach Nummer.
-        Nützlich, um zu bestätigen, dass ein Surround- oder ein Barrierefreiheitskanal
-        trägt, was er soll.</li>
+        <li><strong>Stereo-Downmix</strong> — alles, was Programm ist, auf die
+        Ausgänge 1 und 2 gefaltet: L und R unverändert, Center und Surrounds mit
+        −3&nbsp;dB, ein Center-Surround (Cs) mit −6&nbsp;dB, das LFE
+        weggelassen. Was ein Kino ohne Surrounds hören würde. Dies ist die
+        Voreinstellung.</li>
+        <li><strong>Nur L / R</strong> — L und R allein, ohne etwas dazuzufalten.</li>
+        <li><strong>Center — Dialog</strong> — der Center-Kanal auf den Ausgängen 1
+        und 2. So prüft man üblicherweise einen Untertitel gegen die tatsächlich
+        gesprochene Zeile: Ein Downmix begräbt den Dialog unter Musik und Effekten,
+        und im Center-Kanal lebt der Dialog.</li>
+        <li><strong>Diskret (L R C LFE Ls Rs …)</strong> — jeder Ausgang nimmt den
+        Kanal derselben Rolle, für einen Raum, der in dieser Reihenfolge verkabelt
+        ist.</li>
+        <li><strong>Diskret, HDMI-Reihenfolge (LFE auf 3, C auf 4)</strong> — dasselbe
+        mit vertauschten Center und LFE, wie HDMI und die meisten AV-Receiver sie
+        führen.</li>
+        <li><strong>Direkt — Kanal n auf Ausgang n</strong> — Quelle n auf
+        Ausgang n, was auch immer sie ist, für einen Recorder oder ein Pult, das sein
+        eigenes Routing macht.</li>
     </ul>
     <p>Die Kanäle sind in D-Cinema-Reihenfolge nummeriert: 1&nbsp;L, 2&nbsp;R, 3&nbsp;C,
     4&nbsp;LFE, 5&nbsp;Ls, 6&nbsp;Rs, dann 7&nbsp;HI und 8&nbsp;VI-N. Darüber
@@ -1288,10 +1947,11 @@
     <p><strong>Ausgabegerät</strong> schickt das Monitoring-Audio an ein gewähltes
     Interface, ohne die Ausgabe des ganzen Systems zu ändern, sodass das DCP-Monitoring
     von den eingebauten Lautsprechern fernbleiben kann. Es werden nur Geräte aufgelistet, die
-    tatsächlich Ausgabekanäle haben.</p>
-    <div class="note">Das Ändern des Monitors extrahiert den Ton beim nächsten
-    Öffnen einer Komposition neu, weil die Dekodierung anders ist. Jede Einstellung wird
-    separat zwischengespeichert, sodass das Zurückschalten sofort geschieht.</div>
+    tatsächlich Ausgabekanäle haben. <strong>Geräte aktualisieren</strong> listet sie erneut auf, nachdem ein Interface angeschlossen wurde.</p>
+    <div class="note">Der Ton wird für das verwendete Routing decodiert, ein Kanal,
+    den kein Ausgang nimmt, wird also womöglich gar nicht gelesen: Seine Solo-Taste
+    ist dann ausgegraut, bis <strong>Alle Kanäle lesen</strong> den Ton mit allen
+    Kanälen neu liest (siehe <a href="#player">Der Player</a>).</div>
 
     <h3>Updates</h3>
     <p>Der <strong>Update-Kanal</strong> — <em>Stabil</em> für
@@ -1317,8 +1977,7 @@
             gehen der Rückwärtswiedergabe die Bilder aus und es erscheint nichts.
             Gehen Sie stattdessen Bild für Bild zurück.</td></tr>
         <tr><td>Ein InterOp-Paket verschlüsseln</td><td>Nicht angeboten</td>
-            <td><strong>Verschlüsseln (AES-128)</strong> erscheint nur für die
-            SMPTE-Profile. Erstellen Sie eine verschlüsselte Lieferung als SMPTE
+            <td><strong>Verschlüsseln (AES-128)</strong> ist bei einem InterOp-Paket ausgegraut. Erstellen Sie eine verschlüsselte Lieferung als SMPTE
             429 oder Bv2.1.</td></tr>
         <tr><td>Signatur oder Ausstellerkette einer KDM prüfen</td><td>Bewusst</td>
             <td>AlphaDCP vertraut der Datei, auf die Sie zeigen. Eine gefälschte
@@ -1338,8 +1997,7 @@
         die Meldung den Grund: falscher Empfänger oder außerhalb des
         Gültigkeitsfensters.</li>
         <li><strong>Der Timecode läuft, das Bild bleibt schwarz.</strong> Dem Akt
-        ist kein Bild zugewiesen, oder die Bilddatei fehlt. Die Gliederung zeigt
-        einen leeren Platz; die Ergebnisleiste nennt den Akt.</li>
+        ist kein Bild zugewiesen, oder die Bilddatei fehlt. Der Tab Komposition zeigt einen leeren Platz; die Ergebnisleiste nennt den Akt.</li>
         <li><strong>Beim Rückwärtsshutteln erscheint nichts.</strong> In diesem
         Build erwartet — siehe <a href="#limits">Was AlphaDCP noch nicht
         kann</a>.</li>
@@ -1414,8 +2072,10 @@
         <tr><td>Ausgewählte Akte zusammenführen</td><td><kbd>⌘⌫</kbd></td></tr>
         <tr><td>Vor / nach der Abspielposition löschen</td><td><kbd>⌥[</kbd> · <kbd>⌥]</kbd></td></tr>
         <tr><td>Marker an der Abspielposition hinzufügen (Bv2.1)</td><td><kbd>M</kbd></td></tr>
+        <tr><td>Audiopegel anzeigen / Tonkanäle aufklappen</td><td><kbd>⌥⌘M</kbd> · <kbd>⌥⌘E</kbd></td></tr>
+        <tr><td>Video-Scopes einblenden</td><td><kbd>⌥⌘V</kbd></td></tr>
         <tr><td>Projekt suchen / Letztes Projekt erneut öffnen</td><td><kbd>⌘⇧K</kbd> · <kbd>⌘⌥⇧K</kbd></td></tr>
-        <tr><td>Paketname… / CPL duplizieren</td><td><kbd>⌘⇧N</kbd> · <kbd>⌘D</kbd></td></tr>
+        <tr><td>Benennungshilfe… / CPL duplizieren</td><td><kbd>⌘⇧N</kbd> · <kbd>⌘D</kbd></td></tr>
         <tr><td>Video exportieren</td><td><kbd>⇧⌘E</kbd></td></tr>
         <tr><td>Schlüsselverwaltung</td><td><kbd>⌥⌘K</kbd></td></tr>
     </table>

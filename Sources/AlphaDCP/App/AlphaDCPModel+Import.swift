@@ -67,10 +67,10 @@ extension AlphaDCPModel {
             // were for (a KDM names its content) instead of a bare failure,
             // then let the user point at another file.
             if let keySourceName {
-                show(String(localized: "The KDM for “\(keySourceName)” doesn't unlock \(url.lastPathComponent) — its KeyIds don't match this DCP."),
+                warn(String(localized: "The KDM for “\(keySourceName)” doesn't unlock \(url.lastPathComponent) — its KeyIds don't match this DCP."),
                      duration: 10)
             } else if keyBundle != nil {
-                show(String(localized: "That key file doesn't contain the keys for this DCP — its KeyIds don't match."),
+                warn(String(localized: "That key file doesn't contain the keys for this DCP — its KeyIds don't match."),
                      duration: 8)
             } else if let fromLibrary = Self.libraryKeyBundle(for: url) {
                 // The facility's folder of key files, before asking anyone.
@@ -82,7 +82,7 @@ extension AlphaDCPModel {
             }
             promptForDCPKeys(packageURL: url)
         } catch {
-            show(error.localizedDescription, duration: 8)
+            warnUntilDismissed(error.localizedDescription)
         }
         return false
     }
@@ -215,7 +215,7 @@ extension AlphaDCPModel {
         }
         guard !notes.isEmpty else { return }
         migrationWarnings += notes
-        show(String(localized: "Import found \(notes.count) package defect(s) — corrected on export; details in the Metadata tab."),
+        warn(String(localized: "Import found \(notes.count) package defect(s) — corrected on export; details in the Metadata tab."),
              duration: 10)
     }
 
@@ -243,17 +243,18 @@ extension AlphaDCPModel {
         guard resolvedCount > 0 else {
             // Naming the folder matters: on a drive of near-identical package
             // names, "that one isn't it" is the whole message.
-            show(String(localized: "\(ovURL.lastPathComponent) doesn't contain any of the assets this Version File is missing — it isn't the matching OV."),
+            warn(String(localized: "\(ovURL.lastPathComponent) doesn't contain any of the assets this Version File is missing — it isn't the matching OV."),
                  duration: 8)
             return
         }
         store.replaceCompositions(compositions)
         isDirty = true
         let remainingCount = DCPVersionFileLinker.missingAssets(in: compositions).count
-        show(remainingCount == 0
+        // Still missing assets is a package that cannot be exported.
+        post(remainingCount == 0
              ? String(localized: "Linked \(resolvedCount) asset(s) from \(ovURL.lastPathComponent) — the Version File is complete.")
              : String(localized: "Linked \(resolvedCount) of \(totalMissingCount) asset(s) from \(ovURL.lastPathComponent); \(remainingCount) still missing."),
-             duration: 8)
+             kind: remainingCount == 0 ? .information : .warning, duration: 8)
     }
 
     /// Asks for the key file of an encrypted DCP (native `.keys.json`, an
@@ -298,7 +299,7 @@ extension AlphaDCPModel {
                 }
             }
         } catch {
-            show(error.localizedDescription, duration: 10)
+            warn(error.localizedDescription, duration: 10)
         }
     }
 
@@ -337,7 +338,7 @@ extension AlphaDCPModel {
                 self.show(String(localized: "\(String(parsed.keyCount)) content keys stored for “\(parsed.contentTitle)” (valid \(from) – \(to)). The matching DCP now opens without prompting."),
                           duration: 8)
             } catch {
-                self.show(error.localizedDescription, duration: 10)
+                self.warn(error.localizedDescription, duration: 10)
             }
         }
     }
@@ -505,6 +506,10 @@ extension AlphaDCPModel {
                                                   declaresBv21: first.metadata.declaresBv21)
         }
 
+        // The naming helper starts from its defaults, as for a new project:
+        // it outlives the project, and the package's name is shown now.
+        naming.reset()
+        naming.start(from: project.cplMetadata)
         store = DCPProjectStore(project: project, tracks: tracks)
         // AFTER the store, never before.
         //
@@ -540,7 +545,7 @@ extension AlphaDCPModel {
         // export, after nothing at all. What the operator does to it from here
         // goes through `markDirty`, and Update DCP clears it again for the
         // same reason: project and package agree.
-        isDirty = false
+        markClean()
         migrationWarnings = []
 
         // Open the first CPL. A mastering tool that imports a package and
@@ -562,12 +567,16 @@ extension AlphaDCPModel {
             let opened = DCPProjectStore(project: loaded.project, tracks: loaded.tracks)
             opened.fileManifest = loaded.manifest
             opened.preservedFields = loaded.preserved
+            // The helper is not saved with a project; the previous one's film
+            // title, territory and studio were offered for this one's name.
+            naming.reset()
+            naming.start(from: opened.project.cplMetadata)
             store = opened
             fileURL = url
             RecentProjects.shared.note(url)
-            isDirty = false
+            markClean()
             migrationWarnings = []
-            message = nil
+            dismissMessage()
             if loaded.upgradedFrom != nil {
                 // The project in memory is no longer what is on disk. Keep the
                 // original beside it before anything can overwrite it, say what
@@ -587,7 +596,7 @@ extension AlphaDCPModel {
                 show(String(localized: "Project upgraded from an earlier AlphaDCP — see Migration notes."), duration: 10)
             }
         } catch {
-            show(error.localizedDescription, duration: 8)
+            warn(error.localizedDescription, duration: 8)
         }
     }
 
@@ -609,12 +618,14 @@ extension AlphaDCPModel {
             let document = try Self.readLegacyDocument(at: url)
             importLegacy(document, named: url.deletingPathExtension().lastPathComponent)
         } catch {
-            show(error.localizedDescription, duration: 8)
+            warn(error.localizedDescription, duration: 8)
         }
     }
 
     func importLegacy(_ document: SubtitleDocument, named name: String) {
         let result = DCPProjectMigrator.migrate(document, title: name)
+        naming.reset()
+        naming.start(from: result.project.cplMetadata)
         store = DCPProjectStore(project: result.project, tracks: result.tracks)
         // Force Save As — the source .alphasub is never overwritten, so it stays
         // openable in 1.5.x and in AlphaSub.
@@ -721,7 +732,14 @@ extension AlphaDCPModel {
         let areas = DCPExportPlanner.pictureAreas(metadata: metadata, composition: composition)
         metadata.mainPictureStoredWidth = areas.storedWidth
         metadata.mainPictureStoredHeight = areas.storedHeight
-        if let version = source.versionNumber { metadata.versionNumber = version }
+        // A CPL with no ST 429-16 VersionNumber (InterOp, plain 429-7) states
+        // its version in its name alone: `FTR-2` is version 2, not the 1
+        // every new CPL starts with. Stored as 1 it was held against the name.
+        if let version = source.versionNumber {
+            metadata.versionNumber = version
+        } else if let stated = ISDCFNameParser.parse(composition.title).versionNumber {
+            metadata.versionNumber = stated
+        }
         if let ratings = source.ratings {
             metadata.ratings = ratings.map {
                 DCPCPLMetadata.ContentRating(agency: $0.agency, rating: $0.rating)

@@ -33,6 +33,9 @@ final class TimelineWaveformStore: ObservableObject {
     /// composition does not re-analyse a feature.
     private var loadedKey: String?
     private var task: Task<Void, Never>?
+    /// Analyses that finished, by identity, so going back to a CPL — or to
+    /// its duplicate — draws at once instead of reading the sound again.
+    private var finished = WaveformPeaksCache()
 
     // MARK: Loading
 
@@ -45,6 +48,18 @@ final class TimelineWaveformStore: ObservableObject {
 
         task?.cancel()
         loadedKey = key
+        // Already drawn for another CPL carrying the same sound — a duplicate,
+        // or the CPL just left. Re-reading a feature's sound for it took
+        // minutes of ffmpeg and a redraw of the window per percent (#35).
+        if let cached = finished.peaks(for: key) {
+            task = nil
+            peaks = cached
+            failure = nil
+            progress = 1
+            channelCount = cached.channelCount
+            isAnalysing = false
+            return
+        }
         peaks = nil
         failure = nil
         progress = 0
@@ -66,7 +81,9 @@ final class TimelineWaveformStore: ObservableObject {
                 guard let self, self.loadedKey == key else { return }
                 self.isAnalysing = false
                 switch result {
-                case .success(let p): self.peaks = p
+                case .success(let p):
+                    self.peaks = p
+                    self.finished.store(p, for: key)
                 case .failure(let e): self.failure = e.localizedDescription
                 }
             }
@@ -88,10 +105,17 @@ final class TimelineWaveformStore: ObservableObject {
     /// AND its reel duration: swapping a sound file changes the waveform, and
     /// so does re-timing the reel it sits in, because the plan windows the
     /// audio to the reel rather than to the file.
+    ///
+    /// The sound, and nothing else: not the composition's id. A duplicated CPL
+    /// carries the very same sound, and keying on the id made it a stranger —
+    /// the whole feature was analysed again as soon as the copy was selected,
+    /// and again on every switch between the two (#35).
     static func identity(of composition: DCPComposition) -> String {
-        var parts: [String] = [composition.uuid.uuidString]
+        var parts: [String] = []
         for reel in composition.reels {
             parts.append(reel.sound?.uuid.uuidString ?? "-")
+            parts.append(reel.sound?.sourceTrackID?.uuidString ?? "-")
+            parts.append(reel.sound?.filePath ?? "-")
             parts.append(String(reel.sound?.entryPoint ?? 0))
             parts.append(String(reel.durationEditUnits))
         }
@@ -153,6 +177,30 @@ final class TimelineWaveformStore: ObservableObject {
             return .success(accumulator.finish())
         }.value
     }
+}
+
+/// The last few finished analyses, by `TimelineWaveformStore.identity`.
+///
+/// Small on purpose: peaks are a few megabytes for a feature, and the case
+/// this serves is going back and forth between a handful of CPLs.
+struct WaveformPeaksCache {
+    let capacity: Int
+    private var entries: [(key: String, peaks: MultiChannelPeaks)] = []
+
+    init(capacity: Int = 4) { self.capacity = max(1, capacity) }
+
+    func peaks(for key: String) -> MultiChannelPeaks? {
+        entries.first { $0.key == key }?.peaks
+    }
+
+    /// Most recent last; the oldest goes when the cache is full.
+    mutating func store(_ peaks: MultiChannelPeaks, for key: String) {
+        entries.removeAll { $0.key == key }
+        entries.append((key, peaks))
+        if entries.count > capacity { entries.removeFirst(entries.count - capacity) }
+    }
+
+    var keys: [String] { entries.map(\.key) }
 }
 
 enum TimelineWaveformError: LocalizedError {

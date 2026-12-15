@@ -655,12 +655,28 @@ final class DeckLinkOutputController: ObservableObject {
     /// model with each load; the routing is worked out against it.
     var packageChannels: Int?
 
-    /// The SDI destination's routing, at the width the card is opened for.
-    var sdiMatrix: AudioRoutingMatrix {
+    /// The channels soloed while listening (`MonitorSolo`), set by the model
+    /// with each routing change. Applied to what the card is handed, never
+    /// to the routing the SDI destination keeps.
+    var soloedSources: Set<Int> = []
+
+    /// The SDI destination's routing, at the width the card is opened for,
+    /// as stored: no solo.
+    var sdiRouting: AudioRoutingMatrix {
         let routing = DCPAudioRoutingSettings.shared
         return routing.matrix(for: .sdi, outputs: routing.sdiChannels,
                               sourceChannels: packageChannels ?? max(2, engine?.audioChannelCount ?? 2))
     }
+
+    /// What the card is handed: its routing with any solo applied. Never
+    /// auditioned — a channel the SDI routing sends nowhere stays silent on
+    /// the card, which feeds a projection chain (`MonitorSolo.Listening`).
+    var sdiMatrix: AudioRoutingMatrix {
+        sdiRouting.soloing(soloedSources)
+    }
+
+    /// The card is sending sound now (not merely set up to).
+    var carriesSound: Bool { isStreaming && embedAudio }
 
     /// The card's width as it was opened, to tell a crosspoint change (applied
     /// at once) from a width change (re-opens the output).

@@ -169,6 +169,11 @@ private struct JobRow: View {
             Label(reason, systemImage: "wrench.and.screwdriver")
                 .font(.caption2).foregroundStyle(.orange)
                 .fixedSize(horizontal: false, vertical: true)
+        case .cancelled:
+            // Like a cancelled job: the same mark, in secondary.
+            Label(String(localized: "The QC was cancelled. No report was written."), systemImage: "slash.circle")
+                .font(.caption2).foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
         }
     }
 

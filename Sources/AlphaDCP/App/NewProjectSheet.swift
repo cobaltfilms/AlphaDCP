@@ -131,8 +131,13 @@ struct NewProjectSheet: View {
                     .stroke(selected ? Color.accentColor : Color.secondary.opacity(0.3),
                             lineWidth: selected ? 1.5 : 1)
             )
+            // The whole row is the control. A plain button answers only where
+            // something is drawn, and an unselected row is clear between its
+            // text and its border — so only the words took the click (#31).
+            .contentShape(RoundedRectangle(cornerRadius: 8))
         }
         .buttonStyle(.plain)
+        .accessibilityAddTraits(selected ? .isSelected : [])
     }
 }
 

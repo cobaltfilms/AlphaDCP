@@ -245,8 +245,11 @@ final class DCPPlayerWindows: ObservableObject {
         // ever uses it on the SECOND display, where the menu bar is on the
         // other screen. On the main display the menu bar and Dock would sit on
         // top of the picture, which defeats the point of full screen.
-        NSApp.presentationOptions.insert(.autoHideMenuBar)
-        NSApp.presentationOptions.insert(.autoHideDock)
+        //
+        // Both in one assignment: the menu bar may auto-hide only when the
+        // Dock does, and inserting them one at a time asked AppKit for the
+        // menu bar alone first.
+        NSApp.presentationOptions = Self.optionsForFullscreen(NSApp.presentationOptions)
         fullscreenWindow = window
         isMainFullscreen = true
         watch(window) { [weak self] in
@@ -259,6 +262,13 @@ final class DCPPlayerWindows: ObservableObject {
     }
 
     func closeFullscreenWindow() {
+        // Every way out gives the menu bar back. Escape, ⌘F and the picture's
+        // own exit button all come here, and this ordered the window out
+        // without restoring the presentation options: only the window's
+        // close callback did that, and ordering out never closes it — its
+        // delegate was even removed just below. The menu bar then stayed on
+        // auto-hide while AlphaDCP was in front (#38).
+        defer { restorePresentationOptionsIfIdle() }
         guard let window = fullscreenWindow else { return }
         unwatch(window)
         fullscreenWindow = nil
@@ -330,6 +340,7 @@ final class DCPPlayerWindows: ObservableObject {
     }
 
     func closeSecondDisplayWindow() {
+        defer { restorePresentationOptionsIfIdle() }
         guard let window = secondDisplayWindow else { return }
         unwatch(window)
         secondDisplayWindow = nil
@@ -383,9 +394,25 @@ final class DCPPlayerWindows: ObservableObject {
     /// wants them hidden — closing one of two must not restore chrome over the
     /// other.
     private func restorePresentationOptionsIfIdle() {
-        guard fullscreenWindow == nil, secondDisplayWindow == nil else { return }
-        NSApp.presentationOptions.remove(.autoHideMenuBar)
-        NSApp.presentationOptions.remove(.autoHideDock)
+        let restored = Self.optionsAfterClosing(NSApp.presentationOptions,
+                                                pictureWindowsOpen: fullscreenWindow != nil
+                                                    || secondDisplayWindow != nil)
+        if restored != NSApp.presentationOptions { NSApp.presentationOptions = restored }
+    }
+
+    /// What full screen asks of the menu bar and the Dock: both auto-hide.
+    nonisolated static func optionsForFullscreen(
+        _ current: NSApplication.PresentationOptions) -> NSApplication.PresentationOptions {
+        current.union([.autoHideDock, .autoHideMenuBar])
+    }
+
+    /// The options once a picture window has gone: unchanged while another
+    /// one is still up, otherwise without the two full screen added — and
+    /// nothing else touched.
+    nonisolated static func optionsAfterClosing(
+        _ current: NSApplication.PresentationOptions,
+        pictureWindowsOpen: Bool) -> NSApplication.PresentationOptions {
+        pictureWindowsOpen ? current : current.subtracting([.autoHideMenuBar, .autoHideDock])
     }
 
     private func watch(_ window: NSWindow, onClose: @escaping @MainActor () -> Void) {
@@ -500,14 +527,14 @@ final class DCPPlayerWindows: ObservableObject {
         guard !event.modifierFlags.contains(.command), engine.isVideoLoaded else { return false }
 
         switch event.charactersIgnoringModifiers {
-        case " ", "k": engine.togglePlayPause(); return true
-        case "j": engine.shuttleReverse(); return true
-        case "l": engine.shuttleForward(); return true
+        case " ", "k": model.togglePlayPause(); return true
+        case "j": model.shuttleReverse(); return true
+        case "l": model.shuttleForward(); return true
         default: break
         }
         switch event.keyCode {
-        case 123: engine.stepBackward(); return true   // ←
-        case 124: engine.stepForward(); return true    // →
+        case 123: model.stepBackward(); return true   // ←
+        case 124: model.stepForward(); return true    // →
         default: return false
         }
     }
@@ -624,6 +651,9 @@ private struct MirrorInMainToggle: View {
 /// timeline pane is folded away and the player has to carry position on its
 /// own. See `PlayerArea.foldedTimelineChrome`.
 struct DCPPlayerProgressBar: View {
+    /// Seeks go through the model, which refuses them while the sound of the
+    /// composition on screen is not in the transport yet.
+    let model: AlphaDCPModel
     @ObservedObject var engine: PlaybackEngine
     var compact = true
     /// Lets the fullscreen host keep its auto-hiding controls visible while scrubbing.
@@ -661,16 +691,16 @@ struct DCPPlayerProgressBar: View {
                         .onChanged { v in
                             if !isDragging {
                                 isDragging = true
-                                engine.beginScrubbing()
+                                model.beginScrubbing()
                             }
                             onScrubActivity?()
-                            engine.scrub(to: PlayerMath.time(atX: v.location.x,
+                            model.scrub(to: PlayerMath.time(atX: v.location.x,
                                                              width: geo.size.width,
                                                              duration: engine.duration))
                         }
                         .onEnded { _ in
                             isDragging = false
-                            engine.endScrubbing()
+                            model.endScrubbing()
                         }
                 )
             }
@@ -723,26 +753,27 @@ struct DCPReelTimecodeRow: View {
 /// J / K / L as on-screen buttons, for the mouse-only moments. The keyboard
 /// shuttle is in DCPPlayerWindows.handleKeyDown; these drive the same engine.
 private struct DCPTransportButtons: View {
+    @ObservedObject var model: AlphaDCPModel
     @ObservedObject var engine: PlaybackEngine
     var large = false
 
     var body: some View {
         HStack(spacing: large ? 24 : 4) {
-            Button { engine.shuttleReverse() } label: {
+            Button { model.shuttleReverse() } label: {
                 Image(systemName: "backward.fill")
                     .font(large ? .title2 : .body)
                     .foregroundColor(.white.opacity(0.8))
             }
             .help("Shuttle reverse (J)")
 
-            Button { engine.togglePlayPause() } label: {
+            Button { model.togglePlayPause() } label: {
                 Image(systemName: engine.direction == .paused ? "play.fill" : "pause.fill")
                     .font(large ? .title : .body)
                     .foregroundColor(.white)
             }
             .help("Play / pause (K or space)")
 
-            Button { engine.shuttleForward() } label: {
+            Button { model.shuttleForward() } label: {
                 Image(systemName: "forward.fill")
                     .font(large ? .title2 : .body)
                     .foregroundColor(.white.opacity(0.8))
@@ -750,7 +781,7 @@ private struct DCPTransportButtons: View {
             .help("Shuttle forward (L)")
         }
         .buttonStyle(.plain)
-        .disabled(!engine.isVideoLoaded)
+        .disabled(!engine.isVideoLoaded || model.isWaitingForSound)
     }
 }
 
@@ -800,16 +831,16 @@ private struct DetachedDCPPlayerView: View {
             // The AlphaSub-style chrome the floating window was missing: a
             // scrubbable position bar, the mini timeline, and transport.
             VStack(spacing: 4) {
-                DCPPlayerProgressBar(engine: engine, compact: true)
+                DCPPlayerProgressBar(model: model, engine: engine, compact: true)
                 DCPReelTimecodeRow(engine: engine, compact: true)
                 MiniTimeline(composition: windows.compositionProvider?(),
                              cueSpans: windows.cueSpans,
                              currentTime: engine.currentTime,
                              duration: engine.duration,
                              frameRate: engine.frameRate,
-                             onSeek: { engine.seek(to: $0) })
+                             onSeek: { model.seek(to: $0) })
                     .padding(.horizontal, 12)
-                DCPTransportButtons(engine: engine)
+                DCPTransportButtons(model: model, engine: engine)
             }
             .padding(.vertical, 6)
             .background(Color.black)
@@ -909,7 +940,7 @@ private struct FullscreenDCPView: View {
             Spacer()
 
             VStack(spacing: 8) {
-                DCPPlayerProgressBar(engine: engine,
+                DCPPlayerProgressBar(model: model, engine: engine,
                                      compact: false,
                                      onScrubActivity: {
                                          showControls = true
@@ -921,9 +952,9 @@ private struct FullscreenDCPView: View {
                              currentTime: engine.currentTime,
                              duration: engine.duration,
                              frameRate: engine.frameRate,
-                             onSeek: { engine.seek(to: $0) })
+                             onSeek: { model.seek(to: $0) })
                     .padding(.horizontal, 12)
-                DCPTransportButtons(engine: engine, large: true)
+                DCPTransportButtons(model: model, engine: engine, large: true)
             }
             .padding(.horizontal, 40)
             .padding(.bottom, 24)

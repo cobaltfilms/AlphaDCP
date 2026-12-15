@@ -7,8 +7,9 @@ import AlphaSubDCPWrite
 import AlphaDCPKit
 @testable import AlphaDCPApp
 
-/// What the Export window offers per export — Copy or Rewrap, sign, encrypt,
-/// validate — is not part of the project, so choosing it is not an edit.
+/// What the Export window offers per export — Copy or Rewrap, sign, validate
+/// — is not part of the project, so choosing it is not an edit. (Encryption
+/// is: it is the project's own choice, see `ExportEncryptionChoiceTests`.)
 ///
 /// Reported as: an imported package, nothing touched, Export, "Rewrap MXF",
 /// and the app asks to save. The choice is the window's own state and no
@@ -56,14 +57,13 @@ final class ExportOptionsAreNotEditsTests: XCTestCase {
 
     private func check(title: String, encrypting: Bool = false,
                        file: StaticString = #filePath, line: UInt = #line) throws {
-        // The window's own remembered choices (@AppStorage), in the test
-        // runner's defaults and put back afterwards.
-        let defaults = UserDefaults.standard
-        let previous = defaults.object(forKey: "dcpEncrypt")
-        defaults.set(encrypting, forKey: "dcpEncrypt")
-        addTeardownBlock { defaults.set(previous, forKey: "dcpEncrypt") }
-
         let model = try importedModel(title: title)
+        // Encryption is the project's choice now, not a remembered window
+        // default: set behind the model's back, as a project saved with it
+        // would open — this is the fixture, not an edit.
+        if encrypting {
+            model.store?.updatePackaging { $0.encrypt = true }
+        }
         let document = try XCTUnwrap(model.document)
         let before = try XCTUnwrap(model.store?.project)
 
@@ -98,9 +98,9 @@ final class ExportOptionsAreNotEditsTests: XCTestCase {
         try check(title: "Untouched_FTR_F_FR-FR_BE_51_2K_CBF_20261110_CBF_IOP_OV")
     }
 
-    /// Rewrap is what makes encryption possible, so choosing it with Encrypt
-    /// remembered from an earlier export brings the key controls in with it.
-    func testChoosingRewrapWithEncryptionRememberedLeavesItClean() throws {
+    /// A project marked for encryption is rewrapped whatever the picker said,
+    /// and pressing Rewrap on it is still not an edit.
+    func testChoosingRewrapOnAnEncryptedProjectLeavesItClean() throws {
         try check(title: "Untouched_FTR_F_FR-FR_BE_51_2K_CBF_20261110_CBF_SMPTE_OV", encrypting: true)
     }
 

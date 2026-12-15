@@ -248,13 +248,51 @@ final class PictureDescriptorRulesTests: XCTestCase {
 
     // MARK: Rates and formats (ST 429-4 Table 4; ST 429-2 §8.3, Table 1)
 
-    func testTwentyFiveIsEasyDCPNarrowNotTheStandard() {
-        let r = run(fact(dump(["SampleRate": "25/1", "EditRate": "25/1"])))
-        XCTAssertTrue(r.contains { $0.0 == "RATE" && $0.1 == .warning })
-        XCTAssertFalse(r.contains { $0.0 == "FORMAT" })
-        XCTAssertFalse(r.contains { $0.0 == "EDIT" })
-        let rate = PictureDescriptorRules.sampleRate(fact(dump(["SampleRate": "25/1", "EditRate": "25/1"])))
-        XCTAssertTrue(rate.first?.detail?.contains("allows") == true)
+    /// GitHub issue cobaltfilms/AlphaDCP#41: a SMPTE 2K package at 25 fps got
+    /// a warning for a rate ST 429-2 §8.3 Table 1 allows, where a common
+    /// commercial validator reports nothing. What is left is a note that DCI names 24/48 only.
+    func testTwentyFiveIsAConformantRateNotAWarning() {
+        let f = fact(dump(["SampleRate": "25/1", "EditRate": "25/1"]))
+        let r = run(f)
+        XCTAssertFalse(r.contains { $0.1 == .warning || $0.1 == .error }, "\(r)")
+        XCTAssertEqual(r.map(\.0), ["RATE"])
+        XCTAssertEqual(r.first?.1, .info)
+        let rate = PictureDescriptorRules.sampleRate(f)
+        XCTAssertTrue(rate.first?.detail?.hasPrefix("Not a defect") == true)
+        XCTAssertTrue(rate.first?.detail?.contains("24, 25, 30, 48, 50, 60") == true)
+    }
+
+    func testEveryST4292RateOfA2KPictureRaisesNoWarning() {
+        for fps in [24, 25, 30, 48, 50, 60] {
+            let r = run(fact(dump(["SampleRate": "\(fps)/1", "EditRate": "\(fps)/1"])))
+            XCTAssertFalse(r.contains { $0.1 != .info }, "\(fps) fps: \(r)")
+            XCTAssertEqual(r.contains { $0.0 == "RATE" }, ![24, 48].contains(fps),
+                           "\(fps) fps: only a rate DCI does not name is noted")
+        }
+    }
+
+    func testTheDCINoteRuleIsInfoAndPassesThroughTheEngine() {
+        let rule = PictureDescriptorRules.all.first { $0.id == "DCI-MXF-PIC-RATE" }
+        XCTAssertEqual(rule?.severity, .info)
+        let root = URL(fileURLWithPath: "/tmp/A_Quiet_Sea_FTR")
+        var ctx = PackageContext(package: DiscoveredPackage(rootURL: root, assetMapURL: root.appendingPathComponent("ASSETMAP"),
+                                                            pklURLs: [], cplURLs: []))
+        ctx.pictureDescriptorFacts = [fact(dump(["SampleRate": "25/1", "EditRate": "25/1"]))]
+        let report = ValidationEngine.run(ctx, rules: PictureDescriptorRules.all)
+        XCTAssertEqual(report.outcomes.first { $0.rule == "DCI-MXF-PIC-RATE" }?.status, .pass)
+        XCTAssertTrue(report.warnings.isEmpty, "\(report.warnings.map(\.message))")
+        XCTAssertEqual(report.notes.map(\.ruleID), ["DCI-MXF-PIC-RATE"])
+    }
+
+    func testFourKAtTwentyFiveIsNotedNotWarned() {
+        // ST 429-2 allows 24, 25, 30 for 4K; DCI names 24 only.
+        let text = dump(["StoredWidth": "3996", "StoredHeight": "2160", "Xsize": "3996", "Ysize": "2160",
+                         "XTsize": "3996", "YTsize": "2160", "Rsize": "4",
+                         "PictureEssenceCoding": "060e2b34.04010109.04010202.03010104",
+                         "SampleRate": "25/1", "EditRate": "25/1"])
+        let r = run(fact(text))
+        XCTAssertEqual(r.map(\.0), ["RATE"], "\(r)")
+        XCTAssertEqual(r.first?.1, .info)
     }
 
     func testStereoscopicHalfEditRate() {
@@ -288,7 +326,20 @@ final class PictureDescriptorRulesTests: XCTestCase {
 
     func testNTSCRateIsNotAFormat() {
         let r = run(fact(dump(["SampleRate": "24000/1001", "EditRate": "24000/1001"])))
-        XCTAssertTrue(r.contains { $0.0 == "FORMAT" && $0.2.contains("frame rate") })
+        XCTAssertTrue(r.contains { $0.0 == "FORMAT" && $0.1 == .warning && $0.2.contains("frame rate") })
+        XCTAssertFalse(r.contains { $0.0 == "RATE" }, "one rule says a rate is outside ST 429-2, not two")
+    }
+
+    func testARateOutsideTheStandardIsReportedEvenWhenTheSizeIsNotAFormat() {
+        // 1920×1080 fills the 2K height (FILL passes), is no Table 1 size,
+        // and 24000/1001 is no Table 1 rate: both are said.
+        let r = run(fact(dump(["StoredWidth": "1920", "Xsize": "1920", "XTsize": "1920",
+                               "SampleRate": "24000/1001", "EditRate": "24000/1001"])))
+        let format = r.filter { $0.0 == "FORMAT" }
+        XCTAssertEqual(format.count, 2, "\(r)")
+        XCTAssertTrue(format.contains { $0.2.contains("picture size") })
+        XCTAssertTrue(format.contains { $0.2.contains("frame rate") })
+        XCTAssertFalse(r.contains { $0.0 == "RATE" })
     }
 
     // MARK: Essence element key (ST 429-4 §7.2, Table 1)
