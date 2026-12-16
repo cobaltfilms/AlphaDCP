@@ -154,8 +154,14 @@ struct BinView: View {
     /// than here, so the inspector on the far side of the window can read it.
     private var selectedAssetID: UUID? {
         get { model.selectedBinItemID }
-        nonmutating set { model.selectedBinItemID = newValue }
+        nonmutating set {
+            model.selectedBinItemID = newValue
+            // Every way a row is chosen passes here; the list then takes the
+            // keyboard, for Delete.
+            if newValue != nil, !rename.isEditing { listFocused = true }
+        }
     }
+    @FocusState private var listFocused: Bool
     /// The row currently being dragged. `.onDrag` gives no "ended" callback,
     /// so this is cleared when the drag's preview is released — see the
     /// comment at the call site.
@@ -312,6 +318,15 @@ struct BinView: View {
         // shows.
         .scrollContentBackground(.hidden)
         .background(Theme.panel)
+        // Delete (⌫) or forward delete removes the selected row — what each
+        // row's "Remove from…" item does. The rows select by a tap, not
+        // through the List, so the tap also gives the list the keyboard: no
+        // Delete reaches a list that never had it. A name being typed keeps
+        // its own Delete, the text field being the one with the keyboard.
+        .focusable()
+        .focusEffectDisabled()
+        .focused($listFocused)
+        .onDeleteCommand { removeSelectedItem() }
         // A clip clicked on the timeline or in the Composition pane brings
         // its row into view — only when it is not in view already, and by as
         // little as it takes (no anchor), so clicking clip after clip does
@@ -921,6 +936,37 @@ struct BinView: View {
         case (false, true):  return String(localized: "Reel \(index + 1) — \(title)")
         case (false, false): return String(localized: "Reel \(index + 1)")
         }
+    }
+
+    /// Delete on the selected row: the same removal as that row's context
+    /// menu, whichever kind of row it is — one undo step.
+    private func removeSelectedItem() {
+        guard let id = selectedAssetID, !rename.isEditing else { return }
+        let project = store.project
+        if project.subtitleSources.contains(where: { $0.id == id }) {
+            onRemoveSource(id)
+        } else if (project.pictureSources ?? []).contains(where: { $0.id == id }) {
+            store.snapshotForUndo()
+            store.removePictureSource(id)
+            model.markDirty()
+        } else if (project.soundSources ?? []).contains(where: { $0.id == id }) {
+            store.snapshotForUndo()
+            store.removeSoundSource(id)
+            model.markDirty()
+        } else if let group = project.assetPool.stemGroups().first(where: { $0.assets.first?.id == id }) {
+            // A stem group's row selects its lead stem and stands for all of
+            // them, as its context menu's "Remove All … Stems" does.
+            store.snapshotForUndo()
+            for asset in group.assets { store.removePoolAsset(asset.id) }
+            model.markDirty()
+        } else if assets.contains(where: { $0.id == id }) {
+            model.markDirty()
+            store.snapshotForUndo()
+            store.removePoolAsset(id)
+        } else {
+            return
+        }
+        model.selectedBinItemID = nil
     }
 
     @ViewBuilder

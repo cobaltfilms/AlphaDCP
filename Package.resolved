@@ -6,8 +6,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/cobaltfilms/AlphaShared.git",
       "state" : {
-        "revision" : "a144b40636e4d6505f30a2abc297c434535b8991",
-        "version" : "1.8.0"
+        "revision" : "e9ae96be2ea3816b3c9b24cf30398a6cc54a2374",
+        "version" : "1.8.1"
       }
     }
   ],
