@@ -3898,6 +3898,8 @@ Oder beginnen Sie ein eigenes Projekt und holen Sie die Bild-, Ton- und Untertit
 	<string>Bericht neben dem Paket</string>
 	<key>Report saved beside the package:</key>
 	<string>Bericht neben dem Paket gespeichert:</string>
+	<key>Reports are published as public issues on GitHub, without file paths or e-mail addresses. The issue opens in your browser once it is sent.</key>
+	<string>Berichte werden als öffentliche Issues auf GitHub veröffentlicht, ohne Dateipfade und E-Mail-Adressen. Das Issue öffnet sich nach dem Senden in Ihrem Browser.</string>
 	<key>Requested picture frame %lld is out of range.</key>
 	<string>Das angeforderte Bild %1$lld liegt außerhalb des Bereichs.</string>
 	<key>Required by SMPTE RDD 52 for this profile.</key>
@@ -5876,6 +5878,8 @@ Ihre eigenen Darstellungseinstellungen werden ersetzt; Sie können sie jederzeit
 	<string>Zertifikat eines Wiedergabegeräts (Rolle %@)</string>
 	<key>projector / server PEM certificate</key>
 	<string>PEM-Zertifikat des Projektors/Servers</string>
+	<key>reading the sound track file</key>
+	<string>Tondatei wird gelesen</string>
 	<key>reading the video's sound (track %@)</key>
 	<string>Ton des Videos wird gelesen (Spur %@)</string>
 	<key>reel %@</key>

@@ -3898,6 +3898,8 @@ Of begin een eigen project en haal de beeld-, geluids- en ondertitelbestanden va
 	<string>Rapport naast het pakket</string>
 	<key>Report saved beside the package:</key>
 	<string>Rapport opgeslagen naast het pakket:</string>
+	<key>Reports are published as public issues on GitHub, without file paths or e-mail addresses. The issue opens in your browser once it is sent.</key>
+	<string>Meldingen worden als openbare issues op GitHub gepubliceerd, zonder bestandspaden of e-mailadressen. Het issue opent in je browser zodra het verzonden is.</string>
 	<key>Requested picture frame %lld is out of range.</key>
 	<string>Het opgevraagde beeld %1$lld valt buiten het bereik.</string>
 	<key>Required by SMPTE RDD 52 for this profile.</key>
@@ -5876,6 +5878,8 @@ Je eigen weergave-instellingen worden vervangen; je kunt ze altijd terugzetten i
 	<string>certificaat van een afspeelapparaat (rol %@)</string>
 	<key>projector / server PEM certificate</key>
 	<string>PEM-certificaat van projector/server</string>
+	<key>reading the sound track file</key>
+	<string>geluidsbestand lezen</string>
 	<key>reading the video's sound (track %@)</key>
 	<string>geluid van de video lezen (spoor %@)</string>
 	<key>reel %@</key>

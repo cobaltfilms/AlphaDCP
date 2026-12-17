@@ -3898,6 +3898,8 @@ Ou démarrez votre propre projet et importez les fichiers image, son et sous-tit
 	<string>Rapport à côté du paquet</string>
 	<key>Report saved beside the package:</key>
 	<string>Rapport enregistré à côté du paquet :</string>
+	<key>Reports are published as public issues on GitHub, without file paths or e-mail addresses. The issue opens in your browser once it is sent.</key>
+	<string>Les rapports sont publiés comme issues publiques sur GitHub, sans chemins de fichiers ni adresses e-mail. L’issue s’ouvre dans votre navigateur une fois le rapport envoyé.</string>
 	<key>Requested picture frame %lld is out of range.</key>
 	<string>L'image demandée %1$lld est hors limites.</string>
 	<key>Required by SMPTE RDD 52 for this profile.</key>
@@ -5876,6 +5878,8 @@ Vos propres réglages d’apparence sont remplacés ; vous pouvez les rétablir 
 	<string>certificat d'équipement de projection (rôle %@)</string>
 	<key>projector / server PEM certificate</key>
 	<string>certificat PEM du projecteur / serveur</string>
+	<key>reading the sound track file</key>
+	<string>lecture du fichier son</string>
 	<key>reading the video's sound (track %@)</key>
 	<string>lecture du son de la vidéo (piste %@)</string>
 	<key>reel %@</key>

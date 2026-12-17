@@ -3898,6 +3898,8 @@ Ou inicie um projeto seu e traga os ficheiros de imagem, som e legendas do pacot
 	<string>Relatório ao lado do pacote</string>
 	<key>Report saved beside the package:</key>
 	<string>Relatório guardado junto ao pacote:</string>
+	<key>Reports are published as public issues on GitHub, without file paths or e-mail addresses. The issue opens in your browser once it is sent.</key>
+	<string>Os relatórios são publicados como issues públicas no GitHub, sem caminhos de ficheiros nem endereços de e-mail. A issue abre-se no seu navegador depois de enviada.</string>
 	<key>Requested picture frame %lld is out of range.</key>
 	<string>O quadro solicitado %1$lld está fora do intervalo.</string>
 	<key>Required by SMPTE RDD 52 for this profile.</key>
@@ -5876,6 +5878,8 @@ As suas definições de aparência são substituídas; pode repô-las a qualquer
 	<string>certificado de equipamento de reprodução (função %@)</string>
 	<key>projector / server PEM certificate</key>
 	<string>certificado PEM do projetor / servidor</string>
+	<key>reading the sound track file</key>
+	<string>a ler o ficheiro de som</string>
 	<key>reading the video's sound (track %@)</key>
 	<string>a ler o som do vídeo (faixa %@)</string>
 	<key>reel %@</key>

@@ -87,6 +87,8 @@ public enum DCPSourceMaterializer {
         var videoLayouts: [String: [Int]] = [:]
         /// Video path → audio track index → one mono WAV per channel.
         var videoTracks: [String: [Int: [URL]]] = [:]
+        /// Sound MXF path → one mono WAV per channel.
+        var soundMXFChannels: [String: [URL]] = [:]
         public init() {}
     }
 
@@ -358,7 +360,36 @@ public enum DCPSourceMaterializer {
         // A video's sound is read out first: each audio track it names becomes
         // one mono WAV per channel, and the assignment points at its own file.
         var assignments = plan.channels
-        let fromVideo = assignments.contains { $0.sourcePath.map(DCPVideoAudio.isVideoContainer) ?? false }
+        // A sound track file from an existing DCP is unwrapped the same way:
+        // the writer reads WAVs only, and handed the MXF itself it stopped
+        // the export with "could not be read as a WAV" (issue #53).
+        let isSoundMXF: (String) -> Bool = { path in
+            !DCPVideoAudio.isVideoContainer(path)
+                && URL(fileURLWithPath: path).pathExtension.lowercased() == "mxf"
+        }
+        let fromVideo = assignments.contains {
+            $0.sourcePath.map { DCPVideoAudio.isVideoContainer($0) || isSoundMXF($0) } ?? false
+        }
+        for (i, assignment) in assignments.enumerated() {
+            guard let path = assignment.sourcePath, isSoundMXF(path) else { continue }
+            let url = URL(fileURLWithPath: path)
+            if cache.soundMXFChannels[path] == nil {
+                let reading = String(localized: "reading the sound track file")
+                progress(reading, 0)
+                try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
+                cache.soundMXFChannels[path] = try SMPTEMXFWriter.unwrapPCMChannels(
+                    url, into: scratch, prefix: "\(UUID().uuidString)-mxf") { done, total in
+                        progress(reading, total > 0 ? Double(done) / Double(total) * 0.4 : 0)
+                        return !isCancelled()
+                    }
+            }
+            guard let files = cache.soundMXFChannels[path],
+                  files.indices.contains(assignment.channelInFile - 1) else {
+                throw MaterializeError.noSuchChannel(url.lastPathComponent, assignment.channelInFile)
+            }
+            assignments[i].sourcePath = files[assignment.channelInFile - 1].path
+            assignments[i].channelInFile = 1
+        }
         for (i, assignment) in assignments.enumerated() {
             guard let path = assignment.sourcePath, DCPVideoAudio.isVideoContainer(path) else { continue }
             let url = URL(fileURLWithPath: path)

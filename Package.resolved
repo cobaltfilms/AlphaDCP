@@ -1,13 +1,13 @@
 {
-  "originHash" : "acba075445a1a1c83c116ed54eece1d834ff7e55be991e4b4b0a467a634d575c",
+  "originHash" : "36e90535e72e783403b60eba7e2e59706fab0ab3a7f8a05247a179335a656414",
   "pins" : [
     {
       "identity" : "alphashared",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/cobaltfilms/AlphaShared.git",
       "state" : {
-        "revision" : "e9ae96be2ea3816b3c9b24cf30398a6cc54a2374",
-        "version" : "1.8.1"
+        "revision" : "46d116c9e3362fecdf545546b77273b0c699fec8",
+        "version" : "1.8.3"
       }
     }
   ],

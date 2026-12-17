@@ -3898,6 +3898,8 @@ O empieza un proyecto propio y trae los archivos de imagen, sonido y subtítulos
 	<string>Informe junto al paquete</string>
 	<key>Report saved beside the package:</key>
 	<string>Informe guardado junto al paquete:</string>
+	<key>Reports are published as public issues on GitHub, without file paths or e-mail addresses. The issue opens in your browser once it is sent.</key>
+	<string>Los informes se publican como issues públicas en GitHub, sin rutas de archivo ni direcciones de correo. La issue se abre en tu navegador una vez enviada.</string>
 	<key>Requested picture frame %lld is out of range.</key>
 	<string>El fotograma solicitado %1$lld está fuera de rango.</string>
 	<key>Required by SMPTE RDD 52 for this profile.</key>
@@ -5876,6 +5878,8 @@ Tus propios ajustes de apariencia se sustituyen; puedes restaurarlos cuando quie
 	<string>certificado de equipo de reproducción (rol %@)</string>
 	<key>projector / server PEM certificate</key>
 	<string>certificado PEM del proyector / servidor</string>
+	<key>reading the sound track file</key>
+	<string>leyendo el archivo de sonido</string>
 	<key>reading the video's sound (track %@)</key>
 	<string>leyendo el sonido del vídeo (pista %@)</string>
 	<key>reel %@</key>

@@ -36042,6 +36042,46 @@
         }
       }
     },
+    "reading the sound track file": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "lecture du fichier son"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tondatei wird gelesen"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "geluidsbestand lezen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "leyendo el archivo de sonido"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "a ler o ficheiro de som"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "lettura del file audio"
+          }
+        }
+      }
+    },
     "reading the video's sound (track %@)": {
       "localizations": {
         "fr": {

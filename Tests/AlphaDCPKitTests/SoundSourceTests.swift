@@ -148,6 +148,56 @@ final class SoundSourceTests: XCTestCase {
         XCTAssertEqual(written.reels.map { $0.picture?.uuid }, composition.reels.map { $0.picture?.uuid })
     }
 
+    /// Issue #53: a sound track file taken from an existing DCP, routed as
+    /// the source of a reel whose picture is encoded, stopped the export with
+    /// "could not be read as a WAV". It is unwrapped and routed like any WAV,
+    /// each channel to its own slot, from its reel's span.
+    func testASoundMXFFromADCPIsASourceLikeAWAV() throws {
+        // 10 frames at 25 fps of a 6-channel mix, channel c at level (c+1)·0x10000.
+        let samples = 10 * 1920
+        var bytes = [UInt8]()
+        func append(_ s: String) { bytes.append(contentsOf: s.utf8) }
+        func u32(_ v: Int) { bytes.append(contentsOf: (0..<4).map { UInt8((v >> (8 * $0)) & 0xFF) }) }
+        func u16(_ v: Int) { bytes.append(contentsOf: (0..<2).map { UInt8((v >> (8 * $0)) & 0xFF) }) }
+        append("RIFF"); u32(36 + samples * 18); append("WAVE")
+        append("fmt "); u32(16); u16(1); u16(6); u32(48000); u32(48000 * 18); u16(18); u16(24)
+        append("data"); u32(samples * 18)
+        for _ in 0..<samples {
+            for c in 0..<6 { bytes.append(contentsOf: [0, 0, UInt8(c + 1)]) }
+        }
+        let wav = dir.appendingPathComponent("mix.wav")
+        try Data(bytes).write(to: wav)
+        let mxf = dir.appendingPathComponent("AUDIO_\(UUID().uuidString).mxf")
+        try SMPTEMXFWriter.writeRoutedSound(
+            channels: (1...6).map { SMPTEMXFWriter.RoutedChannel(sourcePath: wav.path, channelInFile: $0) },
+            editRateNum: 25, durationFrames: 10, interOpLabels: false, assetUUID: UUID(), to: mxf)
+
+        let layout = try XCTUnwrap(SMPTEMXFWriter.probePCM(mxf))
+        let routing = DCPAudioRouting().adding(sourceAt: mxf.path, channelCount: layout.channelCount,
+                                               profile: .smpte422, bitDepth: layout.bitsPerSample,
+                                               sampleRateHz: layout.sampleRateHz,
+                                               durationSeconds: layout.durationSeconds)
+        let (store, cpl) = makeStore()
+        let id = store.addSoundSource(try XCTUnwrap(DCPSoundSource(routing: routing)))
+        store.placeSoundSource(id, onReel: 0, of: cpl)
+        store.placeSoundSource(id, onReel: 1, of: cpl)
+        var composition = store.project.compositions[0]
+        composition.reels[1].sound?.entryPoint = 4
+
+        let written = try DCPSourceMaterializer.materialize(
+            composition, project: store.project, scratch: dir.appendingPathComponent("scratch"))
+        for (index, frames) in [(0, 4), (1, 6)] {
+            let path = try XCTUnwrap(written.reels[index].sound?.filePath)
+            let out = URL(fileURLWithPath: path)
+            let written = try XCTUnwrap(SMPTEMXFWriter.probePCM(out))
+            XCTAssertEqual(written.durationSeconds, Double(frames) / 25, accuracy: 0.001)
+            let frame = try SMPTEMXFWriter.readPCMFrame(out)
+            for c in 0..<6 {
+                XCTAssertEqual(frame[c][0], Int32((c + 1) << 16), "reel \(index + 1), channel \(c + 1)")
+            }
+        }
+    }
+
     func testASpanPastTheEndOfItsSourceIsRefusedNotPadded() throws {
         let (store, cpl) = makeStore()
         let id = store.addSoundSource(try source("short.wav", channels: 2, frames: 6))

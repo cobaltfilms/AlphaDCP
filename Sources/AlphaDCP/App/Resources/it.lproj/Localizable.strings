@@ -3898,6 +3898,8 @@ Oppure inizia un tuo progetto e importa i file immagine, audio e sottotitoli del
 	<string>Rapporto accanto al pacchetto</string>
 	<key>Report saved beside the package:</key>
 	<string>Rapporto salvato accanto al pacchetto:</string>
+	<key>Reports are published as public issues on GitHub, without file paths or e-mail addresses. The issue opens in your browser once it is sent.</key>
+	<string>Le segnalazioni vengono pubblicate come issue pubbliche su GitHub, senza percorsi di file né indirizzi e-mail. La issue si apre nel browser una volta inviata.</string>
 	<key>Requested picture frame %lld is out of range.</key>
 	<string>Il fotogramma richiesto %1$lld è fuori intervallo.</string>
 	<key>Required by SMPTE RDD 52 for this profile.</key>
@@ -5876,6 +5878,8 @@ Le tue impostazioni di aspetto vengono sostituite; puoi ripristinarle in qualsia
 	<string>certificato di un dispositivo di riproduzione (ruolo %@)</string>
 	<key>projector / server PEM certificate</key>
 	<string>certificato PEM del proiettore / server</string>
+	<key>reading the sound track file</key>
+	<string>lettura del file audio</string>
 	<key>reading the video's sound (track %@)</key>
 	<string>lettura del suono del video (traccia %@)</string>
 	<key>reel %@</key>
