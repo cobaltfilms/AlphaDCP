@@ -51,6 +51,7 @@ struct KeyIssueView: View {
     @State private var sourceRef: KeyManagementModel.KeySourceRef?
     @State private var source: KeyManagementModel.LoadedSource?
     @State private var digestItems: [KeyManagementModel.KeySourceItem] = []
+    @State private var digestRefresh: Task<Void, Never>?
     @State private var dkdmItems: [KeyManagementModel.KeySourceItem] = []
 
     // Recipients: the address book, plus anything not in it yet.
@@ -874,6 +875,14 @@ struct KeyIssueView: View {
     private func refreshSources() {
         digestItems = keys.storedDigests()
         dkdmItems = keys.dkdmSources()
+        // The key files folder follows when it has been read: it can be a
+        // cloud drive, and the page must not wait for it.
+        digestRefresh?.cancel()
+        digestRefresh = Task {
+            let all = await keys.storedDigestsWithKeyFilesFolder()
+            guard !Task.isCancelled else { return }
+            digestItems = all
+        }
     }
 
     private func loadSource(_ ref: KeyManagementModel.KeySourceRef?) {

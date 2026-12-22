@@ -360,10 +360,18 @@ struct SignerTransfer: Sendable {
         first.placeholderString = String(localized: "Passphrase")
         let second = NSSecureTextField(frame: NSRect(x: 0, y: 0, width: 300, height: 24))
         second.placeholderString = String(localized: "Passphrase again")
+        // A stack view sizes its fields by constraint, not by their frames:
+        // without a width each field collapsed to zero on macOS 27, the alert
+        // showed no field at all, and Export looped on "too short" for the
+        // empty passphrase it could only ever send.
+        for field in [first, second] {
+            field.translatesAutoresizingMaskIntoConstraints = false
+            field.widthAnchor.constraint(equalToConstant: 300).isActive = true
+        }
         let stack = NSStackView(views: confirm ? [first, second] : [first])
         stack.orientation = .vertical
         stack.spacing = 8
-        stack.frame = NSRect(x: 0, y: 0, width: 300, height: confirm ? 56 : 24)
+        stack.setFrameSize(NSSize(width: 300, height: stack.fittingSize.height))
         alert.accessoryView = stack
         alert.window.initialFirstResponder = first
 

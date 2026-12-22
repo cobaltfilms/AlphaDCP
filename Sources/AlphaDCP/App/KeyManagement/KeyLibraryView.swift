@@ -26,6 +26,7 @@ struct KeyLibraryView: View {
     }
 
     @State private var digests: [KeyManagementModel.KeySourceItem] = []
+    @State private var digestRefresh: Task<Void, Never>?
     @State private var identity: DCPSigner.Identity?
     @State private var leafInfo: CertificateInfo?
     @State private var message: String?
@@ -220,6 +221,14 @@ struct KeyLibraryView: View {
         identity = DCPSigner.currentIdentity()
         keys.refreshStationSigner()
         digests = keys.storedDigests()
+        // The key files folder after, off the main actor (a cloud drive
+        // can take minutes to read).
+        digestRefresh?.cancel()
+        digestRefresh = Task {
+            let all = await keys.storedDigestsWithKeyFilesFolder()
+            guard !Task.isCancelled else { return }
+            digests = all
+        }
     }
 
     private func say(_ text: String, error: Bool = false) {

@@ -155,7 +155,8 @@ final class KeyManagementModel: ObservableObject {
         var id: KeySourceRef { ref }
     }
 
-    /// Digests in the content-key store, as issue sources.
+    /// Digests in the content-key store, as issue sources. Local and quick;
+    /// `storedDigestsWithKeyFilesFolder()` adds the facility's folder.
     ///
     /// A digest made by importing a DKDM is left out: the DKDM is listed in
     /// its place, because issuing from the bare keys would ignore the window
@@ -176,17 +177,29 @@ final class KeyManagementModel: ObservableObject {
                 ref: .digest(url), title: bundle.contentTitle,
                 detail: String(localized: "\(cplText) composition(s) · \(keyText) key(s) · \(name)")))
         }
-        // The facility's folder of key files, after the keystore: a film
-        // already in the keystore is listed once.
-        if let folder = DCPDigestLibrary.folder {
-            let stored = Set(out.map(\.title))
-            for entry in DCPDigestLibrary.index(of: folder) where entry.keyCount > 0 && !stored.contains(entry.title) {
-                let keyText = "\(entry.keyCount)"
-                let name = entry.url.lastPathComponent
-                out.append(KeySourceItem(
-                    ref: .digest(entry.url), title: entry.title,
-                    detail: String(localized: "\(keyText) key(s) · \(name) · key files folder")))
-            }
+        return out
+    }
+
+    /// `storedDigests()`, then the facility's folder of key files: a film
+    /// already in the keystore is listed once.
+    ///
+    /// The folder is read off the main actor. It is often on a cloud drive
+    /// that fetches each file on first read, seconds a file, and reading
+    /// it here froze the app for minutes the moment Key Management
+    /// opened, so the window never appeared.
+    func storedDigestsWithKeyFilesFolder() async -> [KeySourceItem] {
+        var out = storedDigests()
+        guard let folder = DCPDigestLibrary.folder else { return out }
+        let entries = await Task.detached(priority: .userInitiated) {
+            DCPDigestLibrary.index(of: folder)
+        }.value
+        let stored = Set(out.map(\.title))
+        for entry in entries where entry.keyCount > 0 && !stored.contains(entry.title) {
+            let keyText = "\(entry.keyCount)"
+            let name = entry.url.lastPathComponent
+            out.append(KeySourceItem(
+                ref: .digest(entry.url), title: entry.title,
+                detail: String(localized: "\(keyText) key(s) · \(name) · key files folder")))
         }
         return out
     }
