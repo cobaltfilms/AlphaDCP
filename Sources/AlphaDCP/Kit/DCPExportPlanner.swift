@@ -60,7 +60,8 @@ public enum DCPExportPlanner {
         /// findings strip) leaves this one out by comparing against it —
         /// never by matching its wording, which is translated.
         public let signingWarning: String?
-        /// Where each warning and blocker points, keyed by the message itself.
+        /// Where each warning, blocker and refusal points, keyed by the message
+        /// itself.
         ///
         /// The messages are sentences for people and are translated, so the
         /// composition and reel they are about cannot be read back out of
@@ -82,8 +83,8 @@ public enum DCPExportPlanner {
             self.locations = locations
         }
 
-        /// The composition and reel a warning or blocker is about; both nil
-        /// for one about the package as a whole.
+        /// The composition and reel a warning, blocker or refusal is about;
+        /// both nil for one about the package as a whole.
         public func location(of message: String) -> Location {
             locations[message] ?? Location()
         }
@@ -564,6 +565,15 @@ public enum DCPExportPlanner {
         var refusals: [String] = []
         if encryption.refusal == .interop {
             refusals.append(String(localized: "This project is marked to be encrypted at export, but an InterOp package cannot be encrypted. Switch the standard to SMPTE, or turn encryption off."))
+        }
+        // A conformed video beside its own sound: the two drift apart, and
+        // nothing chosen at export brings them back (`DCPConformedSound`).
+        for composition in project.compositions {
+            for finding in DCPConformedSound.findings(in: composition, project: project) {
+                refusals.append(finding.message)
+                locations[finding.message] = Location(compositionID: composition.uuid,
+                                                      reelIndex: finding.reelIndex)
+            }
         }
 
         // The planner holds no certificate chain — the caller attaches one.

@@ -65,6 +65,8 @@ extension AlphaDCPModel {
         // two clicks. Not undoable: there is nothing before it to go back to.
         addComposition(undoable: false)
         applyNewProjectEncryptionDefault()
+        // Empty so far: the first asset put on its reel opens by itself.
+        showOpenedProject()
         fileURL = nil
         markClean()
         migrationWarnings = []

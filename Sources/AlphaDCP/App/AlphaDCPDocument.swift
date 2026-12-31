@@ -83,9 +83,14 @@ final class AlphaDCPDocument: ObservableObject {
 
     /// The JPEG 2000 data rate, Mb/s, for pictures made from linked videos —
     /// see `DCPPackagingOptions.pictureBitRateMbps`. Held between 1 and DCI's
-    /// 250; nothing chosen reads as 250.
+    /// 250; nothing chosen reads as the default of the project's pictures
+    /// (`DCPProject.shownPictureBitRateMbps`), and setting that same value
+    /// chooses nothing: it is what a control gives back when it was only
+    /// passed through, and a project nobody touched must not become an
+    /// edited one. A value the operator typed goes through
+    /// `choosePictureBitRate`.
     var pictureBitRateMbps: Int {
-        get { store.project.packaging.pictureBitRateMbps ?? DCPPackagingOptions.maximumPictureBitRateMbps }
+        get { store.project.shownPictureBitRateMbps }
         set {
             let clamped = min(max(1, newValue), DCPPackagingOptions.maximumPictureBitRateMbps)
             guard clamped != pictureBitRateMbps else { return }
@@ -93,6 +98,30 @@ final class AlphaDCPDocument: ObservableObject {
             model.markDirty()
             objectWillChange.send()
         }
+    }
+
+    /// Whether a rate was set in this project. While none is, each picture
+    /// takes its default; the export window offers the way back to that.
+    var pictureBitRateIsChosen: Bool { store.project.packaging.pictureBitRateMbps != nil }
+
+    /// A rate typed by the operator, chosen as it is typed. It is chosen
+    /// even when it is the value that was showing: with a 2K and a 4K picture
+    /// on the reels the window shows 245, and typing 245 has to mean 245 for
+    /// both (Paul, 2026-12-30).
+    func choosePictureBitRate(_ mbps: Int) {
+        let clamped = min(max(1, mbps), DCPPackagingOptions.maximumPictureBitRateMbps)
+        guard clamped != store.project.packaging.pictureBitRateMbps else { return }
+        store.updatePackaging { $0.pictureBitRateMbps = clamped }
+        model.markDirty()
+        objectWillChange.send()
+    }
+
+    /// "Reset to Default": no rate chosen again.
+    func resetPictureBitRate() {
+        guard store.project.packaging.pictureBitRateMbps != nil else { return }
+        store.updatePackaging { $0.pictureBitRateMbps = nil }
+        model.markDirty()
+        objectWillChange.send()
     }
 
     /// Whether the export encrypts the package. The project's choice, the

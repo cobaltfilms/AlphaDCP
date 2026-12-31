@@ -147,7 +147,9 @@
     <p>Nieuw, Openen, Importeren en Stoppen vragen wat er met niet-bewaarde
     wijzigingen moet gebeuren — <strong>Bewaren</strong>, <strong>Niet
     bewaren</strong> of <strong>Annuleren</strong> — zodat een bewerkt project
-    nooit zonder een woord wordt vervangen.</p>
+    nooit zonder een woord wordt vervangen. Stoppen vraagt eerst of er nog een
+    export loopt of wacht: stoppen breekt hem af, en hij moet vanaf het begin
+    opnieuw.</p>
 
     <p>Zowel Home als de welkomstpagina van een leeg venster accepteren een sleepactie vanuit de Finder. Een <code>.alphadcp</code>-project wordt geopend. Bij een DCP-map vraagt AlphaDCP wat je bedoelt: <strong>De DCP openen</strong> — hij wordt het project — of <strong>Nieuw project met de assets ervan…</strong>, dat een eigen project start met de beeld-, geluids- en ondertitelbestanden van het pakket klaar in de Assets. Losse mediabestanden starten een nieuw project met die bestanden als assets.</p>
 
@@ -542,11 +544,19 @@
     RDD 52 een akt definieert als vensters van gelijke duur over zijn assets.
     Beide helften blijven naar dezelfde onderliggende bestanden verwijzen — er
     wordt niets gekopieerd. Knippen precies op een bestaande grens doet
-    niets.</p>
+    niets. Om een stuk film weg te halen — een leader, een titelkaart — knipt
+    u aan weerszijden, klikt u op zijn akt in de baan AKTEN en drukt u op
+    <kbd>⌫</kbd>: de akt wordt verwijderd en wat volgt schuift evenveel naar
+    voren, met zijn markeringen en ondertitels, precies zoals bij verwijderen
+    vóór de afspeelkop. <strong>Akt verwijderen</strong> in het contextuele
+    menu doet hetzelfde.</p>
 
     <h3>Verwijderen vóór of na de afspeelkop</h3>
     <p>Op de tijdlijn verwijdert <kbd>⌥[</kbd> alles vóór de afspeelkop —
-    een leader, bijvoorbeeld — en <kbd>⌥]</kbd> alles erna. Het contextuele
+    een leader, bijvoorbeeld — en <kbd>⌥]</kbd> alles erna. Op een toetsenbord
+    zonder haakjestoets typt u het haakje zoals in een tekst: <kbd>⌥⇧(</kbd>
+    en <kbd>⌥⇧)</kbd> op een Franse of Belgische AZERTY, <kbd>⌥5</kbd> en
+    <kbd>⌥6</kbd> op een Duits toetsenbord. Het contextuele
     menu van de baan AKTEN biedt hetzelfde als <strong>Delete Before
     Playhead</strong> en <strong>Delete After Playhead</strong>. Akten die
     volledig in het verwijderde deel liggen, verdwijnen, en de akt waarin de
@@ -557,6 +567,26 @@
     zegt hoeveel. Ondertitel-MXF's die met een geïmporteerd pakket zijn
     meegekomen, kunnen niet opnieuw worden getimed en blijven zoals ze zijn.
     De hele verwijdering is één stap ongedaan maken.</p>
+
+    <h3>Het geluid onder het beeld verschuiven</h3>
+    <p>Het geluid van een akt heeft een eigen beginpunt in zijn bestand en kan
+    dus tegenover het beeld verschuiven zonder het beeld, de markeringen of de
+    ondertitels aan te raken. Op de tijdlijn zet <kbd>⌥→</kbd> het geluid één
+    beeld later en <kbd>⌥←</kbd> één beeld vroeger: het geluid van de
+    geselecteerde akten, of van alle akten als er geen geselecteerd is. Met
+    <kbd>⇧</kbd> erbij verschuift alleen het geluid vanaf de afspeelkop tot het
+    einde; de akt wordt eerst op de afspeelkop geknipt, zodat wat ervóór komt
+    blijft zoals het is. Houd <kbd>⌘</kbd> ingedrukt en sleep een geluid in de
+    SOUND-baan naar links of naar rechts; een label toont het aantal beelden.
+    <strong>Geluid verschuiven…</strong>, in het contextuele menu van een
+    geluid, neemt een aantal beelden: positief is later, negatief vroeger.</p>
+    <p>Het geluid kan alleen verschuiven over beelden die zijn bestand al
+    bevat: later over de beelden vóór het begin van de akt, vroeger over de
+    beelden na het einde — de beelden van een verwijderde leader, bijvoorbeeld.
+    Er wordt niets met stilte aangevuld; een geluidsbestand dat precies even
+    lang is als zijn akt kan dus niet verschuiven. De melding zegt hoe ver het
+    geluid is verschoven en hoe ver het nog kan, en elke verschuiving is één
+    stap ongedaan maken.</p>
 
     <h3>Samenvoegen, verplaatsen, dupliceren, verwijderen</h3>
     <ul>
@@ -649,7 +679,10 @@
         <em>Conformeren</em> houdt elk beeld en speelt 0,1&nbsp;% te snel,
         wat betekent dat het geluid op dezelfde manier moet worden
         meegetrokken; <em>Resamplen</em> houdt de speelduur door beelden te
-        herhalen of weg te laten.</li>
+        herhalen of weg te laten. AlphaDCP verandert de snelheid van het geluid
+        niet: een geconformeerde video die met zijn eigen geluid op een reel
+        staat, wordt bij het exporteren geweigerd en verschijnt als fout in
+        de <a href="#conformance">bevindingenbalk</a>.</li>
         <li><strong>Welke kleur</strong> — hoe de getallen van de bron gelezen
         moeten worden (Rec.&nbsp;709, sRGB, Display P3, DCI-P3…) en de
         witpuntadaptatie. Het beeld wordt omgezet naar ST&nbsp;428-1 X'Y'Z' op
@@ -661,7 +694,12 @@
     wordt als geluidstrackbestand geschreven voor elke akt waarop het staat.
     De <strong>datasnelheid van het beeld</strong> voor gekoppelde video's —
     tot de 250&nbsp;Mb/s die DCI toestaat — wordt in het exportvenster
-    ingesteld en met het project bewaard.</p>
+    ingesteld en met het project bewaard. Zolang je er geen instelt, wordt een
+    2K-beeld met 110&nbsp;Mb/s gecodeerd en een 4K-beeld met 245&nbsp;Mb/s; een
+    project dat door een eerdere versie is bewaard, houdt 250&nbsp;Mb/s. Een
+    ingestelde snelheid geldt voor elk beeld; <strong>Standaard
+    herstellen</strong>, eronder, gaat terug naar geen ingestelde
+    snelheid.</p>
     <p>Een gekoppelde video speelt in de compositie voordat hij is
     geëxporteerd, via de omzetting van de export zelf — dezelfde bijsnijding,
     dezelfde passing, dezelfde kleur — zodat wat u controleert is wat het
@@ -775,7 +813,7 @@
     verplaatsen</strong>, <strong>Naar rechts verplaatsen</strong> en
     <strong>CPL verwijderen</strong>; <strong>+</strong> dupliceert de
     geselecteerde CPL, en zijn menu biedt <strong>Deze CPL dupliceren</strong>
-    en <strong>Nieuwe lege CPL</strong> aan.</p>
+    en <strong>Nieuwe lege CPL</strong> aan. De CPL’s van één pakket delen het beeld en geluid van de eerste: één film in meerdere versies. Een CPL die op een ander beeld of een ander geluid is opgebouwd — een ander bestand, een ander begin, een andere lengte, andere akten — wordt door het exportvenster geweigerd, dat zegt wat er verschilt; geef ze een eigen project om ze te exporteren, of zet ze vooraan en vink de andere uit of verwijder ze.</p>
     <p>De lijstknop rechts van de tabbladenrij toont de CPL’s in plaats daarvan
     als lijst, wat past bij een pakket met er veel en ook werkt als er geen is.
     Een punt markeert de CPL die wordt bewerkt, daarna komen haar korte label,
@@ -1510,7 +1548,7 @@
     geannuleerd (een lopende taak stopt bij het volgende voortgangspunt), en
     <strong>Wissen</strong> verwijdert afgeronde taken. Als een taak slaagt,
     wordt het pakket in de Finder getoond en draait de QC — ClairMeta en de
-    eigen controles van AlphaDCP — als je die aan hebt laten staan (zie <a href="#qc">Kwaliteitscontrole</a>); loopt er nog een andere QC, dan wordt het nieuwe pakket niet gecontroleerd en zegt de melding dat.</p>
+    eigen controles van AlphaDCP — als je die aan hebt laten staan (zie <a href="#qc">Kwaliteitscontrole</a>); loopt er nog een andere QC, dan wacht het nieuwe pakket op zijn beurt — zijn regel in de wachtrij zegt dat — en wordt het gecontroleerd zodra die klaar is.</p>
 
     <p>Alleen ondertitels die in een compositie zitten — op een reel geplaatst, of onderdeel van het geïmporteerde pakket — worden voor export aangeboden; een ondertitel die alleen in de Assets staat niet, en het venster zegt hoeveel er zijn weggelaten. Een lopende taak annuleren toont meteen <strong>Annuleren…</strong> en stopt het schrijven aan het einde van de huidige stap. Een pakketmap die deze export heeft aangemaakt, wordt verwijderd; een map die er al was, blijft ongemoeid.</p>
 
@@ -1545,6 +1583,8 @@
     zijn wachtrij zijn die van AlphaSUB, min de verticale voorinstellingen.
     Het vervangt het pakket niet: AlphaDCP maakt
     nog steeds het DCP, dit is wat u naar de regisseur stuurt.</p>
+
+    <p>Als het geluid van de DCP een 5.1 is, toont een voorinstelling die PCM schrijft — de ProRes- en DNx-masters — een keuze <strong>Geluid</strong>: <strong>5.1</strong> houdt de zes kanalen ongewijzigd in één spoor (L, R, C, LFE, Ls, Rs), <strong>Stereomix</strong> brengt ze terug tot twee. Alle andere voorinstellingen dragen de stereomix. Een master wordt alleen uit de eigen beelden van de DCP gemaakt: als die niet op volledig formaat kunnen worden gedecodeerd, stopt de taak en zegt waarom, en een referentie- of webbestand uit de 720p-kijkproxy zegt dat in de wachtrij.</p>
 
     <h2 id="kdm">Sleutels leveren (KDM en DKDM)</h2>
     <p class="lead">Een KDM (Key Delivery Message) geeft de contentsleutels van een versleutelde DCP aan één bepaalde server, voor een begrensd tijdvenster. Een DKDM is hetzelfde bericht, gericht aan een bedrijf — een lab of distributeur — dat zelf de KDM's voor de bioscopen uitgeeft. AlphaDCP geeft beide uit vanaf elke werkplek, bewaart de certificaten van de bioscopen van run tot run, en schrijft de begeleidende e-mail erbij.</p>
@@ -1821,9 +1861,11 @@
     <p>Met <strong>Na het exporteren valideren met ClairMeta</strong> aan, in de
     sectie Na de export van het exportvenster, loopt de controle vanzelf als een
     export slaagt, en wordt het rapport naast het pakket bewaard als
-    <code>&lt;pakket&gt;_QC.html</code>. Als er al een QC loopt, wordt het nieuwe
-    pakket niet gecontroleerd, en zegt de melding het te controleren vanuit het
-    venster Kwaliteitscontrole.</p>
+    <code>&lt;pakket&gt;_QC.html</code>. Als er al een QC loopt, wacht het nieuwe
+    pakket op zijn beurt: zijn regel in de wachtrij zegt dat, en het wordt
+    gecontroleerd zodra de vorige klaar is. Een resultaat dat alleen op het scherm
+    staat — een controle die je zelf hebt gestart, of een rapport dat niet kon
+    worden bewaard — blijft daar tot je op <strong>Nu controleren</strong> klikt.</p>
 
     <h2 id="preferences">Voorkeuren</h2>
     <p>Voorkeuren (<kbd>⌘,</kbd>) bevat de taal van de interface en de
@@ -2094,6 +2136,9 @@
         <tr><td>Akt knippen bij de afspeelkop</td><td><kbd>⌘B</kbd></td></tr>
         <tr><td>Geselecteerde akten samenvoegen</td><td><kbd>⌘⌫</kbd></td></tr>
         <tr><td>Verwijderen vóór / na de afspeelkop</td><td><kbd>⌥[</kbd> · <kbd>⌥]</kbd></td></tr>
+        <tr><td>Geselecteerde akten verwijderen</td><td><kbd>⌫</kbd></td></tr>
+        <tr><td>Geluid één beeld vroeger / later zetten</td><td><kbd>⌥←</kbd> · <kbd>⌥→</kbd></td></tr>
+        <tr><td>Geluid vanaf de afspeelkop verschuiven</td><td><kbd>⇧⌥←</kbd> · <kbd>⇧⌥→</kbd></td></tr>
         <tr><td>Markering bij de afspeelkop toevoegen (Bv2.1)</td><td><kbd>M</kbd></td></tr>
         <tr><td>Audiometers tonen / Geluidskanalen uitklappen</td><td><kbd>⌥⌘M</kbd> · <kbd>⌥⌘E</kbd></td></tr>
         <tr><td>Videoscopen tonen</td><td><kbd>⌥⌘V</kbd></td></tr>

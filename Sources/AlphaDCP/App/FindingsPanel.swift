@@ -160,9 +160,12 @@ struct DCPFindings {
             // A refusal is the export's own "no": an error until the project
             // changes, never something to confirm past.
             for refusal in plan.refusals {
+                let location = plan.location(of: refusal)
                 findings.append(Finding(severity: .error,
                                         clause: "structural",
-                                        message: refusal))
+                                        message: refusal,
+                                        compositionID: location.compositionID,
+                                        reelIndex: location.reelIndex))
             }
             for blocker in plan.blockers {
                 let location = plan.location(of: blocker)

@@ -40,6 +40,11 @@ final class DCPJobQueue: ObservableObject {
         /// never ran. The queue is where the operator is already looking when an
         /// export finishes, so the verdict belongs here too.
         var qc: QC?
+        /// The project that was open when the export was queued. The status
+        /// bar's QC lights are about the open project's packages only, and
+        /// the queue outlives the project: nil (a job queued by something
+        /// that knows no project) counts for every project, as before.
+        var projectID: UUID?
 
         enum State: Equatable {
             case waiting
@@ -55,6 +60,9 @@ final class DCPJobQueue: ObservableObject {
         }
 
         enum QC: Equatable {
+            /// Another check was running when the export finished: this one
+            /// starts when that one ends.
+            case waiting
             case running
             /// `summary` carries ClairMeta's own wording, including note counts.
             case done(valid: Bool, summary: String)
@@ -247,11 +255,13 @@ final class DCPJobQueue: ObservableObject {
     /// is also handed the job's `Cancellation` and is expected to ask it.
     func enqueueDCP(title: String, detail: String, outputURL: URL,
                     outputURLs: [URL]? = nil,
+                    projectID: UUID? = nil,
                     cancellableWrite: @escaping @Sendable (@escaping @Sendable (String, Double) -> Void,
                                                            Cancellation) throws -> [URL],
                     onFinish: (@MainActor ([URL]) -> Void)? = nil) {
         var job = Job(title: title, detail: detail, outputURL: outputURL)
         job.outputURLs = outputURLs ?? [outputURL]
+        job.projectID = projectID
         jobs.append(job)
         pending.append((job.id, Work(write: cancellableWrite, onFinish: onFinish)))
         pump()
@@ -312,6 +322,29 @@ final class DCPJobQueue: ObservableObject {
         jobs.removeAll { $0.isTerminal }
     }
 
+    /// Whether a job that is not over writes `url` — waiting, running or
+    /// being cancelled. A check of that package would read half of it.
+    func isBeingWritten(_ url: URL) -> Bool {
+        let path = url.standardizedFileURL.path
+        return jobs.contains { job in
+            switch job.state {
+            case .waiting, .running, .cancelling: break
+            case .finished, .cancelled, .failed: return false
+            }
+            return ([job.outputURL] + job.outputURLs).contains { $0.standardizedFileURL.path == path }
+        }
+    }
+
+    /// The app is quitting with a job still writing. What a failure leaves
+    /// is left — a partial package is evidence — but a package folder made
+    /// ahead of a write that never reached it is nothing at all, and it
+    /// stayed on the drive under the package's name (2026-12-30, after a
+    /// quit ten seconds into an export). `rmdir` only: a folder that holds
+    /// anything is not touched.
+    func discardEmptyFoldersOfTheRunningJob() {
+        runningCancellation?.discardCreatedFolders(evenIfNotEmpty: false)
+    }
+
     /// Record post-export validation against the job that produced `packageURL`.
     ///
     /// Keyed by URL rather than by job id because the QC is kicked off from the
@@ -321,9 +354,20 @@ final class DCPJobQueue: ObservableObject {
     /// watched finish.
     func setQC(_ qc: Job.QC, forPackageAt packageURL: URL) {
         guard let index = jobs.lastIndex(where: {
-            $0.outputURL.standardizedFileURL == packageURL.standardizedFileURL
+            Self.samePackage($0.outputURL, packageURL)
         }) else { return }
         jobs[index].qc = qc
+    }
+
+    /// Whether two addresses name one package folder. By path, not by URL:
+    /// the row keeps the address made when Export was pressed, before the
+    /// folder existed (no trailing slash); the writer hands back one that
+    /// says "folder" (a trailing slash), and those two are not equal even
+    /// standardised. Compared as URLs, the verdict of a check never reached
+    /// the row of a package written to a new folder — every ordinary export
+    /// (seen 2026-12-30: four rows, two checked, one waiting, none said so).
+    static func samePackage(_ a: URL, _ b: URL) -> Bool {
+        a.standardizedFileURL.path == b.standardizedFileURL.path
     }
 
     func setPaused(_ value: Bool) {

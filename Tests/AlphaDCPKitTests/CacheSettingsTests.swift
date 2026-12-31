@@ -161,6 +161,19 @@ final class CacheSettingsTests: XCTestCase {
 
     // MARK: Where the previews are
 
+    /// A test that opens a composition with linked sound writes its preview
+    /// where the app would. That must never be the account's real folder:
+    /// the sweep that follows holds it to the default ceiling.
+    func testUnderATestRunnerTheCachesAreTheRunsOwn() {
+        let real = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0].standardizedFileURL.path
+        let temp = FileManager.default.temporaryDirectory.standardizedFileURL.path
+        for folder in [CacheLocation.systemCaches, DCPSourcePreview.defaultCache, DCPSourcePreview.activeCache] {
+            let path = folder.standardizedFileURL.path
+            XCTAssertFalse(path.hasPrefix(real), "\(path) is under the real caches")
+            XCTAssertTrue(path.hasPrefix(temp), "\(path) is not under the temporary folder")
+        }
+    }
+
     func testNoFolderChosenIsTheSystemCaches() throws {
         let system = try dir("Library/Caches")
         let resolved = CacheLocation.resolve(CacheSettings(), systemCaches: system)

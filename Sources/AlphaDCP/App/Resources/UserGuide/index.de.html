@@ -147,7 +147,9 @@
     <p>Neu, Öffnen, Importieren und Beenden fragen nach ungesicherten
     Änderungen — <strong>Sichern</strong>, <strong>Nicht sichern</strong> oder
     <strong>Abbrechen</strong> —, sodass ein bearbeitetes Projekt nie ohne ein
-    Wort ersetzt wird.</p>
+    Wort ersetzt wird. Beenden fragt zuerst, wenn ein Export läuft oder
+    wartet: Beenden bricht ihn ab, und er muss von Anfang an neu gestartet
+    werden.</p>
 
     <p>Sowohl Home als auch die Willkommensseite eines leeren Fensters nehmen Objekte aus dem Finder entgegen. Ein <code>.alphadcp</code>-Projekt wird geöffnet. Bei einem DCP-Ordner fragt AlphaDCP, was gemeint ist: <strong>DCP öffnen</strong> — es wird zum Projekt — oder <strong>Neues Projekt mit seinen Assets…</strong>, das ein eigenes Projekt beginnt, in dessen Assets die Bild-, Ton- und Untertiteldateien des Pakets bereitliegen. Einzelne Mediendateien beginnen ein neues Projekt mit diesen Dateien als Assets.</p>
 
@@ -537,11 +539,19 @@
     <p>Ein Schnitt teilt jede Spur des Akts am selben lokalen Versatz, weil
     RDD 52 einen Akt als Fenster gleicher Dauer über seinen Assets definiert. Beide
     Hälften referenzieren weiterhin dieselben zugrunde liegenden Dateien — nichts wird kopiert.
-    Ein Schnitt genau auf einer bestehenden Grenze ist eine Nulloperation.</p>
+    Ein Schnitt genau auf einer bestehenden Grenze ist eine Nulloperation. Um ein Stück Film
+    herauszunehmen — einen Vorspann, eine Tafel —, schneiden Sie auf beiden Seiten, klicken Sie
+    auf seinen Akt in der REELS-Spur und drücken Sie <kbd>⌫</kbd>: Der Akt wird gelöscht, und
+    alles Folgende rückt um seine Länge nach vorn, mit seinen Markern und Untertiteln, genau
+    wie beim Löschen vor der Abspielposition. <strong>Akt entfernen</strong> im Kontextmenü
+    bewirkt dasselbe.</p>
 
     <h3>Vor oder nach der Abspielposition löschen</h3>
     <p>Auf der Timeline löscht <kbd>⌥[</kbd> alles vor der Abspielposition —
-    etwa einen Vorspann — und <kbd>⌥]</kbd> alles danach. Das Kontextmenü der
+    etwa einen Vorspann — und <kbd>⌥]</kbd> alles danach. Auf einer Tastatur ohne
+    Klammertaste tippen Sie die Klammer wie in einem Text: <kbd>⌥5</kbd> und
+    <kbd>⌥6</kbd> auf einer deutschen Tastatur, <kbd>⌥⇧(</kbd> und <kbd>⌥⇧)</kbd>
+    auf einer französischen oder belgischen AZERTY. Das Kontextmenü der
     REELS-Spur bietet dasselbe als <strong>Delete Before Playhead</strong> und
     <strong>Delete After Playhead</strong>. Akte, die ganz im gelöschten Teil
     liegen, werden entfernt, und der Akt, in dem die Abspielposition steht,
@@ -552,6 +562,24 @@
     Untertitel-MXFs, die mit einem importierten Paket kamen, lassen sich nicht
     neu timen und bleiben, wie sie sind. Die ganze Löschung ist ein einziger
     Rückgängig-Schritt.</p>
+
+    <h3>Den Ton unter dem Bild verschieben</h3>
+    <p>Der Ton eines Akts hat in seiner Datei einen eigenen Startpunkt und lässt sich
+    deshalb gegen das Bild verschieben, ohne Bild, Marker oder Untertitel zu berühren.
+    Auf der Timeline verschiebt <kbd>⌥→</kbd> den Ton um ein Bild nach hinten und
+    <kbd>⌥←</kbd> um ein Bild nach vorn: den Ton der ausgewählten Akte oder aller Akte,
+    wenn keiner ausgewählt ist. Zusätzlich mit <kbd>⇧</kbd> bewegt sich nur der Ton von
+    der Abspielposition bis zum Ende; der Akt wird zuerst an der Abspielposition
+    geschnitten, damit alles davor bleibt, wie es ist. Mit gedrückter <kbd>⌘</kbd>-Taste
+    ziehen Sie einen Ton in der SOUND-Spur nach links oder rechts; ein Schildchen zeigt
+    die Anzahl der Bilder. <strong>Ton verschieben…</strong> im Kontextmenü eines Tons
+    nimmt eine Anzahl von Bildern entgegen: positiv bedeutet später, negativ früher.</p>
+    <p>Der Ton kann sich nur um Bilder bewegen, die seine Datei bereits enthält: nach
+    hinten um die Bilder vor dem Beginn des Akts, nach vorn um die Bilder nach seinem
+    Ende — etwa die Bilder eines gelöschten Vorspanns. Nichts wird mit Stille
+    aufgefüllt; eine Tondatei, die genau so lang ist wie ihr Akt, kann sich daher nicht
+    bewegen. Die Meldung sagt, wie weit der Ton gewandert ist und wie weit er noch
+    kann, und jede Verschiebung ist ein einziger Rückgängig-Schritt.</p>
 
     <h3>Zusammenführen, verschieben, duplizieren, entfernen</h3>
     <ul>
@@ -639,7 +667,10 @@
         <em>Konformieren</em> behält jedes Bild und spielt 0,1&nbsp;% zu
         schnell, was bedeutet, den Ton genauso zu ziehen;
         <em>Neu abtasten</em> hält die Laufzeit, indem Bilder wiederholt oder
-        ausgelassen werden.</li>
+        ausgelassen werden. AlphaDCP ändert das Tempo des Tons nicht: Ein
+        konformiertes Video, das mit seinem eigenen Ton auf einem Reel liegt,
+        wird beim Export abgelehnt und in der
+        <a href="#conformance">Ergebnisleiste</a> als Fehler gezeigt.</li>
         <li><strong>Welche Farbe</strong> — wie die Zahlen der Quelle zu lesen
         sind (Rec.&nbsp;709, sRGB, Display P3, DCI-P3…) und die
         Weißpunkt-Adaption. Das Bild wird nach ST&nbsp;428-1 X'Y'Z' mit 12 Bit
@@ -651,7 +682,11 @@
     jeden Akt, auf dem er liegt, als Tonspurdatei geschrieben. Die
     <strong>Bild-Datenrate</strong> für verknüpfte Videos — bis zu den
     250&nbsp;Mb/s, die DCI erlaubt — wird im Exportfenster gesetzt und mit dem
-    Projekt gesichert.</p>
+    Projekt gesichert. Solange Sie keine setzen, wird ein 2K-Bild mit
+    110&nbsp;Mb/s und ein 4K-Bild mit 245&nbsp;Mb/s kodiert; ein Projekt, das
+    eine frühere Version gesichert hat, behält 250&nbsp;Mb/s. Eine gesetzte
+    Rate gilt für jedes Bild; <strong>Auf Standard zurücksetzen</strong>,
+    darunter, kehrt zu keiner gesetzten Rate zurück.</p>
     <p>Ein verknüpftes Video spielt in der Komposition, bevor es exportiert
     ist, durch die Wandlung des Exports selbst — gleicher Beschnitt, gleiche
     Einpassung, gleiche Farbe —, sodass das, was Sie prüfen, das ist, was das
@@ -761,7 +796,7 @@
     verschieben</strong>, <strong>Nach rechts verschieben</strong> und
     <strong>CPL entfernen</strong>; <strong>+</strong> dupliziert die gewählte
     CPL, und sein Menü bietet <strong>Diese CPL duplizieren</strong> und
-    <strong>Neue leere CPL</strong> an.</p>
+    <strong>Neue leere CPL</strong> an. Die CPLs eines Pakets teilen Bild und Ton der ersten: ein Film in mehreren Fassungen. Eine CPL, die auf einem anderen Bild oder einem anderen Ton aufgebaut ist – andere Datei, anderer Anfang, andere Länge, andere Akte –, wird vom Exportfenster abgelehnt, das sagt, was abweicht; um sie zu exportieren, ihr ein eigenes Projekt geben oder sie an die erste Stelle setzen und die anderen abwählen oder entfernen.</p>
     <p>Der Listenknopf rechts neben der Tab-Reihe zeigt die CPLs stattdessen als
     Liste, was zu einem Paket mit vielen von ihnen passt und auch funktioniert,
     wenn es keine gibt. Ein Punkt markiert die CPL, die bearbeitet wird, dann
@@ -1487,7 +1522,7 @@
     zeigt seine Phase und seinen Fortschritt, kann abgebrochen werden (ein laufender Job stoppt an seinem
     nächsten Fortschrittspunkt), und <strong>Löschen</strong> entfernt fertige Jobs.
     Wenn ein Job gelingt, wird das Paket im Finder angezeigt, und die QC —
-    ClairMeta und AlphaDCPs eigene Prüfungen — läuft, wenn Sie sie aktiviert gelassen haben (siehe <a href="#qc">Qualitätskontrolle</a>); läuft noch eine andere QC, wird das neue Paket nicht geprüft, und die Meldung sagt es.</p>
+    ClairMeta und AlphaDCPs eigene Prüfungen — läuft, wenn Sie sie aktiviert gelassen haben (siehe <a href="#qc">Qualitätskontrolle</a>); läuft noch eine andere QC, wartet das neue Paket, bis es an der Reihe ist — seine Zeile in der Warteschlange sagt es —, und wird geprüft, sobald diese endet.</p>
 
     <p>Nur Untertitel, die in einer Komposition liegen — auf einer Rolle platziert oder Teil des importierten Pakets —, werden zum Export angeboten; einer, der nur in den Assets liegt, nicht, und das Fenster sagt, wie viele ausgelassen wurden. Das Abbrechen eines laufenden Auftrags zeigt sofort <strong>Wird abgebrochen…</strong> und stoppt das Schreiben am Ende des aktuellen Schritts. Ein von diesem Export angelegter Paketordner wird entfernt; einer, der schon vorhanden war, bleibt unberührt.</p>
 
@@ -1524,6 +1559,8 @@
     abzüglich der vertikalen Voreinstellungen. Es
     ersetzt das Paket nicht: AlphaDCP erstellt weiterhin das DCP, dies ist
     das, was Sie dem Regisseur schicken.</p>
+
+    <p>Ist der Ton des DCP ein 5.1, zeigt eine Voreinstellung, die PCM schreibt — die ProRes- und DNx-Master —, eine Auswahl <strong>Ton</strong>: <strong>5.1</strong> behält die sechs Kanäle unverändert in einer Spur (L, R, C, LFE, Ls, Rs), <strong>Stereomix</strong> mischt sie auf zwei herunter. Alle anderen Voreinstellungen tragen den Stereomix. Ein Master entsteht nur aus den eigenen Bildern des DCP: Lassen sie sich nicht in voller Größe dekodieren, bricht der Job ab und nennt den Grund, und eine Referenz- oder Webdatei aus dem 720p-Ansichtsproxy sagt das in der Warteschlange.</p>
 
     <h2 id="kdm">Schlüssel ausliefern (KDM und DKDM)</h2>
     <p class="lead">Eine KDM (Key Delivery Message) übergibt die Inhaltsschlüssel eines verschlüsselten DCP an genau einen Server, für ein begrenztes Zeitfenster. Eine DKDM ist dieselbe Nachricht, adressiert an einen Betrieb — ein Labor oder einen Verleih —, der die KDMs für die Kinos selbst ausstellt. AlphaDCP stellt beide von jedem Arbeitsplatz aus aus, bewahrt die Zertifikate der Kinos zwischen den Läufen auf und schreibt die Begleit-E-Mail.</p>
@@ -1801,9 +1838,12 @@
     <p>Ist <strong>Nach dem Export mit ClairMeta prüfen</strong> im Abschnitt Nach
     dem Export des Exportfensters an, läuft die Prüfung von selbst, wenn ein
     Export gelingt, und der Bericht wird neben dem Paket als
-    <code>&lt;Paket&gt;_QC.html</code> gespeichert. Läuft schon eine QC, wird das
-    neue Paket nicht geprüft, und die Meldung sagt, es in der Qualitätskontrolle zu
-    prüfen.</p>
+    <code>&lt;Paket&gt;_QC.html</code> gespeichert. Läuft schon eine QC, wartet das
+    neue Paket, bis es an der Reihe ist: Seine Zeile in der Warteschlange sagt es,
+    und es wird geprüft, sobald die vorige endet. Ein Ergebnis, das nur auf dem
+    Bildschirm steht — eine Prüfung, die Sie selbst gestartet haben, oder ein
+    Bericht, der nicht gespeichert werden konnte —, bleibt dort, bis Sie auf
+    <strong>Jetzt prüfen</strong> klicken.</p>
 
     <h2 id="preferences">Einstellungen</h2>
     <p>Die Einstellungen (<kbd>⌘,</kbd>) enthalten die Sprache der Oberfläche und die
@@ -2071,6 +2111,9 @@
         <tr><td>Akt an der Abspielposition schneiden</td><td><kbd>⌘B</kbd></td></tr>
         <tr><td>Ausgewählte Akte zusammenführen</td><td><kbd>⌘⌫</kbd></td></tr>
         <tr><td>Vor / nach der Abspielposition löschen</td><td><kbd>⌥[</kbd> · <kbd>⌥]</kbd></td></tr>
+        <tr><td>Ausgewählte Akte löschen</td><td><kbd>⌫</kbd></td></tr>
+        <tr><td>Ton um ein Bild nach vorn / nach hinten verschieben</td><td><kbd>⌥←</kbd> · <kbd>⌥→</kbd></td></tr>
+        <tr><td>Ton ab der Abspielposition verschieben</td><td><kbd>⇧⌥←</kbd> · <kbd>⇧⌥→</kbd></td></tr>
         <tr><td>Marker an der Abspielposition hinzufügen (Bv2.1)</td><td><kbd>M</kbd></td></tr>
         <tr><td>Audiopegel anzeigen / Tonkanäle aufklappen</td><td><kbd>⌥⌘M</kbd> · <kbd>⌥⌘E</kbd></td></tr>
         <tr><td>Video-Scopes einblenden</td><td><kbd>⌥⌘V</kbd></td></tr>

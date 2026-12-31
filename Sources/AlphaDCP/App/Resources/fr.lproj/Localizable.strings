@@ -116,6 +116,8 @@ S’il n’existe aucune autre copie de ces clés, le DCP auquel elles appartien
 	<string>%@ i/s — la cadence de la composition</string>
 	<key>%@ frames deleted.</key>
 	<string>%@ images supprimées.</string>
+	<key>%@ frames were asked for: the sound file holds no more.</key>
+	<string>%@ images étaient demandées : le fichier son n’en contient pas davantage.</string>
 	<key>%@ freed.</key>
 	<string>%1$@ libérés.</string>
 	<key>%@ h %@ min</key>
@@ -572,6 +574,8 @@ S’il n’existe aucune autre copie de ces clés, le DCP auquel elles appartien
 	<string>Un nouveau projet est créé et les fichiers déposés sont ajoutés à ses Assets, prêts à être placés sur des bobines. Vous choisissez d'abord le profil DCP, le titre et la cadence.</string>
 	<key>A new project's Metadata tab starts with these values. A field left empty here is left out of the CPL, as SMPTE RDD 52 asks for a value that is not known. An imported DCP keeps what its own CPL declares, and a project already open only takes them when you choose “Fill Empty Fields from Defaults” in its Metadata tab.</key>
 	<string>L'onglet Métadonnées d'un nouveau projet démarre avec ces valeurs. Un champ laissé vide ici est omis de la CPL, comme le demande la SMPTE RDD 52 pour une valeur inconnue. Un DCP importé garde ce que sa propre CPL déclare, et un projet déjà ouvert ne les reprend que si vous choisissez « Remplir les champs vides avec les valeurs par défaut » dans son onglet Métadonnées.</string>
+	<key>A package is written with the first CPL's picture and sound under every CPL, so this one would not come out as it was built. To export it, give it a project of its own, or make it the first CPL and untick or remove the others.</key>
+	<string>Un paquet est écrit avec l’image et le son du premier CPL sous chaque CPL : celui-ci ne sortirait donc pas tel qu’il a été monté. Pour l’exporter, donnez-lui son propre projet, ou mettez-le en premier et décochez ou retirez les autres.</string>
 	<key>A package of one CPL is named after it, as the export writes the CPL's name, and follows it when the CPL is renamed.</key>
 	<string>Un package d'une seule CPL porte le nom de celle-ci, tel que l'export l'écrit, et le suit quand la CPL est renommée.</string>
 	<key>A package of several CPLs needs a name of its own. Until one is typed here, the naming helper's name is used.</key>
@@ -768,6 +772,8 @@ S’il n’existe aucune autre copie de ces clés, le DCP auquel elles appartien
 	<string>Un DCP chiffré doit réencapsuler ses médias : les MXF copiés ou référencés restent identiques bit à bit à la source et ne peuvent pas être chiffrés. Choisissez Version originale avec Réencapsuler le MXF.</string>
 	<key>An export in the queue is already writing “%@” in “%@”.</key>
 	<string>Un export de la file d'attente écrit déjà « %1$@ » dans « %2$@ ».</string>
+	<key>An export is still running. Quit anyway?</key>
+	<string>Un export est encore en cours. Quitter quand même ?</string>
 	<key>Analysing sound… %@</key>
 	<string>Analyse du son… %1$@</string>
 	<key>Analysis</key>
@@ -972,6 +978,8 @@ S’il n’existe aucune autre copie de ces clés, le DCP auquel elles appartien
 	<string>CBT</string>
 	<key>CPL %lld</key>
 	<string>CPL %lld</string>
+	<key>CPL %lld and CPL %lld have identical content (the same picture and sound, and no subtitle) — modify one before exporting.</key>
+	<string>Les CPL %1$lld et %2$lld ont un contenu identique (la même image, le même son et aucun sous-titre) — modifiez-en une avant l'export.</string>
 	<key>CPL %lld and CPL %lld have identical content (the same subtitle on every reel) — modify one before exporting.</key>
 	<string>Les CPL %1$lld et %2$lld ont un contenu identique (le même sous-titre sur chaque bobine) — modifiez-en une avant l'export.</string>
 	<key>CPL %lld and CPL %lld would both export as “%@” — rename one before exporting (a DCP cannot carry two CPLs with the same name).</key>
@@ -1092,6 +1100,8 @@ S’il n’existe aucune autre copie de ces clés, le DCP auquel elles appartien
 	<string>Vérifier à nouveau</string>
 	<key>Check Another DCP…</key>
 	<string>Vérifier un autre DCP…</string>
+	<key>Check Now</key>
+	<string>Contrôler maintenant</string>
 	<key>Check for Updates…</key>
 	<string>Rechercher les mises à jour…</string>
 	<key>Check the DCP open in AlphaDCP, or drop another one here.</key>
@@ -1102,6 +1112,8 @@ S’il n’existe aucune autre copie de ces clés, le DCP auquel elles appartien
 	<string>Vérifiez votre connexion, puis cliquez sur Recharger.</string>
 	<key>Check “%@”</key>
 	<string>Vérifier « %1$@ »</string>
+	<key>Checked next: %@</key>
+	<string>Contrôlé ensuite : %@</string>
 	<key>Checking for Updates…</key>
 	<string>Recherche de mises à jour…</string>
 	<key>Checking for updates</key>
@@ -1564,6 +1576,8 @@ S’il n’existe aucune autre copie de ces clés, le DCP auquel elles appartien
 	<string>Datée d’un autre jour — écrite telle quelle si elle n’est pas mise à jour.</string>
 	<key>Declared frame rate</key>
 	<string>Cadence déclarée</string>
+	<key>Decoding a DCP at its own size needs a Mac with Apple silicon.</key>
+	<string>Décoder un DCP à sa taille d'origine demande un Mac avec puce Apple.</string>
 	<key>Decrypting the sound track failed. %@</key>
 	<string>Échec du déchiffrement de la piste son. %1$@</string>
 	<key>Deep</key>
@@ -1696,6 +1710,8 @@ S’il n’existe aucune autre copie de ces clés, le DCP auquel elles appartien
 	<string>Faites-les glisser sur un dossier ou une catégorie pour les déplacer, ou utilisez le menu.</string>
 	<key>Drag to resize — double-click resets</key>
 	<string>Faites glisser pour redimensionner — double-clic pour réinitialiser</string>
+	<key>Drag to slide the sound under the picture</key>
+	<string>Faites glisser pour déplacer le son sous l’image</string>
 	<key>Drawn over the picture in this viewer only. Guides never reach an export, an SDI output or a subtitle's position — nothing here changes a package.</key>
 	<string>Tracés sur l’image de ce visualiseur uniquement. Les repères n’atteignent jamais un export, une sortie SDI ni la position d’un sous-titre — rien ici ne modifie un paquet.</string>
 	<key>Draws the two margins a delivery spec states — a bottom line cues must stay above, and a top line they must stay below. Measured against the ratio guide when one is set, otherwise against the picture.</key>
@@ -1994,6 +2010,12 @@ S’il n’existe aucune autre copie de ces clés, le DCP auquel elles appartien
 	<string>Exporté dans %1$@.</string>
 	<key>Exporting here would put the new package inside it. AlphaDCP can create it beside that package instead.</key>
 	<string>Exporter ici placerait le nouveau paquet à l'intérieur. AlphaDCP peut le créer à côté de ce paquet.</string>
+	<key>Exports are still waiting. Quit anyway?</key>
+	<string>Des exports sont encore en attente. Quitter quand même ?</string>
+	<key>Exports waiting behind it: %@.</key>
+	<string>Exports en attente derrière : %@.</string>
+	<key>Exports waiting in the queue: %@. If you quit, they are not written.</key>
+	<string>Exports en attente dans la file : %@. Si vous quittez, ils ne sont pas écrits.</string>
 	<key>Export…</key>
 	<string>Exporter…</string>
 	<key>Extend the out-time so the cue lasts at least %@.</key>
@@ -2442,12 +2464,16 @@ S’il n’existe aucune autre copie de ces clés, le DCP auquel elles appartien
 	<string>Il déclare %1$@, dont aucun n'a abouti à une police lisible.</string>
 	<key>It goes into Assets as a sound source beside the picture, and is written as a sound track file for each reel it is on when the DCP is exported.</key>
 	<string>Il entre dans les assets comme source son à côté de l'image, et est écrit comme fichier son pour chaque bobine où il est placé, lors de l'export du DCP.</string>
+	<key>It has another number of reels: %@, where the first CPL has %@.</key>
+	<string>Il n’a pas le même nombre de bobines : %1$@, là où le premier CPL en a %2$@.</string>
 	<key>It is also on screen with %@ more subtitles in the same place.</key>
 	<string>Il est aussi à l'image avec %@ autres sous-titres au même endroit.</string>
 	<key>It replaces the signer installed here, which is kept on this Mac and can be put back with “Restore a Replaced Signer”. DCPs already signed are unaffected, but DKDMs addressed only to the current signer won't open on this station until it is restored.</key>
 	<string>Il remplace le signataire installé ici, qui est conservé sur ce Mac et peut être remis en place avec « Restaurer un signataire remplacé ». Les DCP déjà signés ne sont pas concernés, mais les DKDM adressés uniquement au signataire actuel ne s'ouvriront plus sur ce poste tant qu'il n'est pas restauré.</string>
 	<key>Its certificates suggest the other category: %@</key>
 	<string>Ses certificats suggèrent l'autre catégorie : %@</string>
+	<key>Its edit rate is %@, and the first CPL's is %@.</key>
+	<string>Son edit rate est %1$@, celui du premier CPL %2$@.</string>
 	<key>Its keys are used only where a package's own essence confirms them.</key>
 	<string>Ses clés ne sont utilisées que là où l'essence d'un paquet les confirme.</string>
 	<key>Its picture and sound will be rewrapped into new track files with new UUIDs — a new package identity: Version Files made against the unencrypted OV will not reference it.</key>
@@ -2486,6 +2512,8 @@ Je n'arrive pas à y croire.</string>
 	<string>Rester en bêta</string>
 	<key>Keep Existing, Add Missing Only</key>
 	<string>Conserver l'existant, ajouter uniquement les manquants</string>
+	<key>Keep Exporting</key>
+	<string>Continuer l’export</string>
 	<key>Keep each cinema's certificates here once, and issue to its screens by ticking them.</key>
 	<string>Enregistrez ici une fois pour toutes les certificats de chaque salle, puis émettez pour ses écrans en les cochant.</string>
 	<key>Keep the last %@ backups of this station</key>
@@ -3040,6 +3068,8 @@ Je n'arrive pas à y croire.</string>
 	<string>Aucune clé privée trouvée. Incluez la clé privée finale du signataire (un PEM non chiffré) avec la chaîne de certificats.</string>
 	<key>No project matches “%@”.</key>
 	<string>Aucun projet ne correspond à « %@ ».</string>
+	<key>No rate chosen: a 2K picture is encoded at %lld Mb/s, a 4K picture at %lld Mb/s. A rate set here is used for every picture.</key>
+	<string>Aucun débit choisi : une image 2K est encodée à %lld Mb/s, une image 4K à %lld Mb/s. Un débit réglé ici vaut pour toutes les images.</string>
 	<key>No reels yet — nothing to place against.</key>
 	<string>Pas encore de bobines — rien sur quoi les placer.</string>
 	<key>No reels yet. Add one from a loose MXF, or add an empty reel and assign assets below.</key>
@@ -3128,6 +3158,8 @@ Je n'arrive pas à y croire.</string>
 	<string>Non comparé au fichier</string>
 	<key>Not encrypted</key>
 	<string>Non chiffré</string>
+	<key>Not exported: this DCP could not be decoded at its own size, and a master is not made from the 720p viewing proxy. %@</key>
+	<string>Non exporté : ce DCP n'a pas pu être décodé à sa taille d'origine, et un master ne se fait pas à partir du proxy de visionnage 720p. %@</string>
 	<key>Not heard on this output: %@.</key>
 	<string>Non entendu sur cette sortie : %1$@.</string>
 	<key>Not in the name</key>
@@ -3206,6 +3238,8 @@ Je n'arrive pas à y croire.</string>
 	<string>Rien n’a été déplacé : les aperçus sont refaits au nouvel emplacement quand on en a besoin. Laissés en place, les anciens sont toujours nettoyés à chaque lancement.</string>
 	<key>Now %@</key>
 	<string>Actuellement : %@</string>
+	<key>Number of frames to move the sound by, under the picture. A positive number is later, a negative one earlier.</key>
+	<string>Nombre d’images dont déplacer le son sous l’image. Un nombre positif le retarde, un nombre négatif l’avance.</string>
 	<key>Numbers this version file — VF-1, VF-2 — so several VFs cut against one OV can be told apart.</key>
 	<string>Numérote ce fichier de version — VF-1, VF-2 — afin de distinguer plusieurs VF montées sur une même OV.</string>
 	<key>Numbers this version file — VF-1, VF-2 — so several VFs cut against one OV can be told apart. Separate from the content version (FTR-2), which says the content itself changed.</key>
@@ -3242,6 +3276,18 @@ Je n'arrive pas à y croire.</string>
 	<string>Activé</string>
 	<key>On disk</key>
 	<string>Sur le disque</string>
+	<key>On reel %@, its picture has another length, in frames: %@, where the first CPL's has %@.</key>
+	<string>Sur la bobine %1$@, son image n’a pas la même longueur, en images : %2$@, là où celle du premier CPL en a %3$@.</string>
+	<key>On reel %@, its picture is not the first CPL's.</key>
+	<string>Sur la bobine %@, son image n’est pas celle du premier CPL.</string>
+	<key>On reel %@, its picture starts at frame %@, and the first CPL's at frame %@.</key>
+	<string>Sur la bobine %1$@, son image commence à l’image %2$@, celle du premier CPL à l’image %3$@.</string>
+	<key>On reel %@, its sound has another length, in frames: %@, where the first CPL's has %@.</key>
+	<string>Sur la bobine %1$@, son son n’a pas la même longueur, en images : %2$@, là où celui du premier CPL en a %3$@.</string>
+	<key>On reel %@, its sound is not the first CPL's.</key>
+	<string>Sur la bobine %@, son son n’est pas celui du premier CPL.</string>
+	<key>On reel %@, its sound starts at frame %@, and the first CPL's at frame %@.</key>
+	<string>Sur la bobine %1$@, son son commence à l’image %2$@, celui du premier CPL à l’image %3$@.</string>
 	<key>On this Mac</key>
 	<string>Sur ce Mac</string>
 	<key>On, heard on outputs 1–2</key>
@@ -3254,6 +3300,8 @@ Je n'arrive pas à y croire.</string>
 	<string>Activé, le code des sous-titres est écrit en minuscules (EN-fr) : selon la convention, des sous-titres incrustés dans l’image plutôt que portés par une piste de sous-titres.</string>
 	<key>On: each selected subtitle track becomes its own Version File (VF-1, VF-2 …), containing only that track. Off: one Version File holds every selected track as separate CPLs.</key>
 	<string>Activé : chaque piste de sous-titres sélectionnée devient son propre Version File (VF-1, VF-2 …), ne contenant que cette piste. Désactivé : un seul Version File contient toutes les pistes sélectionnées sous forme de CPL distinctes.</string>
+	<key>One colour component of a frame came out at %@ bytes, over the DCI ceiling of %@ bytes for a component.</key>
+	<string>Une composante de couleur d'une image atteint %1$@ octets, au-dessus du plafond DCI de %2$@ octets par composante.</string>
 	<key>One mix delivered as mono WAVs named by channel. Drag it onto a sound slot to route it into the package's sound track.</key>
 	<string>Un mixage livré en WAV mono nommés par canal. Glissez-le sur un emplacement son pour le router vers la piste son du paquet.</string>
 	<key>One mix delivered as mono WAVs named by channel. Import it as a sound asset, or drag it onto a reel's sound slot to import it for that reel.</key>
@@ -3572,6 +3620,8 @@ Ou démarrez votre propre projet et importez les fichiers image, son et sous-tit
 	<string>En file d'attente — voir la file de rendu à droite.</string>
 	<key>QuickTime QC (ProRes 422 + CC track)</key>
 	<string>QC QuickTime (ProRes 422 + piste CC)</string>
+	<key>Quit</key>
+	<string>Quitter</string>
 	<key>RDD 52 §10.3.1 Table 3: a fixed 16-channel container. Channels 9, 10 and 16 and every slot the mix does not use are recorded silent, and the layout stays the same across the whole composition.</key>
 	<string>RDD 52 §10.3.1 tableau 3 : un conteneur fixe de 16 canaux. Les canaux 9, 10 et 16 et tout emplacement inutilisé par le mixage sont enregistrés en silence, et la disposition reste identique sur toute la composition.</string>
 	<key>RDD 52 §8.5 recommendation: FFOC = 1, LFOC = last reel's Duration − 1.</key>
@@ -3686,16 +3736,22 @@ Ou démarrez votre propre projet et importez les fichiers image, son et sous-tit
 	<string>Bobine %1$@ — %2$@ : %3$@</string>
 	<key>Reel %@'s %@ is encrypted and its content key isn't loaded, so it can't be rewrapped. Open the package with its keys (or its KDM) first, or export with Copy / Reference media instead.</key>
 	<string>Le %2$@ de la bobine %1$@ est chiffré et sa clé de contenu n’est pas chargée : il ne peut pas être réencapsulé. Ouvrez d’abord le paquet avec ses clés (ou sa KDM), ou exportez en mode Copie / Référence.</string>
+	<key>Reel %@'s picture names a source that is no longer in the project.</key>
+	<string>L'image de la bobine %@ désigne une source qui n'est plus dans le projet.</string>
 	<key>Reel %@'s picture would be made at %@ fps, which DCI does not allow — set the composition to 24, 25, 30, 48, 50 or 60.</key>
 	<string>L'image de la bobine %@ serait fabriquée à %@ i/s, ce que DCI n'autorise pas — réglez la composition sur 24, 25, 30, 48, 50 ou 60.</string>
+	<key>Reel %@'s picture “%@” cannot be read as a video.</key>
+	<string>Bobine %@ : l'image « %@ » ne peut pas être lue comme une vidéo.</string>
 	<key>Reel %@'s picture “%@” is not on disk any more.</key>
 	<string>Bobine %@ : l'image « %@ » n'est plus sur le disque.</string>
 	<key>Reel %@'s sound can start no later than %@ — the reel would run past the end of its source.</key>
 	<string>Le son de la bobine %@ ne peut pas commencer après %@ — la bobine dépasserait la fin de sa source.</string>
+	<key>Reel %@'s sound is read from “%@”, which is not on disk any more or cannot be read.</key>
+	<string>Bobine %@ : le son est lu depuis « %@ », qui n'est plus sur le disque ou ne peut pas être lu.</string>
 	<key>Reel %@'s sound names a source that is no longer in the project.</key>
 	<string>Le son de la bobine %@ désigne une source qui n'est plus dans le projet.</string>
 	<key>Reel %@'s sound source “%@” has no file to write from.</key>
-	<string>La source son « %@ » de la bobine %@ n'a aucun fichier à écrire.</string>
+	<string>La source son « %2$@ » de la bobine %1$@ n'a aucun fichier à écrire.</string>
 	<key>Reel %@: %@</key>
 	<string>Bobine %@ : %@</string>
 	<key>Reel %@: %@ No available font covers this text — supply one that does before delivering.</key>
@@ -3708,6 +3764,10 @@ Ou démarrez votre propre projet et importez les fichiers image, son et sous-tit
 	<string>Bobine %1$@ : cet élément de sous-titres n’intègre aucune police ; un lecteur n’a rien pour les dessiner.</string>
 	<key>Reel %@: this subtitle asset is encrypted with a key that isn't loaded, so its font could not be checked against its text.</key>
 	<string>Bobine %1$@ : cet élément de sous-titres est chiffré avec une clé non chargée ; sa police n’a pas pu être vérifiée par rapport à son texte.</string>
+	<key>Reel %@: “%@” is conformed from %@ to %@ fps, so its picture plays %@ faster, and the sound on this reel is that video's own, which keeps its speed. On this reel they are up to %@ s apart. Set the video to Resample, or use a sound made for %@ fps.</key>
+	<string>Bobine %1$@ : « %2$@ » est conformée de %3$@ à %4$@ ips, son image est donc lue %5$@ plus vite, et le son de cette bobine est celui de cette même vidéo, qui garde sa vitesse. Sur cette bobine, l’écart atteint %6$@ s. Passez la vidéo en « Rééchantillonner », ou utilisez un son fait pour %7$@ ips.</string>
+	<key>Reel %@: “%@” is conformed from %@ to %@ fps, so its picture plays %@ slower, and the sound on this reel is that video's own, which keeps its speed. On this reel they are up to %@ s apart. Set the video to Resample, or use a sound made for %@ fps.</key>
+	<string>Bobine %1$@ : « %2$@ » est conformée de %3$@ à %4$@ ips, son image est donc lue %5$@ plus lentement, et le son de cette bobine est celui de cette même vidéo, qui garde sa vitesse. Sur cette bobine, l’écart atteint %6$@ s. Passez la vidéo en « Rééchantillonner », ou utilisez un son fait pour %7$@ ips.</string>
 	<key>Reel %lld</key>
 	<string>Bobine %1$lld</string>
 	<key>Reel %lld %@ ← %@ — trimmed by %@ frame(s) to the reel's %@. Change the reel duration to keep all of it.</key>
@@ -4256,6 +4316,12 @@ Ou démarrez votre propre projet et importez les fichiers image, son et sous-tit
 	<string>Canal unique…</string>
 	<key>Size</key>
 	<string>Taille</string>
+	<key>Slip</key>
+	<string>Faire glisser</string>
+	<key>Slip Sound</key>
+	<string>Faire glisser le son</string>
+	<key>Slip Sound…</key>
+	<string>Faire glisser le son…</string>
 	<key>Soft tx3g subtitle track — selectable in QuickTime, Apple TV and VLC. Most web platforms ignore it; use sidecars there.</key>
 	<string>Piste de sous-titres tx3g intégrée — sélectionnable dans QuickTime, Apple TV et VLC. La plupart des plateformes web l'ignorent ; utilisez-y des fichiers séparés.</string>
 	<key>Solo</key>
@@ -4280,6 +4346,14 @@ Ou démarrez votre propre projet et importez les fichiers image, son et sous-tit
 	<string>Chanson</string>
 	<key>Sound</key>
 	<string>Son</string>
+	<key>Sound %@ frames earlier.</key>
+	<string>Son avancé de %@ images.</string>
+	<key>Sound %@ frames later.</key>
+	<string>Son retardé de %@ images.</string>
+	<key>Sound 1 frame earlier.</key>
+	<string>Son avancé de 1 image.</string>
+	<key>Sound 1 frame later.</key>
+	<string>Son retardé de 1 image.</string>
 	<key>Sound configuration</key>
 	<string>Configuration sonore</string>
 	<key>Sound not in this package</key>
@@ -4370,8 +4444,12 @@ Ou démarrez votre propre projet et importez les fichiers image, son et sous-tit
 	<string>Carton stéréo</string>
 	<key>Stereo downmix</key>
 	<string>Repli stéréo</string>
+	<key>Stereo mix</key>
+	<string>Mixage stéréo</string>
 	<key>Still checking “%@”: the check started earlier has not answered yet.</key>
 	<string>Vérification de « %@ » toujours en cours : la vérification lancée plus tôt n’a pas encore répondu.</string>
+	<key>Still possible: %@ earlier, %@ later.</key>
+	<string>Encore possible : %1$@ plus tôt, %2$@ plus tard.</string>
 	<key>Stop Export</key>
 	<string>Arrêter l’export</string>
 	<key>Stop Sharing</key>
@@ -4568,10 +4646,14 @@ Ou démarrez votre propre projet et importez les fichiers image, son et sous-tit
 	<string>Le type de contenu DCNC : FTR un long métrage, TLR une bande-annonce, SHR un court, TST un test. C’est le premier champ après le titre et ce sur quoi la cabine trie.</string>
 	<key>The DCP metadata could not be parsed: %@</key>
 	<string>Les métadonnées du DCP n'ont pas pu être analysées : %1$@</string>
+	<key>The DCP's 5.1 folded down to two channels: centre and surrounds at −3 dB, no LFE.</key>
+	<string>Le 5.1 du DCP réduit à deux canaux : centre et surrounds à −3 dB, sans LFE.</string>
 	<key>The DCP's audio could not be extracted and no viewing proxy could be built.</key>
 	<string>L'audio du DCP n'a pas pu être extrait et aucun proxy de visionnage n'a pu être construit.</string>
 	<key>The DCP's own encoding. Not a display space.</key>
 	<string>Le codage propre du DCP. Ce n’est pas un espace d’affichage.</string>
+	<key>The DCP's six channels, each as it is, in one 5.1 track.</key>
+	<string>Les six canaux du DCP, chacun tel quel, dans une seule piste 5.1.</string>
 	<key>The DKDM file leaves the library. Its keys stay in this Mac's content-key store, so the package still opens here.</key>
 	<string>Le fichier DKDM quitte la bibliothèque. Ses clés restent dans le magasin de clés de ce Mac : le paquet s'ouvre toujours ici.</string>
 	<key>The DKDM leaves the library on every station that shares it, including the station it was received at. Its keys stay in the content-key store of the Mac that received it, so the package still opens there.</key>
@@ -4852,6 +4934,8 @@ Le recalage retire les heures entières de chaque sous-titre et ne change rien d
 	<string>La liste des bobines a changé depuis l’ouverture de ce paquet. Une structure de bobines différente est une autre composition — exportez-la comme nouveau paquet.</string>
 	<key>The reel shows only part of the imported file, or not from its start. Written again from its cues it would show other cues, or at other times, so it is left as it is.</key>
 	<string>La bobine ne montre qu'une partie du fichier importé, ou pas depuis son début. Réécrit à partir de ses sous-titres, il montrerait d'autres sous-titres, ou à d'autres moments ; il est donc laissé tel quel.</string>
+	<key>The reel was cut at the playhead, so that the sound before it stays as it is.</key>
+	<string>La bobine a été coupée à la tête de lecture, pour que le son qui précède reste tel quel.</string>
 	<key>The reels' pictures are made in different shapes (%@). A composition's picture keeps one container and aspect.</key>
 	<string>Les images des bobines sont fabriquées dans des formats différents (%@). L'image d'une composition garde un seul conteneur et un seul format.</string>
 	<key>The reels' sound sources use different channel layouts (%@). A composition keeps one layout on every reel (RDD 52 §10.3.1).</key>
@@ -4898,12 +4982,18 @@ Le recalage retire les heures entières de chaque sous-titre et ne change rien d
 	<string>Le son en lecture a %1$lld canaux et l'affectation en demande %2$lld. Rouvrez la composition pour les décoder.</string>
 	<key>The sound being played has only %lld channels.</key>
 	<string>Le son en lecture n'a que %1$lld canaux.</string>
+	<key>The sound can't come earlier: its file holds no frame after the point where the reel ends.</key>
+	<string>Le son ne peut pas être avancé : son fichier ne contient aucune image après la fin de la bobine.</string>
+	<key>The sound can't come later: its file holds no frame before the point where the reel starts.</key>
+	<string>Le son ne peut pas être retardé : son fichier ne contient aucune image avant le début de la bobine.</string>
 	<key>The sound comes from WAV sources, which have to be written into a 429-3 track file — there is no MXF to copy.</key>
 	<string>Le son provient de sources WAV, qui doivent être écrites dans un fichier de piste 429-3 — il n'y a aucun MXF à copier.</string>
 	<key>The sound could not be listened to (%@); the picture decided alone.</key>
 	<string>Le son n'a pas pu être écouté (%@) ; l'image a décidé seule.</string>
 	<key>The sound must be pulled the same way, or picture and sound drift apart.</key>
 	<string>Le son doit être tiré de la même façon, sinon image et son se désynchronisent.</string>
+	<key>The sound taken from the DCP could not be read: nothing was exported.</key>
+	<string>Le son extrait du DCP n'a pas pu être lu : rien n'a été exporté.</string>
 	<key>The sound track file runs at %@ Hz; the CPL will state %@ Hz.</key>
 	<string>Le fichier son est à %1$@ Hz ; la CPL indiquera %2$@ Hz.</string>
 	<key>The sound track is encrypted and its content key is missing.</key>
@@ -4970,6 +5060,8 @@ Le recalage retire les heures entières de chaque sous-titre et ne change rien d
 	<string>Aucun projet auquel ajouter le son.</string>
 	<key>There is no recent project to reopen.</key>
 	<string>Aucun projet récent à rouvrir.</string>
+	<key>There is no sound to slide here.</key>
+	<string>Il n’y a pas de son à faire glisser ici.</string>
 	<key>There is nothing to write back — this project holds no composition from that package.</key>
 	<string>Il n’y a rien à réécrire — ce projet ne contient aucune composition de ce paquet.</string>
 	<key>These CPL names are rewritten in the package and in this project:</key>
@@ -5296,6 +5388,8 @@ Vos propres réglages d’apparence sont remplacés ; vous pouvez les rétablir 
 	<string>Deux produits portent ce numéro. Cochez celui que la salle possède.</string>
 	<key>Type</key>
 	<string>Type</string>
+	<key>Type a whole number of frames, such as 3 or -2.</key>
+	<string>Saisissez un nombre entier d’images, par exemple 3 ou -2.</string>
 	<key>Type at least one serial number.</key>
 	<string>Saisissez au moins un numéro de série.</string>
 	<key>Unbalanced lines</key>
@@ -5532,6 +5626,8 @@ Vos propres réglages d’apparence sont remplacés ; vous pouvez les rétablir 
 	<string>ONDE</string>
 	<key>Waiting</key>
 	<string>En attente</string>
+	<key>Waiting to be checked</key>
+	<string>En attente de contrôle</string>
 	<key>Warning</key>
 	<string>Avertissement</string>
 	<key>Watermark</key>
@@ -5812,6 +5908,8 @@ Vos propres réglages d’apparence sont remplacés ; vous pouvez les rétablir 
 	<string>image %@ sur %@</string>
 	<key>frame rate</key>
 	<string>cadence</string>
+	<key>from the 720p viewing proxy</key>
+	<string>depuis le proxy de visionnage 720p</string>
 	<key>grk_compress exited with status %lld.</key>
 	<string>grk_compress s'est arrêté avec le statut %1$lld.</string>
 	<key>in the key folder “%@”</key>
@@ -5990,6 +6088,8 @@ Vos propres réglages d’apparence sont remplacés ; vous pouvez les rétablir 
 	<string>« %@ » n'a pas pu être lu : %@</string>
 	<key>“%@” could not be written (%@). The key file that was there is now “%@”.</key>
 	<string>« %1$@ » n’a pas pu être écrit (%2$@). Le fichier de clés qui s’y trouvait est maintenant « %3$@ ».</string>
+	<key>“%@” does not play the picture and sound of “%@”, the first CPL of this project.</key>
+	<string>« %1$@ » ne joue pas l’image et le son de « %2$@ », le premier CPL de ce projet.</string>
 	<key>“%@” drifts from the Season Bible — “%@” is rendered “%@” in this series.</key>
 	<string>« %1$@ » s'écarte de la bible de saison — « %2$@ » se rend par « %3$@ » dans cette série.</string>
 	<key>“%@” ends before frame %@.</key>
@@ -6036,6 +6136,8 @@ Vos propres réglages d’apparence sont remplacés ; vous pouvez les rétablir 
 	<string>« %1$@ » n'est pas de l'essence image DCP — un MXF image JPEG 2000 est attendu.</string>
 	<key>“%@” is not available — its disk may not be connected. The previews are kept in the default location until it is back; playback and export carry on.</key>
 	<string>« %1$@ » n’est pas disponible — son disque n’est peut-être pas connecté. Les aperçus sont gardés à l’emplacement par défaut jusqu’à son retour ; la lecture et l’export continuent.</string>
+	<key>“%@” is not finished. If you quit, it stops and has to be exported again from the start.</key>
+	<string>« %@ » n’est pas terminé. Si vous quittez, l’export s’arrête et doit être refait depuis le début.</string>
 	<key>“%@” is not named yet: a title of the form “CPL n” is the label a new CPL is given, not a name, so it is not written. Name it in the reel editor, or use the name proposed for it below.</key>
 	<string>« %@ » n’est pas encore nommée : un titre de la forme « CPL n » est l’étiquette d’une nouvelle CPL, pas un nom, et n’est donc pas écrit. Nommez-la dans l’éditeur de bobines, ou utilisez le nom proposé ci-dessous.</string>
 	<key>“%@” is now shorter than reel %@ of “%@” needs — shorten that reel's sound or use a longer file before exporting.</key>

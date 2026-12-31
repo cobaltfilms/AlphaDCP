@@ -13,6 +13,7 @@ import AlphaDCPKit
 import AlphaDCPValidation
 import AlphaSubUI
 import AlphaSubRender
+import AlphaSubVideoExport
 
 // MARK: - AlphaDCP
 //
@@ -132,6 +133,14 @@ struct AlphaDCPApp: App {
                     BetaRevertSheet(updater: updater)
                 }
                 .onAppear {
+                    // Installing an update ends the app without passing by
+                    // Quit: it asks what Quit asks (an export still running,
+                    // unsaved changes) and leaves as Quit does.
+                    updater.mayQuitToInstall = { AppDelegate.shared?.confirmQuit() ?? true }
+                    updater.willQuitToInstall = {
+                        AppDelegate.shared?.applicationWillTerminate(
+                            Notification(name: NSApplication.willTerminateNotification))
+                    }
                     updater.checkOnLaunch()
                     if CrashDetector.shouldOfferBetaRevert {
                         updater.showingBetaRevertSheet = true
@@ -410,10 +419,23 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// cover a project the operator just double-clicked.
     private(set) var receivedOpenRequest = false
 
+    /// The delegate, for what leaves the app by another road than Quit
+    /// (Settings ▸ General ▸ Relaunch). `NSApp.delegate` is SwiftUI's own.
+    @MainActor static private(set) weak var shared: AppDelegate?
+
+    /// True once `confirmQuit` has been asked and answered "go" by something
+    /// that then quits: the quit that follows does not ask again.
+    private var quitConfirmed = false
+    /// Relaunch is on its way out: a second press starts no second copy.
+    private var relaunching = false
+
     /// Dark, light or the system's, as chosen in Settings ▸ General (the
     /// player and the timeline stay dark in every case). Before any window.
     func applicationWillFinishLaunching(_ notification: Notification) {
-        MainActor.assumeIsolated { InterfaceAppearance.stored.apply() }
+        MainActor.assumeIsolated {
+            AppDelegate.shared = self
+            InterfaceAppearance.stored.apply()
+        }
         // Before anything (an open request included) reads the key-files
         // folder: a station that relied on the old backup-folder fallback
         // keeps it, as a stated choice (DCP-M2).
@@ -441,17 +463,82 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// launches that did not, and offers a beta tester the stable channel after
     /// two crashes in a row — which only works if someone records the good
     /// exits.
-    /// Quitting asks about unsaved changes, like opening another project does.
+    /// Quitting asks about unsaved changes, like opening another project does —
+    /// and, before that, about an export that is not finished: quitting stops
+    /// it and nothing of it is kept (`ExportQuitQuestion`).
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
-        guard let model else { return .terminateNow }
-        let proceed = MainActor.assumeIsolated { model.confirmReplacingProject() }
-        return proceed ? .terminateNow : .terminateCancel
+        if quitConfirmed { return .terminateNow }
+        return MainActor.assumeIsolated { confirmQuit() } ? .terminateNow : .terminateCancel
+    }
+
+    /// What quitting asks, in its order: a DCP export that is not finished,
+    /// a video export that is not (Export Video has a queue of its own, and
+    /// Quit asked nothing about it), then unsaved changes. True to go.
+    @MainActor
+    func confirmQuit() -> Bool {
+        guard let model else { return VideoExportQuitQuestion.current()?.ask() ?? true }
+        return (ExportQuitQuestion(jobs: model.jobs.jobs)?.ask() ?? true)
+            && (VideoExportQuitQuestion.current()?.ask() ?? true)
+            && model.confirmReplacingProject()
+    }
+
+    /// Settings ▸ General ▸ Relaunch: a fresh copy, then this one quits.
+    @MainActor
+    func relaunch() {
+        guard !relaunching else { return }
+        AppRelaunch(
+            confirm: { self.confirmQuit() },
+            endSheets: {
+                for window in NSApp.windows {
+                    if let sheet = window.attachedSheet { window.endSheet(sheet) }
+                }
+            },
+            launchCopy: {
+                let task = Process()
+                task.executableURL = URL(fileURLWithPath: "/usr/bin/open")
+                task.arguments = ["-n", Bundle.main.bundleURL.path]
+                try? task.run()
+            },
+            quit: {
+                self.relaunching = true
+                self.quitConfirmed = true
+                self.terminateOnceSheetsAreGone(tries: 40)
+            }).run()
+    }
+
+    /// AppKit drops `terminate:` while any window has a sheet, without a
+    /// word to the delegate (measured 2026-12-30: the menu item stays
+    /// enabled and `applicationShouldTerminate` is never called). A sheet
+    /// that has been ended takes a moment to go.
+    @MainActor
+    private func terminateOnceSheetsAreGone(tries: Int) {
+        if !NSApp.windows.contains(where: { $0.attachedSheet != nil }) {
+            NSApp.terminate(nil)
+            // Reached only if that quit did not happen: the next Quit asks
+            // its questions again.
+            quitConfirmed = false
+            relaunching = false
+        } else if tries > 0 {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) {
+                MainActor.assumeIsolated { self.terminateOnceSheetsAreGone(tries: tries - 1) }
+            }
+        } else {
+            // A sheet that will not go. The questions were asked and the new
+            // copy is starting: leave as a quit would, rather than stay as
+            // the second copy.
+            applicationWillTerminate(Notification(name: NSApplication.willTerminateNotification))
+            exit(0)
+        }
     }
 
     func applicationWillTerminate(_ notification: Notification) {
         // A check still running would leave ClairMeta's process running on
         // after the app: cancelling sends it its termination now.
-        MainActor.assumeIsolated { DCPQCSession.shared.cancel() }
+        MainActor.assumeIsolated {
+            DCPQCSession.shared.cancelAll()
+            // An export cut by this quit leaves no empty package folder.
+            model?.jobs.discardEmptyFoldersOfTheRunningJob()
+        }
         CrashDetector.recordCleanExit()
     }
 

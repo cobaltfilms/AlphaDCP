@@ -468,7 +468,11 @@ extension AlphaDCPModel {
         store.setAudioRouting(layout)
         finishAudioImport()
         markDirty()
-        if placed { syncPlaybackTimebase(boundaries: document?.dcpReelBoundaries ?? []) }
+        if placed, let target {
+            syncPlaybackTimebase(boundaries: document?.dcpReelBoundaries ?? [])
+            // Placed on a reel: the player takes what the CPL plays now.
+            reloadCompositionPlaybackIfPlaying(target.compositionID)
+        }
         let reel = "\((target?.reelIndex ?? 0) + 1)"
         show(placed
              ? String(localized: "“\(source.name)” is in Assets and on reel \(reel).")

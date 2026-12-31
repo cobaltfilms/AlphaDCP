@@ -536,6 +536,19 @@ struct AlphaDCPContentView: View {
             guard let id, navigatorTab == .assets else { return }
             showInspect(unlessReformatting: id)
         }
+        // Another project is open. A selection kept from the one before names
+        // a CPL this one does not have: the timeline then asked to "Select a
+        // composition" under a player already showing the first CPL. Back to
+        // no selection, which is the first CPL.
+        .onChange(of: model.store.map(ObjectIdentifier.init)) { _, _ in
+            // The QC result on show was about the project before.
+            DCPQCSession.shared.projectChanged(openProject: model.store?.project.id)
+            guard let id = selectedCompositionID,
+                  model.store?.project.compositions.contains(where: { $0.uuid == id }) != true
+            else { return }
+            selection = nil
+            reelSelection = []
+        }
         // Something created or duplicated a CPL and wants it shown. Selection
         // only — no playback — because a CPL that was just created has nothing
         // to play yet.
@@ -630,7 +643,7 @@ struct AlphaDCPContentView: View {
         .sheet(isPresented: $model.showingVideoToDCP) {
             VideoToDCPSheet(compositionRate: model.videoImportRate,
                             packageProfile: store.project.profile,
-                            bitRate: store.project.packaging.pictureBitRate,
+                            bitRate: { store.project.packaging.pictureBitRate(for: $0) },
                             editing: model.editingPictureSource,
                             onImport: { model.importVideo($0) },
                             onCancel: { model.cancelVideoImport() },
@@ -869,6 +882,12 @@ struct AlphaDCPContentView: View {
                 let frame = Int((seconds * rate).rounded())
                 trim(store, at: frame, in: composition) { $0.trimEnd(atCompositionOffset: frame, of: id) }
             },
+            onDeleteReels: { indices in
+                deleteReels(store, indices, of: id)
+            },
+            onSlipSound: { request in
+                slipSound(store, request, of: id, rate: rate)
+            },
             onMerge: { indices in
                 edit(store) { $0.mergeReels(indices.sorted(), of: id) }
             },
@@ -928,7 +947,7 @@ struct AlphaDCPContentView: View {
                 edit(store) { $0.duplicateReel(index, of: id) }
             },
             onRemoveReel: { index in
-                edit(store) { $0.removeReel(index, of: id) }
+                deleteReels(store, [index], of: id)
             },
             onAddReel: {
                 edit(store) { $0.addReel(to: id) }
@@ -1108,8 +1127,64 @@ struct AlphaDCPContentView: View {
         guard frame > 0, frame < total else { return }
         store.snapshotForUndo()
         guard let report = change(store) else { return }
-        model.markDirty()
-        model.syncPlaybackTimebase(boundaries: model.document?.dcpReelBoundaries ?? [])
+        announce(report, of: composition.uuid)
+    }
+
+    /// Delete whole reels (⌫ on the timeline, Remove Reel in its menu): one
+    /// undoable edit that says what went with the picture, like a trim.
+    private func deleteReels(_ store: DCPProjectStore, _ indices: [Int], of compositionID: UUID) {
+        guard let reels = store.project.composition(compositionID)?.reels,
+              indices.contains(where: { reels.indices.contains($0) }) else { return }
+        store.snapshotForUndo()
+        guard let report = store.deleteReels(indices, of: compositionID) else { return }
+        // The numbers that were selected now name other reels, or none.
+        reelSelection = []
+        announce(report, of: compositionID)
+    }
+
+    /// Slide the sound under the picture (⌥← / ⌥→, ⌘-drag in the SOUND lane,
+    /// Slip Sound…): one undoable edit, and a message that says what moved or
+    /// why nothing did. The edit is tried on a copy of the project first, so
+    /// that a slip the sound files refuse leaves no step on the undo stack.
+    private func slipSound(_ store: DCPProjectStore, _ request: SoundSlipRequest,
+                           of compositionID: UUID, rate: Double) {
+        if case .ask(let reels) = request {
+            guard let frames = SoundSlipPrompt.askFrames(), frames != 0 else { return }
+            slipSound(store, .reels(reels, frames: frames), of: compositionID, rate: rate)
+            return
+        }
+        func run(_ target: DCPProjectStore) -> DCPProjectStore.SoundSlipReport? {
+            switch request {
+            case .reels(let reels, let frames):
+                return target.slipSound(later: frames, reels: reels, of: compositionID)
+            case .from(let seconds, let frames):
+                return target.slipSound(later: frames, fromCompositionOffset: Int((seconds * rate).rounded()),
+                                        of: compositionID)
+            case .ask:
+                return nil
+            }
+        }
+        let trial = run(DCPProjectStore(project: store.project))
+        guard let trial, trial.applied != 0 else {
+            model.warn(SoundSlipMessage.text(for: trial).text)
+            return
+        }
+        store.snapshotForUndo()
+        let report = run(store)
+        // A reel cut on the way renumbers the reels after it.
+        if report?.cutFirst == true { reelSelection = [] }
+        // The sound is heard where it now is only once the player has read
+        // the composition again.
+        model.followReelEdit(of: compositionID)
+        model.show(SoundSlipMessage.text(for: report).text, duration: 6)
+    }
+
+    /// After a trim or a deletion: redraw, re-sync the timebase, reload the
+    /// player and tell the operator what the edit took with it.
+    private func announce(_ report: DCPProjectStore.TrimReport, of compositionID: UUID) {
+        // What the composition plays has changed: the player is given it
+        // again, not the new timebase alone.
+        model.followReelEdit(of: compositionID)
         let removed = "\(report.removedFrames)", shifted = "\(report.subtitleTracksShifted)"
         let cues = "\(report.cuesDropped)", markers = "\(report.markersDropped)"
         let mxfs = "\(report.passthroughUntouched)"
@@ -1168,6 +1243,10 @@ struct AlphaDCPContentView: View {
             // The reel's duration comes from the asset that was just placed,
             // so the transport's reel map is stale until it is recomputed.
             model.syncPlaybackTimebase(boundaries: model.document?.dcpReelBoundaries ?? [])
+            // What the CPL plays changed: the player takes it, as after an
+            // assignment in the Composition tab — and a new project's CPL,
+            // given its first asset here, opens with no "Play This CPL".
+            model.reloadCompositionPlaybackIfPlaying(compositionID)
         } else {
             model.warn(String(localized: "That asset can't go on this reel."))
         }

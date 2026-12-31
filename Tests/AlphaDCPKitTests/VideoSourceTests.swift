@@ -151,15 +151,16 @@ final class VideoSourceTests: XCTestCase {
         XCTAssertNotEqual(store.project.compositions[0].reels[0].pictureSourceID, id, "reel 1 is left alone")
     }
 
-    /// Reel 2 is 6 frames at 25 fps of a 250 Mb/s picture: 7.5 MB. The frames
-    /// are deleted as they are wrapped, so that is the whole of it on a
-    /// cloning drive; a rewrap, or a drive that copies, needs it twice.
+    /// Reel 2 is 6 frames at 25 fps of a 2K picture with no rate chosen —
+    /// 110 Mb/s: 3.3 MB. The frames are deleted as they are wrapped, so that
+    /// is the whole of it on a cloning drive; a rewrap, or a drive that
+    /// copies, needs it twice.
     func testTheSpaceEstimateCountsOnePictureCopyUnlessThePackageNeedsAnother() {
         let (store, cpl) = makeStore()
         let id = store.addPictureSource(video(dir.appendingPathComponent("x.mov"), seconds: 0.4))
         XCTAssertTrue(store.placePictureSource(id, onReel: 1, of: cpl))
         let composition = store.project.compositions[0]
-        let picture = 6.0 / 25 * 250_000_000 / 8
+        let picture = 6.0 / 25 * 110_000_000 / 8
         func estimate(rewrap: Bool, clones: Bool) -> Double {
             Double(DCPSourceMaterializer.estimatedBytes(for: composition, in: store.project,
                                                        rewrap: rewrap, destinationClones: clones))

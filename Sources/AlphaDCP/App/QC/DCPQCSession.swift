@@ -8,6 +8,12 @@ import AlphaSubDCPRead
 // Quality Control section of the main window and the QC after an export all
 // start it here and all show the same run, with the same progress. Every run
 // writes its HTML report beside the package it checked.
+//
+// A check asked by hand while one runs is refused (its buttons are off). The
+// check after an export is not: the export has finished and nobody is there
+// to ask again, so it waits its turn. Until 2026-12-30 it was dropped with a
+// line in the export window, and a short package exported while a feature
+// was still being checked was never checked at all.
 
 @MainActor
 final class DCPQCSession: ObservableObject {
@@ -81,6 +87,28 @@ final class DCPQCSession: ObservableObject {
     private var ticker: Timer?
     private var sink: QCProgressSink?
 
+    /// A check after an export that found another one running.
+    private struct Waiting {
+        let packageURL: URL
+        let deep: Bool
+        let sessionKeys: [UUID: Data]
+        let projectID: UUID?
+        let isStale: () -> Bool
+        let record: (DCPJobQueue.Job.QC) -> Void
+        let onFinish: ((DCPValidator.Report, URL?) -> Void)?
+    }
+    private var waiting: [Waiting] = []
+    /// The packages whose check after export is waiting, in order.
+    @Published private(set) var waitingPackages: [URL] = []
+
+    /// The run on show was started by an export: its verdict is on its
+    /// queue row as well as here.
+    private var afterExport = false
+    /// The project the run on show was asked for — the one whose export
+    /// started it, or whose imported package it checks. Nil for a package
+    /// chosen by hand, which belongs to no project.
+    private var resultOwner: UUID?
+
     /// Checks `packageURL` and writes its report beside it.
     ///
     /// - Parameters:
@@ -90,15 +118,19 @@ final class DCPQCSession: ObservableObject {
     ///   - askForKeys: ask for a key file when an encrypted package's keys are
     ///     not found. Off for the QC after an export, whose keys were just
     ///     written beside the package.
+    ///   - owner: the project this package is the open one's — its imported
+    ///     package. Nil for any other package.
     ///   - onFinish: called with the report (not for a cancelled run).
     ///   - onCancel: called once a cancelled run has stopped.
     /// - Returns: false when a check is already running: this one did not start.
     @discardableResult
     func start(packageURL: URL, deep: Bool, sessionKeys: [UUID: Data] = [:],
-               askForKeys: Bool = true,
+               askForKeys: Bool = true, owner: UUID? = nil,
                onFinish: ((DCPValidator.Report, URL?) -> Void)? = nil,
                onCancel: (() -> Void)? = nil) -> Bool {
         guard !isRunning else { return false }
+        afterExport = false
+        resultOwner = owner
         self.packageURL = packageURL
         focusedFamily = nil
         report = nil
@@ -150,21 +182,37 @@ final class DCPQCSession: ObservableObject {
     /// queue row that wrote the package through `record` — running, its
     /// verdict, or cancelled. Before #40 a cancelled run never said so, and the
     /// row went on reading "Validating with ClairMeta…" for good.
-    /// - Returns: false when a check is already running: this one did not start
-    ///   and the row is left as it was.
+    /// - Parameters:
+    ///   - projectID: the project whose export wrote the package.
+    ///   - isStale: asked when a waiting check's turn comes — true when the
+    ///     package is being written again, and that export asks for its own.
+    /// - Returns: false when a check is already running: this one waits its
+    ///   turn and its row says so (`startNextWaiting`).
     @discardableResult
     func startAfterExport(packageURL: URL, deep: Bool, sessionKeys: [UUID: Data],
+                          projectID: UUID? = nil,
+                          isStale: @escaping () -> Bool = { false },
                           record: @escaping (DCPJobQueue.Job.QC) -> Void,
                           onFinish: ((DCPValidator.Report, URL?) -> Void)? = nil) -> Bool {
-        guard !isRunning else { return false }
+        guard !isRunning else {
+            record(.waiting)
+            waiting.append(Waiting(packageURL: packageURL, deep: deep, sessionKeys: sessionKeys,
+                                   projectID: projectID, isStale: isStale,
+                                   record: record, onFinish: onFinish))
+            waitingPackages = waiting.map(\.packageURL)
+            return false
+        }
         record(.running)
-        return start(packageURL: packageURL, deep: deep, sessionKeys: sessionKeys, askForKeys: false,
-                     onFinish: { report, saved in
-                         record(report.toolError.map { .toolFailed($0) }
-                                ?? .done(valid: report.valid, summary: QCWording.sentence(report)))
-                         onFinish?(report, saved)
-                     },
-                     onCancel: { record(.cancelled) })
+        let started = start(packageURL: packageURL, deep: deep, sessionKeys: sessionKeys, askForKeys: false,
+                            owner: projectID,
+                            onFinish: { report, saved in
+                                record(report.toolError.map { .toolFailed($0) }
+                                       ?? .done(valid: report.valid, summary: QCWording.sentence(report)))
+                                onFinish?(report, saved)
+                            },
+                            onCancel: { record(.cancelled) })
+        afterExport = started
+        return started
     }
 
     /// Stops the run: ClairMeta's process and the picture read. Cancelling
@@ -181,6 +229,16 @@ final class DCPQCSession: ObservableObject {
         markCancelled()
     }
 
+    /// Stops the run and drops every check still waiting: the app is
+    /// quitting, and a check started now would outlive it.
+    func cancelAll() {
+        let dropped = waiting
+        waiting = []
+        waitingPackages = []
+        for check in dropped { check.record(.cancelled) }
+        cancel()
+    }
+
     private func markCancelled() {
         runID += 1
         stopTicker()
@@ -189,11 +247,58 @@ final class DCPQCSession: ObservableObject {
         let handler = cancelHandler
         cancelHandler = nil
         handler?()
+        startNextWaiting()
     }
 
-    /// Back to the empty state (the window's "Check Another").
+    /// The first check after an export that is waiting, if any.
+    ///
+    /// Starting it takes the result before it off the screen, so it goes on
+    /// by itself only when that result is kept elsewhere (`finish`), or when
+    /// there is none (a cancel). Otherwise it waits for `checkNextWaiting`.
+    private func startNextWaiting() {
+        guard !isRunning else { return }
+        while !waiting.isEmpty {
+            let next = waiting.removeFirst()
+            waitingPackages = waiting.map(\.packageURL)
+            // Being written again: that export asks for its own check, and
+            // this one would read half a package.
+            if next.isStale() { continue }
+            // Removed since: there is nothing to check.
+            guard FileManager.default.fileExists(atPath: next.packageURL.path) else {
+                next.record(.cancelled)
+                continue
+            }
+            startAfterExport(packageURL: next.packageURL, deep: next.deep, sessionKeys: next.sessionKeys,
+                             projectID: next.projectID, isStale: next.isStale,
+                             record: next.record, onFinish: next.onFinish)
+            return
+        }
+    }
+
+    /// "Check Now": the operator has seen the result on show and lets the
+    /// next waiting check take its place.
+    func checkNextWaiting() {
+        startNextWaiting()
+    }
+
+    /// Another project is open. The result of a check that was asked for
+    /// another project — its export, or its imported package — is no longer
+    /// what the window is about: back to the empty state. Kept: a run in
+    /// progress, which names its package; the result of a package chosen by
+    /// hand, which belongs to no project; the same project opened again;
+    /// and a report that could not be saved, which exists nowhere else.
+    func projectChanged(openProject: UUID?) {
+        guard !isRunning, phase != .idle else { return }
+        guard let owner = resultOwner, owner != openProject else { return }
+        if let report, report.toolError == nil, savedReportURL == nil { return }
+        reset()
+    }
+
+    /// Back to the empty state.
     func reset() {
         guard !isRunning else { return }
+        afterExport = false
+        resultOwner = nil
         phase = .idle
         packageURL = nil
         report = nil
@@ -267,6 +372,13 @@ final class DCPQCSession: ObservableObject {
         phase = .finished
         finishedAt = Date()
         onFinish?(report, savedReportURL)
+        // The next waiting check replaces this result on the screen. It
+        // goes on by itself when the result is kept elsewhere: a check after
+        // an export has its verdict on its queue row and, once saved, its
+        // report beside the package. A check started by hand, a report that
+        // could not be written, a check that could not run: those stay on
+        // show until the operator moves on (`checkNextWaiting`).
+        if afterExport, savedReportURL != nil { startNextWaiting() }
     }
 
     // MARK: Progress to the screen

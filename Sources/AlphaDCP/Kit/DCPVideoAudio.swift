@@ -1,5 +1,6 @@
 import Foundation
 import AVFoundation
+import AlphaSubDCPNaming
 
 // MARK: - The sound inside a video file
 //
@@ -33,18 +34,76 @@ public enum DCPVideoAudio {
         ///
         /// A master with a 5.1 track and a stereo track (a 5.1 mix and its
         /// downmix — "6, 2") is eight channels, and eight read as 7.1 DS: the
-        /// downmix landed in the rear surrounds. A multichannel first track is
-        /// the mix, and the tracks after it are extras. Tracks that are all
-        /// mono, or all stereo pairs, are one mix split up, so they still add up.
+        /// downmix landed in the rear surrounds. Tracks that are all mono, or
+        /// all stereo pairs, are one mix split up, so they still add up.
+        ///
+        /// Otherwise one track is the mix and the others are extras: the
+        /// first track that is a cinema mix — 5.1, 6.1 or 7.1 — wherever it
+        /// is, and the first track when there is none (a track of ten or
+        /// sixteen channels is no layout this can name, and does not decide).
+        /// Until 2026-12-30 it was always the first, and a master whose
+        /// stereo track comes before its 5.1 ("2, 6": two real clips in
+        /// seven) was proposed as stereo, the 5.1 left out without a word.
         public var suggestedSoundfieldGroup: DCPSoundfieldGroup? {
-            guard let first = channelsPerTrack.first else { return nil }
-            let total = totalChannels
-            if channelsPerTrack.count == 1
-                || channelsPerTrack.allSatisfy({ $0 == 1 })
-                || channelsPerTrack.allSatisfy({ $0 == 2 }) {
-                return DCPAudioRouting.soundfieldGroup(forInterleavedChannelCount: total)
+            guard !channelsPerTrack.isEmpty else { return nil }
+            if tracksAreOneMix {
+                return DCPAudioRouting.soundfieldGroup(forInterleavedChannelCount: totalChannels)
             }
-            return DCPAudioRouting.soundfieldGroup(forInterleavedChannelCount: first)
+            let mix = channelsPerTrack.first {
+                $0 >= 6 && DCPAudioRouting.soundfieldGroup(forInterleavedChannelCount: $0) != nil
+            } ?? channelsPerTrack[0]
+            return DCPAudioRouting.soundfieldGroup(forInterleavedChannelCount: mix)
+        }
+
+        /// One track, or tracks that are all mono or all stereo pairs: one
+        /// mix, however it was split.
+        private var tracksAreOneMix: Bool {
+            channelsPerTrack.count == 1
+                || channelsPerTrack.allSatisfy { $0 == 1 }
+                || channelsPerTrack.allSatisfy { $0 == 2 }
+        }
+
+        /// The video's channels a layout is read from, counted across its
+        /// tracks: where they start (0 is the first channel of the first
+        /// track) and how many there are.
+        ///
+        /// One mix split over the tracks is read from the start. Otherwise
+        /// the layout is read from the first track that is that layout — 5.1
+        /// from the six-channel track of "2, 6", and stereo from the pair of
+        /// "6, 2" rather than from the 5.1's left and right — and from the
+        /// start when no track is.
+        public func channelSpan(for group: DCPSoundfieldGroup) -> (first: Int, count: Int) {
+            guard !tracksAreOneMix else { return (0, totalChannels) }
+            var first = 0
+            for count in channelsPerTrack {
+                if DCPAudioRouting.soundfieldGroup(forInterleavedChannelCount: count) == group {
+                    return (first, count)
+                }
+                first += count
+            }
+            return (0, totalChannels)
+        }
+
+        /// The video's channel each channel of `group` is read from, keyed
+        /// as the routing keys its slots (`DCPAudioRouting.Slot.key`): the
+        /// n-th channel of the layout takes the n-th channel of its span, as
+        /// far as both go. Channels are counted across the tracks, from 1.
+        ///
+        /// Counted over the layout's own channels, not over the slots of the
+        /// track file: Bv2.1 lists all sixteen, with mono's centre third and
+        /// the rear pair of 7.1 eleventh and twelfth, and counting those
+        /// positions left a mono video without sound and a 7.1 one without
+        /// its rear surrounds.
+        public func proposedChannelMap(for group: DCPSoundfieldGroup, profile: DCPProfile) -> [Int: Int] {
+            let span = channelSpan(for: group)
+            var map: [Int: Int] = [:]
+            var position = 0
+            for slot in DCPAudioRouting(soundfieldGroup: group).slots(for: profile) {
+                guard case .mainGroup = slot.role else { continue }
+                if position < span.count { map[slot.key] = span.first + position + 1 }
+                position += 1
+            }
+            return map
         }
     }
 

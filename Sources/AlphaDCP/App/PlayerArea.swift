@@ -275,7 +275,10 @@ struct PlayerArea: View {
             ScopeSettingsStorage.save(configuration)
         }
         .onChange(of: showVideoScopes) { _, _ in updateScopeAttachment() }
-        .onChange(of: model.dcpPicture == nil) { _, _ in updateScopeAttachment() }
+        // On every new player, not only when there was none in between: a
+        // composition opened again can hand over its player before the gap is
+        // drawn, and the scopes stayed on the one that had gone.
+        .onChange(of: model.dcpPicture.map(ObjectIdentifier.init)) { _, _ in updateScopeAttachment() }
         .onAppear { publishMeasuredLayout() }
         .onChange(of: subtitleLayers.map(\.id)) { _, _ in publishMeasuredLayout() }
         // The layers keep their ids when their cues are rewritten in place — a
@@ -534,6 +537,10 @@ struct PlayerArea: View {
             if let still = Self.snapshotStill {
                 Image(decorative: still, scale: 1).resizable().aspectRatio(contentMode: .fit)
             } else {
+                // The host follows its player (AlphaShared 1.8.4): a
+                // composition opened again — a reel deleted, an asset
+                // swapped — hands over a new player, and the view takes a
+                // layer of it instead of going on showing the old reels.
                 DCPPictureHostView(player: player, engine: model.playbackEngine)
             }
         }

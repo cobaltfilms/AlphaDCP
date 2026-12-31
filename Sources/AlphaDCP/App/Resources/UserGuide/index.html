@@ -142,7 +142,8 @@
     <p>New, Open, Import and Quit ask about unsaved changes —
     <strong>Save</strong>, <strong>Don't Save</strong> or
     <strong>Cancel</strong> — so an edited project is never replaced without a
-    word.</p>
+    word. Quit asks first when an export is running or waiting: quitting
+    stops it, and it has to be exported again from the start.</p>
 
     <p>Both Home and the welcome page of an empty window take a drop from the Finder. An <code>.alphadcp</code> project opens. For a DCP folder you are asked what you mean: <strong>Open the DCP</strong> — it becomes the project — or <strong>New Project with Its Assets…</strong>, which starts a project of your own with the package's picture, sound and subtitle files waiting in the Assets. Loose media files start a new project with those files as its assets.</p>
 
@@ -507,11 +508,19 @@
     <p>A cut splits every track of the reel at the same local offset, because
     RDD 52 defines a reel as equal-duration windows over its assets. Both
     halves keep referencing the same underlying files — nothing is copied.
-    Cutting exactly on an existing boundary is a no-op.</p>
+    Cutting exactly on an existing boundary is a no-op. To take a piece of film
+    out — a leader, a card — cut on each side of it, click its reel in the
+    REELS lane and press <kbd>⌫</kbd>: the reel is deleted and what follows
+    moves earlier, with its markers and subtitles, exactly as in a deletion
+    before the playhead. <strong>Remove Reel</strong> in the context menu does
+    the same.</p>
 
     <h3>Delete before or after the playhead</h3>
     <p>On the timeline, <kbd>⌥[</kbd> deletes everything before the playhead —
-    a leader, say — and <kbd>⌥]</kbd> everything after it. The REELS lane
+    a leader, say — and <kbd>⌥]</kbd> everything after it. On a keyboard with
+    no bracket key, type the bracket as in a text: <kbd>⌥⇧(</kbd> and
+    <kbd>⌥⇧)</kbd> on a French or Belgian AZERTY, <kbd>⌥5</kbd> and
+    <kbd>⌥6</kbd> on a German keyboard. The REELS lane
     context menu offers the same as <strong>Delete Before Playhead</strong> and
     <strong>Delete After Playhead</strong>. Reels wholly inside the deleted part
     are removed, and the reel the playhead is in becomes a narrower window over
@@ -520,6 +529,24 @@
     deleted part are removed, and the message says how many. Subtitle MXFs that
     came with an imported package cannot be re-timed and are left as they are.
     The whole deletion is one undo step.</p>
+
+    <h3>Slide the sound under the picture</h3>
+    <p>A reel's sound has its own starting point in its file, so it can be
+    moved against the picture without touching the picture, the markers or the
+    subtitles. On the timeline, <kbd>⌥→</kbd> moves the sound one frame later
+    and <kbd>⌥←</kbd> one frame earlier: the sound of the selected reels, or of
+    every reel when none is selected. With <kbd>⇧</kbd> as well, only the sound
+    from the playhead to the end moves; the reel is cut at the playhead first,
+    so what comes before stays as it is. Holding <kbd>⌘</kbd>, drag a sound in
+    the SOUND lane to the left or to the right; a tag shows the number of
+    frames. <strong>Slip Sound…</strong>, in the context menu of a sound, takes
+    a number of frames: positive is later, negative earlier.</p>
+    <p>The sound can only move by frames its file already holds: later by those
+    before the reel's start, earlier by those after its end — the frames of a
+    leader that was deleted, for instance. Nothing is padded with silence, so a
+    sound file that is exactly as long as its reel cannot move. The message
+    says how far the sound went and how far it still can go, and each move is
+    one undo step.</p>
 
     <h3>Merge, move, duplicate, remove</h3>
     <ul>
@@ -603,7 +630,10 @@
         <li><strong>What rate</strong> — a 23.976 master is not a DCP.
         <em>Conform</em> keeps every frame and plays 0.1&nbsp;% fast, which
         means pulling the sound the same way; <em>Resample</em> holds the
-        running time by repeating or dropping frames.</li>
+        running time by repeating or dropping frames. AlphaDCP does not
+        change the speed of sound: a conformed video on a reel with its own
+        sound is refused at export, and shows as an error in the
+        <a href="#conformance">findings bar</a>.</li>
         <li><strong>What colour</strong> — how the source's numbers are to be
         read (Rec.&nbsp;709, sRGB, Display P3, DCI-P3…) and the white-point
         adaptation. The picture is converted to ST&nbsp;428-1 X'Y'Z' at 12
@@ -614,7 +644,11 @@
     picture, so the same file is never imported twice; it is written as a
     sound track file for each reel it is on. The <strong>picture data
     rate</strong> for linked videos — up to the 250&nbsp;Mb/s DCI allows — is
-    set in the export window and saved with the project.</p>
+    set in the export window and saved with the project. Until you set one, a
+    2K picture is encoded at 110&nbsp;Mb/s and a 4K picture at 245&nbsp;Mb/s; a
+    project saved by an earlier version keeps 250&nbsp;Mb/s. A rate you set is
+    used for every picture; <strong>Reset to Default</strong>, under it, goes
+    back to none set.</p>
     <p>A linked video plays in the composition before it is exported, through
     the export's own conversion — same crop, same fit, same colour — so what
     you check is what the package will carry, less the compression. A master
@@ -716,7 +750,7 @@
     context menu offers <strong>Duplicate CPL</strong>, <strong>Move
     Left</strong>, <strong>Move Right</strong> and <strong>Remove CPL</strong>;
     <strong>+</strong> duplicates the selected CPL, and its menu offers
-    <strong>Duplicate This CPL</strong> and <strong>New Empty CPL</strong>.</p>
+    <strong>Duplicate This CPL</strong> and <strong>New Empty CPL</strong>. The CPLs of one package share the picture and sound of the first: one film in several versions. A CPL built on another picture or another sound — another file, another start, another length, other reels — is refused by the Export window, which says what differs; to export it, give it a project of its own, or make it the first CPL and untick or remove the others.</p>
     <p>The list button at the right of the tab row shows the CPLs as a list
     instead, which suits a package with many of them and still works when there
     is none. A dot marks the CPL being edited, then come its short label, its
@@ -1384,7 +1418,7 @@
     shows its phase and progress, can be cancelled (a running job stops at its
     next progress point), and <strong>Clear</strong> removes finished jobs.
     When a job succeeds, the package is revealed in the Finder, and QC —
-    ClairMeta and AlphaDCP's own checks — runs if you left it enabled (see <a href="#qc">Quality Control</a>); if another QC is still running, the new package is not checked and the message says so.</p>
+    ClairMeta and AlphaDCP's own checks — runs if you left it enabled (see <a href="#qc">Quality Control</a>); if another QC is still running, the new package waits its turn — its row in the queue says so — and is checked when that one ends.</p>
 
     <p>Only subtitles that are in a composition — placed on a reel, or part of the imported package — are offered for export; one that merely sits in the Assets is not, and the window says how many were left out. Cancelling a running job shows <strong>Cancelling…</strong> at once and stops the writer at the end of its current step. A package folder that this export created is removed; one that was already there is left alone.</p>
 
@@ -1416,6 +1450,8 @@
     presets. It is not a replacement for the package:
     AlphaDCP still authors the DCP, this is the thing you send the
     director.</p>
+
+    <p>When the DCP's sound is a 5.1, a preset that writes PCM — the ProRes and DNx masters — shows a <strong>Sound</strong> choice: <strong>5.1</strong> keeps the six channels as they are in one track (L, R, C, LFE, Ls, Rs), <strong>Stereo mix</strong> folds them down to two. Every other preset carries the stereo mix. A master is made from the DCP's own frames only: when they cannot be decoded at full size the job stops and says why, and a reference or web file made from the 720p viewing proxy says so in the queue.</p>
 
     <h2 id="kdm">Delivering keys (KDM and DKDM)</h2>
     <p class="lead">A KDM (Key Delivery Message) hands the content keys of an encrypted DCP to one specific server, for a bounded window of time. A DKDM is the same message addressed to a facility — a lab or distributor — that issues the cinema KDMs itself. AlphaDCP issues both from any workstation, keeps the cinemas' certificates between runs, and writes the covering email.</p>
@@ -1677,8 +1713,10 @@
     Export window's After Export section, the check runs by itself when an
     export succeeds, and the report is saved beside the package as
     <code>&lt;package&gt;_QC.html</code>. If a QC is already running, the new
-    package is not checked, and the message says to check it from the Quality
-    Control window.</p>
+    package waits its turn: its row in the queue says so, and it is checked when
+    the one before it ends. A result that is nowhere but on screen — a check you
+    started yourself, or a report that could not be saved — stays there until you
+    press <strong>Check Now</strong>.</p>
 
     <h2 id="preferences">Preferences</h2>
     <p>Preferences (<kbd>⌘,</kbd>) holds the interface language and the
@@ -1938,6 +1976,9 @@
         <tr><td>Cut reel at playhead</td><td><kbd>⌘B</kbd></td></tr>
         <tr><td>Merge selected reels</td><td><kbd>⌘⌫</kbd></td></tr>
         <tr><td>Delete before / after the playhead</td><td><kbd>⌥[</kbd> · <kbd>⌥]</kbd></td></tr>
+        <tr><td>Delete the selected reels</td><td><kbd>⌫</kbd></td></tr>
+        <tr><td>Slide the sound one frame earlier / later</td><td><kbd>⌥←</kbd> · <kbd>⌥→</kbd></td></tr>
+        <tr><td>Slide the sound from the playhead on</td><td><kbd>⇧⌥←</kbd> · <kbd>⇧⌥→</kbd></td></tr>
         <tr><td>Add marker at playhead (Bv2.1)</td><td><kbd>M</kbd></td></tr>
         <tr><td>Show Audio Meters / Expand Sound Channels</td><td><kbd>⌥⌘M</kbd> · <kbd>⌥⌘E</kbd></td></tr>
         <tr><td>Show Video Scopes</td><td><kbd>⌥⌘V</kbd></td></tr>

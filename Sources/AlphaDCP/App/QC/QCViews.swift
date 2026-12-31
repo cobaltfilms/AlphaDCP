@@ -210,6 +210,29 @@ struct QCProgressView: View {
 
 /// The verdict of a finished run, where its report was written, and the
 /// findings that matter most.
+/// The checks after an export that are waiting their turn — and, while no
+/// check runs, the button that lets the first of them take the place of
+/// the result on show. Nothing when none waits.
+struct QCWaitingLine: View {
+    @ObservedObject var session: DCPQCSession
+
+    var body: some View {
+        if !session.waitingPackages.isEmpty {
+            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                let names = session.waitingPackages.map(\.lastPathComponent).joined(separator: ", ")
+                Label(String(localized: "Checked next: \(names)"), systemImage: "clock")
+                    .font(.caption).foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: 0)
+                if !session.isRunning {
+                    Button(String(localized: "Check Now")) { session.checkNextWaiting() }
+                        .controlSize(.small)
+                }
+            }
+        }
+    }
+}
+
 struct QCResultView: View {
     @ObservedObject var session: DCPQCSession
     var compact = false
@@ -356,6 +379,12 @@ struct QCWindowView: View {
 
     var body: some View {
         VStack(spacing: 0) {
+            // A check after an export that waits behind the one shown here.
+            if !session.waitingPackages.isEmpty {
+                QCWaitingLine(session: session)
+                    .padding(.horizontal, padding)
+                    .padding(.vertical, 6)
+            }
             // No row of family lights here: the table below lists every
             // family with the same marks, and the status bar keeps the strip.
             switch session.phase {

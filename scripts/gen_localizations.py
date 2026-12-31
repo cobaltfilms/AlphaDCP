@@ -1150,7 +1150,7 @@ T.update({
 # Sound sources: linked into the composition, written at export.
 T.update({
     "Reel %@'s sound names a source that is no longer in the project.": {'fr': "Le son de la bobine %@ désigne une source qui n'est plus dans le projet.", 'de': 'Der Ton von Reel %@ verweist auf eine Quelle, die nicht mehr im Projekt ist.', 'nl': 'Het geluid van reel %@ verwijst naar een bron die niet meer in het project staat.', 'es': 'El sonido del rollo %@ remite a una fuente que ya no está en el proyecto.', 'pt': 'O som do rolo %@ indica uma fonte que já não está no projeto.', 'it': 'Il suono del rullo %@ indica una sorgente che non è più nel progetto.'},
-    "Reel %@'s sound source “%@” has no file to write from.": {'fr': "La source son « %@ » de la bobine %@ n'a aucun fichier à écrire.", 'de': 'Die Tonquelle „%@“ von Reel %@ hat keine Datei, aus der geschrieben werden kann.', 'nl': 'De geluidsbron “%@” van reel %@ heeft geen bestand om uit te schrijven.', 'es': 'La fuente de sonido «%@» del rollo %@ no tiene archivo del que escribir.', 'pt': 'A fonte de som “%@” do rolo %@ não tem arquivo para gravar.', 'it': 'La sorgente audio «%@» del rullo %@ non ha alcun file da cui scrivere.'},
+    "Reel %@'s sound source “%@” has no file to write from.": {'fr': "La source son « %2$@ » de la bobine %1$@ n'a aucun fichier à écrire.", 'de': 'Die Tonquelle „%2$@“ von Reel %1$@ hat keine Datei, aus der geschrieben werden kann.', 'nl': 'De geluidsbron “%2$@” van reel %1$@ heeft geen bestand om uit te schrijven.', 'es': 'La fuente de sonido «%2$@» del rollo %1$@ no tiene archivo del que escribir.', 'pt': 'A fonte de som “%2$@” do rolo %1$@ não tem arquivo para gravar.', 'it': 'La sorgente audio «%2$@» del rullo %1$@ non ha alcun file da cui scrivere.'},
     'Reel %@ needs frames up to %@ of “%@”, which has %@. A short source is never padded with silence.': {'fr': "La bobine %@ a besoin des images jusqu'à %@ de « %@ », qui en a %@. Une source trop courte n'est jamais complétée par du silence.", 'de': 'Reel %@ braucht Frames bis %@ von „%@“, das %@ hat. Eine zu kurze Quelle wird nie mit Stille aufgefüllt.', 'nl': 'Reel %@ heeft frames tot %@ van “%@” nodig, dat er %@ heeft. Een te korte bron wordt nooit met stilte aangevuld.', 'es': 'El rollo %@ necesita fotogramas hasta %@ de «%@», que tiene %@. Una fuente corta nunca se rellena con silencio.', 'pt': 'O rolo %@ precisa de quadros até %@ de “%@”, que tem %@. Uma fonte curta nunca é completada com silêncio.', 'it': 'Il rullo %@ richiede fotogrammi fino a %@ di «%@», che ne ha %@. Una sorgente corta non viene mai riempita di silenzio.'},
     "The reels' sound sources use different channel layouts (%@). A composition keeps one layout on every reel (RDD 52 §10.3.1).": {'fr': 'Les sources son des bobines utilisent des configurations de canaux différentes (%@). Une composition garde la même configuration sur toutes les bobines (RDD 52 §10.3.1).', 'de': 'Die Tonquellen der Reels haben unterschiedliche Kanalbelegungen (%@). Eine Komposition behält auf jeder Reel dieselbe Belegung (RDD 52 §10.3.1).', 'nl': 'De geluidsbronnen van de reels gebruiken verschillende kanaalindelingen (%@). Een compositie houdt op elke reel dezelfde indeling (RDD 52 §10.3.1).', 'es': 'Las fuentes de sonido de los rollos usan distribuciones de canales distintas (%@). Una composición mantiene la misma distribución en todos los rollos (RDD 52 §10.3.1).', 'pt': 'As fontes de som dos rolos usam layouts de canais diferentes (%@). Uma composição mantém o mesmo layout em todos os rolos (RDD 52 §10.3.1).', 'it': 'Le sorgenti audio dei rulli usano configurazioni di canali diverse (%@). Una composizione mantiene la stessa configurazione su ogni rullo (RDD 52 §10.3.1).'},
     # Export queue detail (2026-10-04): what the running step is doing.
@@ -4791,6 +4791,217 @@ T.update({
         "es": "Sonido no incluido en este paquete",
         "pt": "Som não incluído neste pacote",
         "it": "Audio non in questo pacchetto",
+    },
+})
+
+# Sound slid under the picture (timeline: ⌥← / ⌥→, ⌘-drag in the SOUND lane, Slip Sound…).
+T.update({
+    "Slip Sound…": {'fr': 'Faire glisser le son…', 'de': 'Ton verschieben…', 'nl': 'Geluid verschuiven…', 'es': 'Desplazar el sonido…', 'pt': 'Deslocar o som…', 'it': 'Sposta l’audio…'},
+    "Slip Sound": {'fr': 'Faire glisser le son', 'de': 'Ton verschieben', 'nl': 'Geluid verschuiven', 'es': 'Desplazar el sonido', 'pt': 'Deslocar o som', 'it': 'Sposta l’audio'},
+    "Slip": {'fr': 'Faire glisser', 'de': 'Verschieben', 'nl': 'Verschuiven', 'es': 'Desplazar', 'pt': 'Deslocar', 'it': 'Sposta'},
+    "Number of frames to move the sound by, under the picture. A positive number is later, a negative one earlier.": {'fr': 'Nombre d’images dont déplacer le son sous l’image. Un nombre positif le retarde, un nombre négatif l’avance.', 'de': 'Anzahl der Bilder, um die der Ton unter dem Bild verschoben wird. Eine positive Zahl bedeutet später, eine negative früher.', 'nl': 'Aantal beelden waarmee het geluid onder het beeld verschuift. Een positief getal is later, een negatief vroeger.', 'es': 'Número de fotogramas que se desplaza el sonido bajo la imagen. Un número positivo lo retrasa, uno negativo lo adelanta.', 'pt': 'Número de fotogramas a deslocar o som sob a imagem. Um número positivo atrasa-o, um negativo adianta-o.', 'it': 'Numero di fotogrammi di cui spostare l’audio sotto l’immagine. Un numero positivo lo ritarda, uno negativo lo anticipa.'},
+    "Type a whole number of frames, such as 3 or -2.": {'fr': 'Saisissez un nombre entier d’images, par exemple 3 ou -2.', 'de': 'Eine ganze Zahl von Bildern eingeben, zum Beispiel 3 oder -2.', 'nl': 'Typ een geheel aantal beelden, bijvoorbeeld 3 of -2.', 'es': 'Escribe un número entero de fotogramas, por ejemplo 3 o -2.', 'pt': 'Escreva um número inteiro de fotogramas, por exemplo 3 ou -2.', 'it': 'Digita un numero intero di fotogrammi, per esempio 3 o -2.'},
+    "Sound %@ frames later.": {'fr': 'Son retardé de %@ images.', 'de': 'Ton %@ Bilder später.', 'nl': 'Geluid %@ beelden later.', 'es': 'Sonido retrasado %@ fotogramas.', 'pt': 'Som atrasado %@ fotogramas.', 'it': 'Audio ritardato di %@ fotogrammi.'},
+    "Sound %@ frames earlier.": {'fr': 'Son avancé de %@ images.', 'de': 'Ton %@ Bilder früher.', 'nl': 'Geluid %@ beelden vroeger.', 'es': 'Sonido adelantado %@ fotogramas.', 'pt': 'Som adiantado %@ fotogramas.', 'it': 'Audio anticipato di %@ fotogrammi.'},
+    "%@ frames were asked for: the sound file holds no more.": {'fr': '%@ images étaient demandées : le fichier son n’en contient pas davantage.', 'de': '%@ Bilder waren verlangt: Die Tondatei enthält nicht mehr.', 'nl': 'Er waren %@ beelden gevraagd: het geluidsbestand bevat er niet meer.', 'es': 'Se pedían %@ fotogramas: el archivo de sonido no contiene más.', 'pt': 'Foram pedidos %@ fotogramas: o ficheiro de som não contém mais.', 'it': 'Erano richiesti %@ fotogrammi: il file audio non ne contiene altri.'},
+    "The reel was cut at the playhead, so that the sound before it stays as it is.": {'fr': 'La bobine a été coupée à la tête de lecture, pour que le son qui précède reste tel quel.', 'de': 'Der Akt wurde am Abspielkopf geschnitten, damit der Ton davor bleibt, wie er ist.', 'nl': 'De akt is op de afspeelkop geknipt, zodat het geluid ervóór blijft zoals het is.', 'es': 'La bobina se ha cortado en el cabezal, para que el sonido anterior quede como está.', 'pt': 'A bobina foi cortada no cursor de reprodução, para que o som anterior fique como está.', 'it': 'Il rullo è stato tagliato alla testina, perché l’audio precedente resti com’è.'},
+    "Still possible: %@ earlier, %@ later.": {'fr': 'Encore possible : %1$@ plus tôt, %2$@ plus tard.', 'de': 'Noch möglich: %1$@ früher, %2$@ später.', 'nl': 'Nog mogelijk: %1$@ vroeger, %2$@ later.', 'es': 'Aún posible: %1$@ antes, %2$@ después.', 'pt': 'Ainda possível: %1$@ antes, %2$@ depois.', 'it': 'Ancora possibile: %1$@ prima, %2$@ dopo.'},
+    "The sound can't come later: its file holds no frame before the point where the reel starts.": {'fr': 'Le son ne peut pas être retardé : son fichier ne contient aucune image avant le début de la bobine.', 'de': 'Der Ton kann nicht später kommen: Seine Datei enthält kein Bild vor dem Beginn des Akts.', 'nl': 'Het geluid kan niet later komen: het bestand bevat geen beeld vóór het begin van de akt.', 'es': 'El sonido no puede retrasarse: su archivo no contiene ningún fotograma antes del inicio de la bobina.', 'pt': 'O som não pode ser atrasado: o seu ficheiro não contém nenhum fotograma antes do início da bobina.', 'it': 'L’audio non può essere ritardato: il suo file non contiene alcun fotogramma prima dell’inizio del rullo.'},
+    "The sound can't come earlier: its file holds no frame after the point where the reel ends.": {'fr': 'Le son ne peut pas être avancé : son fichier ne contient aucune image après la fin de la bobine.', 'de': 'Der Ton kann nicht früher kommen: Seine Datei enthält kein Bild nach dem Ende des Akts.', 'nl': 'Het geluid kan niet vroeger komen: het bestand bevat geen beeld na het einde van de akt.', 'es': 'El sonido no puede adelantarse: su archivo no contiene ningún fotograma después del final de la bobina.', 'pt': 'O som não pode ser adiantado: o seu ficheiro não contém nenhum fotograma depois do fim da bobina.', 'it': 'L’audio non può essere anticipato: il suo file non contiene alcun fotogramma dopo la fine del rullo.'},
+    "There is no sound to slide here.": {'fr': 'Il n’y a pas de son à faire glisser ici.', 'de': 'Hier gibt es keinen Ton zum Verschieben.', 'nl': 'Er is hier geen geluid om te verschuiven.', 'es': 'Aquí no hay sonido que desplazar.', 'pt': 'Não há som para deslocar aqui.', 'it': 'Qui non c’è audio da spostare.'},
+    "Drag to slide the sound under the picture": {'fr': 'Faites glisser pour déplacer le son sous l’image', 'de': 'Ziehen, um den Ton unter dem Bild zu verschieben', 'nl': 'Sleep om het geluid onder het beeld te verschuiven', 'es': 'Arrastra para desplazar el sonido bajo la imagen', 'pt': 'Arraste para deslocar o som sob a imagem', 'it': 'Trascina per spostare l’audio sotto l’immagine'},
+})
+
+# Quit while an export is running or waiting (ExportQuitQuestion).
+T.update({
+    "An export is still running. Quit anyway?": {'fr': 'Un export est encore en cours. Quitter quand même ?', 'de': 'Ein Export läuft noch. Trotzdem beenden?', 'nl': 'Er loopt nog een export. Toch stoppen?', 'es': 'Aún hay una exportación en curso. ¿Salir de todos modos?', 'pt': 'Ainda há uma exportação em curso. Sair mesmo assim?', 'it': 'Un’esportazione è ancora in corso. Uscire comunque?'},
+    "Exports are still waiting. Quit anyway?": {'fr': 'Des exports sont encore en attente. Quitter quand même ?', 'de': 'Es warten noch Exporte. Trotzdem beenden?', 'nl': 'Er wachten nog exports. Toch stoppen?', 'es': 'Aún hay exportaciones en espera. ¿Salir de todos modos?', 'pt': 'Ainda há exportações em espera. Sair mesmo assim?', 'it': 'Ci sono ancora esportazioni in attesa. Uscire comunque?'},
+    "Exports waiting in the queue: %@. If you quit, they are not written.": {'fr': 'Exports en attente dans la file : %@. Si vous quittez, ils ne sont pas écrits.', 'de': 'Wartende Exporte in der Warteschlange: %@. Beim Beenden werden sie nicht geschrieben.', 'nl': 'Exports in de wachtrij: %@. Als je stopt, worden ze niet geschreven.', 'es': 'Exportaciones en espera en la cola: %@. Si sales, no se escriben.', 'pt': 'Exportações em espera na fila: %@. Se sair, não são escritas.', 'it': 'Esportazioni in attesa nella coda: %@. Se esci, non vengono scritte.'},
+    "“%@” is not finished. If you quit, it stops and has to be exported again from the start.": {'fr': '« %@ » n’est pas terminé. Si vous quittez, l’export s’arrête et doit être refait depuis le début.', 'de': '„%@“ ist nicht fertig. Beim Beenden wird der Export abgebrochen und muss von Anfang an neu gestartet werden.', 'nl': '“%@” is niet klaar. Als je stopt, wordt de export afgebroken en moet die vanaf het begin opnieuw.', 'es': '«%@» no ha terminado. Si sales, la exportación se detiene y hay que repetirla desde el principio.', 'pt': '“%@” não terminou. Se sair, a exportação é interrompida e tem de ser repetida desde o início.', 'it': '«%@» non è terminato. Se esci, l’esportazione si interrompe e va rifatta dall’inizio.'},
+    "Exports waiting behind it: %@.": {'fr': 'Exports en attente derrière : %@.', 'de': 'Dahinter wartende Exporte: %@.', 'nl': 'Exports die erachter wachten: %@.', 'es': 'Exportaciones en espera detrás: %@.', 'pt': 'Exportações em espera a seguir: %@.', 'it': 'Esportazioni in attesa dopo questa: %@.'},
+    "Keep Exporting": {'fr': 'Continuer l’export', 'de': 'Weiter exportieren', 'nl': 'Doorgaan met exporteren', 'es': 'Seguir exportando', 'pt': 'Continuar a exportar', 'it': 'Continua a esportare'},
+    "Quit": {'fr': 'Quitter', 'de': 'Beenden', 'nl': 'Stop', 'es': 'Salir', 'pt': 'Sair', 'it': 'Esci'},
+})
+
+# A conformed video beside its own sound, refused before the export (DCPConformedSound).
+T.update({
+    "Reel %@: “%@” is conformed from %@ to %@ fps, so its picture plays %@ faster, and the sound on this reel is that video's own, which keeps its speed. On this reel they are up to %@ s apart. Set the video to Resample, or use a sound made for %@ fps.": {
+        'fr': 'Bobine %1$@ : « %2$@ » est conformée de %3$@ à %4$@ ips, son image est donc lue %5$@ plus vite, et le son de cette bobine est celui de cette même vidéo, qui garde sa vitesse. Sur cette bobine, l’écart atteint %6$@ s. Passez la vidéo en « Rééchantillonner », ou utilisez un son fait pour %7$@ ips.',
+        'de': 'Akt %1$@: „%2$@“ wird von %3$@ auf %4$@ fps konformiert, das Bild läuft also %5$@ schneller, und der Ton dieses Akts ist der eigene Ton dieses Videos, der sein Tempo behält. In diesem Akt liegen sie bis zu %6$@ s auseinander. Das Video auf „Neu abtasten“ stellen oder einen Ton verwenden, der für %7$@ fps gemacht wurde.',
+        'nl': 'Akt %1$@: “%2$@” wordt geconformeerd van %3$@ naar %4$@ fps, waardoor het beeld %5$@ sneller loopt, en het geluid in deze akt is dat van de video zelf, dat zijn snelheid houdt. In deze akt liggen ze tot %6$@ s uit elkaar. Zet de video op Hersamplen, of gebruik geluid dat voor %7$@ fps is gemaakt.',
+        'es': 'Bobina %1$@: «%2$@» se conforma de %3$@ a %4$@ fps, por lo que su imagen se reproduce un %5$@ más rápido, y el sonido de esta bobina es el del propio vídeo, que conserva su velocidad. En esta bobina la diferencia llega a %6$@ s. Pon el vídeo en Remuestrear o usa un sonido hecho para %7$@ fps.',
+        'pt': 'Bobina %1$@: “%2$@” é conformado de %3$@ para %4$@ fps, pelo que a imagem é reproduzida %5$@ mais depressa, e o som desta bobina é o do próprio vídeo, que mantém a sua velocidade. Nesta bobina a diferença chega a %6$@ s. Defina o vídeo como Reamostrar ou use um som feito para %7$@ fps.',
+        'it': 'Rullo %1$@: «%2$@» è conformato da %3$@ a %4$@ fps, quindi l’immagine viene riprodotta %5$@ più velocemente, e il suono di questo rullo è quello del video stesso, che mantiene la sua velocità. In questo rullo la differenza arriva a %6$@ s. Imposta il video su Ricampiona oppure usa un suono fatto per %7$@ fps.',
+    },
+    "Reel %@: “%@” is conformed from %@ to %@ fps, so its picture plays %@ slower, and the sound on this reel is that video's own, which keeps its speed. On this reel they are up to %@ s apart. Set the video to Resample, or use a sound made for %@ fps.": {
+        'fr': 'Bobine %1$@ : « %2$@ » est conformée de %3$@ à %4$@ ips, son image est donc lue %5$@ plus lentement, et le son de cette bobine est celui de cette même vidéo, qui garde sa vitesse. Sur cette bobine, l’écart atteint %6$@ s. Passez la vidéo en « Rééchantillonner », ou utilisez un son fait pour %7$@ ips.',
+        'de': 'Akt %1$@: „%2$@“ wird von %3$@ auf %4$@ fps konformiert, das Bild läuft also %5$@ langsamer, und der Ton dieses Akts ist der eigene Ton dieses Videos, der sein Tempo behält. In diesem Akt liegen sie bis zu %6$@ s auseinander. Das Video auf „Neu abtasten“ stellen oder einen Ton verwenden, der für %7$@ fps gemacht wurde.',
+        'nl': 'Akt %1$@: “%2$@” wordt geconformeerd van %3$@ naar %4$@ fps, waardoor het beeld %5$@ trager loopt, en het geluid in deze akt is dat van de video zelf, dat zijn snelheid houdt. In deze akt liggen ze tot %6$@ s uit elkaar. Zet de video op Hersamplen, of gebruik geluid dat voor %7$@ fps is gemaakt.',
+        'es': 'Bobina %1$@: «%2$@» se conforma de %3$@ a %4$@ fps, por lo que su imagen se reproduce un %5$@ más lento, y el sonido de esta bobina es el del propio vídeo, que conserva su velocidad. En esta bobina la diferencia llega a %6$@ s. Pon el vídeo en Remuestrear o usa un sonido hecho para %7$@ fps.',
+        'pt': 'Bobina %1$@: “%2$@” é conformado de %3$@ para %4$@ fps, pelo que a imagem é reproduzida %5$@ mais devagar, e o som desta bobina é o do próprio vídeo, que mantém a sua velocidade. Nesta bobina a diferença chega a %6$@ s. Defina o vídeo como Reamostrar ou use um som feito para %7$@ fps.',
+        'it': 'Rullo %1$@: «%2$@» è conformato da %3$@ a %4$@ fps, quindi l’immagine viene riprodotta %5$@ più lentamente, e il suono di questo rullo è quello del video stesso, che mantiene la sua velocità. In questo rullo la differenza arriva a %6$@ s. Imposta il video su Ricampiona oppure usa un suono fatto per %7$@ fps.',
+    },
+})
+
+# A CPL on other picture or sound than the first CPL's, refused before the export (DCPSharedEssence):
+# who, what differs, why and the way out.
+T.update({
+    "“%@” does not play the picture and sound of “%@”, the first CPL of this project.": {
+        'fr': '« %1$@ » ne joue pas l’image et le son de « %2$@ », le premier CPL de ce projet.',
+        'de': '„%1$@“ spielt nicht Bild und Ton von „%2$@“, der ersten CPL dieses Projekts.',
+        'nl': '“%1$@” speelt niet het beeld en geluid van “%2$@”, de eerste CPL van dit project.',
+        'es': '«%1$@» no reproduce la imagen y el sonido de «%2$@», el primer CPL de este proyecto.',
+        'pt': '“%1$@” não reproduz a imagem e o som de “%2$@”, o primeiro CPL deste projeto.',
+        'it': '«%1$@» non riproduce l’immagine e il suono di «%2$@», il primo CPL di questo progetto.',
+    },
+    "A package is written with the first CPL's picture and sound under every CPL, so this one would not come out as it was built. To export it, give it a project of its own, or make it the first CPL and untick or remove the others.": {
+        'fr': 'Un paquet est écrit avec l’image et le son du premier CPL sous chaque CPL : celui-ci ne sortirait donc pas tel qu’il a été monté. Pour l’exporter, donnez-lui son propre projet, ou mettez-le en premier et décochez ou retirez les autres.',
+        'de': 'Ein Paket wird unter jeder CPL mit Bild und Ton der ersten CPL geschrieben, diese käme also nicht so heraus, wie sie gebaut wurde. Um sie zu exportieren, ihr ein eigenes Projekt geben oder sie an die erste Stelle setzen und die anderen abwählen oder entfernen.',
+        'nl': 'Een pakket wordt onder elke CPL geschreven met het beeld en geluid van de eerste CPL, dus deze zou er niet uitkomen zoals ze is opgebouwd. Geef ze een eigen project om ze te exporteren, of zet ze vooraan en vink de andere uit of verwijder ze.',
+        'es': 'Un paquete se escribe con la imagen y el sonido del primer CPL bajo cada CPL, así que este no saldría tal como se montó. Para exportarlo, dale un proyecto propio, o ponlo en primer lugar y desmarca o quita los demás.',
+        'pt': 'Um pacote é escrito com a imagem e o som do primeiro CPL sob cada CPL, pelo que este não sairia tal como foi montado. Para o exportar, dê-lhe um projeto próprio, ou coloque-o em primeiro lugar e desmarque ou remova os outros.',
+        'it': 'Un pacchetto viene scritto con l’immagine e il suono del primo CPL sotto ogni CPL, quindi questo non uscirebbe come è stato montato. Per esportarlo, dagli un progetto tutto suo, oppure mettilo al primo posto e deseleziona o rimuovi gli altri.',
+    },
+    "Its edit rate is %@, and the first CPL's is %@.": {
+        'fr': 'Son edit rate est %1$@, celui du premier CPL %2$@.',
+        'de': 'Ihre Edit Rate ist %1$@, die der ersten CPL %2$@.',
+        'nl': 'De edit rate ervan is %1$@, die van de eerste CPL %2$@.',
+        'es': 'Su edit rate es %1$@, el del primer CPL %2$@.',
+        'pt': 'O seu edit rate é %1$@, o do primeiro CPL %2$@.',
+        'it': 'Il suo edit rate è %1$@, quello del primo CPL %2$@.',
+    },
+    "It has another number of reels: %@, where the first CPL has %@.": {
+        'fr': 'Il n’a pas le même nombre de bobines : %1$@, là où le premier CPL en a %2$@.',
+        'de': 'Sie hat eine andere Anzahl Akte: %1$@, die erste CPL hat %2$@.',
+        'nl': 'Ze heeft een ander aantal akten: %1$@, waar de eerste CPL er %2$@ heeft.',
+        'es': 'No tiene el mismo número de bobinas: %1$@, donde el primer CPL tiene %2$@.',
+        'pt': 'Não tem o mesmo número de bobinas: %1$@, onde o primeiro CPL tem %2$@.',
+        'it': 'Non ha lo stesso numero di rulli: %1$@, dove il primo CPL ne ha %2$@.',
+    },
+    "On reel %@, its picture is not the first CPL's.": {
+        'fr': 'Sur la bobine %@, son image n’est pas celle du premier CPL.',
+        'de': 'In Akt %@ ist ihr Bild nicht das der ersten CPL.',
+        'nl': 'In akt %@ is het beeld niet dat van de eerste CPL.',
+        'es': 'En la bobina %@, su imagen no es la del primer CPL.',
+        'pt': 'Na bobina %@, a sua imagem não é a do primeiro CPL.',
+        'it': 'Nel rullo %@, la sua immagine non è quella del primo CPL.',
+    },
+    "On reel %@, its sound is not the first CPL's.": {
+        'fr': 'Sur la bobine %@, son son n’est pas celui du premier CPL.',
+        'de': 'In Akt %@ ist ihr Ton nicht der der ersten CPL.',
+        'nl': 'In akt %@ is het geluid niet dat van de eerste CPL.',
+        'es': 'En la bobina %@, su sonido no es el del primer CPL.',
+        'pt': 'Na bobina %@, o seu som não é o do primeiro CPL.',
+        'it': 'Nel rullo %@, il suo suono non è quello del primo CPL.',
+    },
+    "On reel %@, its picture starts at frame %@, and the first CPL's at frame %@.": {
+        'fr': 'Sur la bobine %1$@, son image commence à l’image %2$@, celle du premier CPL à l’image %3$@.',
+        'de': 'In Akt %1$@ beginnt ihr Bild bei Bild %2$@, das der ersten CPL bei Bild %3$@.',
+        'nl': 'In akt %1$@ begint het beeld bij beeld %2$@, dat van de eerste CPL bij beeld %3$@.',
+        'es': 'En la bobina %1$@, su imagen empieza en el fotograma %2$@, la del primer CPL en el fotograma %3$@.',
+        'pt': 'Na bobina %1$@, a sua imagem começa no fotograma %2$@, a do primeiro CPL no fotograma %3$@.',
+        'it': 'Nel rullo %1$@, la sua immagine inizia al fotogramma %2$@, quella del primo CPL al fotogramma %3$@.',
+    },
+    "On reel %@, its sound starts at frame %@, and the first CPL's at frame %@.": {
+        'fr': 'Sur la bobine %1$@, son son commence à l’image %2$@, celui du premier CPL à l’image %3$@.',
+        'de': 'In Akt %1$@ beginnt ihr Ton bei Bild %2$@, der der ersten CPL bei Bild %3$@.',
+        'nl': 'In akt %1$@ begint het geluid bij beeld %2$@, dat van de eerste CPL bij beeld %3$@.',
+        'es': 'En la bobina %1$@, su sonido empieza en el fotograma %2$@, el del primer CPL en el fotograma %3$@.',
+        'pt': 'Na bobina %1$@, o seu som começa no fotograma %2$@, o do primeiro CPL no fotograma %3$@.',
+        'it': 'Nel rullo %1$@, il suo suono inizia al fotogramma %2$@, quello del primo CPL al fotogramma %3$@.',
+    },
+    "On reel %@, its picture has another length, in frames: %@, where the first CPL's has %@.": {
+        'fr': 'Sur la bobine %1$@, son image n’a pas la même longueur, en images : %2$@, là où celle du premier CPL en a %3$@.',
+        'de': 'In Akt %1$@ hat ihr Bild eine andere Länge, in Bildern: %2$@, das der ersten CPL hat %3$@.',
+        'nl': 'In akt %1$@ heeft het beeld een andere lengte, in beelden: %2$@, waar dat van de eerste CPL er %3$@ heeft.',
+        'es': 'En la bobina %1$@, su imagen no tiene la misma duración, en fotogramas: %2$@, donde la del primer CPL tiene %3$@.',
+        'pt': 'Na bobina %1$@, a sua imagem não tem a mesma duração, em fotogramas: %2$@, onde a do primeiro CPL tem %3$@.',
+        'it': 'Nel rullo %1$@, la sua immagine non ha la stessa durata, in fotogrammi: %2$@, dove quella del primo CPL ne ha %3$@.',
+    },
+    "On reel %@, its sound has another length, in frames: %@, where the first CPL's has %@.": {
+        'fr': 'Sur la bobine %1$@, son son n’a pas la même longueur, en images : %2$@, là où celui du premier CPL en a %3$@.',
+        'de': 'In Akt %1$@ hat ihr Ton eine andere Länge, in Bildern: %2$@, der der ersten CPL hat %3$@.',
+        'nl': 'In akt %1$@ heeft het geluid een andere lengte, in beelden: %2$@, waar dat van de eerste CPL er %3$@ heeft.',
+        'es': 'En la bobina %1$@, su sonido no tiene la misma duración, en fotogramas: %2$@, donde el del primer CPL tiene %3$@.',
+        'pt': 'Na bobina %1$@, o seu som não tem a mesma duração, em fotogramas: %2$@, onde o do primeiro CPL tem %3$@.',
+        'it': 'Nel rullo %1$@, il suo suono non ha la stessa durata, in fotogrammi: %2$@, dove quello del primo CPL ne ha %3$@.',
+    },
+})
+
+# 2026-12-30: a QC that waits its turn, linked files looked at before
+# the export, two CPLs without a subtitle, a slip of one frame.
+T.update({
+    "No rate chosen: a 2K picture is encoded at %lld Mb/s, a 4K picture at %lld Mb/s. A rate set here is used for every picture.": {
+        'fr': "Aucun débit choisi : une image 2K est encodée à %lld Mb/s, une image 4K à %lld Mb/s. Un débit réglé ici vaut pour toutes les images.",
+        'de': 'Keine Rate gewählt: Ein 2K-Bild wird mit %lld Mb/s kodiert, ein 4K-Bild mit %lld Mb/s. Eine hier eingestellte Rate gilt für jedes Bild.',
+        'nl': 'Geen snelheid gekozen: een 2K-beeld wordt gecodeerd met %lld Mb/s, een 4K-beeld met %lld Mb/s. Een hier ingestelde snelheid geldt voor elk beeld.',
+        'es': 'Ninguna tasa elegida: una imagen 2K se codifica a %lld Mb/s y una imagen 4K a %lld Mb/s. Una tasa fijada aquí vale para todas las imágenes.',
+        'pt': 'Nenhuma taxa escolhida: uma imagem 2K é codificada a %lld Mb/s, uma imagem 4K a %lld Mb/s. Uma taxa definida aqui vale para todas as imagens.',
+        'it': "Nessuna velocità scelta: un'immagine 2K è codificata a %lld Mb/s, un'immagine 4K a %lld Mb/s. Una velocità impostata qui vale per tutte le immagini.",
+    },
+    "Waiting to be checked": {
+        'fr': 'En attente de contrôle',
+        'de': 'Wartet auf die Prüfung',
+        'nl': 'Wacht op controle',
+        'es': 'A la espera de control',
+        'pt': 'A aguardar verificação',
+        'it': 'In attesa di controllo',
+    },
+    "Check Now": {
+        'fr': 'Contrôler maintenant',
+        'de': 'Jetzt prüfen',
+        'nl': 'Nu controleren',
+        'es': 'Controlar ahora',
+        'pt': 'Verificar agora',
+        'it': 'Controlla ora',
+    },
+    "Reel %@'s picture names a source that is no longer in the project.": {
+        'fr': "L'image de la bobine %@ désigne une source qui n'est plus dans le projet.",
+        'de': 'Das Bild von Reel %@ verweist auf eine Quelle, die nicht mehr im Projekt ist.',
+        'nl': 'Het beeld van reel %@ verwijst naar een bron die niet meer in het project staat.',
+        'es': 'La imagen del rollo %@ remite a una fuente que ya no está en el proyecto.',
+        'pt': 'A imagem do rolo %@ indica uma fonte que já não está no projeto.',
+        'it': "L'immagine del rullo %@ indica una sorgente che non è più nel progetto.",
+    },
+    "Checked next: %@": {
+        'fr': 'Contrôlé ensuite : %@',
+        'de': 'Als Nächstes geprüft: %@',
+        'nl': 'Hierna gecontroleerd: %@',
+        'es': 'Se controla a continuación: %@',
+        'pt': 'Verificado a seguir: %@',
+        'it': 'Controllato subito dopo: %@',
+    },
+    "Reel %@'s picture “%@” cannot be read as a video.": {
+        'fr': "Bobine %@ : l'image « %@ » ne peut pas être lue comme une vidéo.",
+        'de': 'Reel %@: Das Bild „%@“ lässt sich nicht als Video lesen.',
+        'nl': 'Reel %@: het beeld “%@” kan niet als video worden gelezen.',
+        'es': 'Rollo %@: la imagen «%@» no se puede leer como vídeo.',
+        'pt': 'Rolo %@: a imagem “%@” não pode ser lida como vídeo.',
+        'it': "Rullo %@: l'immagine «%@» non può essere letta come video.",
+    },
+    "Reel %@'s sound is read from “%@”, which is not on disk any more or cannot be read.": {
+        'fr': "Bobine %@ : le son est lu depuis « %@ », qui n'est plus sur le disque ou ne peut pas être lu.",
+        'de': 'Reel %@: Der Ton wird aus „%@“ gelesen; diese Datei ist nicht mehr auf dem Datenträger oder lässt sich nicht lesen.',
+        'nl': 'Reel %@: het geluid wordt gelezen uit “%@”, dat niet meer op schijf staat of niet kan worden gelezen.',
+        'es': 'Rollo %@: el sonido se lee de «%@», que ya no está en el disco o no se puede leer.',
+        'pt': 'Rolo %@: o som é lido de “%@”, que já não está no disco ou não pode ser lido.',
+        'it': 'Rullo %@: il suono viene letto da «%@», che non è più sul disco o non può essere letto.',
+    },
+    "CPL %lld and CPL %lld have identical content (the same picture and sound, and no subtitle) — modify one before exporting.": {
+        'fr': "Les CPL %1$lld et %2$lld ont un contenu identique (la même image, le même son et aucun sous-titre) — modifiez-en une avant l'export.",
+        'de': 'CPL %1$lld und CPL %2$lld haben identischen Inhalt (dasselbe Bild, derselbe Ton und kein Untertitel) — ändern Sie eine davon vor dem Export.',
+        'nl': 'CPL %1$lld en CPL %2$lld hebben identieke inhoud (hetzelfde beeld en geluid, en geen ondertiteling) — wijzig er een vóór de export.',
+        'es': 'Las CPL %1$lld y %2$lld tienen contenido idéntico (la misma imagen y el mismo sonido, sin subtítulos) — modifique una antes de exportar.',
+        'pt': 'As CPL %1$lld e %2$lld têm conteúdo idêntico (a mesma imagem e o mesmo som, sem legendas) — modifique uma antes de exportar.',
+        'it': "Le CPL %1$lld e %2$lld hanno contenuto identico (la stessa immagine e lo stesso suono, senza sottotitoli) — modificarne una prima dell'esportazione.",
+    },
+    "Sound 1 frame later.": {
+        'fr': 'Son retardé de 1 image.', 'de': 'Ton 1 Bild später.', 'nl': 'Geluid 1 beeld later.',
+        'es': 'Sonido retrasado 1 fotograma.', 'pt': 'Som atrasado 1 fotograma.', 'it': 'Audio ritardato di 1 fotogramma.',
+    },
+    "Sound 1 frame earlier.": {
+        'fr': 'Son avancé de 1 image.', 'de': 'Ton 1 Bild früher.', 'nl': 'Geluid 1 beeld vroeger.',
+        'es': 'Sonido adelantado 1 fotograma.', 'pt': 'Som adiantado 1 fotograma.', 'it': 'Audio anticipato di 1 fotogramma.',
     },
 })
 

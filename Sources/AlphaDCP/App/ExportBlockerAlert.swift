@@ -57,16 +57,24 @@ enum ExportBlockerAlert {
     /// every reel Duration in that CPL counts units the essence does not have,
     /// so "export anyway" could only produce a package that is wrong in a way
     /// no projector will forgive.
+    ///
+    /// `advice` is what to do about it, said once under the reasons. Only a
+    /// rate mismatch has one of its own (`rewrapAdvice`): it used to be added
+    /// to every refusal, and "re-wrap the asset" under "an InterOp package
+    /// cannot be encrypted" answered a question nobody had asked.
     @MainActor
-    static func refuse(_ reasons: [String]) {
+    static func refuse(_ reasons: [String], advice: String? = nil) {
         guard !reasons.isEmpty else { return }
         let alert = NSAlert()
         alert.alertStyle = .critical
         alert.messageText = String(localized: "This package cannot be exported.")
-        alert.informativeText = reasons.joined(separator: "\n\n")
-            + "\n\n"
-            + String(localized: "Re-wrap the asset at the composition's rate, or change the composition to match it.")
+        alert.informativeText = (reasons + [advice].compactMap { $0 }).joined(separator: "\n\n")
         alert.addButton(withTitle: String(localized: "OK"))
         alert.runModal()
+    }
+
+    /// What to do about essence wrapped at a rate the CPL does not state.
+    static var rewrapAdvice: String {
+        String(localized: "Re-wrap the asset at the composition's rate, or change the composition to match it.")
     }
 }

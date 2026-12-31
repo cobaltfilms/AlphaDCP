@@ -595,6 +595,8 @@ extension AlphaDCPModel {
                 isDirty = true
                 show(String(localized: "Project upgraded from an earlier AlphaDCP — see Migration notes."), duration: 10)
             }
+            // Last, so that what it has to say (a locked CPL) is not dismissed.
+            showOpenedProject()
         } catch {
             warn(error.localizedDescription, duration: 8)
         }
@@ -635,6 +637,7 @@ extension AlphaDCPModel {
         if result.warnings.isEmpty {
             show(String(localized: "Imported \(result.project.subtitleSources.count) subtitle track(s)."))
         }
+        showOpenedProject()
     }
 
     /// Unpack with `ditto`, matching how AlphaSub writes these archives.

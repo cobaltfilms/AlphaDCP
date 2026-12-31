@@ -333,6 +333,64 @@ enum ExportPanelSection: CaseIterable, Hashable {
     }
 }
 
+/// The data-rate field of the export window.
+///
+/// A number field cannot tell a value that was typed from a value left as it
+/// stood, and here the difference counts: before any rate is chosen the
+/// field shows a default, and writing that down would make an edited project
+/// of one nobody touched. So the field keeps its own text. A number typed
+/// in it is chosen at once — the Export button does not take the cursor out
+/// of a field, and a rate that showed without being the one exported would
+/// be worse than no field. Typing the value that was showing chooses it too:
+/// the keystrokes pass through other numbers on the way. Passing through
+/// the field changes no text and chooses nothing.
+struct PictureBitRateField: View {
+    @ObservedObject var document: AlphaDCPDocument
+    @State private var text = ""
+    @FocusState private var focused: Bool
+
+    var body: some View {
+        TextField(String(localized: "Picture data rate"), text: $text)
+            .labelsHidden()
+            .multilineTextAlignment(.trailing)
+            .frame(width: 48)
+            .focused($focused)
+            .onAppear { showTheRate() }
+            .onChange(of: document.pictureBitRateMbps) { shown in
+                // The slider, Reset to Default, another project, or a typed
+                // number held at DCI's ceiling. "05" stays as typed while
+                // it means the rate on show.
+                if Self.number(in: text) != shown { text = String(shown) }
+            }
+            .onChange(of: text) { newText in
+                guard let rate = Self.rateTyped(newText, whileShowing: document.pictureBitRateMbps)
+                else { return }
+                document.choosePictureBitRate(rate)
+            }
+            .onChange(of: focused) { isFocused in
+                if !isFocused { showTheRate() }
+            }
+            .onSubmit { showTheRate() }
+    }
+
+    static func number(in text: String) -> Int? {
+        Int(text.trimmingCharacters(in: .whitespaces))
+    }
+
+    /// The rate a text in the field asks for, or nil when it asks for none:
+    /// no number, a number below 1, or the rate on show — which is also
+    /// every text this view writes into the field itself.
+    static func rateTyped(_ text: String, whileShowing shown: Int) -> Int? {
+        guard let value = number(in: text), value >= 1, value != shown else { return nil }
+        return value
+    }
+
+    /// Back to the rate in force: an emptied field, letters, "05".
+    private func showTheRate() {
+        text = String(document.pictureBitRateMbps)
+    }
+}
+
 struct DCPAuthoringPanel: View {
     @ObservedObject var document: AlphaDCPDocument
     /// Opens the KDM generator's own scene — see `AlphaDCPApp.kdmWindowID`.
@@ -384,6 +442,8 @@ struct DCPAuthoringPanel: View {
     /// every package written before this control existed behaved.
     @State private var subtitleExportSettings: DCPSubtitleExportSettings?
     @State private var lastResult: String?
+    /// The package the "Queued" line is about, until its job has finished.
+    @State private var queuedOutput: URL?
     @State private var lastWarnings: [String] = []
     @State private var errorMessage: String?
     @AppStorage("dcpAutoProxy") private var autoProxy = true
@@ -680,19 +740,30 @@ struct DCPAuthoringPanel: View {
                 HStack(spacing: 8) {
                     Slider(value: mbps, in: 1...Double(DCPPackagingOptions.maximumPictureBitRateMbps), step: 1)
                         .frame(minWidth: 140)
-                    TextField(String(localized: "Picture data rate"),
-                              value: Binding(get: { document.pictureBitRateMbps },
-                                             set: { document.pictureBitRateMbps = $0 }),
-                              format: .number)
-                        .labelsHidden()
-                        .multilineTextAlignment(.trailing)
-                        .frame(width: 48)
+                    PictureBitRateField(document: document)
                     Text(verbatim: "Mb/s")
                         .foregroundStyle(.secondary)
                 }
             }
             Text("Pictures made from linked videos are encoded at this rate when the DCP is exported. DCI allows up to 250 Mb/s; a lower rate makes a smaller package at some cost in detail.")
                 .font(.caption).foregroundStyle(.secondary)
+            if document.store.project.pictureBitRateIsTheContainersDefault {
+                // The slider has one value and a project can hold pictures
+                // of both containers: the rule is said, not left to it.
+                // `Int(…)` so that the localisation checker reads the two
+                // values as the integers they are (`%lld`, as Swift keys them).
+                Text("No rate chosen: a 2K picture is encoded at \(Int(DCPPackagingOptions.defaultPictureBitRateMbps(for: .k2))) Mb/s, a 4K picture at \(Int(DCPPackagingOptions.defaultPictureBitRateMbps(for: .k4))) Mb/s. A rate set here is used for every picture.")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+            if document.pictureBitRateIsChosen {
+                // The way back to "no rate chosen": without it a slider
+                // touched once kept its rate for good.
+                HStack {
+                    Spacer()
+                    Button(String(localized: "Reset to Default")) { document.resetPictureBitRate() }
+                        .controlSize(.small)
+                }
+            }
         }
     }
 
@@ -1058,6 +1129,11 @@ struct DCPAuthoringPanel: View {
         if compositionDrivenSubtitles && exportedCompositions.isEmpty {
             return String(localized: "Every CPL is unticked — tick at least one to export.")
         }
+        // Before the names: a CPL that cannot be written as it was built is
+        // not worth naming first.
+        if let foreign = foreignEssenceReasons.first {
+            return foreign
+        }
         // A CPL is written under its own name, and a label is not one; a
         // name that contradicts this export is not written either
         // (`ExportNameCheck`).
@@ -1085,6 +1161,36 @@ struct DCPAuthoringPanel: View {
     private var exportsCompositions: Bool {
         compositionDrivenSubtitles
             || (selectedTrackIndices.isEmpty && document.dcpComposition != nil)
+    }
+
+    /// The CPLs this export concerns that do not play the first CPL's
+    /// picture and sound, one message each. The writer takes ONE picture and
+    /// ONE sound — the first CPL's — and writes every CPL over them, so such
+    /// a CPL came out with another film's essence, or with none
+    /// (`DCPSharedEssence`).
+    ///
+    /// An export from ticked subtitle tracks writes each track over that same
+    /// picture and sound, so there it is asked of the CPL each ticked track
+    /// belongs to: a track of the second CPL of an imported package is that
+    /// CPL's subtitle, and it was written under the first CPL's film.
+    private var foreignEssenceReasons: [String] {
+        guard let first = document.dcpComposition else { return [] }
+        let project = document.store.project
+        let tracks = document.subtitleDocument.tracks
+        // The ticks that still count, as `prepareExport` reads them.
+        let offered = Set(offeredTrackIndices)
+        let ticked = selectedTrackIndices.sorted().filter {
+            tracks.indices.contains($0) && offered.contains($0)
+        }
+        let concerned: [DCPComposition]
+        if compositionDrivenSubtitles || ticked.isEmpty {
+            concerned = exportedCompositions
+        } else {
+            let owners = Set(ticked.flatMap { ExportWindowRequests.owners(of: tracks[$0].id, in: project) })
+            concerned = project.compositions.filter { owners.contains($0.uuid) }
+        }
+        return DCPSharedEssence.mismatches(in: concerned, against: first, project: project)
+            .map(\.message)
     }
 
     /// A duplicated CPL is a working convenience, not a deliverable: two
@@ -1118,6 +1224,13 @@ struct DCPAuthoringPanel: View {
         for (i, comp) in comps.enumerated() {
             let sig = signature(comp)
             if let first = seenSignatures[sig] {
+                // CPLs exported together share their picture and sound
+                // (`DCPSharedEssence`), so two without a subtitle are the
+                // same CPL twice — and the sentence must not speak of a
+                // subtitle neither of them has.
+                if comp.reels.allSatisfy({ $0.subtitle == nil }) {
+                    return String(localized: "CPL \(first + 1) and CPL \(i + 1) have identical content (the same picture and sound, and no subtitle) — modify one before exporting.")
+                }
                 return String(localized: "CPL \(first + 1) and CPL \(i + 1) have identical content (the same subtitle on every reel) — modify one before exporting.")
             }
             seenSignatures[sig] = i
@@ -1911,7 +2024,7 @@ struct DCPAuthoringPanel: View {
                 .help(!keyCheck.isChecking ? "" : String(localized: "The folders chosen for the content keys are checked before the export is queued. Click to stop: nothing is queued."))
             }
 
-            if let lastResult {
+            if let lastResult = shownResult {
                 Label(lastResult, systemImage: "checkmark.circle.fill")
                     .foregroundStyle(.green).font(.caption)
             }
@@ -1936,7 +2049,8 @@ struct DCPAuthoringPanel: View {
                 if let imported = document.importedPackageURL {
                     Button {
                         qc.start(packageURL: imported, deep: deepAnalysis,
-                                 sessionKeys: document.sourceContentKeysByID)
+                                 sessionKeys: document.sourceContentKeysByID,
+                                 owner: document.store.project.id)
                     } label: {
                         Label(String(localized: "Validate \u{201C}\(imported.lastPathComponent)\u{201D}"),
                               systemImage: "checkmark.seal")
@@ -1973,6 +2087,23 @@ struct DCPAuthoringPanel: View {
             case .idle:
                 EmptyView()
             }
+            QCWaitingLine(session: qc)
+        }
+    }
+
+    /// `lastResult`, unless it is the "Queued" line of a job that has since
+    /// failed or been cancelled: the line stayed, in green with a tick,
+    /// under a queue row saying the export had failed. A job cleared from
+    /// the queue is no longer "in the render queue on the right" either.
+    private var shownResult: String? {
+        guard let lastResult else { return nil }
+        guard let queued = queuedOutput else { return lastResult }
+        guard let job = model.jobs.last(where: { DCPJobQueue.samePackage($0.outputURL, queued) }) else {
+            return nil
+        }
+        switch job.state {
+        case .failed, .cancelled: return nil
+        case .waiting, .running, .cancelling, .finished: return lastResult
         }
     }
 
@@ -1989,17 +2120,18 @@ struct DCPAuthoringPanel: View {
     /// written beside it, so nothing is asked. Its verdict goes on the queue
     /// row too — the section is below the fold of a long form, and on its own
     /// it made a validation that ran look like one that never did.
-    private func runQC(on packageURL: URL) {
+    private func runQC(on packageURL: URL, projectID: UUID?) {
+        // With a check already running this one waits its turn, and its
+        // queue row says so (`DCPQCSession.startAfterExport`).
         let model = model
-        let started = qc.startAfterExport(packageURL: packageURL, deep: deepAnalysis,
-                                          sessionKeys: document.sourceContentKeysByID,
-                                          record: { model.setQC($0, forPackageAt: packageURL) }) { report, saved in
+        qc.startAfterExport(packageURL: packageURL, deep: deepAnalysis,
+                            sessionKeys: document.sourceContentKeysByID,
+                            projectID: projectID,
+                            isStale: { model.isBeingWritten(packageURL) },
+                            record: { model.setQC($0, forPackageAt: packageURL) }) { report, saved in
             if saved == nil, report.toolError == nil {
                 lastWarnings.append(String(localized: "The QC report could not be saved beside the package — use “Save Report…” in the Quality Control section to save it yourself."))
             }
-        }
-        if !started {
-            lastWarnings.append(String(localized: "A QC is already running, so the new package was not checked. Check it from the Quality Control window when that one ends."))
         }
     }
 
@@ -2035,6 +2167,7 @@ struct DCPAuthoringPanel: View {
             let result = try document.importDCPPackage(from: url)
             packageType = "VF"
             errorMessage = nil
+            queuedOutput = nil
             lastResult = String(localized: "Imported \(result.composition.title) (\(result.composition.reels.count) reels).")
             naming.seed(from: result.composition.title, compositionRate: result.composition.editRateNum,
                         stored: document.store.project.cplMetadata(for: result.composition.uuid))
@@ -2106,6 +2239,10 @@ struct DCPAuthoringPanel: View {
         if encryption.refusal == .interop {
             return .refused([String(localized: "This project is marked to be encrypted at export, but an InterOp package cannot be encrypted. Switch the standard to SMPTE, or turn encryption off.")])
         }
+        // The button says so already (`exportDisabledReason`); asked again
+        // here because this is where the requests are made.
+        let foreign = foreignEssenceReasons
+        guard foreign.isEmpty else { return .refused(foreign) }
 
             // What the packages are — folders, CPL names, kinds, metadata —
             // `ExportWindowRequests`, the value the window lists above.
@@ -2208,7 +2345,35 @@ struct DCPAuthoringPanel: View {
                 : exportedCompositions
             preExportWarnings.append(contentsOf: checked.compactMap(DCPExportPlanner.unsupportedEditRate(in:)))
             let rateProblems = checked.flatMap(DCPExportPlanner.frameRateMismatches(in:))
-            guard rateProblems.isEmpty else { return .refused(rateProblems) }
+            guard rateProblems.isEmpty else {
+                return .refused(rateProblems + [ExportBlockerAlert.rewrapAdvice])
+            }
+            // A conformed video beside its own sound: picture and sound drift
+            // apart, and nothing chosen in this window brings them back
+            // (`DCPConformedSound`). The export used to write it and call it
+            // done; only a validator, afterwards, said otherwise.
+            // Asked of the CPL whose picture and sound are written — the
+            // first one — and not of every CPL: the others share them, or
+            // were refused above, and a pair that is in no CPL of this export
+            // must not stop it.
+            let project = document.store.project
+            let written = composition.map { [$0] } ?? checked
+            let speedProblems = written.flatMap {
+                DCPConformedSound.findings(in: $0, project: project).map(\.message)
+            }
+            guard speedProblems.isEmpty else { return .refused(speedProblems) }
+            // A linked video or sound file that is gone, or cannot be opened:
+            // said now. It used to be found when its reel's turn came — the
+            // reels before it encoded in full first — and the line written
+            // for it here was only shown with a result the job never had.
+            // Not for a Version File, which makes no track file of its own.
+            if requests.contains(where: { $0.mediaMode != .reference }) {
+                // Off this thread and for five seconds at most: a file on a
+                // share that has gone away must not freeze the window.
+                let missing = DCPSourceMaterializer.blockers(
+                    for: written.filter(DCPSourceMaterializer.needsMaterializing), in: project, within: 5)
+                guard missing.isEmpty else { return .refused(missing) }
+            }
             let overruns = requests.flatMap {
                 DCPPackageWriter.subtitleOverruns(in: $0).map(\.message)
             }
@@ -2340,9 +2505,13 @@ struct DCPAuthoringPanel: View {
             // they were settled above.
             let settledRequests = requests
             let queue = model
+            // The project as it is now: by the time the job ends another
+            // one may be open.
+            let exportingProject = document.store.project.id
             model.enqueueDCP(
                 title: title, detail: detail, outputURL: firstOut,
                 outputURLs: requests.map { directory.appendingPathComponent($0.packageName) },
+                projectID: exportingProject,
                 cancellableWrite: { report, cancellation in
                     // A chosen key destination that cannot be written is said
                     // before anything is encoded — sources are made into track
@@ -2419,13 +2588,15 @@ struct DCPAuthoringPanel: View {
                 onFinish: { urls in
                     lastWarnings = box.warnings
                     errorMessage = nil
+                    queuedOutput = nil
                     lastResult = urls.count > 1
                         ? String(localized: "\(urls.count) Version Files written.")
                         : String(localized: "DCP written: \(urls[0].lastPathComponent)")
                     NSWorkspace.shared.activateFileViewerSelecting(urls)
-                    if shouldQC, let first = urls.first { runQC(on: first) }
+                    if shouldQC, let first = urls.first { runQC(on: first, projectID: exportingProject) }
                 })
             lastResult = String(localized: "Queued — see the render queue on the right.")
+            queuedOutput = firstOut
             errorMessage = nil
             }
 

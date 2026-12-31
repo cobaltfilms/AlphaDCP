@@ -261,8 +261,12 @@ final class DCPAssetPoolTests: XCTestCase {
             .deletingLastPathComponent()   // Tests
             .deletingLastPathComponent()   // package root
         for _ in 0..<4 {
-            let candidate = dir.appendingPathComponent(".build/checkouts/AlphaShared")
-            if FileManager.default.fileExists(atPath: candidate.path) { return candidate }
+            // A resolved checkout, or the clone `swift package edit` links
+            // in its place — which takes the checkout away.
+            for place in [".build/checkouts/AlphaShared", "Packages/AlphaShared"] {
+                let candidate = dir.appendingPathComponent(place)
+                if FileManager.default.fileExists(atPath: candidate.path) { return candidate }
+            }
             dir = dir.deletingLastPathComponent()
         }
         return nil
@@ -277,11 +281,16 @@ final class DCPAssetPoolTests: XCTestCase {
         let samplesRoot = ProcessInfo.processInfo.environment["ALPHADCP_SAMPLES"]
             .map { URL(fileURLWithPath: $0) }
             ?? Self.alphaSharedCheckout?.appendingPathComponent("samples")
-        let sample = try XCTUnwrap(samplesRoot)
+        // No samples folder named and no AlphaShared to look in: nothing to
+        // read, which is a skip like the missing file below, not a failure.
+        let sample = (samplesRoot ?? URL(fileURLWithPath: "/nonexistent"))
             .appendingPathComponent("encrypted_dcp/encrypted_sub.mxf").standardized
         try XCTSkipUnless(FileManager.default.fileExists(atPath: sample.path),
                           "sample subtitle MXF not present — set ALPHADCP_SAMPLES to a samples/ directory containing encrypted_dcp/encrypted_sub.mxf")
-        let info = try XCTUnwrap(Self.alphaSharedCheckout, "AlphaShared checkout not found")
+        guard let shared = Self.alphaSharedCheckout else {
+            throw XCTSkip("AlphaShared not found beside the package: no asdcp-info to read the sample with")
+        }
+        let info = shared
             .appendingPathComponent("Sources/AlphaSubToolBinaries/Resources/asdcp/asdcp-info").standardized
         try XCTSkipUnless(FileManager.default.isExecutableFile(atPath: info.path),
                           "asdcp-info not executable in the AlphaShared checkout")

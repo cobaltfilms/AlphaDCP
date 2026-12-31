@@ -529,14 +529,10 @@ private struct LanguagePreferences: View {
         return InterfaceLanguage(rawValue: code)?.displayName ?? "English"
     }
 
-    /// Same relaunch AlphaSUB uses: `open -n` a detached copy, then quit.
+    /// `open -n` a detached copy, then quit — once whatever Quit would ask
+    /// has been answered (`AppRelaunch`).
     private func relaunch() {
-        let url = Bundle.main.bundleURL
-        let task = Process()
-        task.executableURL = URL(fileURLWithPath: "/usr/bin/open")
-        task.arguments = ["-n", url.path]
-        try? task.run()
-        NSApp.terminate(nil)
+        AppDelegate.shared?.relaunch()
     }
 }
 

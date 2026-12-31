@@ -85,6 +85,75 @@ final class ImportIsNotAnEditTests: XCTestCase {
         XCTAssertTrue(model.confirmReplacingProject())
     }
 
+    /// The export window shows a data rate before any is chosen: the default
+    /// of the project's pictures. Showing it, or the field giving back the
+    /// value it was showing, is not a choice and not an edit; another value is.
+    func testTheDataRateShownIsNotARateChosen() throws {
+        let model = try importedModel()
+        let document = try XCTUnwrap(model.document)
+        let shown = document.pictureBitRateMbps
+        XCTAssertEqual(shown, 110, "a project made now, with no 4K picture")
+
+        document.pictureBitRateMbps = shown
+        XCTAssertNil(document.store.project.packaging.pictureBitRateMbps)
+        XCTAssertFalse(model.isDirty)
+
+        document.pictureBitRateMbps = 180
+        XCTAssertEqual(document.store.project.packaging.pictureBitRateMbps, 180)
+        XCTAssertEqual(document.pictureBitRateMbps, 180)
+        XCTAssertTrue(model.isDirty)
+    }
+
+    /// A rate the operator typed is chosen even when it is the one that was
+    /// showing, and Reset to Default takes it back (Paul, 2026-12-30).
+    func testTypingTheRateOnShowChoosesItAndResetToDefaultTakesItBack() throws {
+        let model = try importedModel()
+        let document = try XCTUnwrap(model.document)
+        XCTAssertFalse(document.pictureBitRateIsChosen)
+
+        document.choosePictureBitRate(document.pictureBitRateMbps)
+        XCTAssertEqual(document.store.project.packaging.pictureBitRateMbps, 110)
+        XCTAssertTrue(document.pictureBitRateIsChosen)
+        XCTAssertTrue(model.isDirty)
+        XCTAssertEqual(document.store.project.packaging.pictureMbps(for: .k4), 110, "set here, it is every picture's")
+
+        document.choosePictureBitRate(900)
+        XCTAssertEqual(document.store.project.packaging.pictureBitRateMbps, 250, "held at DCI's ceiling")
+
+        document.resetPictureBitRate()
+        XCTAssertNil(document.store.project.packaging.pictureBitRateMbps)
+        XCTAssertFalse(document.pictureBitRateIsChosen)
+        XCTAssertEqual(document.pictureBitRateMbps, 110)
+        XCTAssertEqual(document.store.project.packaging.pictureMbps(for: .k4), 245)
+    }
+
+    /// The field of the export window: what it takes as a rate typed. Seen
+    /// on screen on 2026-12-30 — a rate typed and left in the field showed
+    /// 180 while the project stayed at 110, because nothing takes the cursor
+    /// out of a field before Export is pressed. So each number is chosen as
+    /// it is typed, and typing the value that was showing goes through
+    /// other numbers and ends chosen.
+    func testWhatTheDataRateFieldTakesAsTyped() throws {
+        XCTAssertNil(PictureBitRateField.rateTyped("110", whileShowing: 110), "the text the field shows by itself")
+        XCTAssertNil(PictureBitRateField.rateTyped("", whileShowing: 110))
+        XCTAssertNil(PictureBitRateField.rateTyped("fast", whileShowing: 110))
+        XCTAssertNil(PictureBitRateField.rateTyped("0", whileShowing: 110))
+        XCTAssertNil(PictureBitRateField.rateTyped("-5", whileShowing: 110))
+        XCTAssertEqual(PictureBitRateField.rateTyped(" 180 ", whileShowing: 110), 180)
+        XCTAssertEqual(PictureBitRateField.rateTyped("900", whileShowing: 110), 900, "the document holds it at 250")
+
+        // "110" typed over the 110 on show, key by key.
+        let model = try importedModel()
+        let document = try XCTUnwrap(model.document)
+        for text in ["1", "11", "110"] {
+            if let rate = PictureBitRateField.rateTyped(text, whileShowing: document.pictureBitRateMbps) {
+                document.choosePictureBitRate(rate)
+            }
+        }
+        XCTAssertEqual(document.store.project.packaging.pictureBitRateMbps, 110)
+        XCTAssertTrue(document.pictureBitRateIsChosen)
+    }
+
     /// What the operator changes still counts — including a setting made in
     /// the export window that is stored in the project, which is how those
     /// reach the model (`AlphaDCPDocument.markDirty` and its setters).

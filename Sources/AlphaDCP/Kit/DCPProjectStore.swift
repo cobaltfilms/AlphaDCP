@@ -900,10 +900,172 @@ public final class DCPProjectStore {
     }
 
     /// Remove a reel. Markers on it are dropped and any subtitle bound to it
-    /// degrades to composition time — see `remap`.
+    /// degrades to composition time — see `remap`. Subtitles on composition
+    /// time stay where they are, so this is not what the timeline calls: see
+    /// `deleteReels`.
     @discardableResult
     public func removeReel(_ index: Int, of compositionID: UUID) -> DCPReelEditing.EditError? {
         apply(compositionID) { try DCPReelEditing.remove($0, at: index) }
+    }
+
+    /// Delete whole reels and close the gap — a piece of film taken out, a
+    /// leader cut off with ⌘B and deleted. The same edit as a trim, for a part
+    /// that may be in the middle: what played after a deleted reel plays
+    /// earlier by its length, picture, sound, markers and subtitles together.
+    ///
+    /// Removing a reel used to leave the subtitles on composition time where
+    /// they were, late by the deleted length against the picture that had
+    /// moved, and to keep the cues of a track bound to the deleted reel, which
+    /// then played from the composition's first frame.
+    ///
+    /// Nil when none of `indices` is a reel of the composition.
+    public func deleteReels(_ indices: [Int], of compositionID: UUID) -> TrimReport? {
+        guard let compIndex = project.compositions.firstIndex(where: { $0.uuid == compositionID })
+        else { return nil }
+        let old = project.compositions[compIndex]
+        let doomed = Set(indices.filter { old.reels.indices.contains($0) })
+        guard !doomed.isEmpty else { return nil }
+        let rate = max(old.editRate, 1)
+        let oldOffsets = old.reelOffsets
+        let durations = old.reels.map(\.durationEditUnits)
+        // Which composition-time sources play here, asked before the reels
+        // change (it reads their subtitle slots).
+        let compositionTimeSources = Set(project.subtitleSources.filter {
+            $0.binding == .compositionTime && SubtitleTimebase.offset(for: $0, in: old, store: self) != nil
+        }.map(\.id))
+
+        // What stays, as windows of the old composition; neighbours are one
+        // window, so a cue running over a reel boundary is not cut there.
+        var kept: [Range<Int>] = []
+        var mapping: [Int: Int?] = [:]
+        var reels: [DCPReel] = []
+        for (index, reel) in old.reels.enumerated() {
+            guard !doomed.contains(index) else { mapping[index] = Int?.none; continue }
+            mapping[index] = reels.count
+            reels.append(reel)
+            let window = oldOffsets[index]..<(oldOffsets[index] + durations[index])
+            if let last = kept.last, last.upperBound == window.lowerBound {
+                kept[kept.count - 1] = last.lowerBound..<window.upperBound
+            } else if !window.isEmpty {
+                kept.append(window)
+            }
+        }
+        project.compositions[compIndex].reels = reels
+        var report = TrimReport(removedFrames: doomed.reduce(0) { $0 + durations[$1] })
+        report.markersDropped = project.markers
+            .filter { $0.compositionID == compositionID && doomed.contains($0.reelIndex) }
+            .reduce(0) { $0 + $1.markers.count }
+        // Something moved earlier only if a reel that stays came after one
+        // that went.
+        let movedEarlier = (doomed.min() ?? 0) < (old.reels.indices.last { !doomed.contains($0) } ?? -1)
+
+        for index in project.subtitleSources.indices {
+            let source = project.subtitleSources[index]
+            switch source.binding {
+            case .compositionTime:
+                guard compositionTimeSources.contains(source.id) else { continue }
+                if source.origin.isPassthrough { report.passthroughUntouched += 1; continue }
+                guard let track = tracks[source.id] else { continue }
+                let (closed, dropped) = Self.closingGaps(track, keeping: kept, editRate: rate)
+                tracks[source.id] = closed
+                project.subtitleSources[index].cachedCueCount = closed.subtitles.count
+                report.cuesDropped += dropped
+                if movedEarlier { report.subtitleTracksShifted += 1 }
+            case .reelLocal(let boundComposition, let reelIndex):
+                // A track on a reel that stays is timed from that reel's own
+                // start and needs nothing; `remap` gives it its new number.
+                guard boundComposition == compositionID, doomed.contains(reelIndex) else { continue }
+                // Its reel is gone; so are its cues (as in a trim).
+                if let track = tracks[source.id] {
+                    report.cuesDropped += track.subtitles.count
+                    var empty = track
+                    empty.subtitles = []
+                    tracks[source.id] = empty
+                }
+                project.subtitleSources[index].cachedCueCount = 0
+            }
+        }
+        // Markers and reel bindings onto the new reel numbers; a set or a
+        // binding on a deleted reel goes with it.
+        remap(DCPReelEditing.IndexMap(mapping), of: compositionID)
+        return report
+    }
+
+    // MARK: Sound against picture
+
+    /// What a slip of the sound did, for telling the operator.
+    public struct SoundSlipReport: Equatable, Sendable {
+        /// Frames asked for; positive is later.
+        public var requested = 0
+        /// Frames the sound moved. Less than `requested` when a sound file
+        /// ran out; zero when nothing moved (and then nothing changed).
+        public var applied = 0
+        /// How many reels' sound moved.
+        public var reelsMoved = 0
+        /// A reel was cut first, so that the slip starts at the playhead.
+        public var cutFirst = false
+        /// How much further the same reels could still go, each way.
+        public var roomEarlier = 0
+        public var roomLater = 0
+
+        public init(requested: Int = 0, applied: Int = 0, reelsMoved: Int = 0, cutFirst: Bool = false,
+                    roomEarlier: Int = 0, roomLater: Int = 0) {
+            self.requested = requested
+            self.applied = applied
+            self.reelsMoved = reelsMoved
+            self.cutFirst = cutFirst
+            self.roomEarlier = roomEarlier
+            self.roomLater = roomLater
+        }
+    }
+
+    /// Slide the sound of some reels — all of them when `indices` is nil —
+    /// under the picture, `frames` later (negative: earlier). The picture,
+    /// the markers and the subtitles do not move. Nil when the composition
+    /// is not in the project or none of these reels has sound.
+    public func slipSound(later frames: Int, reels indices: [Int]? = nil,
+                          of compositionID: UUID) -> SoundSlipReport? {
+        guard let compIndex = project.compositions.firstIndex(where: { $0.uuid == compositionID })
+        else { return nil }
+        let reels = project.compositions[compIndex].reels
+        let targets = indices ?? Array(reels.indices)
+        guard DCPReelEditing.soundSlipRoom(reels, indices: targets) != nil else { return nil }
+        let outcome = DCPReelEditing.slipSound(reels, indices: targets, later: frames)
+        if outcome.applied != 0 { project.compositions[compIndex].reels = outcome.reels }
+        let room = DCPReelEditing.soundSlipRoom(outcome.reels, indices: targets)
+        return SoundSlipReport(requested: frames, applied: outcome.applied, reelsMoved: outcome.moved.count,
+                               cutFirst: false, roomEarlier: room?.earlier ?? 0, roomLater: room?.later ?? 0)
+    }
+
+    /// Slide the sound under the picture from a composition offset to the
+    /// end — a sound that runs out of step from one point on. The reel the
+    /// offset falls in is cut there first (picture and sound, as any cut), so
+    /// what comes before keeps its sound as it is. When the sound cannot move
+    /// at all nothing changes, the cut included.
+    public func slipSound(later frames: Int, fromCompositionOffset offset: Int,
+                          of compositionID: UUID) -> SoundSlipReport? {
+        guard let compIndex = project.compositions.firstIndex(where: { $0.uuid == compositionID })
+        else { return nil }
+        var reels = project.compositions[compIndex].reels
+        // On a boundary, or at zero, there is nothing to cut.
+        let cut = offset > 0 ? try? DCPReelEditing.cut(reels, atCompositionOffset: offset) : nil
+        if let cut { reels = cut.reels }
+        var start = 0
+        var targets: [Int] = []
+        for (index, reel) in reels.enumerated() {
+            if start >= offset { targets.append(index) }
+            start += reel.durationEditUnits
+        }
+        guard DCPReelEditing.soundSlipRoom(reels, indices: targets) != nil else { return nil }
+        let outcome = DCPReelEditing.slipSound(reels, indices: targets, later: frames)
+        if outcome.applied != 0 {
+            project.compositions[compIndex].reels = outcome.reels
+            if let cut { remap(cut.indexMap, of: compositionID) }
+        }
+        let room = DCPReelEditing.soundSlipRoom(outcome.reels, indices: targets)
+        return SoundSlipReport(requested: frames, applied: outcome.applied, reelsMoved: outcome.moved.count,
+                               cutFirst: cut != nil && outcome.applied != 0,
+                               roomEarlier: room?.earlier ?? 0, roomLater: room?.later ?? 0)
     }
 
     /// What a trim did besides removing picture and sound, for telling the
@@ -1036,6 +1198,33 @@ public final class DCPProjectStore {
             var c = cue
             c.startTime = Timecode(totalFrames: max(0, start), frameRate: fps)
             c.endTime = Timecode(totalFrames: min(limit, end), frameRate: cue.endTime.frameRate)
+            return c
+        }
+        return (out, dropped)
+    }
+
+    /// The cues of `track` that play inside the kept windows (edit units of
+    /// the composition before the edit, ascending, apart), each moved earlier
+    /// by what was deleted before it. A cue running into a deleted part is
+    /// clipped to what is left of it; a cue wholly inside one is dropped and
+    /// counted.
+    static func closingGaps(_ track: Track, keeping windows: [Range<Int>], editRate: Double) -> (Track, Int) {
+        var out = track
+        var dropped = 0
+        out.subtitles = track.subtitles.compactMap { cue in
+            let fps = cue.startTime.frameRate
+            func frames(_ editUnits: Int) -> Int64 { Int64((Double(editUnits) / editRate * fps.value).rounded()) }
+            let spans = windows.map { (lo: frames($0.lowerBound), hi: frames($0.upperBound)) }
+            let start = cue.startTime.totalFrames, end = cue.endTime.totalFrames
+            guard spans.contains(where: { end > $0.lo && start < $0.hi }) else { dropped += 1; return nil }
+            // Where a frame of the old composition plays now: the kept
+            // frames before it.
+            func moved(_ t: Int64) -> Int64 {
+                spans.reduce(0) { $0 + min(max(t - $1.lo, 0), $1.hi - $1.lo) }
+            }
+            var c = cue
+            c.startTime = Timecode(totalFrames: moved(start), frameRate: fps)
+            c.endTime = Timecode(totalFrames: moved(end), frameRate: cue.endTime.frameRate)
             return c
         }
         return (out, dropped)

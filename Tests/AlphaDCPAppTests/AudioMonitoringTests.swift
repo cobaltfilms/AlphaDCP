@@ -89,8 +89,11 @@ final class AudioMonitoringTests: XCTestCase {
     /// calls — with an offline output standing in for the interface (it is
     /// the one `applyAudioRouting` keeps: same device, width and rate), and a
     /// spy where the re-read of the sound would be.
-    private func playingModel(decoded: (Int) -> Int = { $0 }) throws -> (output: MultichannelMonitorOutput, reads: () -> [Int]) {
+    private func playingModel(decoded: (Int) -> Int = { $0 },
+                              prepare: (AlphaDCPModel) -> Void = { _ in }) throws -> (output: MultichannelMonitorOutput, reads: () -> [Int]) {
         model = AlphaDCPModel()
+        // Before the sound is in: a new project takes it out of the player.
+        prepare(model)
         // The offline output is kept only if it matches the chosen device;
         // with an interface chosen in Settings a real one would be opened.
         try XCTSkipIf(model.availableOutputUID != nil, "an interface is chosen in Settings on this Mac")
@@ -119,8 +122,9 @@ final class AudioMonitoringTests: XCTestCase {
     /// kept: the destination's stored routing, the project, and with them
     /// everything an export, a hash or a QC measurement reads.
     func testASoloChangesNeitherTheStoredRoutingNorTheProject() throws {
-        let (output, _) = try playingModel()
-        model.createProject(title: "Solo", profile: .smpte422, fps: 25)
+        let (output, _) = try playingModel(prepare: {
+            $0.createProject(title: "Solo", profile: .smpte422, fps: 25)
+        })
         let project = try XCTUnwrap(model.project)
         let encoder = JSONEncoder()
         encoder.outputFormatting = .sortedKeys

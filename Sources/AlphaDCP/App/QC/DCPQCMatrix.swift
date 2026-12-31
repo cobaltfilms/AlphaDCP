@@ -138,9 +138,17 @@ struct DCPQCMatrixView: View {
     /// The packages of this project: the one it was imported from, and the
     /// ones exported this session.
     private var projectPackages: Set<String> {
+        Self.packages(imported: model.importedPackageURL, jobs: jobs.jobs,
+                      openProject: model.store?.project.id)
+    }
+
+    /// The queue outlives the project: a package another project wrote in
+    /// this session is not the open one's, and its verdict is not shown as
+    /// if it were.
+    static func packages(imported: URL?, jobs: [DCPJobQueue.Job], openProject: UUID?) -> Set<String> {
         var paths: Set<String> = []
-        if let imported = model.importedPackageURL { paths.insert(imported.standardizedFileURL.path) }
-        for job in jobs.jobs {
+        if let imported { paths.insert(imported.standardizedFileURL.path) }
+        for job in jobs where job.projectID == nil || job.projectID == openProject {
             for url in [job.outputURL] + job.outputURLs { paths.insert(url.standardizedFileURL.path) }
         }
         return paths

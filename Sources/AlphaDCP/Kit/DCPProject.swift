@@ -1,5 +1,6 @@
 import Foundation
 import AlphaSubCore
+import AlphaSubJ2K
 import AlphaSubDCPNaming
 import AlphaSubDCPRead
 
@@ -435,17 +436,47 @@ public struct DCPPackagingOptions: Codable, Sendable, Equatable {
 
     /// The JPEG 2000 data rate, in Mb/s, for pictures made from linked videos
     /// at export. Optional so projects saved before it existed still open (a
-    /// defaulted non-optional throws `keyNotFound`); nil is DCI's ceiling.
+    /// defaulted non-optional throws `keyNotFound`); nil is "none chosen",
+    /// and what that makes is `pictureMbps(for:)`.
     public var pictureBitRateMbps: Int?
 
-    /// DCI's 250 Mb/s: the ceiling, and the rate when none was chosen.
+    /// Whether "none chosen" is the default of the picture's container —
+    /// 110 Mb/s in 2K, 245 Mb/s in 4K (Paul, 2026-12-30) — rather than DCI's
+    /// ceiling. True in every project made since; absent from every project
+    /// saved before, where none chosen was 250 Mb/s and stays 250: a package
+    /// made again from an old project must not come out at less than half
+    /// its rate because the app was updated. Optional for the same reason
+    /// as the rate.
+    public var pictureBitRateFollowsContainer: Bool?
+
+    /// DCI's 250 Mb/s: the ceiling, and "none chosen" in a project saved
+    /// before the default followed the container.
     public static let maximumPictureBitRateMbps = 250
 
-    /// What the encoder is asked for, in bits per second: the chosen rate,
-    /// held between 1 Mb/s and DCI's ceiling.
-    public var pictureBitRate: Int {
-        let mbps = pictureBitRateMbps ?? Self.maximumPictureBitRateMbps
-        return min(max(1, mbps), Self.maximumPictureBitRateMbps) * 1_000_000
+    /// The rate a picture is made at when none was chosen. 245 and not 250
+    /// in 4K: aimed at the ceiling, every dense reel passes the 245 Mb/s
+    /// that the QC calls the safe average.
+    public static func defaultPictureBitRateMbps(for container: DCIContainer) -> Int {
+        switch container {
+        case .k2: return 110
+        case .k4: return 245
+        }
+    }
+
+    /// The rate, in Mb/s, a picture in `container` is made at: the chosen
+    /// one, which is every picture's, or the default; held between 1 Mb/s
+    /// and DCI's ceiling.
+    public func pictureMbps(for container: DCIContainer) -> Int {
+        let mbps = pictureBitRateMbps
+            ?? (pictureBitRateFollowsContainer == true
+                ? Self.defaultPictureBitRateMbps(for: container)
+                : Self.maximumPictureBitRateMbps)
+        return min(max(1, mbps), Self.maximumPictureBitRateMbps)
+    }
+
+    /// What the encoder is asked for, in bits per second.
+    public func pictureBitRate(for container: DCIContainer) -> Int {
+        pictureMbps(for: container) * 1_000_000
     }
 
     /// What the sound track file declares in `ChannelAssignment`.
@@ -480,7 +511,10 @@ public struct DCPPackagingOptions: Codable, Sendable, Equatable {
                 // nil, not `.automatic`: a fresh project has made no choice,
                 // and the profile-aware default depends on that distinction.
                 soundChannelAssignment: DCPSoundChannelAssignment? = nil,
-                pictureBitRateMbps: Int? = nil) {
+                pictureBitRateMbps: Int? = nil,
+                // What a project made now gets; one read from a file has
+                // what the file says, and an old file says nothing.
+                pictureBitRateFollowsContainer: Bool? = true) {
         self.packageType = packageType
         self.separateVFPerTrack = separateVFPerTrack
         self.includeSubtitleFreeCPL = includeSubtitleFreeCPL
@@ -490,6 +524,7 @@ public struct DCPPackagingOptions: Codable, Sendable, Equatable {
         self.encrypt = encrypt
         self.soundChannelAssignmentRaw = soundChannelAssignment?.rawValue
         self.pictureBitRateMbps = pictureBitRateMbps
+        self.pictureBitRateFollowsContainer = pictureBitRateFollowsContainer
     }
 }
 

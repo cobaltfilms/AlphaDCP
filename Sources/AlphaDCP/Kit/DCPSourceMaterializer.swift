@@ -1,4 +1,5 @@
 import Foundation
+import AVFoundation
 import AlphaSubDCPRead
 import AlphaSubDCPNaming
 import AlphaSubDCPWrite
@@ -25,10 +26,17 @@ public enum DCPSourceMaterializer {
 
     public enum MaterializeError: LocalizedError, Equatable {
         case missingSource(reel: Int)
+        /// A reel's picture names a source the project no longer has. It
+        /// was said with `missingSource`, whose sentence speaks of the sound.
+        case missingPictureSource(reel: Int)
         case nothingToWrite(reel: Int, name: String)
         case sourceTooShort(reel: Int, name: String, needed: Int, available: Int)
         case unprepared(String)
         case missingFile(reel: Int, name: String)
+        /// The picture's file is there and is not a video that can be read.
+        case unreadablePicture(reel: Int, name: String)
+        /// A file a reel's sound is read from is gone or cannot be read.
+        case missingSoundFile(reel: Int, name: String)
         case notADCIRate(reel: Int, rate: String)
         case pictureShort(reel: Int, name: String, made: Int, needed: Int)
         case noAudio(String)
@@ -41,6 +49,9 @@ public enum DCPSourceMaterializer {
             case .missingSource(let reel):
                 let r = "\(reel)"
                 return String(localized: "Reel \(r)'s sound names a source that is no longer in the project.")
+            case .missingPictureSource(let reel):
+                let r = "\(reel)"
+                return String(localized: "Reel \(r)'s picture names a source that is no longer in the project.")
             case .nothingToWrite(let reel, let name):
                 let r = "\(reel)"
                 return String(localized: "Reel \(r)'s sound source “\(name)” has no file to write from.")
@@ -53,6 +64,12 @@ public enum DCPSourceMaterializer {
             case .missingFile(let reel, let name):
                 let r = "\(reel)"
                 return String(localized: "Reel \(r)'s picture “\(name)” is not on disk any more.")
+            case .unreadablePicture(let reel, let name):
+                let r = "\(reel)"
+                return String(localized: "Reel \(r)'s picture “\(name)” cannot be read as a video.")
+            case .missingSoundFile(let reel, let name):
+                let r = "\(reel)"
+                return String(localized: "Reel \(r)'s sound is read from “\(name)”, which is not on disk any more or cannot be read.")
             case .notADCIRate(let reel, let rate):
                 let r = "\(reel)"
                 return String(localized: "Reel \(r)'s picture would be made at \(rate) fps, which DCI does not allow — set the composition to 24, 25, 30, 48, 50 or 60.")
@@ -73,6 +90,14 @@ public enum DCPSourceMaterializer {
                 return String(localized: "“\(name)” has no audio channel \(channelText).")
             }
         }
+    }
+
+    /// The data rate one linked picture is encoded at, in bits per second:
+    /// the rate chosen in the project, or with none chosen the default of
+    /// that picture's own container. What the encoder is given and what the
+    /// space estimate counts — one function, so the two cannot part.
+    public static func pictureBitRate(of source: DCPPictureSource, in project: DCPProject) -> Int {
+        project.packaging.pictureBitRate(for: source.container)
     }
 
     /// Whether any reel of `composition` names a source.
@@ -109,9 +134,14 @@ public enum DCPSourceMaterializer {
         var picture: Double = 0
         var sound: Double = 0
         for reel in composition.reels {
-            if let ref = reel.picture, reel.pictureSourceID != nil, ref.editRateNum > 0 {
+            if let ref = reel.picture, let id = reel.pictureSourceID, ref.editRateNum > 0 {
                 let seconds = Double(ref.duration) * Double(ref.editRateDen) / Double(ref.editRateNum)
-                picture += seconds * Double(project.packaging.pictureBitRate) / 8
+                // A source the project no longer has is refused before this
+                // matters; counted as 4K, the larger of the two.
+                let source = project.pictureSources?.first(where: { $0.id == id })
+                let bitRate = source.map { pictureBitRate(of: $0, in: project) }
+                    ?? project.packaging.pictureBitRate(for: .k4)
+                picture += seconds * Double(bitRate) / 8
             }
             if let ref = reel.sound, let id = reel.soundSourceID, ref.editRateNum > 0,
                let source = project.soundSources?.first(where: { $0.id == id }),
@@ -154,6 +184,96 @@ public enum DCPSourceMaterializer {
         return plain.map(Int64.init)
     }
 
+    /// What stops an export before it starts, where `warnings` only says: a
+    /// reel naming a source the project no longer has, and a linked file that
+    /// is gone or cannot be opened. Each was found when its reel's turn came
+    /// — on a feature, after the reels before it had been encoded in full —
+    /// and `warnings` is shown with the result, which a failed job never has.
+    ///
+    /// One line a file, at the first reel that reads it. `opens` says whether
+    /// a file that is there is a video that can be read.
+    public static func blockers(for compositions: [DCPComposition], in project: DCPProject,
+                                opens: (URL) -> Bool = canOpenVideo) -> [String] {
+        let fm = FileManager.default
+        var found: [String] = []
+        // A file is looked at once as a picture and once as a sound — a
+        // video that is fine as reel 1's sound still has to open as reel 2's
+        // picture — and said once, whichever it failed as.
+        var picturesSeen = Set<String>(), soundsSeen = Set<String>(), said = Set<String>()
+        func add(_ error: MaterializeError) {
+            let line = error.localizedDescription
+            if !found.contains(line) { found.append(line) }
+        }
+        for composition in compositions {
+            for (index, reel) in composition.reels.enumerated() {
+                if let ref = reel.picture, let id = ref.sourceTrackID {
+                    if let source = project.pictureSources?.first(where: { $0.id == id }) {
+                        if picturesSeen.insert(source.path).inserted, !said.contains(source.path) {
+                            if !fm.fileExists(atPath: source.path) {
+                                add(.missingFile(reel: index + 1, name: source.name))
+                                said.insert(source.path)
+                            } else if !fm.isReadableFile(atPath: source.path)
+                                        || !opens(URL(fileURLWithPath: source.path)) {
+                                add(.unreadablePicture(reel: index + 1, name: source.name))
+                                said.insert(source.path)
+                            }
+                        }
+                    } else {
+                        add(.missingPictureSource(reel: index + 1))
+                    }
+                }
+                if let ref = reel.sound, let id = ref.sourceTrackID {
+                    if let source = project.soundSources?.first(where: { $0.id == id }) {
+                        // The files the writer reads, and no others: a slot
+                        // the layout does not use, an optional channel that
+                        // is off and a channel set to silence are written
+                        // silent whatever is stored in them.
+                        let paths = Set(source.routing.containerChannels(for: project.profile)
+                            .filter { !$0.isSilence }.compactMap(\.sourcePath)).sorted()
+                        for path in paths where soundsSeen.insert(path).inserted && !said.contains(path)
+                            && !fm.isReadableFile(atPath: path) {
+                            add(.missingSoundFile(reel: index + 1,
+                                                  name: URL(fileURLWithPath: path).lastPathComponent))
+                            said.insert(path)
+                        }
+                    } else {
+                        add(.missingSource(reel: index + 1))
+                    }
+                }
+            }
+        }
+        return found
+    }
+
+    /// `blockers`, asked off the calling thread and waited for no longer
+    /// than `limit` seconds. Export asks from the main thread, and a file on
+    /// a share that has gone away answers after minutes: the window must not
+    /// freeze for as long. No answer in time is no refusal — the export then
+    /// finds the file when its reel's turn comes, as it always did.
+    public static func blockers(for compositions: [DCPComposition], in project: DCPProject,
+                                within limit: TimeInterval,
+                                opens: @escaping @Sendable (URL) -> Bool = canOpenVideo) -> [String] {
+        final class Answer: @unchecked Sendable {
+            private let lock = NSLock()
+            private var lines: [String] = []
+            func set(_ value: [String]) { lock.lock(); lines = value; lock.unlock() }
+            var value: [String] { lock.lock(); defer { lock.unlock() }; return lines }
+        }
+        let answer = Answer()
+        let done = DispatchSemaphore(value: 0)
+        DispatchQueue.global(qos: .userInitiated).async {
+            answer.set(blockers(for: compositions, in: project, opens: opens))
+            done.signal()
+        }
+        return done.wait(timeout: .now() + limit) == .success ? answer.value : []
+    }
+
+    /// Whether `url` holds a video track AVFoundation can find — what the
+    /// encoder reads it with.
+    public static func canOpenVideo(_ url: URL) -> Bool {
+        !AVURLAsset(url: url).tracks(withMediaType: .video).isEmpty
+    }
+
     /// What to say before an export starts rather than fail during it: a slot
     /// naming a source that is gone, a span past the end of its source, and
     /// reels whose sources have different channel layouts (the layout stays
@@ -184,7 +304,7 @@ public enum DCPSourceMaterializer {
             guard let ref = reel.picture, let id = ref.sourceTrackID else { continue }
             let r = "\(index + 1)"
             guard let source = project.pictureSources?.first(where: { $0.id == id }) else {
-                found.append(MaterializeError.missingSource(reel: index + 1).localizedDescription)
+                found.append(MaterializeError.missingPictureSource(reel: index + 1).localizedDescription)
                 continue
             }
             if !FileManager.default.fileExists(atPath: source.path) {
@@ -269,7 +389,7 @@ public enum DCPSourceMaterializer {
             if isCancelled() { throw CancellationError() }
             guard var ref = composition.reels[index].picture, let id = ref.sourceTrackID else { continue }
             guard let source = project.pictureSources?.first(where: { $0.id == id }) else {
-                throw MaterializeError.missingSource(reel: index + 1)
+                throw MaterializeError.missingPictureSource(reel: index + 1)
             }
             guard FileManager.default.fileExists(atPath: source.path) else {
                 throw MaterializeError.missingFile(reel: index + 1, name: source.name)
@@ -285,7 +405,7 @@ public enum DCPSourceMaterializer {
                 adaptation: source.adaptation,
                 rateHandling: source.rateHandling == .conform ? .conform : .resample,
                 sourceCrop: source.crop?.rect,
-                bitRate: project.packaging.pictureBitRate,
+                bitRate: pictureBitRate(of: source, in: project),
                 firstFrame: ref.entryPoint,
                 frameCount: ref.duration,
                 outputURL: output,

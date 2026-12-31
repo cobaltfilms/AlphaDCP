@@ -153,6 +153,10 @@ private struct JobRow: View {
     @ViewBuilder
     private func qcRow(_ qc: DCPJobQueue.Job.QC) -> some View {
         switch qc {
+        case .waiting:
+            Label(String(localized: "Waiting to be checked"), systemImage: "clock")
+                .font(.caption2).foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
         case .running:
             HStack(spacing: 5) {
                 ProgressView().controlSize(.small)

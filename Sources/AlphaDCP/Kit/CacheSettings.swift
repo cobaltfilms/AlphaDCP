@@ -138,9 +138,27 @@ public enum CacheLocation {
     static let markerName = ".alphadcp-cache-location"
 
     /// `~/Library/Caches`, where the previews are unless another folder was chosen.
+    ///
+    /// Under a test runner, a folder of the run's own: a test that opens a
+    /// composition with linked sound writes a preview where the app would,
+    /// and the sweep after it holds the folder to the default ceiling: a
+    /// test's small preview could have a project's far larger one removed
+    /// from the real folder.
     public static var systemCaches: URL {
-        FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0]
+        testRunCaches ?? FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0]
     }
+
+    /// `<temp>/AlphaDCP-test-caches-<pid>` when XCTest is loaded in this
+    /// process, which it never is in the app.
+    static let testRunCaches: URL? = {
+        guard NSClassFromString("XCTestCase") != nil else { return nil }
+        let folder = FileManager.default.temporaryDirectory
+            .appendingPathComponent("AlphaDCP-test-caches-\(ProcessInfo.processInfo.processIdentifier)",
+                                    isDirectory: true)
+        // Gone with the run that made it.
+        atexit_b { try? FileManager.default.removeItem(at: folder) }
+        return folder
+    }()
 
     /// The preview folder under a caches root: `<root>/AlphaDCP/SourcePreview`.
     public static func previewCache(under root: URL) -> URL {

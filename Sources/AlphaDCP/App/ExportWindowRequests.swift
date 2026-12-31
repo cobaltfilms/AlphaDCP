@@ -56,6 +56,20 @@ struct ExportWindowRequests {
     /// The key of the "XX" CPL's name in `cplNameOverrides`.
     static let subtitleFreeKey = UUID()
 
+    /// The compositions a subtitle track belongs to: those with a reel that
+    /// plays it, the one it was read out of on import, the one it is bound
+    /// to. Empty for a track that only sits in the Assets.
+    nonisolated static func owners(of trackID: UUID, in project: DCPProject) -> Set<UUID> {
+        var owners = Set(project.compositions
+            .filter { $0.reels.contains { $0.subtitle?.sourceTrackID == trackID } }
+            .map(\.uuid))
+        if let source = project.subtitleSource(trackID) {
+            if let id = source.compositionID { owners.insert(id) }
+            if let id = source.binding.compositionID { owners.insert(id) }
+        }
+        return owners
+    }
+
     /// The first composition — the imported or assembled one the panel calls
     /// `dcpComposition`.
     var composition: DCPComposition? { project.compositions.first }

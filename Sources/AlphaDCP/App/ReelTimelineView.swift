@@ -238,6 +238,10 @@ struct ReelTimelineView: View {
     /// Delete everything before / after a time (the playhead).
     var onTrimStart: (Double) -> Void = { _ in }
     var onTrimEnd: (Double) -> Void = { _ in }
+    /// Delete the selected reels and close the gap (⌫ on the timeline).
+    var onDeleteReels: ([Int]) -> Void = { _ in }
+    /// Slide the sound under the picture (⌥← / ⌥→, ⌘-drag in the SOUND lane).
+    var onSlipSound: (SoundSlipRequest) -> Void = { _ in }
     /// ⌘⌫ on a multi-selection.
     var onMerge: (Set<Int>) -> Void = { _ in }
     /// Drag-reorder drop: (from, finalPositionAfterRemoval) — the store's
@@ -324,6 +328,8 @@ struct ReelTimelineView: View {
                 onCut: onCut,
                 onTrimStart: onTrimStart,
                 onTrimEnd: onTrimEnd,
+                onDeleteReels: onDeleteReels,
+                onSlipSound: onSlipSound,
                 onMerge: onMerge,
                 onMoveReel: onMoveReel,
                 onMoveMarker: onMoveMarker,
@@ -463,6 +469,8 @@ private struct ReelTimelineCanvasRepresentable: NSViewRepresentable {
     var onCut: (Double) -> Void
     var onTrimStart: (Double) -> Void
     var onTrimEnd: (Double) -> Void
+    var onDeleteReels: ([Int]) -> Void
+    var onSlipSound: (SoundSlipRequest) -> Void
     var onMerge: (Set<Int>) -> Void
     var onMoveReel: (Int, Int) -> Void
     var onMoveMarker: (UUID, Double) -> Void
@@ -527,6 +535,8 @@ private struct ReelTimelineCanvasRepresentable: NSViewRepresentable {
         nsView.onCut = onCut
         nsView.onTrimStart = onTrimStart
         nsView.onTrimEnd = onTrimEnd
+        nsView.onDeleteReels = onDeleteReels
+        nsView.onSlipSound = onSlipSound
         nsView.onMerge = onMerge
         nsView.onMoveReel = onMoveReel
         nsView.onMoveMarker = onMoveMarker
@@ -564,6 +574,17 @@ private struct ReelTimelineCanvasRepresentable: NSViewRepresentable {
 // MARK: - NSView
 
 @MainActor
+/// A request to slide the sound under the picture, as the timeline makes it.
+/// Frames are positive for later, negative for earlier.
+enum SoundSlipRequest: Equatable {
+    /// These reels, or every reel of the composition when nil.
+    case reels([Int]?, frames: Int)
+    /// From this composition time to the end.
+    case from(seconds: Double, frames: Int)
+    /// Ask the operator how many frames, for these reels (nil: every reel).
+    case ask(reels: [Int]?)
+}
+
 final class ReelTimelineNSView: NSView {
 
     // Inputs pushed from SwiftUI
@@ -584,6 +605,8 @@ final class ReelTimelineNSView: NSView {
     var onCut: ((Double) -> Void)?
     var onTrimStart: ((Double) -> Void)?
     var onTrimEnd: ((Double) -> Void)?
+    var onDeleteReels: (([Int]) -> Void)?
+    var onSlipSound: ((SoundSlipRequest) -> Void)?
     var onMerge: ((Set<Int>) -> Void)?
     var onMoveReel: ((Int, Int) -> Void)?
     var onMoveMarker: ((UUID, Double) -> Void)?
@@ -882,8 +905,15 @@ final class ReelTimelineNSView: NSView {
         case reel(Int)
         case panTimeline
         case laneBoundary(Lane, startHeight: CGFloat, startY: CGFloat)
+        /// ⌘-drag in the SOUND lane: the sound of these reels slides under
+        /// the picture.
+        case soundSlip(reels: [Int], startX: CGFloat)
     }
     private var dragging: DragTarget?
+    /// A sound slip in flight: the frames it would move by now, held inside
+    /// what the sound files allow, and the frames the pointer asks for.
+    private var soundSlipFrames = 0
+    private var soundSlipWanted = 0
     // Reel-reorder drag
     private var reelDragMouseDownX: CGFloat = 0
     private var reelDragDidMove = false
@@ -1555,6 +1585,25 @@ final class ReelTimelineNSView: NSView {
     }
     override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
 
+    /// Which side of the playhead ⌥[ / ⌥] deletes.
+    enum TrimEdge { case before, after }
+
+    /// The bracket a key press with ⌥ held stands for, if any.
+    ///
+    /// `bare` is what the key types without ⌥ and `typed` what the press
+    /// itself typed. A US keyboard has a "[" key, and ⌥ turns it into a quote
+    /// mark: there the bare character is the bracket. An AZERTY or a German
+    /// keyboard has no such key and types "[" WITH ⌥ (⌥⇧( on a Belgian or
+    /// French Mac, ⌥5 on a German one): there the typed character is. The key
+    /// codes 33 and 30 this used to match are "[" and "]" on a US keyboard
+    /// only — "^" and "$" on an AZERTY, where the shortcut printed in the
+    /// guide therefore did nothing.
+    static func trimEdge(typed: String?, bare: String?) -> TrimEdge? {
+        if typed == "[" || bare == "[" { return .before }
+        if typed == "]" || bare == "]" { return .after }
+        return nil
+    }
+
     override func keyDown(with event: NSEvent) {
         let chars = event.charactersIgnoringModifiers
         let cmd = event.modifierFlags.contains(.command)
@@ -1563,13 +1612,35 @@ final class ReelTimelineNSView: NSView {
             return
         }
         // ⌥[ / ⌥] — delete everything before / after the playhead (a
-        // leader, a tail). Matched on the key, not the character: ⌥ turns
-        // "[" into a quote mark on most layouts.
+        // leader, a tail).
         let opt = event.modifierFlags.contains(.option)
-        if opt, !cmd, event.keyCode == 33 { onTrimStart?(playheadTime); return }   // [
-        if opt, !cmd, event.keyCode == 30 { onTrimEnd?(playheadTime); return }     // ]
+        if opt, !cmd, let edge = Self.trimEdge(typed: event.characters, bare: chars) {
+            switch edge {
+            case .before: onTrimStart?(playheadTime)
+            case .after: onTrimEnd?(playheadTime)
+            }
+            return
+        }
         if cmd, event.keyCode == 51 {   // ⌘⌫ — merge the multi-selection
             if selection.count > 1 { onMerge?(selection) }
+            return
+        }
+        // ⌥← / ⌥→ — slide the sound one frame earlier / later under the
+        // picture: the selected reels, or the whole track when none is. With
+        // ⇧, from the playhead to the end.
+        if opt, !cmd, event.keyCode == 123 || event.keyCode == 124 {
+            let frames = event.keyCode == 124 ? 1 : -1
+            if event.modifierFlags.contains(.shift) {
+                onSlipSound?(.from(seconds: playheadTime, frames: frames))
+            } else {
+                onSlipSound?(.reels(selection.isEmpty ? nil : selection.sorted(), frames: frames))
+            }
+            return
+        }
+        // ⌫ / ⌦ — delete the selected reels; what follows moves earlier. A
+        // cut (⌘B) then this is how a piece of film is taken out.
+        if !cmd, !opt, event.keyCode == 51 || event.keyCode == 117 {
+            if !selection.isEmpty { onDeleteReels?(selection.sorted()) }
             return
         }
         if chars == " " {
@@ -1695,6 +1766,18 @@ final class ReelTimelineNSView: NSView {
             return
         }
 
+        // 1b. SOUND lane with ⌘ held: slide the sound under the picture —
+        //     the reel under the pointer, and the rest of the selection when
+        //     that reel is part of it.
+        if event.modifierFlags.contains(.command), let index = soundReel(at: pt) {
+            dragging = .soundSlip(reels: selection.contains(index) ? selection.sorted() : [index], startX: pt.x)
+            soundSlipFrames = 0
+            soundSlipWanted = 0
+            NSCursor.resizeLeftRight.set()
+            needsDisplay = true
+            return
+        }
+
         // 2. Ruler or a lane: seek and scrub the playhead. A click on an
         //    essence also selects it in the Assets (#30) — and still moves
         //    the playhead, as it always did.
@@ -1723,6 +1806,12 @@ final class ReelTimelineNSView: NSView {
             }
         case .panTimeline:
             break   // driven by otherMouseDragged
+        case .soundSlip(let reels, let startX):
+            soundSlipWanted = Self.soundSlipFrames(dragX: pt.x - startX, pixelsPerSecond: pixelsPerSecond,
+                                                   editRate: editRate, room: nil)
+            soundSlipFrames = Self.soundSlipFrames(
+                dragX: pt.x - startX, pixelsPerSecond: pixelsPerSecond, editRate: editRate,
+                room: composition.flatMap { DCPReelEditing.soundSlipRoom($0.reels, indices: reels) } ?? (0, 0))
         case .laneBoundary(let lane, let startHeight, let startY):
             // This view is unflipped, so y grows UPWARD while the lanes are
             // stacked downward. The grip is a lane's BOTTOM edge, and pulling
@@ -1748,6 +1837,15 @@ final class ReelTimelineNSView: NSView {
                 onMoveReel?(index, target)
             }
         }
+        if case .soundSlip(let reels, _)? = dragging {
+            // Held at zero by the file while the pointer asked for more: the
+            // request goes out all the same, so the host can say why nothing
+            // moved.
+            let frames = soundSlipFrames != 0 ? soundSlipFrames : soundSlipWanted
+            if frames != 0 { onSlipSound?(.reels(reels, frames: frames)) }
+        }
+        soundSlipFrames = 0
+        soundSlipWanted = 0
         dragging = nil
         reelDragDidMove = false
         reelInsertionIndex = nil
@@ -1802,6 +1900,25 @@ final class ReelTimelineNSView: NSView {
         return nil
     }
 
+    /// The reel whose sound is under the pointer in the SOUND lane, if any.
+    private func soundReel(at pt: NSPoint) -> Int? {
+        guard pt.x >= Self.headerWidth, totalDuration > 1e-6, laneRect(.sound).contains(pt),
+              let index = hitTestReel(pt), let reels = composition?.reels,
+              reels.indices.contains(index), reels[index].sound != nil else { return nil }
+        return index
+    }
+
+    /// The frames a horizontal drag of `dragX` points slides the sound by:
+    /// to the right is later. With `room`, held inside what the sound files
+    /// allow; without, what the pointer asks for.
+    static func soundSlipFrames(dragX: CGFloat, pixelsPerSecond: Double, editRate: Double,
+                                room: (earlier: Int, later: Int)?) -> Int {
+        guard pixelsPerSecond > 0, editRate > 0 else { return 0 }
+        let frames = Int((Double(dragX) / pixelsPerSecond * editRate).rounded())
+        guard let room else { return frames }
+        return min(max(frames, -room.earlier), room.later)
+    }
+
     // MARK: Hover feedback (cursor, subtle highlight, tooltip)
 
     override func mouseMoved(with event: NSEvent) {
@@ -1846,6 +1963,11 @@ final class ReelTimelineNSView: NSView {
                 }
             }
         }
+        // ⌘ over a sound: a drag slides it under the picture.
+        if !razorActive, NSEvent.modifierFlags.contains(.command), soundReel(at: pt) != nil {
+            cursor = .resizeLeftRight
+            newToolTip = String(localized: "Drag to slide the sound under the picture")
+        }
         // An essence under the pointer lights its row in the Assets (#30),
         // and is named in the tooltip. Not with the razor: there a click cuts.
         var hoveredEssence: DCPReelEssence?
@@ -1876,15 +1998,27 @@ final class ReelTimelineNSView: NSView {
         let pt = convert(event.locationInWindow, from: nil)
         // A clip on an essence lane: "Inspect", what the navigator's outline
         // of CPLs did on a click of a reel's slot before it went.
+        // On a sound, also "Slip Sound…": the same reels a ⌘-drag would move.
+        let clipMenu = NSMenu()
         if let id = essence(at: pt)?.binItemID, let onInspectEssence {
             let box = MenuActionBox { onInspectEssence(id) }
             let inspect = NSMenuItem(title: String(localized: "Inspect"),
                                      action: #selector(MenuActionBox.run), keyEquivalent: "")
             inspect.target = box
             inspect.representedObject = box
-            let menu = NSMenu()
-            menu.addItem(inspect)
-            NSMenu.popUpContextMenu(menu, with: event, for: self)
+            clipMenu.addItem(inspect)
+        }
+        if let index = soundReel(at: pt) {
+            let reels = selection.contains(index) ? selection.sorted() : [index]
+            let box = MenuActionBox { [weak self] in self?.onSlipSound?(.ask(reels: reels)) }
+            let slip = NSMenuItem(title: String(localized: "Slip Sound…"),
+                                  action: #selector(MenuActionBox.run), keyEquivalent: "")
+            slip.target = box
+            slip.representedObject = box
+            clipMenu.addItem(slip)
+        }
+        if clipMenu.numberOfItems > 0 {
+            NSMenu.popUpContextMenu(clipMenu, with: event, for: self)
             return
         }
         guard pt.x >= Self.headerWidth, totalDuration > 1e-6,
@@ -3336,6 +3470,11 @@ final class ReelTimelineNSView: NSView {
 
     private var accentNS: NSColor { style.accent.nsColor }
 
+    /// What the tag of a slip in flight reads: "+3", "−2", "0".
+    static func soundSlipLabel(_ frames: Int) -> String {
+        frames > 0 ? "+\(frames)" : frames < 0 ? "−\(-frames)" : "0"
+    }
+
     private func drawTransient(ctx: CGContext) {
         // Razor cut guide: a thin vertical line under the pointer while the
         // razor is armed, so the cut point is visible before committing.
@@ -3350,6 +3489,25 @@ final class ReelTimelineNSView: NSView {
             ctx.addLine(to: CGPoint(x: gx, y: bounds.height))
             ctx.strokePath()
             ctx.restoreGState()
+        }
+
+        // A sound slip in flight: how many frames, by the pointer's reel.
+        if case .soundSlip(let reels, _)? = dragging, let first = reels.first {
+            let ranges = reelRanges()
+            if ranges.indices.contains(first) {
+                let lane = laneRect(.sound)
+                let text = NSAttributedString(
+                    string: Self.soundSlipLabel(soundSlipFrames),
+                    attributes: [.font: NSFont.monospacedDigitSystemFont(ofSize: 11, weight: .semibold),
+                                 .foregroundColor: NSColor.white])
+                let size = text.size()
+                let x = max(Self.headerWidth + 4, xForTime(ranges[first].start) + 4)
+                let box = CGRect(x: x, y: lane.midY - size.height / 2 - 2, width: size.width + 10, height: size.height + 4)
+                ctx.setFillColor(accentNS.withAlphaComponent(0.9).cgColor)
+                ctx.addPath(CGPath(roundedRect: box, cornerWidth: 3, cornerHeight: 3, transform: nil))
+                ctx.fillPath()
+                text.draw(at: NSPoint(x: box.minX + 5, y: box.minY + 2))
+            }
         }
 
         // Snap tick: a short accent line in the ruler where the drag snapped.

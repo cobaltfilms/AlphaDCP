@@ -55,6 +55,25 @@ final class ExportScratchTests: XCTestCase {
         XCTAssertEqual(defaults.stringArray(forKey: ExportScratch.defaultsKey), [])
     }
 
+    /// The sweep runs on its own thread at launch and a large orphan takes
+    /// a while to delete: an export started meanwhile records its folder,
+    /// and the sweep must not write the list back as it first read it.
+    func testAnExportStartedWhileTheSweepDeletesKeepsItsRecord() throws {
+        let destination = try dir("dest")
+        let orphan = ExportScratch.make(in: destination, defaults: defaults)
+        try fill(orphan)
+        var started: URL?
+        ExportScratch.sweepOrphans(temporary: try dir("tmp"), previewCaches: [],
+                                   defaultPreviewCache: try dir("previews"), defaults: defaults, now: Date(),
+                                   afterDeletingRecorded: {
+            started = ExportScratch.make(in: destination, defaults: self.defaults)
+        })
+        let live = try XCTUnwrap(started)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: orphan.path))
+        XCTAssertEqual(defaults.stringArray(forKey: ExportScratch.defaultsKey), [live.path],
+                       "the orphan is forgotten, the export that started meanwhile is not")
+    }
+
     func testAFolderOnAnUnmountedDriveWaits() throws {
         let gone = root.appendingPathComponent("Volumes/Shuttle", isDirectory: true)
         let scratch = ExportScratch.make(in: gone, defaults: defaults)
@@ -86,6 +105,34 @@ final class ExportScratchTests: XCTestCase {
         XCTAssertFalse(fm.fileExists(atPath: prep.path))
         XCTAssertFalse(fm.fileExists(atPath: partial.path))
         XCTAssertTrue(fm.fileExists(atPath: finished.path), "a finished preview is a cache, not scratch")
+    }
+
+    /// What a preview is writing in right now is not an interrupted
+    /// preview's leftovers, however the two are named — and it is scratch
+    /// again as soon as that write is over.
+    func testScratchAPreviewIsWritingInIsLeftAlone() throws {
+        let tmp = try dir("tmp")
+        let cache = try dir("preview")
+        let live = cache.appendingPathComponent("prep-LIVE")
+        try fill(live)
+        let livePartial = cache.appendingPathComponent("live.partial")
+        try Data(count: 10).write(to: livePartial)
+        let dead = cache.appendingPathComponent("prep-DEAD")
+        try fill(dead)
+        let fm = FileManager.default
+
+        DCPSourcePreview.whileWriting(in: [live, livePartial]) {
+            ExportScratch.sweepOrphans(temporary: tmp, previewCaches: [cache], defaultPreviewCache: cache,
+                                       defaults: defaults)
+            XCTAssertTrue(fm.fileExists(atPath: live.path))
+            XCTAssertTrue(fm.fileExists(atPath: livePartial.path))
+            XCTAssertFalse(fm.fileExists(atPath: dead.path))
+        }
+
+        ExportScratch.sweepOrphans(temporary: tmp, previewCaches: [cache], defaultPreviewCache: cache,
+                                   defaults: defaults)
+        XCTAssertFalse(fm.fileExists(atPath: live.path))
+        XCTAssertFalse(fm.fileExists(atPath: livePartial.path))
     }
 
     /// A finished preview is a cache, and a cache has limits: one unused for

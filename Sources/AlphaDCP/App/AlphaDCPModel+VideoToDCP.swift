@@ -80,6 +80,8 @@ extension AlphaDCPModel {
         }
         markDirty()
         syncPlaybackTimebase(boundaries: document?.dcpReelBoundaries ?? [])
+        // Placed on a reel: the player takes what the CPL plays now.
+        if let target { reloadCompositionPlaybackIfPlaying(target.compositionID) }
 
         let name = result.picture.name
         switch (target, soundName) {

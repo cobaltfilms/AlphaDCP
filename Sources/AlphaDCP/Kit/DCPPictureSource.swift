@@ -125,3 +125,34 @@ extension DCPReel {
     /// The picture source this reel's picture slot names, if it names one.
     public var pictureSourceID: UUID? { picture?.sourceTrackID }
 }
+
+
+// MARK: - The picture data rate
+
+public extension DCPProject {
+    /// The rate the export window shows, in Mb/s: the chosen one, or what
+    /// "none chosen" makes of the linked pictures an export would encode —
+    /// those on the reels of the first CPL, whose picture every CPL of an
+    /// export shares (`DCPSharedEssence`), or all of them while none is
+    /// placed yet — the 4K rate as soon as one of them is 4K. With both on
+    /// reels, each picture is still made at its own container's rate
+    /// (`pictureMbps(for:)`); the window says so in words.
+    ///
+    /// A 4K video that no export would encode does not count — left in
+    /// Assets on no reel (it made a 2K project show 245 while its one
+    /// picture was encoded at 110: seen on screen, 2026-12-30), or on the
+    /// reels of another CPL.
+    var shownPictureBitRateMbps: Int {
+        let sources = pictureSources ?? []
+        let placed = Set(compositions.first?.reels.compactMap(\.pictureSourceID) ?? [])
+        let onReels = sources.filter { placed.contains($0.id) }
+        let has4K = (onReels.isEmpty ? sources : onReels).contains { $0.container == .k4 }
+        return packaging.pictureMbps(for: has4K ? .k4 : .k2)
+    }
+
+    /// True while no rate was chosen in a project whose default follows the
+    /// container: what the window's second sentence is shown for.
+    var pictureBitRateIsTheContainersDefault: Bool {
+        packaging.pictureBitRateMbps == nil && packaging.pictureBitRateFollowsContainer == true
+    }
+}

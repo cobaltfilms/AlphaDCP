@@ -41,9 +41,10 @@ struct VideoToDCPSheet: View {
     let compositionRate: Int
     /// The package being made — it decides the sound's channel layout.
     let packageProfile: DCPProfile
-    /// The package's picture data rate, bits per second — what the size
-    /// estimate below is worked out at.
-    var bitRate: Int = DCIFrameRate.maximumBitRate
+    /// The package's picture data rate, bits per second, for a picture in
+    /// the container chosen here — what the size estimate below is worked
+    /// out at.
+    var bitRate: (DCIContainer) -> Int = { _ in DCIFrameRate.maximumBitRate }
     /// A linked video whose settings are being changed; nil for a new import.
     var editing: DCPPictureSource? = nil
     let onImport: (VideoImport) -> Void
@@ -182,7 +183,7 @@ struct VideoToDCPSheet: View {
                         // the essence — and finding that out at 80 % through a
                         // feature is finding it out too late.
                         LabeledContent(String(localized: "Essence, at most")) {
-                            Text(verbatim: byteSize(estimatedFrames(probe) * profile.frameRate.frameBytes(atBitRate: bitRate)))
+                            Text(verbatim: byteSize(estimatedFrames(probe) * profile.frameRate.frameBytes(atBitRate: bitRate(profile.container))))
                                 .foregroundStyle(.secondary)
                         }
                         Label("Nothing is encoded now. Each reel the video is placed on gets a picture track file for its own span when the DCP is exported, in the export's queue.",
@@ -365,14 +366,10 @@ struct VideoToDCPSheet: View {
         return String(localized: "\(channels) audio channels in \(tracks) tracks (\(shape))")
     }
 
-    /// Channel n of the video onto the layout's n-th slot, as far as both go.
+    /// The n-th channel of the track that is this layout onto the layout's
+    /// n-th slot, as far as both go (`DCPVideoAudio.Layout.channelSpan`).
     private func resetSoundMap() {
-        let total = soundLayout?.totalChannels ?? 0
-        var map: [Int: Int] = [:]
-        for (index, slot) in soundSlots.enumerated() {
-            if case .mainGroup = slot.role, index < total { map[slot.key] = index + 1 }
-        }
-        soundMap = map
+        soundMap = soundLayout?.proposedChannelMap(for: soundGroup, profile: packageProfile) ?? [:]
     }
 
     /// The routing Import hands over, or nil when the sound is not imported.

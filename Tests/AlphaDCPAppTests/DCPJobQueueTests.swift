@@ -247,6 +247,72 @@ final class DCPJobQueueTests: XCTestCase {
         return queue
     }
 
+    // MARK: Quit while a job writes
+
+    /// Start a job that makes its package folder, optionally writes into it,
+    /// and then waits. The caller lets it go with `gate.cancelRequested`.
+    private func startJobHoldingItsFolder(_ package: URL, writing: Bool) async -> (DCPJobQueue, Gate) {
+        let queue = DCPJobQueue()
+        let gate = Gate()
+        queue.enqueueDCP(title: "Quit", detail: "", outputURL: package,
+                         cancellableWrite: { _, cancellation in
+                             cancellation.claimFolder(at: package)
+                             if writing {
+                                 try Data("new".utf8).write(to: package.appendingPathComponent("ASSETMAP.xml"))
+                             }
+                             gate.reachedLastStep.signal()
+                             gate.cancelRequested.wait()
+                             return [package]
+                         },
+                         onFinish: nil)
+        await Task.detached { gate.reachedLastStep.wait() }.value
+        return (queue, gate)
+    }
+
+    /// A quit ten seconds into an export left the package's folder, empty,
+    /// on the drive. It goes with the quit.
+    func testQuittingTakesAwayThePackageFolderStillEmpty() async throws {
+        let package = try makeDestination().appendingPathComponent("Package")
+        let (queue, gate) = await startJobHoldingItsFolder(package, writing: false)
+        XCTAssertTrue(FileManager.default.fileExists(atPath: package.path))
+
+        queue.discardEmptyFoldersOfTheRunningJob()
+        XCTAssertFalse(FileManager.default.fileExists(atPath: package.path))
+        XCTAssertTrue(FileManager.default.fileExists(atPath: package.deletingLastPathComponent().path),
+                      "the destination is the operator's")
+
+        gate.cancelRequested.signal()
+        _ = await waitUntil { queue.jobs[0].isTerminal }
+    }
+
+    /// A package that has anything in it is left exactly as it is.
+    func testQuittingLeavesAPackageThatHoldsSomething() async throws {
+        let package = try makeDestination().appendingPathComponent("Package")
+        let (queue, gate) = await startJobHoldingItsFolder(package, writing: true)
+
+        queue.discardEmptyFoldersOfTheRunningJob()
+        XCTAssertTrue(FileManager.default.fileExists(atPath: package.appendingPathComponent("ASSETMAP.xml").path))
+
+        gate.cancelRequested.signal()
+        _ = await waitUntil { queue.jobs[0].isTerminal }
+    }
+
+    /// A package is "being written" from the moment its job is queued
+    /// until the job is over — what a waiting QC asks before it starts.
+    func testAPackageIsBeingWrittenUntilItsJobIsOver() async throws {
+        let package = try makeDestination().appendingPathComponent("Package")
+        let other = package.deletingLastPathComponent().appendingPathComponent("Other")
+        let (queue, gate) = await startJobHoldingItsFolder(package, writing: true)
+        XCTAssertTrue(queue.isBeingWritten(package))
+        XCTAssertTrue(queue.isBeingWritten(URL(fileURLWithPath: package.path + "/")), "however it is spelled")
+        XCTAssertFalse(queue.isBeingWritten(other))
+
+        gate.cancelRequested.signal()
+        let over = await waitUntil { queue.jobs[0].isTerminal }
+        XCTAssertTrue(over)
+        XCTAssertFalse(queue.isBeingWritten(package))
+    }
+
     /// The job ends Cancelled, its completion does not run, and the package
     /// it wrote is gone. It used to end Cancelled with the package on disk.
     func testAWriteThatFinishesAfterCancelIsCancelledAndItsFolderRemoved() async throws {
@@ -485,6 +551,23 @@ final class DCPJobQueueQCTests: XCTestCase {
         q.setQC(.running, forPackageAt: URL(fileURLWithPath: "/tmp/./Pkg_OV"))
 
         XCTAssertEqual(q.jobs.first?.qc, .running)
+    }
+
+    /// The address the writer hands back says "folder" (a trailing slash);
+    /// the one the row keeps was made before the folder existed and does
+    /// not. Standardising does not make them equal, so for a new package
+    /// folder — every ordinary export — no verdict reached its row
+    /// (seen on screen 2026-12-30).
+    func testTheWritersFolderAddressIsTheRowsPackage() {
+        let row = URL(fileURLWithPath: "/tmp/Pkg_OV", isDirectory: false)
+        let written = URL(fileURLWithPath: "/tmp/Pkg_OV", isDirectory: true)
+        XCTAssertNotEqual(row.standardizedFileURL, written.standardizedFileURL,
+                          "what made the comparison fail")
+        let q = queueWithJob(at: row)
+
+        q.setQC(.waiting, forPackageAt: written)
+
+        XCTAssertEqual(q.jobs.first?.qc, .waiting)
     }
 
     /// Re-exporting the same package must annotate the run just finished, not

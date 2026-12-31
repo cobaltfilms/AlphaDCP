@@ -37,7 +37,7 @@ extension AlphaDCPModel {
     var videoExportInput: VideoExportInput {
         guard let store else { return VideoExportInput() }
         let composition = store.project.compositions.first
-        return VideoExportInput(
+        var input = VideoExportInput(
             dcpComposition: composition,
             // Every CPL, so a package holding a feature and its trailer lets
             // the operator say which one they meant.
@@ -55,6 +55,18 @@ extension AlphaDCPModel {
             dcpOverlayStyleByTrackID: overlayStyles(from: store),
             storedPictureSize: pictureAreas(for: composition)?.stored,
             activePictureSize: pictureAreas(for: composition)?.active)
+        input.dcpSoundIsRouted = AlphaDCPModel.soundIsStillRouted(in: store.project)
+        return input
+    }
+
+    /// True when the project's sound came in as files routed channel by
+    /// channel (Import Audio): what the reels point at are those files, in
+    /// their own channel order, and the DCP's order exists only once the
+    /// package is written. Export Video then offers the stereo mix only —
+    /// six channels taken as they come would be called a 5.1 without being
+    /// known to be one.
+    static func soundIsStillRouted(in project: DCPProject) -> Bool {
+        project.audioRouting != nil
     }
 
 

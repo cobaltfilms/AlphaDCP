@@ -69,6 +69,36 @@ public enum DCPSourcePreview {
     /// the second waits for the first rather than writing it twice.
     private static let lock = NSLock()
 
+    /// The scratch this process is writing in right now, by name — each name
+    /// carries a UUID of its own. `ExportScratch.sweepOrphans` takes an
+    /// interrupted preview's scratch whatever its age, and it runs at launch
+    /// beside a project opened at launch, whose sound is prepared at once:
+    /// it took the folder that preview was working in, and the viewer said
+    /// the sound "could not be read as a WAV".
+    private static let writingLock = NSLock()
+    private static var writing: Set<String> = []
+
+    static func isBeingWritten(_ url: URL) -> Bool {
+        writingLock.lock()
+        defer { writingLock.unlock() }
+        return writing.contains(url.lastPathComponent)
+    }
+
+    private static func setWriting(_ scratch: [URL], _ live: Bool) {
+        writingLock.lock()
+        defer { writingLock.unlock() }
+        for name in scratch.map(\.lastPathComponent) {
+            if live { writing.insert(name) } else { writing.remove(name) }
+        }
+    }
+
+    /// Runs `body` with `scratch` marked as being written.
+    static func whileWriting<T>(in scratch: [URL], _ body: () throws -> T) rethrows -> T {
+        setWriting(scratch, true)
+        defer { setWriting(scratch, false) }
+        return try body()
+    }
+
     /// Sound only: a linked video is encoded at export, and playback shows
     /// its reels as not yet made rather than encoding hours of picture to
     /// preview them.
@@ -169,19 +199,23 @@ public enum DCPSourcePreview {
         // write never leaves a file that looks like a finished preview.
         let partial = cache.appendingPathComponent("\(UUID().uuidString).partial")
         let label = String(localized: "Preparing “\(source.name)” for playback")
-        do {
-            try DCPSourceMaterializer.writeSoundTrack(
-                plan: plan, durationFrames: plan.durationFrames, offsetFrames: 0,
-                assetUUID: UUID(), to: partial, scratch: scratch,
-                cache: DCPSourceMaterializer.SourceCache()) { detail, within in
-                    progress(detail.map { "\(label) — \($0)" } ?? label, within)
-                }
-        } catch {
-            try? FileManager.default.removeItem(at: partial)
-            throw error
+        // Marked before either exists and until the preview has its name:
+        // the launch sweep must not take them from under this write.
+        try whileWriting(in: [scratch, partial]) {
+            do {
+                try DCPSourceMaterializer.writeSoundTrack(
+                    plan: plan, durationFrames: plan.durationFrames, offsetFrames: 0,
+                    assetUUID: UUID(), to: partial, scratch: scratch,
+                    cache: DCPSourceMaterializer.SourceCache()) { detail, within in
+                        progress(detail.map { "\(label) — \($0)" } ?? label, within)
+                    }
+            } catch {
+                try? FileManager.default.removeItem(at: partial)
+                throw error
+            }
+            prune(source: source.id, keeping: url, cache: cache)
+            try FileManager.default.moveItem(at: partial, to: url)
         }
-        prune(source: source.id, keeping: url, cache: cache)
-        try FileManager.default.moveItem(at: partial, to: url)
         // A new preview is the moment the cache grows past its limits.
         sweep(cache: cache, keeping: url, policy: CacheSettings.load().policy)
         return (url, plan.durationFrames)

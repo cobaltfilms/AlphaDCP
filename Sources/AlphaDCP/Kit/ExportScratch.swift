@@ -22,16 +22,26 @@ public enum ExportScratch {
     public static func make(in directory: URL, prefix: String = ".AlphaDCP-sources",
                             defaults: UserDefaults = .standard) -> URL {
         let url = directory.appendingPathComponent("\(prefix)-\(UUID().uuidString)", isDirectory: true)
-        var live = defaults.stringArray(forKey: defaultsKey) ?? []
-        live.append(url.path)
-        defaults.set(live, forKey: defaultsKey)
+        updateRecord(in: defaults) { $0.append(url.path) }
         return url
     }
 
     /// Remove a scratch folder and forget it.
     public static func release(_ url: URL, defaults: UserDefaults = .standard) {
         try? FileManager.default.removeItem(at: url)
-        let live = (defaults.stringArray(forKey: defaultsKey) ?? []).filter { $0 != url.path }
+        updateRecord(in: defaults) { $0.removeAll { $0 == url.path } }
+    }
+
+    /// The record is read, changed and written back in one go: an export
+    /// makes its folder on one thread while the launch sweep, on another,
+    /// takes the orphans off the list.
+    private static let recordLock = NSLock()
+
+    private static func updateRecord(in defaults: UserDefaults, _ change: (inout [String]) -> Void) {
+        recordLock.lock()
+        defer { recordLock.unlock() }
+        var live = defaults.stringArray(forKey: defaultsKey) ?? []
+        change(&live)
         defaults.set(live, forKey: defaultsKey)
     }
 
@@ -52,19 +62,37 @@ public enum ExportScratch {
                                     defaultPreviewCache: URL = DCPSourcePreview.defaultCache,
                                     defaults: UserDefaults = .standard,
                                     now: Date = Date()) -> Int64 {
+        sweepOrphans(temporary: temporary, previewCaches: previewCaches,
+                     defaultPreviewCache: defaultPreviewCache, defaults: defaults, now: now,
+                     afterDeletingRecorded: {})
+    }
+
+    /// `sweepOrphans`, with a moment the tests can stand in: the recorded
+    /// folders are gone and the record has not been written yet.
+    @discardableResult
+    static func sweepOrphans(temporary: URL, previewCaches: [URL], defaultPreviewCache: URL,
+                             defaults: UserDefaults, now: Date,
+                             afterDeletingRecorded: () -> Void) -> Int64 {
         let fm = FileManager.default
         var freed: Int64 = 0
-        var kept: [String] = []
+        var dealtWith: Set<String> = []
         for path in defaults.stringArray(forKey: defaultsKey) ?? [] {
             let url = URL(fileURLWithPath: path)
             let parent = url.deletingLastPathComponent()
-            guard fm.fileExists(atPath: parent.path) else { kept.append(path); continue }
+            // Its drive is away: it stays recorded for another launch.
+            guard fm.fileExists(atPath: parent.path) else { continue }
+            dealtWith.insert(path)
             if fm.fileExists(atPath: path) {
                 freed += size(of: url)
                 try? fm.removeItem(at: url)
             }
         }
-        defaults.set(kept, forKey: defaultsKey)
+        afterDeletingRecorded()
+        // Only what this pass dealt with comes off the record. Writing back
+        // the list as it was read took with it the folder of an export that
+        // had started while a large orphan was being deleted, and that
+        // export, killed in its turn, was never swept.
+        updateRecord(in: defaults) { $0.removeAll(where: dealtWith.contains) }
 
         // Scratch the shared package writer and earlier builds made in the
         // temp folder. `alphasub-dcpwrite-` is also AlphaSUB's prefix, so
@@ -91,8 +119,11 @@ public enum ExportScratch {
 
     private static func sweepPreviewScratch(in previewCache: URL, isDefault: Bool, now: Date) -> Int64 {
         var freed: Int64 = 0
+        // Never what this process is writing in: the sweep runs beside a
+        // project opened at launch, whose sound is prepared at once.
         for file in DCPSourcePreview.ownFiles(in: previewCache, matching: DCPSourcePreview.isScratchName)
-        where isDefault || now.timeIntervalSince(file.used) > 86_400 {
+        where (isDefault || now.timeIntervalSince(file.used) > 86_400)
+            && !DCPSourcePreview.isBeingWritten(file.url) {
             freed += bytes(of: file)
             try? FileManager.default.removeItem(at: file.url)
         }
@@ -169,7 +200,7 @@ public enum ExportScratch {
         // Scratch only once a day old: another Mac may be writing a preview
         // into a shared scratch volume right now.
         for file in DCPSourcePreview.ownFiles(in: previewCache, matching: DCPSourcePreview.isScratchName)
-        where now.timeIntervalSince(file.used) > 86_400 {
+        where now.timeIntervalSince(file.used) > 86_400 && !DCPSourcePreview.isBeingWritten(file.url) {
             freed += bytes(of: file)
             try? FileManager.default.removeItem(at: file.url)
         }

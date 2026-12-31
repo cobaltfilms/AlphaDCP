@@ -76,6 +76,31 @@ final class PreviewFollowsCPLTests: XCTestCase {
         model.followSelectedComposition()
     }
 
+    func testAnOpenedProjectShowsItsFirstCPLPaused() async throws {
+        let a = try composition(title: "A"), b = try composition(title: "B")
+        let model = model(with: [a, b])
+        defer { model.stopDCPPlayback() }
+
+        model.showOpenedProject()
+        XCTAssertEqual(model.playingCompositionID, a.uuid, "no Play This CPL to press")
+        try await waitFor { !model.isSoundPending }
+        XCTAssertNotNil(model.referenceMediaURL)
+        XCTAssertEqual(model.playbackEngine.direction, .paused)
+    }
+
+    func testAProjectWithNothingToPlayDoesNotKeepThePreviousSound() async throws {
+        let a = try composition(title: "A")
+        let model = model(with: [a])
+        defer { model.stopDCPPlayback() }
+        try await open(a, in: model)
+        XCTAssertTrue(model.hasMountedMedia)
+
+        model.createProject(title: "next", profile: .smpteBv21, fps: 24)
+        XCTAssertNil(model.playingCompositionID)
+        XCTAssertNil(model.referenceMediaURL)
+        XCTAssertFalse(model.hasMountedMedia, "Play must not play the previous project")
+    }
+
     func testSelectingACPLWithOtherAssetsOpensItsPictureAndSoundAtTheSamePlace() async throws {
         let a = try composition(title: "A"), b = try composition(title: "B")
         let model = model(with: [a, b])
@@ -245,6 +270,24 @@ final class PreviewFollowsCPLTests: XCTestCase {
     }
 
     /// …and a picture (and sound) assigned to the new CPL appears.
+    /// A new project has opened nothing yet: the first asset placed on its
+    /// reel opens the CPL all the same (what a drop on the timeline calls).
+    func testTheFirstAssetOfANewProjectOpensByItself() async throws {
+        let model = AlphaDCPModel()
+        defer { model.stopDCPPlayback() }
+        model.createProject(title: "new", profile: .smpteBv21, fps: 24)
+        let store = try XCTUnwrap(model.store)
+        var first = try XCTUnwrap(store.project.compositions.first)
+        XCTAssertNil(model.playingCompositionID)
+
+        first.reels = try composition(title: "media").reels
+        store.replaceComposition(at: 0, with: first)
+        model.reloadCompositionPlaybackIfPlaying(first.uuid)
+        XCTAssertEqual(model.playingCompositionID, first.uuid, "no Play This CPL to press")
+        try await waitFor { !model.isSoundPending }
+        XCTAssertEqual(model.playbackEngine.direction, .paused)
+    }
+
     func testMediaGivenToTheEmptyCPLInViewIsOpened() async throws {
         let a = try composition(title: "A")
         var fresh = DCPComposition(standard: .smpte, title: "new", reels: [DCPReel()])

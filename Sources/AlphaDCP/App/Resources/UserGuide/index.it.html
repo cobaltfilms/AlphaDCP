@@ -147,7 +147,8 @@
     <p>Nuovo, Apri, Importa ed Esci chiedono cosa fare delle modifiche non
     salvate — <strong>Salva</strong>, <strong>Non salvare</strong> o
     <strong>Annulla</strong> — così un progetto modificato non viene mai
-    sostituito senza una parola.</p>
+    sostituito senza una parola. Esci chiede prima se c'è un'esportazione in
+    corso o in attesa: uscendo si interrompe e va rifatta dall'inizio.</p>
 
     <p>Sia Home sia la pagina di benvenuto di una finestra vuota accettano elementi trascinati dal Finder. Un progetto <code>.alphadcp</code> si apre. Per una cartella DCP, AlphaDCP chiede che cosa intendi: <strong>Apri il DCP</strong> — diventa il progetto — oppure <strong>Nuovo progetto con i suoi asset…</strong>, che avvia un tuo progetto con i file immagine, audio e sottotitoli del pacchetto pronti negli Asset. File multimediali sciolti avviano un nuovo progetto con quei file come asset.</p>
 
@@ -548,11 +549,19 @@
     perché RDD 52 definisce un rullo come finestre di uguale durata sui suoi
     asset. Entrambe le metà continuano a fare riferimento agli stessi file
     sottostanti — nulla viene copiato. Tagliare esattamente su un confine
-    esistente non ha alcun effetto.</p>
+    esistente non ha alcun effetto. Per togliere un pezzo di film — una coda
+    iniziale, un cartello — tagliate da ciascun lato, fate clic sul suo rullo
+    nella corsia REELS e premete <kbd>⌫</kbd>: il rullo viene eliminato e ciò
+    che segue si anticipa di altrettanto, con i suoi marcatori e i suoi
+    sottotitoli, esattamente come per un’eliminazione prima della testina.
+    <strong>Rimuovi rullo</strong>, nel menu contestuale, fa lo stesso.</p>
 
     <h3>Eliminare prima o dopo la testina</h3>
     <p>Sulla timeline, <kbd>⌥[</kbd> elimina tutto ciò che precede la testina
     — una coda iniziale, per esempio — e <kbd>⌥]</kbd> tutto ciò che la segue.
+    Su una tastiera senza tasto parentesi quadra, digitate la parentesi come
+    in un testo: <kbd>⌥⇧(</kbd> e <kbd>⌥⇧)</kbd> su una AZERTY francese o
+    belga, <kbd>⌥5</kbd> e <kbd>⌥6</kbd> su una tastiera tedesca.
     Il menu contestuale della corsia REELS offre lo stesso come
     <strong>Delete Before Playhead</strong> e <strong>Delete After
     Playhead</strong>. I rulli interamente compresi nella parte eliminata
@@ -564,6 +573,27 @@
     dice quanti. Gli MXF di sottotitoli arrivati con un pacchetto importato non
     possono essere riposizionati nel tempo e restano come sono.
     L’intera eliminazione è un unico passo di annullamento.</p>
+
+    <h3>Spostare l’audio sotto l’immagine</h3>
+    <p>L’audio di un rullo ha un proprio punto di inizio nel suo file: può
+    quindi essere spostato rispetto all’immagine senza toccare l’immagine, i
+    marcatori né i sottotitoli. Sulla timeline, <kbd>⌥→</kbd> ritarda l’audio
+    di un fotogramma e <kbd>⌥←</kbd> lo anticipa di un fotogramma: l’audio dei
+    rulli selezionati, o di tutti i rulli se nessuno è selezionato. Con
+    <kbd>⇧</kbd> in più, si sposta solo l’audio dalla testina alla fine; il
+    rullo viene prima tagliato alla testina, perché ciò che precede resti
+    com’è. Tenendo premuto <kbd>⌘</kbd>, trascinate un audio nella corsia SOUND
+    verso sinistra o verso destra; un’etichetta indica il numero di
+    fotogrammi. <strong>Sposta l’audio…</strong>, nel menu contestuale di un
+    audio, accetta un numero di fotogrammi: positivo ritarda, negativo
+    anticipa.</p>
+    <p>L’audio può spostarsi solo dei fotogrammi che il suo file contiene già:
+    più tardi di quelli che precedono l’inizio del rullo, più presto di quelli
+    che seguono la sua fine — i fotogrammi di una coda iniziale eliminata, per
+    esempio. Nulla viene riempito con silenzio: un file audio lungo esattamente
+    quanto il suo rullo non può quindi muoversi. Il messaggio dice di quanto
+    l’audio si è spostato e di quanto può ancora spostarsi, e ogni spostamento
+    è un unico passo di annullamento.</p>
 
     <h3>Unire, spostare, duplicare, rimuovere</h3>
     <ul>
@@ -656,7 +686,10 @@
         <em>Conforma</em> mantiene ogni fotogramma e riproduce lo 0,1&nbsp;%
         più veloce, il che significa tirare l'audio allo stesso modo;
         <em>Ricampiona</em> mantiene la durata ripetendo o scartando
-        fotogrammi.</li>
+        fotogrammi. AlphaDCP non cambia la velocità dell'audio: un video
+        conformato messo su un rullo con il proprio audio viene rifiutato
+        all'esportazione e compare come errore nella
+        <a href="#conformance">barra delle segnalazioni</a>.</li>
         <li><strong>Quale colore</strong> — come leggere i valori della
         sorgente (Rec.&nbsp;709, sRGB, Display P3, DCI-P3…) e l'adattamento
         del punto di bianco. L'immagine è convertita in X'Y'Z' ST&nbsp;428-1 a
@@ -667,7 +700,12 @@
     due volte; viene scritto come file di traccia audio per ogni rullo su cui
     si trova. La <strong>velocità dati dell'immagine</strong> dei video
     collegati — fino ai 250&nbsp;Mb/s consentiti dal DCI — si imposta nella
-    finestra di esportazione e si salva con il progetto.</p>
+    finestra di esportazione e si salva con il progetto. Finché non ne imposti
+    una, un'immagine 2K è codificata a 110&nbsp;Mb/s e un'immagine 4K a
+    245&nbsp;Mb/s; un progetto salvato da una versione precedente mantiene
+    250&nbsp;Mb/s. Una velocità impostata vale per tutte le immagini;
+    <strong>Ripristina predefinito</strong>, sotto, torna a nessuna velocità
+    impostata.</p>
     <p>Un video collegato si riproduce nella composizione prima di essere
     esportato, attraverso la stessa conversione dell'esportazione — stesso
     ritaglio, stesso adattamento, stesso colore — così ciò che verificate è
@@ -782,7 +820,7 @@
     sinistra</strong>, <strong>Sposta a destra</strong> e <strong>Rimuovi
     CPL</strong>; <strong>+</strong> duplica la CPL selezionata, e il suo menu
     offre <strong>Duplica questa CPL</strong> e <strong>Nuova CPL
-    vuota</strong>.</p>
+    vuota</strong>. I CPL di uno stesso pacchetto condividono l'immagine e l'audio del primo: un film in più versioni. Un CPL montato su un'altra immagine o un altro audio — un altro file, un altro inizio, un'altra durata, altri rulli — viene rifiutato dalla finestra di esportazione, che dice che cosa differisce; per esportarlo, dagli un progetto tutto suo, oppure mettilo al primo posto e deseleziona o rimuovi gli altri.</p>
     <p>Il pulsante elenco, a destra della riga delle schede, mostra invece le
     CPL come elenco, il che si adatta a un pacchetto con molte CPL e funziona
     anche quando non ce n’è nessuna. Un punto segna la CPL in modifica, poi
@@ -1523,7 +1561,7 @@
     (un lavoro in corso si ferma al suo prossimo punto di avanzamento), e
     <strong>Cancella</strong> rimuove i lavori terminati. Quando un lavoro
     riesce, il pacchetto viene mostrato nel Finder, e il QC — ClairMeta e i
-    controlli propri di AlphaDCP — viene eseguito se l’hai lasciato attivo (vedi <a href="#qc">Controllo qualità</a>); se un altro controllo è ancora in corso, il nuovo pacchetto non viene verificato e il messaggio lo dice.</p>
+    controlli propri di AlphaDCP — viene eseguito se l’hai lasciato attivo (vedi <a href="#qc">Controllo qualità</a>); se un altro controllo è ancora in corso, il nuovo pacchetto aspetta il suo turno — la sua riga nella coda lo dice — e viene verificato quando quello termina.</p>
 
     <p>Vengono proposti per l’esportazione solo i sottotitoli che sono in una composizione — posizionati su una bobina o parte del pacchetto importato —; uno che si trova soltanto negli Asset no, e la finestra dice quanti sono stati esclusi. Annullare un lavoro in corso mostra subito <strong>Annullamento in corso…</strong> e ferma la scrittura al termine del passaggio corrente. Una cartella di pacchetto creata da questa esportazione viene rimossa; una che esisteva già viene lasciata com’è.</p>
 
@@ -1558,6 +1596,8 @@
     coda sono quelle di AlphaSUB, meno i preset verticali. Non
     sostituisce il pacchetto: AlphaDCP crea comunque il DCP; questo è
     ciò che mandate al regista.</p>
+
+    <p>Quando l’audio del DCP è un 5.1, un preset che scrive PCM — i master ProRes e DNx — mostra una scelta <strong>Suono</strong>: <strong>5.1</strong> mantiene i sei canali così come sono in un’unica traccia (L, R, C, LFE, Ls, Rs), <strong>Mix stereo</strong> li riduce a due. Tutti gli altri preset portano il mix stereo. Un master si fa solo dalle immagini del DCP stesso: quando non possono essere decodificate alla loro dimensione, il lavoro si ferma e dice perché, e un file di riferimento o web fatto dal proxy di visione 720p lo dice nella coda.</p>
 
     <h2 id="kdm">Consegna delle chiavi (KDM e DKDM)</h2>
     <p class="lead">Una KDM (Key Delivery Message) consegna le chiavi di contenuto di un DCP cifrato a un server preciso, per una finestra di tempo delimitata. Una DKDM è lo stesso messaggio indirizzato a una struttura — un laboratorio o un distributore — che emette da sé le KDM dei cinema. AlphaDCP emette entrambe da qualsiasi postazione, conserva i certificati dei cinema da un’emissione all’altra e redige l’e-mail di accompagnamento.</p>
@@ -1839,8 +1879,10 @@
     sezione Dopo l’esportazione della finestra Esporta, la verifica parte da sola
     quando un’esportazione riesce, e il rapporto viene salvato accanto al pacchetto
     come <code>&lt;pacchetto&gt;_QC.html</code>. Se un controllo è già in corso, il
-    nuovo pacchetto non viene verificato, e il messaggio dice di verificarlo dalla
-    finestra Controllo qualità.</p>
+    nuovo pacchetto aspetta il suo turno: la sua riga nella coda lo dice, e viene
+    verificato quando il precedente termina. Un risultato che esiste solo sullo
+    schermo — un controllo avviato da te, o un rapporto che non è stato possibile
+    salvare — resta lì finché non fai clic su <strong>Controlla ora</strong>.</p>
 
     <h2 id="preferences">Preferenze</h2>
     <p>Le Preferenze (<kbd>⌘,</kbd>) ospitano la lingua dell’interfaccia e la
@@ -2112,6 +2154,9 @@
         <tr><td>Taglia il rullo alla testina</td><td><kbd>⌘B</kbd></td></tr>
         <tr><td>Unisci i rulli selezionati</td><td><kbd>⌘⌫</kbd></td></tr>
         <tr><td>Elimina prima / dopo la testina</td><td><kbd>⌥[</kbd> · <kbd>⌥]</kbd></td></tr>
+        <tr><td>Elimina i rulli selezionati</td><td><kbd>⌫</kbd></td></tr>
+        <tr><td>Anticipa / ritarda l’audio di un fotogramma</td><td><kbd>⌥←</kbd> · <kbd>⌥→</kbd></td></tr>
+        <tr><td>Sposta l’audio a partire dalla testina</td><td><kbd>⇧⌥←</kbd> · <kbd>⇧⌥→</kbd></td></tr>
         <tr><td>Aggiungi marcatore alla testina (Bv2.1)</td><td><kbd>M</kbd></td></tr>
         <tr><td>Mostra i misuratori audio / Espandi i canali audio</td><td><kbd>⌥⌘M</kbd> · <kbd>⌥⌘E</kbd></td></tr>
         <tr><td>Mostra gli scope video</td><td><kbd>⌥⌘V</kbd></td></tr>

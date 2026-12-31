@@ -116,6 +116,8 @@ Als er geen andere kopie van deze sleutels bestaat, kan de bijbehorende DCP nooi
 	<string>%@ fps — de snelheid van de compositie</string>
 	<key>%@ frames deleted.</key>
 	<string>%@ beelden verwijderd.</string>
+	<key>%@ frames were asked for: the sound file holds no more.</key>
+	<string>Er waren %@ beelden gevraagd: het geluidsbestand bevat er niet meer.</string>
 	<key>%@ freed.</key>
 	<string>%1$@ vrijgemaakt.</string>
 	<key>%@ h %@ min</key>
@@ -572,6 +574,8 @@ Als er geen andere kopie van deze sleutels bestaat, kan de bijbehorende DCP nooi
 	<string>Er wordt een nieuw project gemaakt en de neergezette bestanden komen in de Assets, klaar om op reels te plaatsen. Eerst kies je het DCP-profiel, de titel en de framerate.</string>
 	<key>A new project's Metadata tab starts with these values. A field left empty here is left out of the CPL, as SMPTE RDD 52 asks for a value that is not known. An imported DCP keeps what its own CPL declares, and a project already open only takes them when you choose “Fill Empty Fields from Defaults” in its Metadata tab.</key>
 	<string>Het tabblad Metadata van een nieuw project begint met deze waarden. Een veld dat hier leeg blijft, wordt uit de CPL weggelaten, zoals SMPTE RDD 52 vraagt voor een onbekende waarde. Een geïmporteerde DCP behoudt wat zijn eigen CPL aangeeft, en een project dat al open is neemt ze alleen over wanneer je in het tabblad Metadata “Lege velden vullen met standaardwaarden” kiest.</string>
+	<key>A package is written with the first CPL's picture and sound under every CPL, so this one would not come out as it was built. To export it, give it a project of its own, or make it the first CPL and untick or remove the others.</key>
+	<string>Een pakket wordt onder elke CPL geschreven met het beeld en geluid van de eerste CPL, dus deze zou er niet uitkomen zoals ze is opgebouwd. Geef ze een eigen project om ze te exporteren, of zet ze vooraan en vink de andere uit of verwijder ze.</string>
 	<key>A package of one CPL is named after it, as the export writes the CPL's name, and follows it when the CPL is renamed.</key>
 	<string>Een pakket met één CPL draagt de naam daarvan, zoals de export die schrijft, en volgt die wanneer de CPL een andere naam krijgt.</string>
 	<key>A package of several CPLs needs a name of its own. Until one is typed here, the naming helper's name is used.</key>
@@ -768,6 +772,8 @@ Als er geen andere kopie van deze sleutels bestaat, kan de bijbehorende DCP nooi
 	<string>Een versleutelde DCP moet zijn media opnieuw wrappen: gekopieerde of gerefereerde MXF's blijven bit-identiek aan de bron en kunnen niet worden versleuteld. Kies Originele versie met MXF opnieuw wrappen.</string>
 	<key>An export in the queue is already writing “%@” in “%@”.</key>
 	<string>Een export in de wachtrij schrijft “%1$@” al in “%2$@”.</string>
+	<key>An export is still running. Quit anyway?</key>
+	<string>Er loopt nog een export. Toch stoppen?</string>
 	<key>Analysing sound… %@</key>
 	<string>Geluid wordt geanalyseerd… %1$@</string>
 	<key>Analysis</key>
@@ -972,6 +978,8 @@ Als er geen andere kopie van deze sleutels bestaat, kan de bijbehorende DCP nooi
 	<string>CBT</string>
 	<key>CPL %lld</key>
 	<string>CPL %lld</string>
+	<key>CPL %lld and CPL %lld have identical content (the same picture and sound, and no subtitle) — modify one before exporting.</key>
+	<string>CPL %1$lld en CPL %2$lld hebben identieke inhoud (hetzelfde beeld en geluid, en geen ondertiteling) — wijzig er een vóór de export.</string>
 	<key>CPL %lld and CPL %lld have identical content (the same subtitle on every reel) — modify one before exporting.</key>
 	<string>CPL %1$lld en CPL %2$lld hebben identieke inhoud (dezelfde ondertiteling op elke akt) — wijzig er een vóór de export.</string>
 	<key>CPL %lld and CPL %lld would both export as “%@” — rename one before exporting (a DCP cannot carry two CPLs with the same name).</key>
@@ -1092,6 +1100,8 @@ Als er geen andere kopie van deze sleutels bestaat, kan de bijbehorende DCP nooi
 	<string>Opnieuw controleren</string>
 	<key>Check Another DCP…</key>
 	<string>Ander DCP controleren…</string>
+	<key>Check Now</key>
+	<string>Nu controleren</string>
 	<key>Check for Updates…</key>
 	<string>Controleren op updates…</string>
 	<key>Check the DCP open in AlphaDCP, or drop another one here.</key>
@@ -1102,6 +1112,8 @@ Als er geen andere kopie van deze sleutels bestaat, kan de bijbehorende DCP nooi
 	<string>Controleer je verbinding en probeer Opnieuw laden.</string>
 	<key>Check “%@”</key>
 	<string>„%1$@” controleren</string>
+	<key>Checked next: %@</key>
+	<string>Hierna gecontroleerd: %@</string>
 	<key>Checking for Updates…</key>
 	<string>Controleren op updates…</string>
 	<key>Checking for updates</key>
@@ -1564,6 +1576,8 @@ Als er geen andere kopie van deze sleutels bestaat, kan de bijbehorende DCP nooi
 	<string>Gedateerd op een andere dag — zo geschreven tenzij bijgewerkt.</string>
 	<key>Declared frame rate</key>
 	<string>Opgegeven beeldsnelheid</string>
+	<key>Decoding a DCP at its own size needs a Mac with Apple silicon.</key>
+	<string>Voor het decoderen van een DCP op zijn eigen formaat is een Mac met Apple-chip nodig.</string>
 	<key>Decrypting the sound track failed. %@</key>
 	<string>Ontsleutelen van de geluidstrack is mislukt. %1$@</string>
 	<key>Deep</key>
@@ -1696,6 +1710,8 @@ Als er geen andere kopie van deze sleutels bestaat, kan de bijbehorende DCP nooi
 	<string>Sleep ze naar een map of categorie om ze te verplaatsen, of gebruik het menu.</string>
 	<key>Drag to resize — double-click resets</key>
 	<string>Sleep om de grootte te wijzigen — dubbelklik om te herstellen</string>
+	<key>Drag to slide the sound under the picture</key>
+	<string>Sleep om het geluid onder het beeld te verschuiven</string>
 	<key>Drawn over the picture in this viewer only. Guides never reach an export, an SDI output or a subtitle's position — nothing here changes a package.</key>
 	<string>Alleen in deze viewer over het beeld getekend. Hulplijnen bereiken nooit een export, een SDI-uitgang of de positie van een ondertitel — niets hier verandert een pakket.</string>
 	<key>Draws the two margins a delivery spec states — a bottom line cues must stay above, and a top line they must stay below. Measured against the ratio guide when one is set, otherwise against the picture.</key>
@@ -1994,6 +2010,12 @@ Als er geen andere kopie van deze sleutels bestaat, kan de bijbehorende DCP nooi
 	<string>Geëxporteerd naar %1$@.</string>
 	<key>Exporting here would put the new package inside it. AlphaDCP can create it beside that package instead.</key>
 	<string>Hier exporteren zou het nieuwe pakket erin plaatsen. AlphaDCP kan het in plaats daarvan naast dat pakket aanmaken.</string>
+	<key>Exports are still waiting. Quit anyway?</key>
+	<string>Er wachten nog exports. Toch stoppen?</string>
+	<key>Exports waiting behind it: %@.</key>
+	<string>Exports die erachter wachten: %@.</string>
+	<key>Exports waiting in the queue: %@. If you quit, they are not written.</key>
+	<string>Exports in de wachtrij: %@. Als je stopt, worden ze niet geschreven.</string>
 	<key>Export…</key>
 	<string>Exporteren…</string>
 	<key>Extend the out-time so the cue lasts at least %@.</key>
@@ -2442,12 +2464,16 @@ Als er geen andere kopie van deze sleutels bestaat, kan de bijbehorende DCP nooi
 	<string>Het declareert %1$@, waarvan niets een leesbaar lettertype opleverde.</string>
 	<key>It goes into Assets as a sound source beside the picture, and is written as a sound track file for each reel it is on when the DCP is exported.</key>
 	<string>Het komt als geluidsbron naast het beeld in de assets en wordt bij het exporteren van de DCP als geluidstrackbestand geschreven voor elke reel waarop het staat.</string>
+	<key>It has another number of reels: %@, where the first CPL has %@.</key>
+	<string>Ze heeft een ander aantal akten: %1$@, waar de eerste CPL er %2$@ heeft.</string>
 	<key>It is also on screen with %@ more subtitles in the same place.</key>
 	<string>Hij staat ook samen in beeld met nog %@ ondertitels op dezelfde plek.</string>
 	<key>It replaces the signer installed here, which is kept on this Mac and can be put back with “Restore a Replaced Signer”. DCPs already signed are unaffected, but DKDMs addressed only to the current signer won't open on this station until it is restored.</key>
 	<string>Hij vervangt de hier geïnstalleerde ondertekenaar, die op deze Mac bewaard blijft en met ‘Vervangen ondertekenaar herstellen’ kan worden teruggezet. Al ondertekende DCP's veranderen niet, maar DKDM's die alleen aan de huidige ondertekenaar zijn gericht, gaan op dit werkstation pas weer open nadat hij is hersteld.</string>
 	<key>Its certificates suggest the other category: %@</key>
 	<string>De certificaten wijzen op de andere categorie: %@</string>
+	<key>Its edit rate is %@, and the first CPL's is %@.</key>
+	<string>De edit rate ervan is %1$@, die van de eerste CPL %2$@.</string>
 	<key>Its keys are used only where a package's own essence confirms them.</key>
 	<string>De sleutels worden alleen gebruikt waar de essence van een pakket ze bevestigt.</string>
 	<key>Its picture and sound will be rewrapped into new track files with new UUIDs — a new package identity: Version Files made against the unencrypted OV will not reference it.</key>
@@ -2486,6 +2512,8 @@ Ik kan het niet geloven.</string>
 	<string>Bèta behouden</string>
 	<key>Keep Existing, Add Missing Only</key>
 	<string>Bestaande behouden, alleen ontbrekende toevoegen</string>
+	<key>Keep Exporting</key>
+	<string>Doorgaan met exporteren</string>
 	<key>Keep each cinema's certificates here once, and issue to its screens by ticking them.</key>
 	<string>Bewaar de certificaten van elke bioscoop hier één keer, en geef uit aan de zalen door ze aan te vinken.</string>
 	<key>Keep the last %@ backups of this station</key>
@@ -3040,6 +3068,8 @@ Ik kan het niet geloven.</string>
 	<string>Geen privésleutel gevonden. Voeg de leaf-privésleutel van de ondertekenaar (een onversleutelde PEM) toe naast de certificaatketen.</string>
 	<key>No project matches “%@”.</key>
 	<string>Geen project komt overeen met “%@”.</string>
+	<key>No rate chosen: a 2K picture is encoded at %lld Mb/s, a 4K picture at %lld Mb/s. A rate set here is used for every picture.</key>
+	<string>Geen snelheid gekozen: een 2K-beeld wordt gecodeerd met %lld Mb/s, een 4K-beeld met %lld Mb/s. Een hier ingestelde snelheid geldt voor elk beeld.</string>
 	<key>No reels yet — nothing to place against.</key>
 	<string>Nog geen akten — niets om ze tegen te plaatsen.</string>
 	<key>No reels yet. Add one from a loose MXF, or add an empty reel and assign assets below.</key>
@@ -3128,6 +3158,8 @@ Ik kan het niet geloven.</string>
 	<string>Niet met het bestand vergeleken</string>
 	<key>Not encrypted</key>
 	<string>Niet versleuteld</string>
+	<key>Not exported: this DCP could not be decoded at its own size, and a master is not made from the 720p viewing proxy. %@</key>
+	<string>Niet geëxporteerd: deze DCP kon niet op zijn eigen formaat worden gedecodeerd, en een master wordt niet uit de 720p-kijkproxy gemaakt. %@</string>
 	<key>Not heard on this output: %@.</key>
 	<string>Niet te horen op deze uitgang: %1$@.</string>
 	<key>Not in the name</key>
@@ -3206,6 +3238,8 @@ Ik kan het niet geloven.</string>
 	<string>Er is niets verplaatst: voorbeelden worden op de nieuwe locatie opnieuw gemaakt wanneer ze nodig zijn. Blijven de oude staan, dan worden ze nog steeds bij elke start opgeschoond.</string>
 	<key>Now %@</key>
 	<string>Nu: %@</string>
+	<key>Number of frames to move the sound by, under the picture. A positive number is later, a negative one earlier.</key>
+	<string>Aantal beelden waarmee het geluid onder het beeld verschuift. Een positief getal is later, een negatief vroeger.</string>
 	<key>Numbers this version file — VF-1, VF-2 — so several VFs cut against one OV can be told apart.</key>
 	<string>Nummert dit version file — VF-1, VF-2 — zodat meerdere VF's tegen één OV te onderscheiden zijn.</string>
 	<key>Numbers this version file — VF-1, VF-2 — so several VFs cut against one OV can be told apart. Separate from the content version (FTR-2), which says the content itself changed.</key>
@@ -3242,6 +3276,18 @@ Ik kan het niet geloven.</string>
 	<string>Aan</string>
 	<key>On disk</key>
 	<string>Op schijf</string>
+	<key>On reel %@, its picture has another length, in frames: %@, where the first CPL's has %@.</key>
+	<string>In akt %1$@ heeft het beeld een andere lengte, in beelden: %2$@, waar dat van de eerste CPL er %3$@ heeft.</string>
+	<key>On reel %@, its picture is not the first CPL's.</key>
+	<string>In akt %@ is het beeld niet dat van de eerste CPL.</string>
+	<key>On reel %@, its picture starts at frame %@, and the first CPL's at frame %@.</key>
+	<string>In akt %1$@ begint het beeld bij beeld %2$@, dat van de eerste CPL bij beeld %3$@.</string>
+	<key>On reel %@, its sound has another length, in frames: %@, where the first CPL's has %@.</key>
+	<string>In akt %1$@ heeft het geluid een andere lengte, in beelden: %2$@, waar dat van de eerste CPL er %3$@ heeft.</string>
+	<key>On reel %@, its sound is not the first CPL's.</key>
+	<string>In akt %@ is het geluid niet dat van de eerste CPL.</string>
+	<key>On reel %@, its sound starts at frame %@, and the first CPL's at frame %@.</key>
+	<string>In akt %1$@ begint het geluid bij beeld %2$@, dat van de eerste CPL bij beeld %3$@.</string>
 	<key>On this Mac</key>
 	<string>Op deze Mac</string>
 	<key>On, heard on outputs 1–2</key>
@@ -3254,6 +3300,8 @@ Ik kan het niet geloven.</string>
 	<string>Aan: de ondertitelcode wordt in kleine letters geschreven (EN-fr) — volgens de conventie ondertitels die in het beeld zijn ingebrand in plaats van in een ondertitelspoor.</string>
 	<key>On: each selected subtitle track becomes its own Version File (VF-1, VF-2 …), containing only that track. Off: one Version File holds every selected track as separate CPLs.</key>
 	<string>Aan: elke geselecteerde ondertiteltrack wordt een eigen Version File (VF-1, VF-2 …) met alleen die track. Uit: één Version File bevat alle geselecteerde tracks als afzonderlijke CPL's.</string>
+	<key>One colour component of a frame came out at %@ bytes, over the DCI ceiling of %@ bytes for a component.</key>
+	<string>Eén kleurcomponent van een beeld kwam uit op %1$@ bytes, boven het DCI-plafond van %2$@ bytes per component.</string>
 	<key>One mix delivered as mono WAVs named by channel. Drag it onto a sound slot to route it into the package's sound track.</key>
 	<string>Eén mix, geleverd als mono-WAV's met de kanaalnaam. Sleep hem naar een geluidsslot om hem naar de geluidstrack van het pakket te routeren.</string>
 	<key>One mix delivered as mono WAVs named by channel. Import it as a sound asset, or drag it onto a reel's sound slot to import it for that reel.</key>
@@ -3572,6 +3620,8 @@ Of begin een eigen project en haal de beeld-, geluids- en ondertitelbestanden va
 	<string>In de wachtrij — zie de renderwachtrij rechts.</string>
 	<key>QuickTime QC (ProRes 422 + CC track)</key>
 	<string>QuickTime-QC (ProRes 422 + CC-track)</string>
+	<key>Quit</key>
+	<string>Stop</string>
 	<key>RDD 52 §10.3.1 Table 3: a fixed 16-channel container. Channels 9, 10 and 16 and every slot the mix does not use are recorded silent, and the layout stays the same across the whole composition.</key>
 	<string>RDD 52 §10.3.1 tabel 3: een vaste container van 16 kanalen. Kanalen 9, 10 en 16 en elke plek die de mix niet gebruikt worden stil opgenomen, en de indeling blijft gelijk over de hele compositie.</string>
 	<key>RDD 52 §8.5 recommendation: FFOC = 1, LFOC = last reel's Duration − 1.</key>
@@ -3686,16 +3736,22 @@ Of begin een eigen project en haal de beeld-, geluids- en ondertitelbestanden va
 	<string>Akt %1$@ — %2$@: %3$@</string>
 	<key>Reel %@'s %@ is encrypted and its content key isn't loaded, so it can't be rewrapped. Open the package with its keys (or its KDM) first, or export with Copy / Reference media instead.</key>
 	<string>De %2$@ van reel %1$@ is versleuteld en de contentsleutel is niet geladen, dus hij kan niet opnieuw worden verpakt. Open het pakket eerst met zijn sleutels (of zijn KDM), of exporteer met Kopie / Referentie.</string>
+	<key>Reel %@'s picture names a source that is no longer in the project.</key>
+	<string>Het beeld van reel %@ verwijst naar een bron die niet meer in het project staat.</string>
 	<key>Reel %@'s picture would be made at %@ fps, which DCI does not allow — set the composition to 24, 25, 30, 48, 50 or 60.</key>
 	<string>Het beeld van reel %@ zou op %@ fps gemaakt worden, wat DCI niet toestaat — zet de compositie op 24, 25, 30, 48, 50 of 60.</string>
+	<key>Reel %@'s picture “%@” cannot be read as a video.</key>
+	<string>Reel %@: het beeld “%@” kan niet als video worden gelezen.</string>
 	<key>Reel %@'s picture “%@” is not on disk any more.</key>
 	<string>Reel %@: het beeld “%@” staat niet meer op schijf.</string>
 	<key>Reel %@'s sound can start no later than %@ — the reel would run past the end of its source.</key>
 	<string>Het geluid van reel %@ kan niet later dan %@ beginnen — de reel zou voorbij het einde van zijn bron lopen.</string>
+	<key>Reel %@'s sound is read from “%@”, which is not on disk any more or cannot be read.</key>
+	<string>Reel %@: het geluid wordt gelezen uit “%@”, dat niet meer op schijf staat of niet kan worden gelezen.</string>
 	<key>Reel %@'s sound names a source that is no longer in the project.</key>
 	<string>Het geluid van reel %@ verwijst naar een bron die niet meer in het project staat.</string>
 	<key>Reel %@'s sound source “%@” has no file to write from.</key>
-	<string>De geluidsbron “%@” van reel %@ heeft geen bestand om uit te schrijven.</string>
+	<string>De geluidsbron “%2$@” van reel %1$@ heeft geen bestand om uit te schrijven.</string>
 	<key>Reel %@: %@</key>
 	<string>Reel %@: %@</string>
 	<key>Reel %@: %@ No available font covers this text — supply one that does before delivering.</key>
@@ -3708,6 +3764,10 @@ Of begin een eigen project en haal de beeld-, geluids- en ondertitelbestanden va
 	<string>Reel %1$@: deze ondertitelasset bevat geen lettertype, dus een speler heeft niets om ze mee te tekenen.</string>
 	<key>Reel %@: this subtitle asset is encrypted with a key that isn't loaded, so its font could not be checked against its text.</key>
 	<string>Reel %1$@: deze ondertitelasset is versleuteld met een sleutel die niet geladen is, dus het lettertype kon niet tegen de tekst gecontroleerd worden.</string>
+	<key>Reel %@: “%@” is conformed from %@ to %@ fps, so its picture plays %@ faster, and the sound on this reel is that video's own, which keeps its speed. On this reel they are up to %@ s apart. Set the video to Resample, or use a sound made for %@ fps.</key>
+	<string>Akt %1$@: “%2$@” wordt geconformeerd van %3$@ naar %4$@ fps, waardoor het beeld %5$@ sneller loopt, en het geluid in deze akt is dat van de video zelf, dat zijn snelheid houdt. In deze akt liggen ze tot %6$@ s uit elkaar. Zet de video op Hersamplen, of gebruik geluid dat voor %7$@ fps is gemaakt.</string>
+	<key>Reel %@: “%@” is conformed from %@ to %@ fps, so its picture plays %@ slower, and the sound on this reel is that video's own, which keeps its speed. On this reel they are up to %@ s apart. Set the video to Resample, or use a sound made for %@ fps.</key>
+	<string>Akt %1$@: “%2$@” wordt geconformeerd van %3$@ naar %4$@ fps, waardoor het beeld %5$@ trager loopt, en het geluid in deze akt is dat van de video zelf, dat zijn snelheid houdt. In deze akt liggen ze tot %6$@ s uit elkaar. Zet de video op Hersamplen, of gebruik geluid dat voor %7$@ fps is gemaakt.</string>
 	<key>Reel %lld</key>
 	<string>Akt %1$lld</string>
 	<key>Reel %lld %@ ← %@ — trimmed by %@ frame(s) to the reel's %@. Change the reel duration to keep all of it.</key>
@@ -4256,6 +4316,12 @@ Of begin een eigen project en haal de beeld-, geluids- en ondertitelbestanden va
 	<string>Eén kanaal…</string>
 	<key>Size</key>
 	<string>Grootte</string>
+	<key>Slip</key>
+	<string>Verschuiven</string>
+	<key>Slip Sound</key>
+	<string>Geluid verschuiven</string>
+	<key>Slip Sound…</key>
+	<string>Geluid verschuiven…</string>
 	<key>Soft tx3g subtitle track — selectable in QuickTime, Apple TV and VLC. Most web platforms ignore it; use sidecars there.</key>
 	<string>Ingesloten tx3g-ondertiteltrack — selecteerbaar in QuickTime, Apple TV en VLC. De meeste webplatforms negeren die; gebruik daar losse bestanden.</string>
 	<key>Solo</key>
@@ -4280,6 +4346,14 @@ Of begin een eigen project en haal de beeld-, geluids- en ondertitelbestanden va
 	<string>Lied</string>
 	<key>Sound</key>
 	<string>Geluid</string>
+	<key>Sound %@ frames earlier.</key>
+	<string>Geluid %@ beelden vroeger.</string>
+	<key>Sound %@ frames later.</key>
+	<string>Geluid %@ beelden later.</string>
+	<key>Sound 1 frame earlier.</key>
+	<string>Geluid 1 beeld vroeger.</string>
+	<key>Sound 1 frame later.</key>
+	<string>Geluid 1 beeld later.</string>
 	<key>Sound configuration</key>
 	<string>Geluidsconfiguratie</string>
 	<key>Sound not in this package</key>
@@ -4370,8 +4444,12 @@ Of begin een eigen project en haal de beeld-, geluids- en ondertitelbestanden va
 	<string>Stereokaart</string>
 	<key>Stereo downmix</key>
 	<string>Stereo-downmix</string>
+	<key>Stereo mix</key>
+	<string>Stereomix</string>
 	<key>Still checking “%@”: the check started earlier has not answered yet.</key>
 	<string>“%@” wordt nog gecontroleerd: de eerder gestarte controle heeft nog niet geantwoord.</string>
+	<key>Still possible: %@ earlier, %@ later.</key>
+	<string>Nog mogelijk: %1$@ vroeger, %2$@ later.</string>
 	<key>Stop Export</key>
 	<string>Export stoppen</string>
 	<key>Stop Sharing</key>
@@ -4568,10 +4646,14 @@ Of begin een eigen project en haal de beeld-, geluids- en ondertitelbestanden va
 	<string>Het DCNC-contenttype: FTR een speelfilm, TLR een trailer, SHR een korte film, TST een test. Het is het eerste veld na de titel en waarop de cabine sorteert.</string>
 	<key>The DCP metadata could not be parsed: %@</key>
 	<string>De DCP-metadata konden niet worden gelezen: %1$@</string>
+	<key>The DCP's 5.1 folded down to two channels: centre and surrounds at −3 dB, no LFE.</key>
+	<string>De 5.1 van de DCP teruggebracht tot twee kanalen: center en surrounds op −3 dB, zonder LFE.</string>
 	<key>The DCP's audio could not be extracted and no viewing proxy could be built.</key>
 	<string>De audio van de DCP kon niet worden geëxtraheerd en er kon geen kijkproxy worden gebouwd.</string>
 	<key>The DCP's own encoding. Not a display space.</key>
 	<string>De eigen codering van de DCP. Geen weergavekleurruimte.</string>
+	<key>The DCP's six channels, each as it is, in one 5.1 track.</key>
+	<string>De zes kanalen van de DCP, elk ongewijzigd, in één 5.1-spoor.</string>
 	<key>The DKDM file leaves the library. Its keys stay in this Mac's content-key store, so the package still opens here.</key>
 	<string>Het DKDM-bestand verdwijnt uit de bibliotheek. De sleutels blijven in de sleutelopslag van deze Mac, dus het pakket opent hier nog steeds.</string>
 	<key>The DKDM leaves the library on every station that shares it, including the station it was received at. Its keys stay in the content-key store of the Mac that received it, so the package still opens there.</key>
@@ -4852,6 +4934,8 @@ Terugzetten haalt de hele uren van elke ondertitel af en verandert verder niets.
 	<string>De reellijst is gewijzigd sinds dit pakket werd geopend. Een andere reelstructuur is een andere compositie — exporteer die als nieuw pakket.</string>
 	<key>The reel shows only part of the imported file, or not from its start. Written again from its cues it would show other cues, or at other times, so it is left as it is.</key>
 	<string>De akt toont maar een deel van het geïmporteerde bestand, of niet vanaf het begin. Opnieuw geschreven vanuit de ondertitels zou het andere ondertitels tonen, of op andere momenten, dus het blijft zoals het is.</string>
+	<key>The reel was cut at the playhead, so that the sound before it stays as it is.</key>
+	<string>De akt is op de afspeelkop geknipt, zodat het geluid ervóór blijft zoals het is.</string>
 	<key>The reels' pictures are made in different shapes (%@). A composition's picture keeps one container and aspect.</key>
 	<string>De beelden van de reels worden in verschillende formaten gemaakt (%@). Het beeld van een compositie houdt één container en één beeldverhouding.</string>
 	<key>The reels' sound sources use different channel layouts (%@). A composition keeps one layout on every reel (RDD 52 §10.3.1).</key>
@@ -4898,12 +4982,18 @@ Terugzetten haalt de hele uren van elke ondertitel af en verandert verder niets.
 	<string>Het spelende geluid heeft %1$lld kanalen en de patch heeft er %2$lld nodig. Open de compositie opnieuw om ze te decoderen.</string>
 	<key>The sound being played has only %lld channels.</key>
 	<string>Het spelende geluid heeft maar %1$lld kanalen.</string>
+	<key>The sound can't come earlier: its file holds no frame after the point where the reel ends.</key>
+	<string>Het geluid kan niet vroeger komen: het bestand bevat geen beeld na het einde van de akt.</string>
+	<key>The sound can't come later: its file holds no frame before the point where the reel starts.</key>
+	<string>Het geluid kan niet later komen: het bestand bevat geen beeld vóór het begin van de akt.</string>
 	<key>The sound comes from WAV sources, which have to be written into a 429-3 track file — there is no MXF to copy.</key>
 	<string>Het geluid komt van WAV-bronnen, die in een 429-3-trackbestand geschreven moeten worden — er is geen MXF om te kopiëren.</string>
 	<key>The sound could not be listened to (%@); the picture decided alone.</key>
 	<string>Het geluid kon niet worden beluisterd (%@); het beeld heeft alleen beslist.</string>
 	<key>The sound must be pulled the same way, or picture and sound drift apart.</key>
 	<string>Het geluid moet op dezelfde manier worden getrokken, anders lopen beeld en geluid uiteen.</string>
+	<key>The sound taken from the DCP could not be read: nothing was exported.</key>
+	<string>Het geluid uit het DCP kon niet worden gelezen: er is niets geëxporteerd.</string>
 	<key>The sound track file runs at %@ Hz; the CPL will state %@ Hz.</key>
 	<string>Het geluidsbestand loopt op %1$@ Hz; de CPL vermeldt %2$@ Hz.</string>
 	<key>The sound track is encrypted and its content key is missing.</key>
@@ -4970,6 +5060,8 @@ Terugzetten haalt de hele uren van elke ondertitel af en verandert verder niets.
 	<string>Er is geen project om het geluid aan toe te voegen.</string>
 	<key>There is no recent project to reopen.</key>
 	<string>Er is geen recent project om te heropenen.</string>
+	<key>There is no sound to slide here.</key>
+	<string>Er is hier geen geluid om te verschuiven.</string>
 	<key>There is nothing to write back — this project holds no composition from that package.</key>
 	<string>Er is niets terug te schrijven — dit project bevat geen compositie uit dat pakket.</string>
 	<key>These CPL names are rewritten in the package and in this project:</key>
@@ -5296,6 +5388,8 @@ Je eigen weergave-instellingen worden vervangen; je kunt ze altijd terugzetten i
 	<string>Twee producten dragen dit nummer. Vink aan welke de bioscoop heeft.</string>
 	<key>Type</key>
 	<string>Type</string>
+	<key>Type a whole number of frames, such as 3 or -2.</key>
+	<string>Typ een geheel aantal beelden, bijvoorbeeld 3 of -2.</string>
 	<key>Type at least one serial number.</key>
 	<string>Typ minstens één serienummer.</string>
 	<key>Unbalanced lines</key>
@@ -5532,6 +5626,8 @@ Je eigen weergave-instellingen worden vervangen; je kunt ze altijd terugzetten i
 	<string>GOLF</string>
 	<key>Waiting</key>
 	<string>Wachten</string>
+	<key>Waiting to be checked</key>
+	<string>Wacht op controle</string>
 	<key>Warning</key>
 	<string>Waarschuwing</string>
 	<key>Watermark</key>
@@ -5812,6 +5908,8 @@ Je eigen weergave-instellingen worden vervangen; je kunt ze altijd terugzetten i
 	<string>beeld %@ van %@</string>
 	<key>frame rate</key>
 	<string>beeldsnelheid</string>
+	<key>from the 720p viewing proxy</key>
+	<string>uit de 720p-kijkproxy</string>
 	<key>grk_compress exited with status %lld.</key>
 	<string>grk_compress is geëindigd met status %1$lld.</string>
 	<key>in the key folder “%@”</key>
@@ -5990,6 +6088,8 @@ Je eigen weergave-instellingen worden vervangen; je kunt ze altijd terugzetten i
 	<string>“%@” kon niet worden gelezen: %@</string>
 	<key>“%@” could not be written (%@). The key file that was there is now “%@”.</key>
 	<string>“%1$@” kon niet worden geschreven (%2$@). Het sleutelbestand dat daar stond, is nu “%3$@”.</string>
+	<key>“%@” does not play the picture and sound of “%@”, the first CPL of this project.</key>
+	<string>“%1$@” speelt niet het beeld en geluid van “%2$@”, de eerste CPL van dit project.</string>
 	<key>“%@” drifts from the Season Bible — “%@” is rendered “%@” in this series.</key>
 	<string>“%1$@” wijkt af van de seizoensbijbel — “%2$@” wordt in deze serie weergegeven als “%3$@”.</string>
 	<key>“%@” ends before frame %@.</key>
@@ -6036,6 +6136,8 @@ Je eigen weergave-instellingen worden vervangen; je kunt ze altijd terugzetten i
 	<string>“%1$@” is geen DCP-beeldessentie — een JPEG 2000-beeld-MXF werd verwacht.</string>
 	<key>“%@” is not available — its disk may not be connected. The previews are kept in the default location until it is back; playback and export carry on.</key>
 	<string>‘%1$@’ is niet beschikbaar — de schijf is misschien niet aangesloten. De voorbeelden staan op de standaardlocatie tot hij terug is; afspelen en exporteren gaan door.</string>
+	<key>“%@” is not finished. If you quit, it stops and has to be exported again from the start.</key>
+	<string>“%@” is niet klaar. Als je stopt, wordt de export afgebroken en moet die vanaf het begin opnieuw.</string>
 	<key>“%@” is not named yet: a title of the form “CPL n” is the label a new CPL is given, not a name, so it is not written. Name it in the reel editor, or use the name proposed for it below.</key>
 	<string>‘%@’ heeft nog geen naam: een titel van de vorm ‘CPL n’ is het label van een nieuwe CPL, geen naam, en wordt dus niet geschreven. Geef hem een naam in de reel-editor, of gebruik de naam die hieronder wordt voorgesteld.</string>
 	<key>“%@” is now shorter than reel %@ of “%@” needs — shorten that reel's sound or use a longer file before exporting.</key>

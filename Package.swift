@@ -31,7 +31,7 @@ let package = Package(
         // The public repository needs no credentials. It carries no
         // Blackmagic DeckLink SDK headers: without them AlphaShared's
         // DeckLinkBridge compiles a stub with no SDI output (see README.md).
-        .package(url: "https://github.com/cobaltfilms/AlphaShared.git", .upToNextMinor(from: "1.8.3")),
+        .package(url: "https://github.com/cobaltfilms/AlphaShared.git", .upToNextMinor(from: "1.8.6")),
     ],
     targets: [
         .target(

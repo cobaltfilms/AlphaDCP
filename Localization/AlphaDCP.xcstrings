@@ -35727,37 +35727,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "La source son « %@ » de la bobine %@ n'a aucun fichier à écrire."
+            "value": "La source son « %2$@ » de la bobine %1$@ n'a aucun fichier à écrire."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Die Tonquelle „%@“ von Reel %@ hat keine Datei, aus der geschrieben werden kann."
+            "value": "Die Tonquelle „%2$@“ von Reel %1$@ hat keine Datei, aus der geschrieben werden kann."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "De geluidsbron “%@” van reel %@ heeft geen bestand om uit te schrijven."
+            "value": "De geluidsbron “%2$@” van reel %1$@ heeft geen bestand om uit te schrijven."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "La fuente de sonido «%@» del rollo %@ no tiene archivo del que escribir."
+            "value": "La fuente de sonido «%2$@» del rollo %1$@ no tiene archivo del que escribir."
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "A fonte de som “%@” do rolo %@ não tem arquivo para gravar."
+            "value": "A fonte de som “%2$@” do rolo %1$@ não tem arquivo para gravar."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "La sorgente audio «%@» del rullo %@ non ha alcun file da cui scrivere."
+            "value": "La sorgente audio «%2$@» del rullo %1$@ non ha alcun file da cui scrivere."
           }
         }
       }
@@ -84678,6 +84678,1726 @@
           "stringUnit": {
             "state": "translated",
             "value": "Audio non in questo pacchetto"
+          }
+        }
+      }
+    },
+    "Slip Sound…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faire glisser le son…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ton verschieben…"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geluid verschuiven…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desplazar el sonido…"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deslocar o som…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sposta l’audio…"
+          }
+        }
+      }
+    },
+    "Slip Sound": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faire glisser le son"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ton verschieben"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geluid verschuiven"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desplazar el sonido"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deslocar o som"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sposta l’audio"
+          }
+        }
+      }
+    },
+    "Slip": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faire glisser"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verschieben"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verschuiven"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desplazar"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deslocar"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sposta"
+          }
+        }
+      }
+    },
+    "Number of frames to move the sound by, under the picture. A positive number is later, a negative one earlier.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nombre d’images dont déplacer le son sous l’image. Un nombre positif le retarde, un nombre négatif l’avance."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anzahl der Bilder, um die der Ton unter dem Bild verschoben wird. Eine positive Zahl bedeutet später, eine negative früher."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aantal beelden waarmee het geluid onder het beeld verschuift. Een positief getal is later, een negatief vroeger."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Número de fotogramas que se desplaza el sonido bajo la imagen. Un número positivo lo retrasa, uno negativo lo adelanta."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Número de fotogramas a deslocar o som sob a imagem. Um número positivo atrasa-o, um negativo adianta-o."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Numero di fotogrammi di cui spostare l’audio sotto l’immagine. Un numero positivo lo ritarda, uno negativo lo anticipa."
+          }
+        }
+      }
+    },
+    "Type a whole number of frames, such as 3 or -2.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saisissez un nombre entier d’images, par exemple 3 ou -2."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine ganze Zahl von Bildern eingeben, zum Beispiel 3 oder -2."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Typ een geheel aantal beelden, bijvoorbeeld 3 of -2."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escribe un número entero de fotogramas, por ejemplo 3 o -2."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escreva um número inteiro de fotogramas, por exemplo 3 ou -2."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Digita un numero intero di fotogrammi, per esempio 3 o -2."
+          }
+        }
+      }
+    },
+    "Sound %@ frames later.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son retardé de %@ images."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ton %@ Bilder später."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geluid %@ beelden later."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sonido retrasado %@ fotogramas."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Som atrasado %@ fotogramas."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Audio ritardato di %@ fotogrammi."
+          }
+        }
+      }
+    },
+    "Sound %@ frames earlier.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son avancé de %@ images."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ton %@ Bilder früher."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geluid %@ beelden vroeger."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sonido adelantado %@ fotogramas."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Som adiantado %@ fotogramas."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Audio anticipato di %@ fotogrammi."
+          }
+        }
+      }
+    },
+    "%@ frames were asked for: the sound file holds no more.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ images étaient demandées : le fichier son n’en contient pas davantage."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ Bilder waren verlangt: Die Tondatei enthält nicht mehr."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Er waren %@ beelden gevraagd: het geluidsbestand bevat er niet meer."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se pedían %@ fotogramas: el archivo de sonido no contiene más."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foram pedidos %@ fotogramas: o ficheiro de som não contém mais."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erano richiesti %@ fotogrammi: il file audio non ne contiene altri."
+          }
+        }
+      }
+    },
+    "The reel was cut at the playhead, so that the sound before it stays as it is.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La bobine a été coupée à la tête de lecture, pour que le son qui précède reste tel quel."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Akt wurde am Abspielkopf geschnitten, damit der Ton davor bleibt, wie er ist."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De akt is op de afspeelkop geknipt, zodat het geluid ervóór blijft zoals het is."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La bobina se ha cortado en el cabezal, para que el sonido anterior quede como está."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A bobina foi cortada no cursor de reprodução, para que o som anterior fique como está."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il rullo è stato tagliato alla testina, perché l’audio precedente resti com’è."
+          }
+        }
+      }
+    },
+    "Still possible: %@ earlier, %@ later.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Encore possible : %1$@ plus tôt, %2$@ plus tard."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch möglich: %1$@ früher, %2$@ später."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nog mogelijk: %1$@ vroeger, %2$@ later."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aún posible: %1$@ antes, %2$@ después."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ainda possível: %1$@ antes, %2$@ depois."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ancora possibile: %1$@ prima, %2$@ dopo."
+          }
+        }
+      }
+    },
+    "The sound can't come later: its file holds no frame before the point where the reel starts.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le son ne peut pas être retardé : son fichier ne contient aucune image avant le début de la bobine."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Ton kann nicht später kommen: Seine Datei enthält kein Bild vor dem Beginn des Akts."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Het geluid kan niet later komen: het bestand bevat geen beeld vóór het begin van de akt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El sonido no puede retrasarse: su archivo no contiene ningún fotograma antes del inicio de la bobina."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O som não pode ser atrasado: o seu ficheiro não contém nenhum fotograma antes do início da bobina."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’audio non può essere ritardato: il suo file non contiene alcun fotogramma prima dell’inizio del rullo."
+          }
+        }
+      }
+    },
+    "The sound can't come earlier: its file holds no frame after the point where the reel ends.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le son ne peut pas être avancé : son fichier ne contient aucune image après la fin de la bobine."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Ton kann nicht früher kommen: Seine Datei enthält kein Bild nach dem Ende des Akts."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Het geluid kan niet vroeger komen: het bestand bevat geen beeld na het einde van de akt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El sonido no puede adelantarse: su archivo no contiene ningún fotograma después del final de la bobina."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O som não pode ser adiantado: o seu ficheiro não contém nenhum fotograma depois do fim da bobina."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’audio non può essere anticipato: il suo file non contiene alcun fotogramma dopo la fine del rullo."
+          }
+        }
+      }
+    },
+    "There is no sound to slide here.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il n’y a pas de son à faire glisser ici."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hier gibt es keinen Ton zum Verschieben."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Er is hier geen geluid om te verschuiven."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aquí no hay sonido que desplazar."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não há som para deslocar aqui."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qui non c’è audio da spostare."
+          }
+        }
+      }
+    },
+    "Drag to slide the sound under the picture": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faites glisser pour déplacer le son sous l’image"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ziehen, um den Ton unter dem Bild zu verschieben"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sleep om het geluid onder het beeld te verschuiven"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrastra para desplazar el sonido bajo la imagen"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arraste para deslocar o som sob a imagem"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trascina per spostare l’audio sotto l’immagine"
+          }
+        }
+      }
+    },
+    "An export is still running. Quit anyway?": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un export est encore en cours. Quitter quand même ?"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein Export läuft noch. Trotzdem beenden?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Er loopt nog een export. Toch stoppen?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aún hay una exportación en curso. ¿Salir de todos modos?"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ainda há uma exportação em curso. Sair mesmo assim?"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un’esportazione è ancora in corso. Uscire comunque?"
+          }
+        }
+      }
+    },
+    "Exports are still waiting. Quit anyway?": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Des exports sont encore en attente. Quitter quand même ?"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es warten noch Exporte. Trotzdem beenden?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Er wachten nog exports. Toch stoppen?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aún hay exportaciones en espera. ¿Salir de todos modos?"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ainda há exportações em espera. Sair mesmo assim?"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ci sono ancora esportazioni in attesa. Uscire comunque?"
+          }
+        }
+      }
+    },
+    "Exports waiting in the queue: %@. If you quit, they are not written.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exports en attente dans la file : %@. Si vous quittez, ils ne sont pas écrits."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wartende Exporte in der Warteschlange: %@. Beim Beenden werden sie nicht geschrieben."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exports in de wachtrij: %@. Als je stopt, worden ze niet geschreven."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportaciones en espera en la cola: %@. Si sales, no se escriben."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportações em espera na fila: %@. Se sair, não são escritas."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esportazioni in attesa nella coda: %@. Se esci, non vengono scritte."
+          }
+        }
+      }
+    },
+    "“%@” is not finished. If you quit, it stops and has to be exported again from the start.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "« %@ » n’est pas terminé. Si vous quittez, l’export s’arrête et doit être refait depuis le début."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ ist nicht fertig. Beim Beenden wird der Export abgebrochen und muss von Anfang an neu gestartet werden."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” is niet klaar. Als je stopt, wordt de export afgebroken en moet die vanaf het begin opnieuw."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«%@» no ha terminado. Si sales, la exportación se detiene y hay que repetirla desde el principio."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” não terminou. Se sair, a exportação é interrompida e tem de ser repetida desde o início."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«%@» non è terminato. Se esci, l’esportazione si interrompe e va rifatta dall’inizio."
+          }
+        }
+      }
+    },
+    "Exports waiting behind it: %@.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exports en attente derrière : %@."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dahinter wartende Exporte: %@."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exports die erachter wachten: %@."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportaciones en espera detrás: %@."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportações em espera a seguir: %@."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esportazioni in attesa dopo questa: %@."
+          }
+        }
+      }
+    },
+    "Keep Exporting": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuer l’export"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weiter exportieren"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doorgaan met exporteren"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seguir exportando"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuar a exportar"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continua a esportare"
+          }
+        }
+      }
+    },
+    "Quit": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitter"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beenden"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salir"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sair"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esci"
+          }
+        }
+      }
+    },
+    "Reel %@: “%@” is conformed from %@ to %@ fps, so its picture plays %@ faster, and the sound on this reel is that video's own, which keeps its speed. On this reel they are up to %@ s apart. Set the video to Resample, or use a sound made for %@ fps.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bobine %1$@ : « %2$@ » est conformée de %3$@ à %4$@ ips, son image est donc lue %5$@ plus vite, et le son de cette bobine est celui de cette même vidéo, qui garde sa vitesse. Sur cette bobine, l’écart atteint %6$@ s. Passez la vidéo en « Rééchantillonner », ou utilisez un son fait pour %7$@ ips."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akt %1$@: „%2$@“ wird von %3$@ auf %4$@ fps konformiert, das Bild läuft also %5$@ schneller, und der Ton dieses Akts ist der eigene Ton dieses Videos, der sein Tempo behält. In diesem Akt liegen sie bis zu %6$@ s auseinander. Das Video auf „Neu abtasten“ stellen oder einen Ton verwenden, der für %7$@ fps gemacht wurde."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akt %1$@: “%2$@” wordt geconformeerd van %3$@ naar %4$@ fps, waardoor het beeld %5$@ sneller loopt, en het geluid in deze akt is dat van de video zelf, dat zijn snelheid houdt. In deze akt liggen ze tot %6$@ s uit elkaar. Zet de video op Hersamplen, of gebruik geluid dat voor %7$@ fps is gemaakt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bobina %1$@: «%2$@» se conforma de %3$@ a %4$@ fps, por lo que su imagen se reproduce un %5$@ más rápido, y el sonido de esta bobina es el del propio vídeo, que conserva su velocidad. En esta bobina la diferencia llega a %6$@ s. Pon el vídeo en Remuestrear o usa un sonido hecho para %7$@ fps."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bobina %1$@: “%2$@” é conformado de %3$@ para %4$@ fps, pelo que a imagem é reproduzida %5$@ mais depressa, e o som desta bobina é o do próprio vídeo, que mantém a sua velocidade. Nesta bobina a diferença chega a %6$@ s. Defina o vídeo como Reamostrar ou use um som feito para %7$@ fps."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rullo %1$@: «%2$@» è conformato da %3$@ a %4$@ fps, quindi l’immagine viene riprodotta %5$@ più velocemente, e il suono di questo rullo è quello del video stesso, che mantiene la sua velocità. In questo rullo la differenza arriva a %6$@ s. Imposta il video su Ricampiona oppure usa un suono fatto per %7$@ fps."
+          }
+        }
+      }
+    },
+    "Reel %@: “%@” is conformed from %@ to %@ fps, so its picture plays %@ slower, and the sound on this reel is that video's own, which keeps its speed. On this reel they are up to %@ s apart. Set the video to Resample, or use a sound made for %@ fps.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bobine %1$@ : « %2$@ » est conformée de %3$@ à %4$@ ips, son image est donc lue %5$@ plus lentement, et le son de cette bobine est celui de cette même vidéo, qui garde sa vitesse. Sur cette bobine, l’écart atteint %6$@ s. Passez la vidéo en « Rééchantillonner », ou utilisez un son fait pour %7$@ ips."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akt %1$@: „%2$@“ wird von %3$@ auf %4$@ fps konformiert, das Bild läuft also %5$@ langsamer, und der Ton dieses Akts ist der eigene Ton dieses Videos, der sein Tempo behält. In diesem Akt liegen sie bis zu %6$@ s auseinander. Das Video auf „Neu abtasten“ stellen oder einen Ton verwenden, der für %7$@ fps gemacht wurde."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akt %1$@: “%2$@” wordt geconformeerd van %3$@ naar %4$@ fps, waardoor het beeld %5$@ trager loopt, en het geluid in deze akt is dat van de video zelf, dat zijn snelheid houdt. In deze akt liggen ze tot %6$@ s uit elkaar. Zet de video op Hersamplen, of gebruik geluid dat voor %7$@ fps is gemaakt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bobina %1$@: «%2$@» se conforma de %3$@ a %4$@ fps, por lo que su imagen se reproduce un %5$@ más lento, y el sonido de esta bobina es el del propio vídeo, que conserva su velocidad. En esta bobina la diferencia llega a %6$@ s. Pon el vídeo en Remuestrear o usa un sonido hecho para %7$@ fps."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bobina %1$@: “%2$@” é conformado de %3$@ para %4$@ fps, pelo que a imagem é reproduzida %5$@ mais devagar, e o som desta bobina é o do próprio vídeo, que mantém a sua velocidade. Nesta bobina a diferença chega a %6$@ s. Defina o vídeo como Reamostrar ou use um som feito para %7$@ fps."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rullo %1$@: «%2$@» è conformato da %3$@ a %4$@ fps, quindi l’immagine viene riprodotta %5$@ più lentamente, e il suono di questo rullo è quello del video stesso, che mantiene la sua velocità. In questo rullo la differenza arriva a %6$@ s. Imposta il video su Ricampiona oppure usa un suono fatto per %7$@ fps."
+          }
+        }
+      }
+    },
+    "“%@” does not play the picture and sound of “%@”, the first CPL of this project.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "« %1$@ » ne joue pas l’image et le son de « %2$@ », le premier CPL de ce projet."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%1$@“ spielt nicht Bild und Ton von „%2$@“, der ersten CPL dieses Projekts."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%1$@” speelt niet het beeld en geluid van “%2$@”, de eerste CPL van dit project."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«%1$@» no reproduce la imagen y el sonido de «%2$@», el primer CPL de este proyecto."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%1$@” não reproduz a imagem e o som de “%2$@”, o primeiro CPL deste projeto."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«%1$@» non riproduce l’immagine e il suono di «%2$@», il primo CPL di questo progetto."
+          }
+        }
+      }
+    },
+    "A package is written with the first CPL's picture and sound under every CPL, so this one would not come out as it was built. To export it, give it a project of its own, or make it the first CPL and untick or remove the others.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un paquet est écrit avec l’image et le son du premier CPL sous chaque CPL : celui-ci ne sortirait donc pas tel qu’il a été monté. Pour l’exporter, donnez-lui son propre projet, ou mettez-le en premier et décochez ou retirez les autres."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein Paket wird unter jeder CPL mit Bild und Ton der ersten CPL geschrieben, diese käme also nicht so heraus, wie sie gebaut wurde. Um sie zu exportieren, ihr ein eigenes Projekt geben oder sie an die erste Stelle setzen und die anderen abwählen oder entfernen."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Een pakket wordt onder elke CPL geschreven met het beeld en geluid van de eerste CPL, dus deze zou er niet uitkomen zoals ze is opgebouwd. Geef ze een eigen project om ze te exporteren, of zet ze vooraan en vink de andere uit of verwijder ze."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un paquete se escribe con la imagen y el sonido del primer CPL bajo cada CPL, así que este no saldría tal como se montó. Para exportarlo, dale un proyecto propio, o ponlo en primer lugar y desmarca o quita los demás."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Um pacote é escrito com a imagem e o som do primeiro CPL sob cada CPL, pelo que este não sairia tal como foi montado. Para o exportar, dê-lhe um projeto próprio, ou coloque-o em primeiro lugar e desmarque ou remova os outros."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un pacchetto viene scritto con l’immagine e il suono del primo CPL sotto ogni CPL, quindi questo non uscirebbe come è stato montato. Per esportarlo, dagli un progetto tutto suo, oppure mettilo al primo posto e deseleziona o rimuovi gli altri."
+          }
+        }
+      }
+    },
+    "Its edit rate is %@, and the first CPL's is %@.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son edit rate est %1$@, celui du premier CPL %2$@."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ihre Edit Rate ist %1$@, die der ersten CPL %2$@."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De edit rate ervan is %1$@, die van de eerste CPL %2$@."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Su edit rate es %1$@, el del primer CPL %2$@."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O seu edit rate é %1$@, o do primeiro CPL %2$@."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il suo edit rate è %1$@, quello del primo CPL %2$@."
+          }
+        }
+      }
+    },
+    "It has another number of reels: %@, where the first CPL has %@.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il n’a pas le même nombre de bobines : %1$@, là où le premier CPL en a %2$@."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sie hat eine andere Anzahl Akte: %1$@, die erste CPL hat %2$@."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ze heeft een ander aantal akten: %1$@, waar de eerste CPL er %2$@ heeft."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No tiene el mismo número de bobinas: %1$@, donde el primer CPL tiene %2$@."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não tem o mesmo número de bobinas: %1$@, onde o primeiro CPL tem %2$@."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non ha lo stesso numero di rulli: %1$@, dove il primo CPL ne ha %2$@."
+          }
+        }
+      }
+    },
+    "On reel %@, its picture is not the first CPL's.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sur la bobine %@, son image n’est pas celle du premier CPL."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In Akt %@ ist ihr Bild nicht das der ersten CPL."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In akt %@ is het beeld niet dat van de eerste CPL."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En la bobina %@, su imagen no es la del primer CPL."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Na bobina %@, a sua imagem não é a do primeiro CPL."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nel rullo %@, la sua immagine non è quella del primo CPL."
+          }
+        }
+      }
+    },
+    "On reel %@, its sound is not the first CPL's.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sur la bobine %@, son son n’est pas celui du premier CPL."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In Akt %@ ist ihr Ton nicht der der ersten CPL."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In akt %@ is het geluid niet dat van de eerste CPL."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En la bobina %@, su sonido no es el del primer CPL."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Na bobina %@, o seu som não é o do primeiro CPL."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nel rullo %@, il suo suono non è quello del primo CPL."
+          }
+        }
+      }
+    },
+    "On reel %@, its picture starts at frame %@, and the first CPL's at frame %@.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sur la bobine %1$@, son image commence à l’image %2$@, celle du premier CPL à l’image %3$@."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In Akt %1$@ beginnt ihr Bild bei Bild %2$@, das der ersten CPL bei Bild %3$@."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In akt %1$@ begint het beeld bij beeld %2$@, dat van de eerste CPL bij beeld %3$@."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En la bobina %1$@, su imagen empieza en el fotograma %2$@, la del primer CPL en el fotograma %3$@."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Na bobina %1$@, a sua imagem começa no fotograma %2$@, a do primeiro CPL no fotograma %3$@."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nel rullo %1$@, la sua immagine inizia al fotogramma %2$@, quella del primo CPL al fotogramma %3$@."
+          }
+        }
+      }
+    },
+    "On reel %@, its sound starts at frame %@, and the first CPL's at frame %@.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sur la bobine %1$@, son son commence à l’image %2$@, celui du premier CPL à l’image %3$@."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In Akt %1$@ beginnt ihr Ton bei Bild %2$@, der der ersten CPL bei Bild %3$@."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In akt %1$@ begint het geluid bij beeld %2$@, dat van de eerste CPL bij beeld %3$@."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En la bobina %1$@, su sonido empieza en el fotograma %2$@, el del primer CPL en el fotograma %3$@."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Na bobina %1$@, o seu som começa no fotograma %2$@, o do primeiro CPL no fotograma %3$@."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nel rullo %1$@, il suo suono inizia al fotogramma %2$@, quello del primo CPL al fotogramma %3$@."
+          }
+        }
+      }
+    },
+    "On reel %@, its picture has another length, in frames: %@, where the first CPL's has %@.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sur la bobine %1$@, son image n’a pas la même longueur, en images : %2$@, là où celle du premier CPL en a %3$@."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In Akt %1$@ hat ihr Bild eine andere Länge, in Bildern: %2$@, das der ersten CPL hat %3$@."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In akt %1$@ heeft het beeld een andere lengte, in beelden: %2$@, waar dat van de eerste CPL er %3$@ heeft."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En la bobina %1$@, su imagen no tiene la misma duración, en fotogramas: %2$@, donde la del primer CPL tiene %3$@."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Na bobina %1$@, a sua imagem não tem a mesma duração, em fotogramas: %2$@, onde a do primeiro CPL tem %3$@."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nel rullo %1$@, la sua immagine non ha la stessa durata, in fotogrammi: %2$@, dove quella del primo CPL ne ha %3$@."
+          }
+        }
+      }
+    },
+    "On reel %@, its sound has another length, in frames: %@, where the first CPL's has %@.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sur la bobine %1$@, son son n’a pas la même longueur, en images : %2$@, là où celui du premier CPL en a %3$@."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In Akt %1$@ hat ihr Ton eine andere Länge, in Bildern: %2$@, der der ersten CPL hat %3$@."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In akt %1$@ heeft het geluid een andere lengte, in beelden: %2$@, waar dat van de eerste CPL er %3$@ heeft."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En la bobina %1$@, su sonido no tiene la misma duración, en fotogramas: %2$@, donde el del primer CPL tiene %3$@."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Na bobina %1$@, o seu som não tem a mesma duração, em fotogramas: %2$@, onde o do primeiro CPL tem %3$@."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nel rullo %1$@, il suo suono non ha la stessa durata, in fotogrammi: %2$@, dove quello del primo CPL ne ha %3$@."
+          }
+        }
+      }
+    },
+    "No rate chosen: a 2K picture is encoded at %lld Mb/s, a 4K picture at %lld Mb/s. A rate set here is used for every picture.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun débit choisi : une image 2K est encodée à %lld Mb/s, une image 4K à %lld Mb/s. Un débit réglé ici vaut pour toutes les images."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Rate gewählt: Ein 2K-Bild wird mit %lld Mb/s kodiert, ein 4K-Bild mit %lld Mb/s. Eine hier eingestellte Rate gilt für jedes Bild."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geen snelheid gekozen: een 2K-beeld wordt gecodeerd met %lld Mb/s, een 4K-beeld met %lld Mb/s. Een hier ingestelde snelheid geldt voor elk beeld."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ninguna tasa elegida: una imagen 2K se codifica a %lld Mb/s y una imagen 4K a %lld Mb/s. Una tasa fijada aquí vale para todas las imágenes."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nenhuma taxa escolhida: uma imagem 2K é codificada a %lld Mb/s, uma imagem 4K a %lld Mb/s. Uma taxa definida aqui vale para todas as imagens."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessuna velocità scelta: un'immagine 2K è codificata a %lld Mb/s, un'immagine 4K a %lld Mb/s. Una velocità impostata qui vale per tutte le immagini."
+          }
+        }
+      }
+    },
+    "Waiting to be checked": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En attente de contrôle"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wartet auf die Prüfung"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wacht op controle"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A la espera de control"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A aguardar verificação"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In attesa di controllo"
+          }
+        }
+      }
+    },
+    "Check Now": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contrôler maintenant"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jetzt prüfen"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nu controleren"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Controlar ahora"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verificar agora"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Controlla ora"
+          }
+        }
+      }
+    },
+    "Reel %@'s picture names a source that is no longer in the project.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'image de la bobine %@ désigne une source qui n'est plus dans le projet."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Bild von Reel %@ verweist auf eine Quelle, die nicht mehr im Projekt ist."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Het beeld van reel %@ verwijst naar een bron die niet meer in het project staat."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La imagen del rollo %@ remite a una fuente que ya no está en el proyecto."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A imagem do rolo %@ indica uma fonte que já não está no projeto."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'immagine del rullo %@ indica una sorgente che non è più nel progetto."
+          }
+        }
+      }
+    },
+    "Checked next: %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contrôlé ensuite : %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Als Nächstes geprüft: %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hierna gecontroleerd: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se controla a continuación: %@"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verificado a seguir: %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Controllato subito dopo: %@"
+          }
+        }
+      }
+    },
+    "Reel %@'s picture “%@” cannot be read as a video.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bobine %@ : l'image « %@ » ne peut pas être lue comme une vidéo."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reel %@: Das Bild „%@“ lässt sich nicht als Video lesen."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reel %@: het beeld “%@” kan niet als video worden gelezen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rollo %@: la imagen «%@» no se puede leer como vídeo."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rolo %@: a imagem “%@” não pode ser lida como vídeo."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rullo %@: l'immagine «%@» non può essere letta come video."
+          }
+        }
+      }
+    },
+    "Reel %@'s sound is read from “%@”, which is not on disk any more or cannot be read.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bobine %@ : le son est lu depuis « %@ », qui n'est plus sur le disque ou ne peut pas être lu."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reel %@: Der Ton wird aus „%@“ gelesen; diese Datei ist nicht mehr auf dem Datenträger oder lässt sich nicht lesen."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reel %@: het geluid wordt gelezen uit “%@”, dat niet meer op schijf staat of niet kan worden gelezen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rollo %@: el sonido se lee de «%@», que ya no está en el disco o no se puede leer."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rolo %@: o som é lido de “%@”, que já não está no disco ou não pode ser lido."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rullo %@: il suono viene letto da «%@», che non è più sul disco o non può essere letto."
+          }
+        }
+      }
+    },
+    "CPL %lld and CPL %lld have identical content (the same picture and sound, and no subtitle) — modify one before exporting.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les CPL %1$lld et %2$lld ont un contenu identique (la même image, le même son et aucun sous-titre) — modifiez-en une avant l'export."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CPL %1$lld und CPL %2$lld haben identischen Inhalt (dasselbe Bild, derselbe Ton und kein Untertitel) — ändern Sie eine davon vor dem Export."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CPL %1$lld en CPL %2$lld hebben identieke inhoud (hetzelfde beeld en geluid, en geen ondertiteling) — wijzig er een vóór de export."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las CPL %1$lld y %2$lld tienen contenido idéntico (la misma imagen y el mismo sonido, sin subtítulos) — modifique una antes de exportar."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As CPL %1$lld e %2$lld têm conteúdo idêntico (a mesma imagem e o mesmo som, sem legendas) — modifique uma antes de exportar."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le CPL %1$lld e %2$lld hanno contenuto identico (la stessa immagine e lo stesso suono, senza sottotitoli) — modificarne una prima dell'esportazione."
+          }
+        }
+      }
+    },
+    "Sound 1 frame later.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son retardé de 1 image."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ton 1 Bild später."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geluid 1 beeld later."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sonido retrasado 1 fotograma."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Som atrasado 1 fotograma."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Audio ritardato di 1 fotogramma."
+          }
+        }
+      }
+    },
+    "Sound 1 frame earlier.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son avancé de 1 image."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ton 1 Bild früher."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geluid 1 beeld vroeger."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sonido adelantado 1 fotograma."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Som adiantado 1 fotograma."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Audio anticipato di 1 fotogramma."
           }
         }
       }

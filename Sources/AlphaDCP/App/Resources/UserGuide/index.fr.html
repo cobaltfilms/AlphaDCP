@@ -150,7 +150,9 @@
     <p>Nouveau, Ouvrir, Importer et Quitter demandent quoi faire des
     modifications non enregistrées — <strong>Enregistrer</strong>,
     <strong>Ne pas enregistrer</strong> ou <strong>Annuler</strong> — si bien
-    qu’un projet modifié n’est jamais remplacé sans un mot.</p>
+    qu’un projet modifié n’est jamais remplacé sans un mot. Quitter demande
+    d’abord s’il reste un export en cours ou en attente&nbsp;: quitter
+    l’arrête, et il faut le refaire depuis le début.</p>
 
     <p>L’Accueil et la page de bienvenue d’une fenêtre vide acceptent un dépôt depuis le Finder. Un projet <code>.alphadcp</code> s’ouvre. Pour un dossier DCP, AlphaDCP demande ce que vous voulez&nbsp;: <strong>Ouvrir le DCP</strong> — il devient le projet — ou <strong>Nouveau projet avec ses assets…</strong>, qui démarre votre propre projet avec les fichiers image, son et sous-titres du paquet prêts dans les Assets. Des fichiers média isolés démarrent un nouveau projet dont ils sont les assets.</p>
 
@@ -557,11 +559,20 @@
     parce que RDD 52 définit une bobine comme des fenêtres de durée égale sur
     ses assets. Les deux moitiés continuent de référencer les mêmes fichiers
     sous-jacents — rien n’est copié. Couper exactement sur une limite
-    existante est sans effet.</p>
+    existante est sans effet. Pour retirer un morceau de film — une amorce,
+    un carton — coupez de chaque côté, cliquez sur sa bobine dans la piste
+    REELS et appuyez sur <kbd>⌫</kbd>&nbsp;: la bobine est supprimée et ce
+    qui suit avance d’autant, avec ses marqueurs et ses sous-titres,
+    exactement comme pour une suppression avant la tête de lecture.
+    <strong>Supprimer la bobine</strong>, dans le menu contextuel, fait la
+    même chose.</p>
 
     <h3>Supprimer avant ou après la tête de lecture</h3>
     <p>Sur la timeline, <kbd>⌥[</kbd> supprime tout ce qui précède la tête de
     lecture — une amorce, par exemple — et <kbd>⌥]</kbd> tout ce qui la suit.
+    Sur un clavier sans touche crochet, tapez le crochet comme dans un
+    texte&nbsp;: <kbd>⌥⇧(</kbd> et <kbd>⌥⇧)</kbd> sur un AZERTY français ou
+    belge, <kbd>⌥5</kbd> et <kbd>⌥6</kbd> sur un clavier allemand.
     Le menu contextuel de la piste REELS propose la même chose avec
     <strong>Delete Before Playhead</strong> et <strong>Delete After
     Playhead</strong>. Les bobines entièrement comprises dans la partie
@@ -573,6 +584,27 @@
     combien. Les MXF de sous-titres venus avec un package importé ne peuvent
     pas être recalés et restent tels quels. Toute la suppression est une seule
     étape d’annulation.</p>
+
+    <h3>Faire glisser le son sous l’image</h3>
+    <p>Le son d’une bobine a son propre point de départ dans son fichier&nbsp;:
+    il peut donc être déplacé par rapport à l’image sans toucher à l’image, aux
+    marqueurs ni aux sous-titres. Sur la timeline, <kbd>⌥→</kbd> retarde le son
+    d’une image et <kbd>⌥←</kbd> l’avance d’une image&nbsp;: le son des bobines
+    sélectionnées, ou de toutes les bobines si aucune ne l’est. Avec
+    <kbd>⇧</kbd> en plus, seul le son de la tête de lecture jusqu’à la fin se
+    déplace&nbsp;; la bobine est d’abord coupée à la tête de lecture, pour que
+    ce qui précède reste tel quel. En maintenant <kbd>⌘</kbd>, faites glisser un
+    son dans la piste SOUND vers la gauche ou vers la droite&nbsp;; une
+    étiquette indique le nombre d’images. <strong>Faire glisser le son…</strong>,
+    dans le menu contextuel d’un son, prend un nombre d’images&nbsp;: positif
+    pour retarder, négatif pour avancer.</p>
+    <p>Le son ne peut se déplacer que des images que son fichier contient
+    déjà&nbsp;: plus tard de celles qui précèdent le début de la bobine, plus
+    tôt de celles qui suivent sa fin — les images d’une amorce supprimée, par
+    exemple. Rien n’est complété par du silence&nbsp;: un fichier son exactement
+    aussi long que sa bobine ne peut donc pas bouger. Le message dit de combien
+    le son s’est déplacé et de combien il le peut encore, et chaque déplacement
+    est une seule étape d’annulation.</p>
 
     <h3>Fusionner, déplacer, dupliquer, supprimer</h3>
     <ul>
@@ -666,7 +698,10 @@
         DCP. <em>Conformer</em> garde chaque image et joue 0,1&nbsp;% plus
         vite, ce qui veut dire tirer le son de la même façon&nbsp;;
         <em>Rééchantillonner</em> conserve la durée en répétant ou en
-        supprimant des images.</li>
+        supprimant des images. AlphaDCP ne change pas la vitesse du son&nbsp;:
+        une vidéo conformée placée sur une bobine avec son propre son est
+        refusée à l’export, et signalée comme erreur dans la
+        <a href="#conformance">barre des anomalies</a>.</li>
         <li><strong>Quelle couleur</strong> — comment lire les valeurs de la
         source (Rec.&nbsp;709, sRGB, Display P3, DCI-P3…) et l’adaptation du
         point blanc. L’image est convertie en X'Y'Z' ST&nbsp;428-1 sur 12
@@ -677,7 +712,11 @@
     fois&nbsp;; il est écrit comme fichier de piste son pour chaque bobine où
     il se trouve. Le <strong>débit de l’image</strong> des vidéos liées —
     jusqu’aux 250&nbsp;Mb/s que permet le DCI — se règle dans la fenêtre
-    d’export et s’enregistre avec le projet.</p>
+    d’export et s’enregistre avec le projet. Tant que vous n’en réglez pas, une
+    image 2K est encodée à 110&nbsp;Mb/s et une image 4K à 245&nbsp;Mb/s&nbsp;; un
+    projet enregistré par une version antérieure garde 250&nbsp;Mb/s. Un débit
+    réglé vaut pour toutes les images&nbsp;; <strong>Rétablir par
+    défaut</strong>, en dessous, revient à aucun débit réglé.</p>
     <p>Une vidéo liée se lit dans la composition avant son export, par la
     conversion même de l’export — même recadrage, même ajustement, même
     couleur — de sorte que ce que vous vérifiez est ce que le package
@@ -793,7 +832,7 @@
     <strong>Déplacer à droite</strong> et <strong>Supprimer la
     CPL</strong>&nbsp;; <strong>+</strong> duplique la CPL sélectionnée, et son
     menu propose <strong>Dupliquer cette CPL</strong> et <strong>Nouvelle CPL
-    vide</strong>.</p>
+    vide</strong>. Les CPL d’un même paquet partagent l’image et le son du premier&nbsp;: un film en plusieurs versions. Un CPL monté sur une autre image ou un autre son — autre fichier, autre début, autre longueur, autres bobines — est refusé par la fenêtre d’export, qui dit ce qui diffère&nbsp;; pour l’exporter, donnez-lui son propre projet, ou mettez-le en premier et décochez ou retirez les autres.</p>
     <p>Le bouton de liste, à droite de la rangée d’onglets, affiche plutôt les
     CPL en liste, ce qui convient à un package qui en compte beaucoup et
     fonctionne aussi quand il n’y en a aucune. Un point marque la CPL en cours
@@ -1547,7 +1586,7 @@
     prochain point de progression), et <strong>Effacer</strong> retire les
     travaux terminés. Quand un travail réussit, le package est révélé dans le
     Finder, et le contrôle qualité — ClairMeta et les vérifications propres à
-    AlphaDCP — s’exécute si vous l’avez laissé activé (voir <a href="#qc">Contrôle qualité</a>)&nbsp;; si un autre contrôle est encore en cours, le nouveau package n’est pas vérifié et le message le dit.</p>
+    AlphaDCP — s’exécute si vous l’avez laissé activé (voir <a href="#qc">Contrôle qualité</a>)&nbsp;; si un autre contrôle est encore en cours, le nouveau package attend son tour — sa ligne dans la file le dit — et il est contrôlé quand celui-ci se termine.</p>
 
     <p>Seuls les sous-titres présents dans une composition — placés sur une bobine, ou issus du paquet importé — sont proposés à l’export&nbsp;; celui qui se trouve seulement dans les Assets ne l’est pas, et la fenêtre indique combien ont été écartés. Annuler une tâche en cours affiche aussitôt <strong>Annulation en cours…</strong> et arrête l’écriture à la fin de l’étape en cours. Un dossier de paquet créé par cet export est supprimé&nbsp;; un dossier qui existait déjà est laissé tel quel.</p>
 
@@ -1581,6 +1620,8 @@
     d’AlphaSUB, moins les préréglages verticaux. Ce
     n’est pas un substitut au package&nbsp;: AlphaDCP fabrique toujours le
     DCP, ceci est ce que vous envoyez au réalisateur.</p>
+
+    <p>Quand le son du DCP est un 5.1, un préréglage qui écrit du PCM — les masters ProRes et DNx — propose un choix <strong>Son</strong>&nbsp;: <strong>5.1</strong> garde les six canaux tels quels dans une seule piste (L, R, C, LFE, Ls, Rs), <strong>Mixage stéréo</strong> les réduit à deux. Tous les autres préréglages portent le mixage stéréo. Un master n’est fait qu’à partir des images du DCP lui-même&nbsp;: quand elles ne peuvent pas être décodées à leur taille d’origine, le travail s’arrête et dit pourquoi, et un fichier de référence ou web fait à partir du proxy de visionnage 720p le dit dans la file.</p>
 
     <h2 id="kdm">Envoi des clés (KDM et DKDM)</h2>
     <p class="lead">Une KDM (Key Delivery Message) remet les clés de contenu d’un DCP chiffré à un serveur précis, pour une fenêtre de temps délimitée. Une DKDM est le même message adressé à un prestataire — un labo ou un distributeur — qui émet lui-même les KDM des cinémas. AlphaDCP émet les deux depuis n’importe quel poste, conserve les certificats des cinémas d’une émission à l’autre et rédige le courriel d’accompagnement.</p>
@@ -1864,8 +1905,11 @@
     section Après l’export de la fenêtre d’export, le contrôle se lance de
     lui-même quand un export réussit, et le rapport est enregistré à côté du
     package sous le nom <code>&lt;package&gt;_QC.html</code>. Si un contrôle est
-    déjà en cours, le nouveau package n’est pas vérifié, et le message dit de le
-    vérifier depuis la fenêtre Contrôle qualité.</p>
+    déjà en cours, le nouveau package attend son tour&nbsp;: sa ligne dans la file le
+    dit, et il est contrôlé quand le précédent se termine. Un résultat qui n’existe
+    qu’à l’écran — un contrôle que vous avez lancé vous-même, ou un rapport qui n’a
+    pas pu être enregistré — y reste jusqu’à ce que vous cliquiez sur
+    <strong>Contrôler maintenant</strong>.</p>
 
     <h2 id="preferences">Préférences</h2>
     <p>Les Préférences (<kbd>⌘,</kbd>) rassemblent la langue de l’interface
@@ -2139,6 +2183,9 @@
         <tr><td>Couper la bobine à la tête de lecture</td><td><kbd>⌘B</kbd></td></tr>
         <tr><td>Fusionner les bobines sélectionnées</td><td><kbd>⌘⌫</kbd></td></tr>
         <tr><td>Supprimer avant / après la tête de lecture</td><td><kbd>⌥[</kbd> · <kbd>⌥]</kbd></td></tr>
+        <tr><td>Supprimer les bobines sélectionnées</td><td><kbd>⌫</kbd></td></tr>
+        <tr><td>Avancer / retarder le son d’une image</td><td><kbd>⌥←</kbd> · <kbd>⌥→</kbd></td></tr>
+        <tr><td>Faire glisser le son à partir de la tête de lecture</td><td><kbd>⇧⌥←</kbd> · <kbd>⇧⌥→</kbd></td></tr>
         <tr><td>Ajouter un marqueur à la tête de lecture (Bv2.1)</td><td><kbd>M</kbd></td></tr>
         <tr><td>Afficher les vumètres / Déplier les canaux audio</td><td><kbd>⌥⌘M</kbd> · <kbd>⌥⌘E</kbd></td></tr>
         <tr><td>Afficher les scopes vidéo</td><td><kbd>⌥⌘V</kbd></td></tr>

@@ -158,6 +158,22 @@ extension AlphaDCPModel {
         startDCPPlayback(composition: composition, playsOnIfPlaying: isOpen && !playhead.atEnd)
     }
 
+    /// A project just opened or created: its first CPL opens by itself, paused
+    /// on its first frame — nobody has to press "Play This CPL" for it. The
+    /// previous project's sound is taken out of the transport first, and a CPL
+    /// with nothing to play, or locked, is remembered: given media or its key,
+    /// it opens (`followSelectedComposition`). Importing a DCP does its own,
+    /// through `openComposition`.
+    func showOpenedProject() {
+        guard let first = store?.project.compositions.first else {
+            emptyPlayer(remembering: nil)
+            return
+        }
+        selectedCompositionID = first.uuid
+        emptyPlayer(remembering: (first.uuid, 0))
+        followSelectedComposition()
+    }
+
     /// The player with nothing in it: no picture, no sound, the transport at
     /// zero. What it is before anything was opened. `remembering` is what to
     /// open again later (`emptiedByFollow`).

@@ -149,6 +149,42 @@ final class SourcePreviewTests: XCTestCase {
         XCTAssertEqual(previews().count, 1, "the stale preview is removed")
     }
 
+    /// The launch sweep takes an interrupted preview's scratch whatever its
+    /// age, and it runs beside a project opened at launch — whose sound is
+    /// prepared at once. It took the folder that preview was working in, and
+    /// the viewer said the sound "could not be read as a WAV" (seen
+    /// 2026-12-30, relaunching after an export stopped by Quit).
+    func testTheLaunchSweepLeavesAPreviewBeingWrittenAlone() throws {
+        let (store, composition) = try continuousMix()
+        let suite = "SourcePreviewTests-\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let temporary = dir.appendingPathComponent("tmp")
+        try FileManager.default.createDirectory(at: temporary, withIntermediateDirectories: true)
+        // An interrupted preview's leftovers, to show the sweep still works.
+        try FileManager.default.createDirectory(at: cache.appendingPathComponent("prep-DEAD"),
+                                                withIntermediateDirectories: true)
+        var sweeps = 0
+        var scratchSeen = false
+        let cache = self.cache
+
+        let playable = try DCPSourcePreview.playable(composition, project: store.project, cache: cache) { _, _ in
+            let names = (try? FileManager.default.contentsOfDirectory(atPath: cache.path)) ?? []
+            scratchSeen = scratchSeen || names.contains { $0.hasPrefix("prep-") && $0 != "prep-DEAD" }
+                || names.contains { $0.hasSuffix(".partial") }
+            ExportScratch.sweepOrphans(temporary: temporary, previewCaches: [cache],
+                                       defaultPreviewCache: cache, defaults: defaults)
+            sweeps += 1
+        }
+
+        XCTAssertGreaterThan(sweeps, 0, "the sweep ran while the preview was being written")
+        XCTAssertTrue(scratchSeen, "and the preview's scratch was there for it to take")
+        XCTAssertEqual(previews().count, 1)
+        XCTAssertNotNil(playable.reels[0].sound?.filePath)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: cache.appendingPathComponent("prep-DEAD").path),
+                       "what an interrupted preview left still goes")
+    }
+
     func testAPlainCompositionIsHandedBackUntouched() throws {
         let composition = DCPComposition(uuid: UUID(), standard: .smpte, title: "CPL",
                                          reels: [DCPReel(sound: DCPAssetRef(kind: .sound, editRateNum: 25,

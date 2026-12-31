@@ -51,7 +51,7 @@ extension AlphaDCPModel {
             // A rate mismatch is a list of reels to go and fix, and a message
             // that fades after eight seconds is not where that belongs.
             if case .frameRateMismatch(let details) = error {
-                ExportBlockerAlert.refuse(details)
+                ExportBlockerAlert.refuse(details, advice: ExportBlockerAlert.rewrapAdvice)
             } else {
                 warn(Self.describe(error), duration: 8)
             }

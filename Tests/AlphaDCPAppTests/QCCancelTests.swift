@@ -105,19 +105,17 @@ final class QCCancelTests: XCTestCase {
         _ = await waitUntil { session.phase == .cancelled }
     }
 
-    func testASecondCheckWhileOneRunsIsRefusedAndLeavesItsRowAlone() async throws {
+    /// A check asked by hand while one runs is refused: its buttons are off,
+    /// and nothing may start it behind them. (The check after an export
+    /// waits its turn instead: `QCWaitingLineTests`.)
+    func testASecondCheckByHandWhileOneRunsIsRefused() async throws {
         let first = try package("First_FTR")
         let second = try package("Second_FTR")
-        let queue = await queue(exporting: second)
         let stub = StubChecker()
         let session = session(stub)
 
         XCTAssertTrue(session.start(packageURL: first, deep: false))
-        var recorded: [DCPJobQueue.Job.QC] = []
-        XCTAssertFalse(session.startAfterExport(packageURL: second, deep: false, sessionKeys: [:],
-                                                record: { recorded.append($0); queue.setQC($0, forPackageAt: second) }))
-        XCTAssertTrue(recorded.isEmpty)
-        XCTAssertNil(queue.jobs.first?.qc, "a check that never started says nothing on the row")
+        XCTAssertFalse(session.start(packageURL: second, deep: false))
         XCTAssertEqual(session.packageURL, first, "the running check is untouched")
         let started = await waitUntil { stub.started == 1 }
         XCTAssertTrue(started)
